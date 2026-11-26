@@ -212,6 +212,14 @@
       name: 'Klaviyo consent',
       spec: 'design-specs/klaviyo-consent.html',
       prodArm: 'control'
+    },
+    /* v1 mocks a Contentsquare embedded survey on decision.html; production
+       adds only the anchor it is embedded into. */
+    {
+      slug: 'decision-page-survey',
+      name: 'Decision page survey',
+      spec: 'design-specs/decision-page-survey.html',
+      prodArm: 'control'
     }
   ];
 
@@ -231,7 +239,7 @@
      front page mid-test does not wipe the participant's progress. */
   if (params.get('fresh') === '1') {
     try {
-      ['autovex_funnel', 'autovex_offers', 'autovex_decision', 'autovex_proto_review', 'autovex_proto_lookup', 'autovex_proto_duplicate'].forEach(function (k) {
+      ['autovex_funnel', 'autovex_offers', 'autovex_decision', 'autovex_decision_survey', 'autovex_proto_review', 'autovex_proto_lookup', 'autovex_proto_duplicate'].forEach(function (k) {
         localStorage.removeItem(k);
       });
       INITIATIVES.forEach(function (ini) { localStorage.removeItem(VARIANT_KEY_PREFIX + ini.slug); });

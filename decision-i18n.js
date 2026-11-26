@@ -268,7 +268,33 @@ window.DECISION_I18N = {
     'Jos haluat julkaista myynti-ilmoituksesi vielä kerran ja kokeilla tarjouskilpailua uudestaan, lähetä meille sähköpostia osoitteeseen':
                                              'If you\'d like to publish your listing once more and try the auction again, email us at',
     'Vieraile tukisivulla':                  'Visit the support page',
-    '(arkisin klo 10–16)':                   '(weekdays 10–16)'
+    '(arkisin klo 10–16)':                   '(weekdays 10–16)',
+
+    /* Decision page survey (Contentsquare mock). The real survey is Finnish
+       only; 'Lähetä' is above. */
+    'Miten arvioisit palveluamme?':          'How would you rate our service?',
+    'Huono':                                 'Poor',
+    'Erinomainen':                           'Excellent',
+    'Mietityttääkö jokin päätöksenteossa?':  'Is anything on your mind as you decide?',
+    'Tarjouksen suuruus':                    'The size of the offer',
+    'Vastaavien autojen hinnat':             'Prices of similar cars',
+    'Toinen saamani tarjous':                'Another offer I received',
+    'Autoliike ostajana':                    'The dealership as the buyer',
+    'Auton luovutus ja aikataulu':           'Handing over the car, and when',
+    'Maksun ajankohta':                      'When I get paid',
+    'Uuden auton hankinta':                  'Getting my next car',
+    'Jokin muu':                             'Something else',
+    'Ei mikään erityinen':                   'Nothing in particular',
+    'Haluatko kertoa meille vielä jotain?':  'Anything else you\'d like to tell us?',
+    'Onko sinulle selvää, mitä seuraavaksi tapahtuu?': 'Is it clear to you what happens next?',
+    'Kyllä':                                 'Yes',
+    'Osittain':                              'Partly',
+    'Ei':                                    'No',
+    'Mitä haluaisit tietää?':                'What would you like to know?',
+    'Seuraava':                              'Next',
+    'Ohita':                                 'Skip',
+    'Kiitos vastauksestasi!':                'Thank you for your answer!',
+    'Kysely':                                'Survey'
   }
 };
 
