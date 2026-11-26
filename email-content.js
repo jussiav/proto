@@ -113,7 +113,7 @@
       rendered: true,
       group: 'Draft created',
       state: 'Draft created, email not yet verified',
-      trigger: 'App\\Mail\\TenderRequestDraftCreated — sent when the draft is created with an email address (CreateDraft), when a contact-step save changes the address (UpdateDraft), when the seller changes it on the waiting screen (UpdateEmail) or asks for it again (ResendEmailVerificationLink), and from Filament\'s draft pages',
+      trigger: 'App\\Mail\\TenderRequestDraftCreated — sent when the draft is created with an email address (CreateDraft), when a contact-step save changes the address (UpdateDraft), when the seller changes it on the waiting screen (UpdateEmail) or asks for it again (ResendEmailVerificationLink, also from the refused-link page), and from Filament\'s draft pages. Since the 2026-11-24 snapshot every send from the seller side goes through SendDraftVerificationEmail: at most three per draft and address in ten minutes, ten per address in an hour, and past that nothing is sent',
       timing: 'Immediately',
       template: 'resources/views/mail/tender-form/email-verification.blade.php',
       langKeys: ['email.email_verification.*'],
@@ -123,7 +123,7 @@
       ctaBold: true,
       subcopy: true,
       footer: 'rights',
-      note: 'The one template with a real conditional: every string has a new-seller and a returning-seller form, chosen by whether the draft already has a named seller. It also carries its own inline styles rather than the theme\'s — h1 20px and every paragraph centred — and ends with the shared help block.',
+      note: 'The one template with a real conditional: every string has a new-seller and a returning-seller form, chosen by whether the draft already has a named seller. It also carries its own inline styles rather than the theme\'s — h1 20px and every paragraph centred — and ends with the shared help block. Since the 2026-11-24 snapshot the link carries a hash of the address it was sent to: changing the address refuses every earlier link, and a refused link opens the refused-link page.',
       states: [
         {
           id: 'new-seller',
@@ -585,7 +585,7 @@
   };
 
   /* ── Events sent to Klaviyo — listed, never rendered ──────────────────────
-     Every notification class in the 2026-11-20 prod snapshot that posts an event to
+     Every notification class in the 2026-11-25 prod snapshot that posts an event to
      Klaviyo's API (KlaviyoChannel, or the NotifiesViaKlaviyo trait). All go to
      the car's owner, LoginInfo to any user. They are sent in production only
      and never for a B2B seller, so preview environments and Mailpit never show
@@ -597,7 +597,7 @@
   var KLAVIYO = [
     { stage: 'Draft', event: 'NewTenderRequestDraft',                 cls: 'NewTenderRequestDraft',                 state: 'A draft was created with an email address, or the address was changed on the waiting screen' },
     { stage: 'Draft', event: 'TenderRequestDraftUpdated',             cls: 'TenderRequestDraftUpdated',             state: 'The seller saved a funnel step' },
-    { stage: 'Draft', event: 'TenderRequestDraftEmailVerified',       cls: 'TenderRequestDraftEmailVerified',       state: 'The seller verified their email from the link' },
+    { stage: 'Draft', event: 'TenderRequestDraftEmailVerified',       cls: 'TenderRequestDraftEmailVerified',       state: 'The seller verified their email from the link. Since the 2026-11-24 snapshot it also sets the Klaviyo profile\'s location (postcode, city, region) from the draft\'s postcode, unless the seller has a newer verified draft' },
     { stage: 'Draft', event: 'TenderRequestDraftMarkedForReview',     cls: 'TenderRequestDraftMarkedForReview',     state: 'The draft went to review when it was published (also posted to Slack)' },
     { stage: 'Draft', event: 'TenderRequestDraftQueuedForPublishing', cls: 'TenderRequestDraftQueuedForPublishing', state: 'The draft waits for email verification before it publishes' },
     { stage: 'Draft', event: 'TenderRequestDraftRejected',            cls: 'TenderRequestDraftRejected',            state: 'An advisor rejected the draft in the review' },
@@ -632,6 +632,21 @@
     { stage: 'Account', event: 'LoginInfo', cls: 'LoginInfoNotification', state: 'Any user logged in' }
   ];
 
+  /* ── Text messages the code sends itself, outside Klaviyo ─────────────────
+     Sinch, with the copy in resources/lang/fi/sms-messages.php. Only the ones
+     that go out without a Klaviyo event; an SMS that goes with an event is
+     the event row's `sms`. */
+  var SMS = [
+    { stage: 'Decision', key: 'offers_expiring_soon', cls: 'OffersExpiringSoon',
+      state: 'Three hours before the seller\'s offers expire, with no answer yet (moved to 21:45 the evening before when that falls outside the SMS hours, and not sent with less than an hour left). At most two per request',
+      test: 'An A/B test (OfferExpiryReminderSms): half the requests get it, half are the control and get nothing. Off until the Filament SMS setting turns it on; not VWO',
+      text: 'AutoVexiltä hei! Autostasi saamasi tarjoukset ovat umpeutumassa pian. Käy katsomassa tarjoukset ja hyväksy sinulle sopiva ennen voimassaoloajan päättymistä. Siirry tästä: https://autovex.fi/offers' },
+    { stage: 'Decision', key: 'final_offer_expiring_soon', cls: 'OffersExpiringSoon',
+      state: 'The same reminder when one of the offers is a final offer',
+      test: 'Same A/B test',
+      text: 'AutoVexiltä hei! Autostasi saamasi liikkeen viimeinen tarjous on umpeutumassa pian. Käy katsomassa tarjous ja muista hyväksyä se ennen voimassaoloajan päättymistä. Siirry tästä: https://autovex.fi/offers' }
+  ];
+
   window.EMAIL_CONTENT = {
     recipient: RECIPIENT,
     shared: SHARED,
@@ -639,10 +654,11 @@
     emails: EMAILS,
     choices: CHOICES,
     klaviyo: KLAVIYO,
+    sms: SMS,
     /* Where the copy came from, shown on the page so nobody mistakes the shell
        for a rendered export. */
     source: {
-      snapshot: 'prod/autovex-2026-11-20-307f09b5a817',
+      snapshot: 'prod/autovex-2026-11-25-415c769f4d5d',
       lang: 'resources/lang/fi/email.php',
       views: 'resources/views/mail/',
       preview: 'app/Filament/Pages/TransactionalEmails.php'

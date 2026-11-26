@@ -500,11 +500,32 @@
           host.appendChild(row);
         });
 
+        /* Text messages the code sends itself: the copy is in the codebase, so
+           each row shows it. */
+        var sHead = document.createElement('div');
+        sHead.className = 'px-4 pt-5 pb-2';
+        sHead.innerHTML =
+          '<p class="font-dm text-xs font-bold uppercase tracking-wide text-slate-400">Text messages — sent by the code</p>' +
+          '<p class="font-dm text-xs text-slate-500 mt-1 leading-4">Sent through Sinch, outside Klaviyo, never to a B2B seller.</p>';
+        host.appendChild(sHead);
+        (DATA.sms || []).forEach(function (m) {
+          var row = document.createElement('div');
+          row.className = 'px-4 py-2.5 border-b border-slate-100';
+          row.innerHTML =
+            '<code class="block font-mono text-xs text-slate-700">' + esc(m.key) + '</code>' +
+            '<span class="block font-dm text-xs text-slate-500 mt-0.5">' + esc(m.state) + '</span>' +
+            '<span class="block font-dm text-xs text-slate-800 mt-1 bg-slate-50 border border-slate-200 rounded px-2 py-1.5">' + esc(m.text) + '</span>' +
+            (m.test ? '<span class="block font-dm text-xs text-slate-500 mt-1"><b class="font-medium text-slate-600">Who gets it:</b> ' + esc(m.test) + '</span>' : '') +
+            '<span class="block font-mono text-[11px] text-slate-400 mt-0.5">' + esc(m.cls) + '</span>';
+          host.appendChild(row);
+        });
+
         var proposedCount = VIEWS.filter(function (v) { return v.mail.proposed; }).length;
         document.getElementById('list-count').textContent =
           (VIEWS.length - proposedCount) + ' in production' +
           (proposedCount ? ' · ' + proposedCount + ' not in production' : '') +
-          ' · ' + DATA.klaviyo.length + ' Klaviyo events';
+          ' · ' + DATA.klaviyo.length + ' Klaviyo events' +
+          ' · ' + (DATA.sms || []).length + ' text messages';
       }
 
       /* ── Meta panel ───────────────────────────────────────────────────────── */

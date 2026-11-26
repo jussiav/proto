@@ -395,6 +395,21 @@
           { id: 'queued',                  label: 'Not reviewed — waiting for email verification' },
           { id: 'published',               label: 'Auto-published — email verified, auction live' }
         ]}
+      ],
+      /* The send limit and a link refused for an outdated address are both
+         invisible on this screen in prod, so they are reachable only from here. */
+      actionSections: [
+        { label: 'System — verification emails', actions: [
+          { label: 'Send limit reached', title: 'Three verification emails to this address in the last ten minutes: the resend does nothing', run: function () {
+            var s = getStore(); window.PROTO_MOCK.verificationEmail.useUp(s); setStore(s);
+          } },
+          { label: 'Send limit cleared', title: 'Forget the recent sends', run: function () {
+            var s = getStore(); window.PROTO_MOCK.verificationEmail.clear(s); setStore(s);
+          } },
+          { label: 'Open an outdated link', title: 'A link sent before the address changed, or expired: the refused-link page', run: function () {
+            window.location.href = 'refused-link.html?scenario=resend';
+          } }
+        ] }
       ]
     };
 
@@ -921,7 +936,13 @@
         window.protoToastr(_toast.msg, _toast.type);
       }
 
+      /* Past the send limit prod answers 429 with only a message, and the
+         waiting screen shows errors for the email field alone: the resend
+         spins and nothing else happens. */
       document.getElementById('success-email-resend').addEventListener('click', function () {
+        var s = getStore();
+        if (!window.PROTO_MOCK.verificationEmail.send(s)) return;
+        setStore(s);
         showEmailToast();
       });
       document.getElementById('success-email-edit').addEventListener('click', startEmailChange);
@@ -1021,10 +1042,11 @@
       s.emailUpdatesCount = emailUpdatesCount(s) + 1;
       s.draftEmail = value;
       s.contact = Object.assign({}, s.contact, { sahkoposti: value });
+      var sent = window.PROTO_MOCK.verificationEmail.send(s);
       setStore(s);
       emailChanging = false;
       renderEmailCard();
-      showEmailToast();
+      if (sent) showEmailToast();
     }
 
     var emailToastTimer = null;

@@ -355,6 +355,9 @@
           const count = typeof s.emailUpdatesCount === 'number' ? s.emailUpdatesCount : (DRAFT_EMAIL ? 1 : 0);
           s.emailUpdatesCount = count + 1;
           s.draftEmail = email;
+          /* The verification email for the new address, counted against
+             the send limit the waiting screen's resend shares. */
+          window.PROTO_MOCK.verificationEmail.send(s);
         }
       }
       /* An edit before review only saves; every other submit publishes. */

@@ -980,6 +980,7 @@ to a discarded one dates a comment badly:
 | `92_combi` label-less estimate field | **discarded** | Gone from the enum. Its behaviour is plain prod now, so `translations.js` and `price.html` describe the label-less field without naming the test |
 | `89_combi` delayed negotiation CTA | live, **to be revisited later** | Sends a nudge email to a seller with offers and no negotiation. Overlaps Enhanced negotiations; deliberately not reconciled yet |
 | `73_combi`, `91_combi` | registered, no consumer | Cleanup only |
+| Offer expiry reminder SMS (`OfferExpiryReminderSms`, 2026-11-24 snapshot) | internal A/B test, **not VWO**: half the C2B requests get an SMS three hours before their offers expire, half are the control. Off until the Filament SMS setting turns it on | None in the proto's pages; the email tool lists the two texts under Text messages |
 
 **Seller arms reach the dealer side since the 2026-11-20 snapshot.** The dealer's
 request page publishes the seller's stored VWO arms (`*_combi`, the draft's first,
@@ -1822,10 +1823,11 @@ ceiling) while appearing nowhere the consumer could read it. `106_combi` was
 promoted: the ceiling no longer reads the asking price (see the `106_combi`
 note under Enhanced negotiations). The asking-price spec records it as
 *Resolved · October 2026* under *Not in this initiative yet*, which now also
-lists the dealer side: dealers still see a C2B listing's asking price (search
-teaser label, request page, search filter and sort, new-leads email) and the
-minimum first bid is derived from it. The hide gate is B2B only (findings
-EML-05, BO-02).
+lists the dealer side. Since the 2026-11-24 snapshot dealers no longer see a
+C2B listing's asking price in the UI or API (search teaser label, request page,
+search filter and sort are gone for C2B, `shouldHideC2BAskingPriceFromBuyers`);
+it still reaches them in the new-leads email, and the minimum first bid is
+still derived from it (findings EML-05, BO-02).
 
 **The block is not a component in prod.** It is markup inside `Timer.vue`, which
 also draws the progress bar, end date and reg badge — so the spec asks for the
@@ -4625,6 +4627,20 @@ its email toast.
   funnel again and re-submits the contact step with the same address keeps
   their change, as prod does since the 2026-11-05 dump; a new address uses it
   up and sends a new verification email.
+- **Send limit** (since the 2026-11-24 snapshot, `SendDraftVerificationEmail`):
+  every verification email a draft gets, from the contact step, the resend,
+  this change and the refused-link page, counts against three per draft and
+  address in ten minutes. Past it the resend answers 429 with a message alone,
+  and this screen shows errors for the email field only, so **the resend does
+  nothing visible** (findings FUN-23). A change to a new address starts a fresh
+  count, so it always sends. Proto: `PROTO_MOCK.verificationEmail`
+  (`store.verificationSends`, per address), written by the resend, the change
+  and `contact.html`'s submit; Events → System — verification emails sets or
+  clears the limit.
+- **Old links stop working:** a verification link carries a hash of the
+  address it was sent to, so every link sent before a change is refused and
+  opens the refused-link page (`refused-link.html`; Events → Open an outdated
+  link).
 
 ## Account menu and profile page — `site-nav.js`, `profile.html`
 
@@ -4876,8 +4892,11 @@ names: those are the email link's contract, not the stored state.
 **The contact step reads it too** (2026-10-05, Jussi's catch: an edit started
 from the offers page still asked for the email). Prod's `PersonalInfo.vue`
 switches on `user.has_complete_profile`, and every verified seller has one:
-`HandleEmailVerificationCallback` copies name, phone and terms onto the
-account, and the step always sends `ready_to_sell_car: true`. So
+`HandleEmailVerificationCallback` fills the account's name, phone and terms
+from the draft (since the 2026-11-24 snapshot only where the account has none,
+or, for the phone, an invalid one, and a deleted account is no longer
+restored: its link is refused), and the step always sends
+`ready_to_sell_car: true`. So
 `loggedIn` stands in for it. With it set, `contact.html`:
 
 | | Not logged in | Logged in |
@@ -7894,6 +7913,8 @@ dashed blue notice under its subject: which of the three it is, the rule, the
 condition that sends it, links to the other two with theirs, and the findings
 entry. The only group today is `auction-ended-offers`; the no-offers email stays
 outside it, since offer count, not the asking price, picks it.
+
+**Re-checked against the 2026-11-24 and 2026-11-25 snapshots (2026-11-26).** No email copy changed. The verification email gained a send limit and an address-bound link (its trigger and note say so), `TenderRequestDraftEmailVerified` now also sets the Klaviyo profile's location, and the expiry reminder SMS test is new: the tool lists it in a **Text messages** section after the Klaviyo events, with its copy from `sms-messages.php` (`EMAIL_CONTENT.sms`). MailMessage lines are now escaped (`vendor/notifications/email.blade.php`), which changes nothing in the two consumer emails built that way: their lines are plain text.
 
 **Re-checked against the 2026-11-20 snapshot (2026-11-20): no consumer-seller email, template or Klaviyo event changed.** Business Squad's new B2B emails in that snapshot are out of this tool's scope; `prod-watch.json` leaves them out and business-proto watches them. The tool now says "production code" where it said "dump".
 

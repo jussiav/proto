@@ -402,9 +402,51 @@
     write(FUNNEL_KEY, s);
   }
 
+  /* Prod's SendDraftVerificationEmail: every verification email a draft gets
+     (contact step, waiting-screen resend, email change, refused-link page)
+     goes through one rate limiter, three per draft and address in ten
+     minutes. The per-address cap across drafts (ten an hour) is not modelled:
+     the proto has one draft. Kept in the funnel store, per address, so the
+     pages and the bar agree. `send` changes `s` and leaves writing to the
+     caller. */
+  var VERIFY_LIMIT = 3;
+  var VERIFY_WINDOW_MS = 10 * 60 * 1000;
+  function verifyAddress(s) { return String((s.contact || {}).sahkoposti || '').trim().toLowerCase(); }
+  function recentSends(s, address) {
+    var now = Date.now();
+    return ((s.verificationSends || {})[address] || []).filter(function (t) { return now - t < VERIFY_WINDOW_MS; });
+  }
+  function setSends(s, address, list) {
+    var all = s.verificationSends || {};
+    all[address] = list;
+    s.verificationSends = all;
+  }
+  var verificationEmail = {
+    limit: VERIFY_LIMIT,
+    capped: function (s) { var a = verifyAddress(s); return !!a && recentSends(s, a).length >= VERIFY_LIMIT; },
+    send: function (s) {
+      var a = verifyAddress(s);
+      if (!a) return false;
+      var list = recentSends(s, a);
+      if (list.length >= VERIFY_LIMIT) return false;
+      list.push(Date.now());
+      setSends(s, a, list);
+      return true;
+    },
+    useUp: function (s) {
+      var a = verifyAddress(s);
+      if (!a) return;
+      var now = Date.now(), list = [];
+      for (var i = 0; i < VERIFY_LIMIT; i++) list.push(now);
+      setSends(s, a, list);
+    },
+    clear: function (s) { delete s.verificationSends; }
+  };
+
   window.PROTO_MOCK = {
     states: LABELS,
     detect: detect,
+    verificationEmail: verificationEmail,
     /* What "Seed car" and "Reset data" on the bar map to. Keeping them as named
        states rather than a separate mechanism is what stops the bar's scenario
        selection and the actual store from disagreeing. */
