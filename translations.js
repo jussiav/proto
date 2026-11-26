@@ -200,11 +200,13 @@ window.TRANSLATIONS = {
       back:       'Takaisin etusivulle',
       disclaimer: 'AutoVex toimii yhteistyössä Huutokaupat.comin kanssa erillisinä palveluina.',
     },
-    /* Refused link page (initiative `refused-link`). Claude's draft, not
-       approved. Prod's own wording: loginCta, resendCta (the waiting screen's
-       resend), sentSpam and help/helpLink (the duplicate-ad screen), tooMany
-       (the login rate limit), inboxSubject and inboxOpen (the verification
-       email). */
+    /* Refused link page, prod's tenderform.email_verification.refused_link.*
+       plus loginCta (auth.login.login), resendCta (the waiting screen's
+       resend), tooMany (auth.email_login.too_many_attempts), loadError
+       (app.error_pages.generic_error_description), inboxSubject and inboxOpen
+       (the verification email). emailUnchanged and emailChangeBody belong to
+       the profile email change, which is not in production yet; prod has no
+       English for any of it. */
     refusedLink: {
       noticeLinkTitle: 'Linkki on vanhentunut',
       noticeLinkText:  'Linkit ovat voimassa rajoitetun ajan.',
@@ -219,17 +221,16 @@ window.TRANSLATIONS = {
       resendTitle:     'Pyydä uusi vahvistusviesti',
       resendBody:      'Uusi viesti lähtee osoitteeseen {email}, kun painat painiketta.',
       resendCta:       'Lähetä vahvistusviesti uudelleen',
-      fromAdBody:      'Avaa myynti-ilmoituksesi etusivulta samalla laitteella, jolla täytit sen, ja pyydä sieltä uusi vahvistusviesti.',
-      fromAdCta:       'Siirry etusivulle',
       sentTitle:       'Vahvistusviesti on lähetetty',
       sentBody:        'Avaa osoitteeseen {email} lähetetty viesti ja jatka sen linkistä.',
       sentSpam:        'Jos viestiä ei löydy, katso myös roskapostista.',
       tooMany:         'Liian monta yritystä. Kokeile hetken päästä uudestaan.',
       newAdTitle:      'Täytä uusi myynti-ilmoitus',
       newAdBody:       'Voit täyttää uuden myynti-ilmoituksen samasta autosta etusivulla.',
-      newAdCta:        'Täytä uusi myynti-ilmoitus',
       help:            'Jos tarvitset apua, ota yhteyttä {link}.',
       helpLink:        'asiakaspalveluumme',
+      backToFrontPage: 'Takaisin etusivulle',
+      loadError:       'Kokeile myöhemmin uudelleen tai ole yhteydessä asiakaspalveluun.',
       inboxSubject:    'Vahvista sähköpostiosoitteesi ja jatka auton myyntiä',
       inboxOpen:       'Vahvista sähköposti tästä',
     },
@@ -1421,17 +1422,16 @@ window.TRANSLATIONS = {
       resendTitle:     'Ask for a new confirmation email',
       resendBody:      'The new email goes to {email} when you press the button.',
       resendCta:       'Resend confirmation email',
-      fromAdBody:      'Open your ad from the front page on the same device you filled it in on, and ask for a new confirmation email there.',
-      fromAdCta:       'Go to the front page',
       sentTitle:       'Confirmation email sent',
       sentBody:        'Open the email sent to {email} and continue from its link.',
       sentSpam:        'If you can’t find it, check your spam folder too.',
       tooMany:         'Too many attempts. Please try again in a moment.',
       newAdTitle:      'Fill in a new ad',
       newAdBody:       'You can fill in a new ad for the same car on the front page.',
-      newAdCta:        'Fill in a new ad',
       help:            'If you need help, contact {link}.',
       helpLink:        'our customer service',
+      backToFrontPage: 'Back to front page',
+      loadError:       'Try again later or contact customer service.',
       inboxSubject:    'Confirm your email address and continue selling your car',
       inboxOpen:       'Confirm your email here',
     },

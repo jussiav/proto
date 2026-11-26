@@ -948,7 +948,6 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Hero theme | **Ideation** (2026-10-22) — seasonal decoration on the front page hero, all of it inside the hero section. `v1` **Syksy**: ruska leaves falling (birch, aspen, Norway maple), a birch on the left (from 992px) and a rowan branch with berries top right (from 1200px); narrower heroes get drooping birch twigs and a rowan sprig in the top corners instead. Fly agarics, chanterelles, lingonberries and fallen leaves in the bottom corners at every width. No copy | `hero-theme` | `control` | `control` | `index.html` (drawn by `hero-theme.js`) | none |
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Klaviyo consent | **Proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11), ships as on the spec — Klaviyo becomes the only store of marketing consent and a new email applies only once confirmed; both are the developers' plan, `v1` is our best-knowledge version of the profile page for it. Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once; the email field keeps the address in use and a line names the one waiting. | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
-| Refused link page | **Draft for discussion** (2026-11-20) — a page for every refused email link, which lands on the empty ad form in prod. Three versions, as in Jaakko's build (log in to continue, new confirmation email, new ad), picked by the ad's state; copy is Claude's draft | `refused-link` | `v1` (the only arm) | `control` (no page in prod) | `refused-link.html` | `design-specs/refused-link.html` |
 
 **Completed initiatives:**
 
@@ -957,6 +956,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Delivery distance A/B test | **Variant 1 promoted, October 2026** (VWO `105_combi`): +9 % relative (not percentage points) average offer acceptance rate on the decision page, breakdown not analysed yet. `details.html` renders what ships (Jussi, 2026-10-19, initiative closed): V1's plain km field (no default, `50–500` placeholder) with the label **"Kuinka kauas voit tarvittaessa toimittaa auton?"** and V2's info line (`deliveryImpactNote`, black like prod's inherited text). `deliveryRangeNoteCurrent` is gone from `translations.js`; the spec's tested-arm demos inline their old copy. Registry entry and `?delivery=` are gone. **V2 was recorded as the winner on 2026-10-12 by mistake and corrected 2026-10-16**; the −/+ stepper survives only on the spec's retired V2 demo. **Rollout confirmed in the 2026-10-23 dump**: label and info line match prod's `maximum_distance` / `maximum_distance_tip` word for word. The same pass aligned the field to prod's `EquipmentInfo.vue`: a 64px input (`h-16 py-4`), the field 16px under the question and the info line 8px under it, the "Arvo korjattiin välille 50–500 km." notice in slate-500 and only when a value is pulled into range (snapping to 10 km stays silent), and an empty field at Jatka marked on the input itself (red border, `bg-red-500/10`) with prod's "Pakollinen tieto" (`err.mandatoryInformation`). Prod also validates 50–500 server-side now; since the 2026-11-20 snapshot the server also accepts 0 km for pickup-only ads, which the seller's field never offers. All three arms are restorable from the git tag `delivery-distance-arms` | `design-specs/delivery-distance.html` |
 | Enhanced negotiations | **All 18 changes shipped, October 2026** (1–8 and 17 by the 2026-10-07 dump, 9–16 and 18 in the 2026-10-15 dump, from PRs 2526 and 2543). No arms remain — `decision.html` and the email tool render the shipped design unasked, and the registry entry is gone. The `v1`-only message placeholder was dropped, not shipped | `design-specs/enhanced-negotiations.html` |
 | Review/No review | **Changes 1–3 shipped, September 2026**; change 4 closed as no change; change 5 still with the PM, Marketing-owned. No arms remain — `price.html` and `contact.html` render the shipped design unasked, and the registry entry is gone | `design-specs/review-no-review.html` |
+| Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked not in production, until that change ships | `design-specs/refused-link.html` |
 
 **One is in a live production A/B test** — Seller intent (VWO `104_combi`),
 registered since the 2026-09-07 dump — so its arms are being measured against
@@ -4183,56 +4183,48 @@ profile page**).
   copy is static, so a copy change in `translations.js` must be made in the
   spec's tables by hand too (the sync rule).
 
-## Refused link page — `v1` (draft for discussion)
+## Refused link page — shipped, prod's `OVerificationLinkRefused`
 
-Started 2026-11-20. Email links are being tied to the address they were sent
-to; a refused link (and an expired one, already today) lands on the empty ad
-form with no explanation. `refused-link.html` is one page with a version per
-situation, for the developers, PM and customer service in that Slack thread.
-**Do not push this before the link change ships**: `origin` still pushes to
-the public `jussiav/proto`, and the page and spec describe that change.
+Designed 2026-11-20, **shipped in the 2026-11-24 snapshot** with the change
+that binds every draft verification link to the address it was sent to. A
+refused link used to land on the empty ad form; it now opens this page.
+`refused-link.html` transcribes prod's `pages/email-verification-link-refused`
+and its organism `OVerificationLinkRefused`; the spec page is the record.
 
-- **Design:** Huutokaupat routing v6's shell (logo on top, message centred,
-  `max-w-md`, the 56px primary, its "Takaisin etusivulle" back link), with
-  prod's `Notification.vue` theme `important_warning` (`border-orange-300
-  bg-orange-100`, white plate face) instead of `danger`'s red. Its colours are
-  hand-written (`.rl-card`) since the card is script-filled. No new icons; the
-  limit message is login.html's `Message.vue` error box.
-- **Three versions, picked by the ad, not by why the link failed** (Jussi,
-  2026-11-20: as few pages as possible, every situation covered, the copy
-  needn't say why in detail nor mention the link change). `login` (the ad has
-  an account; `email-change` is the same version with its own first lines),
-  `resend` (no account, ad still open; states `resend-sent`,
-  `resend-limit`), `new-ad` (the ad is gone: expired, deleted, not found,
-  deleted account, no email). A first pass had six versions and a reason line
-  per cause; it is gone.
-- **Copy rules from Jussi's review:** no line restating the error ("Linkki ei
-  enää toimi"): the page already looks like one. The notice says roughly why
-  in two short lines ("Linkki on vanhentunut" / "Linkit ovat voimassa
-  rajoitetun ajan."); the heading, text and button say how to continue.
-  "Myynti-ilmoituksesi on tallessa." wherever the ad still exists. A sentence
-  about sending an email must not read as if one was already sent.
-- **Send button: open, Jaakko's.** His build asks the seller to go back to the
-  ad; that works only on the device the ad was filled in on. Events → New
-  confirmation email → No send button (`?send=0`) shows that version.
-- **Masked address in version 2's text** (Jaakko's ask, 2026-11-20; Jussi:
-  in the body copy, not on the button): before and after sending, the text
-  names where the email goes, `ma****@ex****` (first two letters of the name
-  and of the domain, `maskedEmail()`), bold as the login page bolds the
-  address it sent a code to. Read from the store's ad email.
-- **Plate and mileage: optional, Jaakko's call.** Their value: the seller sees
-  the ad is stored. The server loads the ad before it checks the link, so they
-  exist unless the ad is gone; they'd travel in the session, never the URL.
-  Shown by default; Events → Plate and mileage → Hide (`?car=hide`).
-- **Resend works:** the button sends (inbox notice after 1.5 s, its button to
-  `success.html?emailVerified=1`), the sent state turns the button into a text
-  link, and the fourth press shows the limit (3 per ad in 10 min, from the
-  open resend-limit change).
+- **Which links are refused** (`VerifyTenderRequestDraftEmailController`): a
+  bad or expired signature, a deleted ad, a link for an address the ad no
+  longer has (changed on the waiting screen or the contact step), and the
+  address of a deleted account. A draft id that matches nothing gets the page
+  with a 404. A visitor logged in as the ad's owner is sent to the ad in the
+  funnel instead, unless the ad is gone.
+- **Three versions, picked by the ad** (`EmailVerificationLinkRefusal::forDraft`):
+  a published ad whose account exists → log in, even when expired; an ad that
+  is gone (deleted, expired, no email, account deleted) → new ad; an ad with an
+  account → log in; any other open ad → new confirmation email. Scenarios:
+  `login`, `resend`, `resend-sent`, `resend-limit`, `new-ad` (expired, car
+  shown), `new-ad-gone` (no car), `load-error` (prod's `Message` error alone,
+  no logo). `email-change` is the profile's email-change link, which is not in
+  production yet; it stays, labelled so, until that change ships.
+- **Plate and mileage** (`VerificationLinkRefusalResource`) show unless the ad
+  is deleted, its account deleted or it has no email. The masked address
+  (`ma****@ex****`) goes only to the resend version.
+- **Resend** is prod's `SendDraftVerificationEmail`: three verification emails
+  per ad and address in ten minutes, ten per address in an hour. The fourth
+  press shows `auth.email_login.too_many_attempts` in `Message`'s error box
+  above a primary button again; after a send the button becomes an AButton
+  link. Here only the page's own sends count (prod counts every verification
+  email the ad got). The inbox notice opens `success.html?emailVerified=1`.
+- **Links:** "Takaisin etusivulle" is AButton `link` (blue-600, 16px, no
+  weight, no arrow), shown except on the new-ad version; the new-ad button goes
+  to prod's `path.tender_request` (the funnel's plate step), here the front
+  page.
+- **Not modelled:** a refused link to an open guest ad sets a session flag, so
+  the next contact-step save in the same browser sends a fresh link even with
+  the address unchanged.
 - `?embed=1` hides the bar and the inbox, for the spec's iframes.
-- Copy `refusedLink.*`, Claude's draft. Prod's own strings reused: the resend
-  label, "Kirjaudu sisään", the login rate-limit message, the duplicate-ad
-  screen's spam and support sentences, the verification email's subject and
-  button. The spec's strings table is static (the sync rule).
+- Copy `refusedLink.*` is prod's `tenderform.email_verification.refused_link.*`
+  plus the strings listed in `translations.js`. Prod has no English. The
+  spec's strings table is static (the sync rule).
 
 ## FI/EN on a page that hardcodes its copy — `proto-i18n.js`
 

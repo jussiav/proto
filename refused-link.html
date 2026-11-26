@@ -72,11 +72,12 @@
 </head>
 <body class="bg-white font-body text-black">
 
-  <!-- Prod's OFullscreenLoading shell, as Huutokaupat routing v6 uses it: a
-       white page, the logo on top, the message centred on the viewport. -->
-  <div class="min-h-screen flex flex-col items-center relative">
+  <!-- Prod's OVerificationLinkRefused (app/components/organisms), rendered by
+       pages/email-verification-link-refused: a white page, the logo on top, the
+       message centred on the viewport. -->
+  <div id="rl-page" class="min-h-screen flex flex-col items-center relative bg-white">
     <div class="absolute top-0 inset-x-0 flex justify-center p-4">
-      <a href="index.html" data-i18n-aria="success.backToHome" aria-label="Takaisin etusivulle" class="block">
+      <a href="index.html" data-i18n-aria="refusedLink.backToFrontPage" aria-label="Takaisin etusivulle" class="block">
         <img src="assets/logo-fi.svg" width="108" height="22" alt="AutoVex" class="inline-block pointer-events-none" />
       </a>
     </div>
@@ -94,16 +95,24 @@
              class="w-full inline-flex justify-center items-center transition rounded-lg px-8 h-14 text-base leading-tight bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] no-underline"></a>
           <button id="rl-resend" type="button"
                   class="hidden w-full inline-flex justify-center items-center transition rounded-lg px-8 h-14 text-base leading-tight bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] border-0 cursor-pointer"></button>
+          <!-- AButton variant="link", size md: text-base, blue-600, no weight. -->
           <button id="rl-resend-again" type="button"
-                  class="hidden self-center bg-transparent border-none p-0 cursor-pointer font-dm font-medium text-base leading-5 text-av-blue hover:underline"></button>
-          <!-- Huutokaupat routing v6's back link, unchanged. -->
-          <a id="rl-back" href="index.html"
-             class="self-center inline-flex items-center gap-2 font-dm font-medium text-base leading-5 text-av-blue hover:underline no-underline"
-             ><svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 17 17" fill="currentColor" aria-hidden="true"><path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/></svg><span data-i18n="huutokaupat.back">Takaisin etusivulle</span></a>
+                  class="hidden inline-flex justify-center items-center transition cursor-pointer bg-transparent border-none p-0 rounded-none font-dm text-base leading-tight text-blue-600 hover:underline"></button>
+          <a id="rl-back" href="index.html" data-i18n="refusedLink.backToFrontPage"
+             class="inline-flex justify-center items-center transition cursor-pointer bg-transparent border-none p-0 rounded-none font-dm text-base leading-tight text-blue-600 hover:underline no-underline">Takaisin etusivulle</a>
         </div>
         <p id="rl-help" class="m-0 font-dm text-sm text-slate-600"></p>
       </div>
     </main>
+  </div>
+
+  <!-- The page's load failure: prod draws Message.vue's error alone, with no
+       logo or shell. -->
+  <div id="rl-load-error" class="hidden min-h-screen flex items-center justify-center px-5">
+    <div class="av-msg av-msg--error flex items-start p-2 rounded-md border font-dm text-base" role="alert">
+      <div class="mr-1 w-6 h-6 flex items-center"><i class="av-msg-icon flex items-center"><svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></svg></i></div>
+      <div data-i18n="refusedLink.loadError">Kokeile myöhemmin uudelleen tai ole yhteydessä asiakaspalveluun.</div>
+    </div>
   </div>
 
   <!-- The verification email, standing in for the seller's inbox after a
@@ -127,39 +136,47 @@
     function T(k) { return window.t ? window.t('refusedLink.' + k) : k; }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-    /* Three versions cover every refused link, chosen by the ad, not by why
-       the link failed: the ad has an account (log in), the ad can still be
-       continued without one (new confirmation email), or the ad is gone (new
-       ad). `car` is whether the server still has the ad to show; the email
-       change link is about the profile, not a car. */
+    /* EmailVerificationLinkRefusal::forDraft picks the version from the ad, in
+       this order: a published ad whose seller account exists → log in, even
+       when the ad has expired; an ad that is gone (deleted, expired, no email,
+       or its account deleted) → new ad; an ad with an account → log in; any
+       other open ad → new confirmation email. A draft id that matches nothing
+       answers 404 and the page draws the new-ad version with no car.
+       `car` mirrors VerificationLinkRefusalResource: plate and mileage go out
+       unless the ad is deleted, its account deleted or it has no email.
+       `emailChange` is the profile's email-change link, which is not in
+       production yet: kept until that change ships. */
     var SCENARIOS = {
       'login':        { ver: 'login',  car: true },
       'email-change': { ver: 'login',  car: false, emailChange: true },
       'resend':       { ver: 'resend', car: true },
       'resend-sent':  { ver: 'resend', car: true, sends: 1 },
       'resend-limit': { ver: 'resend', car: true, sends: 3, limited: true },
-      'new-ad':       { ver: 'newAd',  car: true }
+      'new-ad':       { ver: 'newAd',  car: true },
+      'new-ad-gone':  { ver: 'newAd',  car: false },
+      'load-error':   { loadError: true }
     };
     var DEFAULT_SCENARIO = 'resend';
 
-    /* The open draft-verification-burst change caps sends at three per ad in
-       ten minutes. */
+    /* SendDraftVerificationEmail caps a draft's verification emails at three
+       per address in ten minutes (and ten per address in an hour across
+       drafts). The cap counts every verification email the ad got; here only
+       this page's sends count. */
     var RESEND_LIMIT = 3;
 
     var params = new URLSearchParams(location.search);
     var id = SCENARIOS[params.get('scenario')] ? params.get('scenario') : DEFAULT_SCENARIO;
     var sc = SCENARIOS[id];
-    var carOn = params.get('car') !== 'hide';
-    var sendOn = params.get('send') !== '0';
     var sends = sc.sends || 0;
     var sent = sends > 0 && !sc.limited;
     var limited = !!sc.limited;
 
     function store() { try { return JSON.parse(localStorage.getItem('autovex_funnel') || '{}') || {}; } catch (e) { return {}; } }
 
-    /* The address on the ad, masked the way Jaakko proposed (ja****@au****):
-       the first two letters of the name and of the domain. The page is open
-       to anyone holding the link, so the full address never shows. */
+    /* The address on the ad, masked as VerificationLinkRefusalResource does
+       (ja****@au****): the first two letters of the name and of the domain.
+       Only the resend version gets it. The page is open to anyone holding
+       the link, so the full address never shows. */
     function maskedEmail() {
       var s = store();
       var address = s.draftEmail || (s.contact && s.contact.sahkoposti) || 'matti.meikalainen@example.fi';
@@ -173,16 +190,14 @@
       return isNaN(n) ? '' : n.toLocaleString('fi-FI') + ' km';
     }
 
-    /* Huutokaupat routing v6's notice row: the plate where the notification
-       draws its icon, the mileage on the right. important_warning gives the
-       plate a white face with no border; the mileage is UiBadge `light`,
-       with no icon, since nothing about it is wrong here. */
+    /* The notice's car row: ARegistrationNumberBadge with its default face
+       on the left, the mileage as UiBadge `light`, no icon, on the right. */
     function carRow() {
-      if (!sc.car || !carOn) return '';
+      if (!sc.car) return '';
       var hero = store().hero || {};
       var km = kmLabel(hero.km || '148 000');
       return '<div class="flex justify-between items-center gap-2">' +
-          window.buildRegBadge(hero.plate || 'LRX-345', { plateClass: 'bg-white border-none' }) +
+          window.buildRegBadge(hero.plate || 'LRX-345') +
           (km ? '<div class="av-card__badge inline-flex items-center px-2 py-1 font-dm rounded border bg-slate-50 border-slate-200 text-slate-500 whitespace-nowrap">' + esc(km) + '</div>' : '') +
         '</div>';
     }
@@ -206,6 +221,9 @@
     }
 
     function render() {
+      el('rl-page').classList.toggle('hidden', !!sc.loadError);
+      el('rl-load-error').classList.toggle('hidden', !sc.loadError);
+      if (sc.loadError) { document.title = 'AutoVex'; return; }
       renderCard();
 
       var primary = el('rl-primary'), resend = el('rl-resend'), again = el('rl-resend-again'), back = el('rl-back');
@@ -217,11 +235,6 @@
         title = 'loginTitle';
         body = sc.emailChange ? ['emailUnchanged', 'emailChangeBody'] : ['adSafe', 'loginBody'];
         setLink(primary, 'loginCta', 'login.html');
-      } else if (sc.ver === 'resend' && !sendOn) {
-        title = 'resendTitle';
-        body = ['adSafe', 'fromAdBody'];
-        setLink(primary, 'fromAdCta', 'index.html');
-        back.classList.add('hidden');
       } else if (sc.ver === 'resend' && sent) {
         title = 'sentTitle';
         body = ['sentBody', 'sentSpam'];
@@ -233,13 +246,15 @@
         resend.textContent = T('resendCta');
         resend.classList.remove('hidden');
       } else {
+        /* Prod's button goes to path.tender_request, the funnel's own start
+           (plate and mileage), which the proto has on the front page. */
         title = 'newAdTitle';
         body = ['newAdBody'];
-        setLink(primary, 'newAdCta', 'index.html');
+        setLink(primary, 'newAdTitle', 'index.html');
         back.classList.add('hidden');
       }
 
-      var showLimit = limited && sendOn && sc.ver === 'resend';
+      var showLimit = limited && sc.ver === 'resend';
       el('rl-msg').classList.toggle('hidden', !showLimit);
       el('rl-msg').innerHTML = showLimit
         ? '<div class="av-msg av-msg--error flex items-start p-2 rounded-md border font-dm text-base" role="alert">' +
@@ -297,20 +312,11 @@
     document.addEventListener('DOMContentLoaded', render);
     render();
 
-    function withParam(name, value) {
-      return function () {
-        var p = new URLSearchParams(location.search);
-        if (value == null) p.delete(name); else p.set(name, value);
-        p.set('scenario', id);
-        location.href = location.pathname + '?' + p.toString();
-      };
-    }
-
     window.protoPage = {
       scenarios: [
         { group: 'Log in to continue · the ad has an account', items: [
           { id: 'login',        label: 'Any refused link to an ad with an account' },
-          { id: 'email-change', label: 'Profile email-change link' }
+          { id: 'email-change', label: 'Profile email-change link (not in production yet)' }
         ] },
         { group: 'New confirmation email · no account yet', items: [
           { id: 'resend',       label: 'Any refused link to an open ad' },
@@ -318,25 +324,14 @@
           { id: 'resend-limit', label: 'Too many sends' }
         ] },
         { group: 'New ad · the ad is gone', items: [
-          { id: 'new-ad',       label: 'Ad expired, deleted or not found' }
+          { id: 'new-ad',       label: 'Ad expired' },
+          { id: 'new-ad-gone',  label: 'Ad deleted or not found, account deleted, no email' }
+        ] },
+        { group: 'System', items: [
+          { id: 'load-error',   label: 'The page could not load the ad' }
         ] }
       ],
-      scenarioCurrent: function () { return id; },
-      initiatives: [ {
-        slug: 'refused-link',
-        default: 'v1',
-        variants: [ { id: 'v1', label: 'v1 — refused-link page' } ]
-      } ],
-      actionSections: [
-        { label: 'Plate and mileage (Jaakko’s call)', actions: [
-          { label: 'Show', title: 'Wherever the server still has the ad', run: withParam('car', null) },
-          { label: 'Hide', title: 'The notice without the car row', run: withParam('car', 'hide') }
-        ] },
-        { label: 'New confirmation email', actions: [
-          { label: 'Send button on this page', title: 'Design’s proposal: the page sends it', run: withParam('send', null) },
-          { label: 'No send button', title: 'The seller asks for it from the ad, on the device they filled it in on', run: withParam('send', '0') }
-        ] }
-      ]
+      scenarioCurrent: function () { return id; }
     };
   })();
   </script>
