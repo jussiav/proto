@@ -1,13 +1,13 @@
 /* Decision page survey: a mock of the Contentsquare embedded survey the
  * `decision-page-survey` initiative proposes. Contentsquare draws the real
- * one; production only adds the empty anchor it is embedded into.
+ * one; production only adds the empty element it is embedded into.
  *
- * Host-agnostic: `decision.html` renders it into its anchor, and the spec page
- * renders the same surveys as live demos, so the two cannot drift apart.
+ * Host-agnostic: `decision.html` renders it into its element, and the spec
+ * page renders the same survey as a live demo, so the two cannot drift apart.
  *
- *   DecisionSurvey.render(el, { survey: 'open' | 'accepted', persist: true })
- *   DecisionSurvey.answered('open')   // true once that survey was submitted
- *   DecisionSurvey.forget()           // forget every stored answer
+ *   DecisionSurvey.render(el, { persist: true })
+ *   DecisionSurvey.answered()   // true once the survey was submitted
+ *   DecisionSurvey.forget()     // forget the stored answers
  *
  * The look is an approximation of Contentsquare's widget, not AutoVex UI. Its
  * base is the Hotjar survey the success page already shows, which was measured
@@ -20,49 +20,32 @@
   var KEY = 'autovex_decision_survey';
   var ACCENT = '#0B6DFF';
 
-  var RATING = {
-    id: 'rating', type: 'stars', required: true,
-    title: 'Miten arvioisit palveluamme?',
-    low: 'Huono', high: 'Erinomainen'
-  };
-
-  var SURVEYS = {
-    open: {
-      name: 'Survey A: offers still open',
-      questions: [
-        RATING,
-        {
-          id: 'concerns', type: 'checkbox',
-          title: 'Mietityttääkö jokin päätöksenteossa?',
-          options: [
-            'Tarjouksen suuruus',
-            'Vastaavien autojen hinnat',
-            'Toinen saamani tarjous',
-            'Autoliike ostajana',
-            'Auton luovutus ja aikataulu',
-            'Maksun ajankohta',
-            'Uuden auton hankinta',
-            'Jokin muu',
-            'Ei mikään erityinen'
-          ],
-          comment: 'Jokin muu'
-        },
-        { id: 'comment', type: 'longtext', title: 'Haluatko kertoa meille vielä jotain?' }
-      ]
-    },
-    accepted: {
-      name: 'Survey B: offer accepted',
-      questions: [
-        RATING,
-        {
-          id: 'next', type: 'radio',
-          title: 'Onko sinulle selvää, mitä seuraavaksi tapahtuu?',
-          options: ['Kyllä', 'Osittain', 'Ei'],
-          endIf: ['Kyllä']
-        },
-        { id: 'want', type: 'longtext', title: 'Mitä haluaisit tietää?' }
-      ]
-    }
+  var SURVEY = {
+    name: 'Decision page survey',
+    questions: [
+      {
+        id: 'rating', type: 'stars', required: true,
+        title: 'Miten arvioisit palveluamme?',
+        low: 'Huono', high: 'Erinomainen'
+      },
+      {
+        id: 'concerns', type: 'checkbox',
+        title: 'Mietityttääkö jokin päätöksenteossa?',
+        options: [
+          'Tarjouksen suuruus',
+          'Vastaavien autojen hinnat',
+          'Toinen saamani tarjous',
+          'Autoliike ostajana',
+          'Auton luovutus ja aikataulu',
+          'Maksun ajankohta',
+          'Uuden auton hankinta',
+          'Jokin muu',
+          'Ei mikään erityinen'
+        ],
+        comment: 'Jokin muu'
+      },
+      { id: 'comment', type: 'longtext', title: 'Haluatko kertoa meille vielä jotain?' }
+    ]
   };
 
   var THANKS = 'Kiitos vastauksestasi!';
@@ -109,8 +92,8 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
   }
-  function store(all) {
-    try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
+  function store(a) {
+    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
   }
 
   function esc(s) {
@@ -125,16 +108,14 @@
     return v === undefined || v === null || v === '';
   }
 
-  function nextIndex(survey, i, a) {
-    var q = survey.questions[i];
-    if (q.endIf && q.endIf.indexOf(a[q.id]) !== -1) return -1;
-    return i + 1 < survey.questions.length ? i + 1 : -1;
+  function isLast(i) {
+    return i === SURVEY.questions.length - 1;
   }
 
-  function buttonLabel(survey, i, a) {
-    var q = survey.questions[i];
+  function buttonLabel(i, a) {
+    var q = SURVEY.questions[i];
     if (!q.required && isEmpty(q, a)) return 'Ohita';
-    return nextIndex(survey, i, a) === -1 ? 'Lähetä' : 'Seuraava';
+    return isLast(i) ? 'Lähetä' : 'Seuraava';
   }
 
   function questionHtml(q, a, uid) {
@@ -148,12 +129,12 @@
              '<svg viewBox="0 0 40 38" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg></button>';
       }
       h += '</div><div class="cs-scale"><span>' + esc(q.low) + '</span><span>' + esc(q.high) + '</span></div>';
-    } else if (q.type === 'checkbox' || q.type === 'radio') {
-      var picked = a[q.id];
+    } else if (q.type === 'checkbox') {
+      var picked = a[q.id] || [];
       h += '<div class="cs-options" role="group" aria-labelledby="' + uid + '-t">';
       q.options.forEach(function (o, k) {
-        var on = q.type === 'checkbox' ? (picked || []).indexOf(o) !== -1 : picked === o;
-        h += '<label class="cs-option"><input type="' + q.type + '" name="' + uid + '-' + q.id + '" value="' + esc(o) + '"' +
+        var on = picked.indexOf(o) !== -1;
+        h += '<label class="cs-option"><input type="checkbox" name="' + uid + '-' + q.id + '" value="' + esc(o) + '"' +
              (on ? ' checked' : '') + ' data-opt="' + k + '"><span>' + esc(o) + '</span></label>';
         if (q.comment === o && on) {
           h += '<input type="text" class="cs-comment" data-comment="1" aria-label="' + esc(o) + '" value="' + esc(a[q.id + '_comment'] || '') + '">';
@@ -169,25 +150,22 @@
   var _uid = 0;
 
   function render(el, opts) {
+    opts = opts || {};
     injectCss();
-    var survey = SURVEYS[opts.survey];
-    if (!el || !survey) return;
+    if (!el) return;
     var uid = 'cs' + (++_uid);
-    var all = opts.persist ? load() : {};
-    var a = Object.assign({}, all[opts.survey] || {});
+    var a = Object.assign({}, opts.persist ? load() : {});
     delete a.submitted;
     var i = 0;
     var done = false;
 
     function save(submitted) {
       if (!opts.persist) return;
-      var cur = load();
-      cur[opts.survey] = Object.assign({}, a, submitted ? { submitted: true } : {});
-      store(cur);
+      store(Object.assign({}, a, submitted ? { submitted: true } : {}));
     }
 
     function draw(focusSel) {
-      var q = survey.questions[i];
+      var q = SURVEY.questions[i];
       var html = '<div class="cs-survey" role="group" aria-label="Kysely">';
       if (done) {
         html += '<p class="cs-thanks" role="status">' + esc(THANKS) + '</p>';
@@ -195,7 +173,7 @@
         html += questionHtml(q, a, uid);
         var disabled = q.required && isEmpty(q, a);
         html += '<div class="cs-actions"><button type="button" data-next="1"' + (disabled ? ' disabled' : '') + '>' +
-                esc(buttonLabel(survey, i, a)) + '</button></div>';
+                esc(buttonLabel(i, a)) + '</button></div>';
       }
       html += '</div>';
       el.innerHTML = html;
@@ -210,13 +188,12 @@
 
     el.onclick = function (e) {
       var star = e.target.closest('[data-star]');
-      if (star) { a[survey.questions[i].id] = parseInt(star.getAttribute('data-star'), 10); draw('[data-star="' + star.getAttribute('data-star') + '"]'); return; }
+      if (star) { a[SURVEY.questions[i].id] = parseInt(star.getAttribute('data-star'), 10); draw('[data-star="' + star.getAttribute('data-star') + '"]'); return; }
       var next = e.target.closest('[data-next]');
       if (next && !next.disabled) {
         save(false);
-        var n = nextIndex(survey, i, a);
-        if (n === -1) { done = true; save(true); if (opts.onSubmit) opts.onSubmit(a); }
-        else i = n;
+        if (isLast(i)) { done = true; save(true); if (opts.onSubmit) opts.onSubmit(a); }
+        else i += 1;
         draw(done ? null : '.cs-title');
       }
     };
@@ -230,35 +207,31 @@
     };
     el.onmouseout = function (e) {
       if (!e.target.closest('[data-star]') || (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.cs-stars'))) return;
-      var val = a[survey.questions[i].id] || 0;
+      var val = a[SURVEY.questions[i].id] || 0;
       el.querySelectorAll('[data-star]').forEach(function (s) {
         s.classList.toggle('is-on', parseInt(s.getAttribute('data-star'), 10) <= val);
       });
     };
     el.onchange = function (e) {
-      var q = survey.questions[i];
+      var q = SURVEY.questions[i];
       var inp = e.target;
-      if (inp.matches('input[type="checkbox"]')) {
-        var list = (a[q.id] || []).slice();
-        var v = inp.value, at = list.indexOf(v);
-        if (inp.checked && at === -1) list.push(v);
-        if (!inp.checked && at !== -1) list.splice(at, 1);
-        a[q.id] = list;
-        draw('input[data-opt="' + inp.getAttribute('data-opt') + '"]');
-      } else if (inp.matches('input[type="radio"]')) {
-        a[q.id] = inp.value;
-        draw('input[data-opt="' + inp.getAttribute('data-opt') + '"]');
-      }
+      if (!inp.matches('input[type="checkbox"]')) return;
+      var list = (a[q.id] || []).slice();
+      var v = inp.value, at = list.indexOf(v);
+      if (inp.checked && at === -1) list.push(v);
+      if (!inp.checked && at !== -1) list.splice(at, 1);
+      a[q.id] = list;
+      draw('input[data-opt="' + inp.getAttribute('data-opt') + '"]');
     };
     el.oninput = function (e) {
-      var q = survey.questions[i];
+      var q = SURVEY.questions[i];
       if (e.target.matches('[data-comment]')) a[q.id + '_comment'] = e.target.value;
       if (e.target.matches('[data-text]')) {
         var wasEmpty = isEmpty(q, a);
         a[q.id] = e.target.value;
         if (wasEmpty !== isEmpty(q, a)) {
           var b = el.querySelector('[data-next]');
-          if (b) b.textContent = buttonLabel(survey, i, a);
+          if (b) b.textContent = buttonLabel(i, a);
         }
       }
     };
@@ -267,11 +240,11 @@
   }
 
   window.DecisionSurvey = {
-    SURVEYS: SURVEYS,
+    SURVEY: SURVEY,
     THANKS: THANKS,
     ACCENT: ACCENT,
     render: render,
-    answered: function (name) { return !!(load()[name] || {}).submitted; },
+    answered: function () { return !!load().submitted; },
     answers: function () { return load(); },
     forget: function () { try { localStorage.removeItem(KEY); } catch (e) {} }
   };

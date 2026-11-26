@@ -609,7 +609,7 @@
       </section>
 
       <!-- Decision page survey initiative, v1. `#decision-page-survey` is the
-           anchor production would add (see the spec); Contentsquare embeds its
+           empty element production would add (see the spec); Contentsquare embeds its
            survey into it. The wrapper and the dev note are proto-only. -->
       <section id="section-survey" class="hidden flex-col items-center gap-2">
         <div id="decision-page-survey" class="w-full flex justify-center"></div>
@@ -729,11 +729,6 @@
       if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('decision-page-survey', null); return 'control'; }
       return arm;
     }());
-    /* Read once, at load, before the warm-up's reveal can change what this
-       visit is: production computes it once when the page mounts, so a seller
-       who reveals the offers on this visit gets no survey until they act or
-       come back. */
-    var SURVEY_SEEN_ON_LOAD = null;
     /* World state, not a variant: what the Analytics query would return.
        Set from the Market data section of the bar's Events popover. */
     var SIMILAR_DATA = ['same', 'mixed', 'few', 'none'].indexOf(_params.get('similar')) !== -1 ? _params.get('similar') : 'same';
@@ -2851,7 +2846,6 @@
       var req   = data.request;
       var offers = data.offers || [];
       var pas   = postAuctionStatus(req, offers);
-      if (SURVEY_SEEN_ON_LOAD === null) SURVEY_SEEN_ON_LOAD = !!req.offers_seen_at;
 
       /* prod's gate is `! request.offers_seen_at && ! shouldSkipWarmup`, and
          shouldSkipWarmup is `isB2BRequest` — so for a consumer seller it is the
@@ -3196,16 +3190,16 @@
       renderDecisionSurvey(offers, pas, DECISION_OPEN);
     }
 
-    /* Which of the two surveys the anchor's `data-state` asks for, or why
-       there is none. The same rule is the dev ask on the spec page. */
-    function decisionSurveyState(offers, pas, decisionOpen) {
-      if (!offers.length) return { state: null, why: 'no offers to decide on' };
-      if (offers.some(function (o) { return o.status === 1; })) return { state: 'accepted' };
-      if (offers.every(function (o) { return o.status === 2; })) return { state: null, why: 'all offers rejected, and the reject survey already asks' };
-      if (decisionOpen.indexOf(pas) === -1) return { state: null, why: 'the offers are no longer open' };
-      var acted = (pas || '').indexOf('negotiation_') === 0 || Object.keys(NEGOTIATIONS).length > 0;
-      if (SURVEY_SEEN_ON_LOAD || acted) return { state: 'open' };
-      return { state: null, why: 'the offers were revealed on this visit and the seller has not acted yet. It shows from the next visit, or after a counter offer or acceptance' };
+    /* Whether the page renders the survey element, or why not. The same rule
+       is the dev ask on the spec page: only while the seller still has offers
+       to decide on. The warm-up needs no rule, since this whole view is hidden
+       behind it. */
+    function decisionSurveyGate(offers, pas, decisionOpen) {
+      if (!offers.length) return { show: false, why: 'no offers to decide on' };
+      if (offers.some(function (o) { return o.status === 1; })) return { show: false, why: 'an offer was accepted' };
+      if (offers.every(function (o) { return o.status === 2; })) return { show: false, why: 'all offers were rejected, and the reject survey already asks' };
+      if (decisionOpen.indexOf(pas) === -1) return { show: false, why: 'the offers are no longer open' };
+      return { show: true };
     }
 
     var _surveyKey = null;
@@ -3215,27 +3209,22 @@
       var note = document.getElementById('decision-survey-devnote');
       if (SURVEY_ARM !== 'v1') { sec.classList.add('hidden'); sec.classList.remove('flex'); _surveyKey = null; return; }
 
-      var r = decisionSurveyState(offers, pas, decisionOpen);
-      var answered = r.state && window.DecisionSurvey.answered(r.state);
-      var show = !!r.state && !answered;
-      var key = (r.state || '-') + (show ? '+' : '-');
+      var r = decisionSurveyGate(offers, pas, decisionOpen);
+      var answered = r.show && window.DecisionSurvey.answered();
+      var show = r.show && !answered;
+      var key = (r.show ? 'open' : 'closed') + (show ? '+' : '-');
       /* renderMain runs after every action; redrawing would throw away a
          half-answered survey. */
       if (key === _surveyKey) return;
       _surveyKey = key;
 
       anchor.innerHTML = '';
-      if (show) {
-        anchor.setAttribute('data-state', r.state);
-        window.DecisionSurvey.render(anchor, { survey: r.state, persist: true });
-      } else {
-        anchor.removeAttribute('data-state');
-      }
+      if (show) window.DecisionSurvey.render(anchor, { persist: true });
 
       var noteText = show
-        ? 'Mock of the Contentsquare embedded survey · ' + window.DecisionSurvey.SURVEYS[r.state].name
+        ? 'Mock of the Contentsquare embedded survey'
         : answered
-          ? 'Survey hidden: ' + window.DecisionSurvey.SURVEYS[r.state].name + ' was answered (shown until the seller responds). Events → Decision page survey → Forget answers.'
+          ? 'Survey hidden: already answered (shown until the seller responds). Events → Decision page survey → Forget answers.'
           : 'No survey: ' + r.why + '.';
       if (window.protoDev) {
         note.textContent = noteText;
@@ -4318,12 +4307,12 @@
       }].concat(SURVEY_ARM === 'v1' ? [{
         label: 'Decision page survey',
         actions: [{
-          label: 'Forget answers (show the surveys again)',
-          title: 'Contentsquare shows each survey until the seller responds; this clears the stored responses',
+          label: 'Forget answers (show the survey again)',
+          title: 'Contentsquare shows the survey until the seller responds; this clears the stored response',
           run: function () { window.DecisionSurvey.forget(); window.location.reload(); }
         }, {
           label: 'Log captured answers to the console',
-          title: 'What the two surveys stored, as Contentsquare would receive it',
+          title: 'What the survey stored, as Contentsquare would receive it',
           run: function () { console.log('Decision page survey answers', window.DecisionSurvey.answers()); }
         }]
       }] : []),
