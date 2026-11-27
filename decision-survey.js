@@ -25,7 +25,7 @@
     questions: [
       {
         id: 'rating', type: 'stars', required: true,
-        title: 'Miten arvioisit palveluamme?',
+        title: 'Miten arvioisit palvelumme?',
         low: 'Huono', high: 'Erinomainen'
       },
       { id: 'concerns', type: 'longtext', title: 'Mietityttääkö jokin päätöksenteossa?' }

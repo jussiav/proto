@@ -272,7 +272,7 @@ window.DECISION_I18N = {
 
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only; 'Lähetä' is above. */
-    'Miten arvioisit palveluamme?':          'How would you rate our service?',
+    'Miten arvioisit palvelumme?':          'How would you rate our service?',
     'Huono':                                 'Poor',
     'Erinomainen':                           'Excellent',
     'Mietityttääkö jokin päätöksenteossa?':  'Is anything on your mind as you decide?',
