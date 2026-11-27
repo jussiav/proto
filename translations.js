@@ -144,21 +144,21 @@ window.TRANSLATIONS = {
     },
 
     /* Similar cars' submit loader (submit-loader.html), between the contact
-       step and the success page. Draft, not approved; its second line is
-       loadingScreen.description. */
+       step and the success page. Approved for the A/B test; its second line
+       is loadingScreen.description. */
     submitLoader: {
       title: 'Ilmoitusta vastaanotetaan',
       done:  'Ilmoitus vastaanotettu',
       teaserLead:   'Vastaavista autoista on tarjottu AutoVexissä keskimäärin',
-      prevCar:      'Edellinen auto',
-      nextCar:      'Seuraava auto',
     },
 
     /* Similar cars (design-specs/similar-cars.html). Prod strings, verbatim:
        colSpec, colYear, colKm (tenderform.*), highestOffer
        (seller-listings.b2b.cards.auction_ongoing.highest_offer), acceptedOffer
-       (app.offer_accepted_text_to_seller). Everything else is draft, not approved, and
-       the English is a working translation: prod has none for these. */
+       (app.offer_accepted_text_to_seller). The rest is approved for the A/B
+       test, except titleAccepted, prev and next, which only the earlier
+       iterations on the spec page use. The English is a working translation:
+       prod has none for these. */
     similarCars: {
       title:        'Vastaavien autojen tarjouksia',
       titleAccepted:'Vastaavia autoja',
@@ -1366,8 +1366,6 @@ window.TRANSLATIONS = {
       title: 'Receiving your listing',
       done:  'Listing received',
       teaserLead:   'On average, similar cars on AutoVex have been offered',
-      prevCar:      'Previous car',
-      nextCar:      'Next car',
     },
 
     similarCars: {

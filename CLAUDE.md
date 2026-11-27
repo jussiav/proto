@@ -940,7 +940,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
 | Seller edits before review | **Agreed, with the devs for technical assessment** (2026-10-05) — changes 1 and 2 (seller side) in `v1`; one open question (contact details mid-edit) | `seller-edits-before-review` | `control` | `control` | `offers.html` (+ funnel via `funnel-guard.js`) | `design-specs/seller-edits-before-review.html` |
 | Huutokaupat routing | **Decided: `v6`** (2026-10-12) — to ship as a VWO A/B test, ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
-| Similar cars | **Direction decided** (2026-10-28) — the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and `v5` on the submit loader (one average figure); photo cards and accepted offers parked. History: **Ideation** (2026-10-08) — `v1` table, `v2` photo cards, `v3` photo cards with accepted offers, `v4` (2026-10-28) on the submit loader only: a spinner turning into a green check above the heading, a few still grey cards scattered around it, 10 s; the table elsewhere; `v5` (2026-10-28) the same top with only an offer-range teaser card, moving on by itself; `v6` (2026-10-28) "Jatka" under the heading, a carousel of 1-4 cars along the bottom, 5 s, fits a phone without scrolling; latest first in three recency bands, grey caption labels, "Näytä aiemmat" (2026-10-27, matched to Jussi's Figma edits); table is the priority, cards a future alternative; what counts as similar is with Analytics; copy draft; on the decision page and a funnel submit loader too (2026-10-27) | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
+| Similar cars | **Production A/B test, built by the developers** (2026-11-27): control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy approved. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
 | AutoVex exclusive | **`v2` chosen** (2026-10-19) — painted-door test, required yes/no on the contact step + thanks on the decision page; `v1`/`v3` concluded no-go and removed; copy is Claude's draft, Jussi iterates | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
 | Informed ad creation | **Draft** (2026-10-15) — `v1` "what the ad needs" panel under the details step's subtitle, in prod's `ContextHelp` (the photo tips' component); copy is Claude's draft, Jussi iterates | `informed-ad-creation` | `control` | `control` | `details.html` | `design-specs/informed-ad-creation.html` |
 | OP routing | **In discussion** (2026-11-17): two designs, two placements, one VWO test across both pages. `v3` AutoVex's dashed coupon block (OP accepted the design) and `v4` OP's own banner "Muista vakuuttaa uusi autosi" built as HTML (which copy to use, OP's approval and the OP Chevin web-font licence are open). Both on the success page (verified, in review or published) and on the decision page after an offer is accepted or the offers rejected, linking OP's per-placement `cmpid` URLs. Emails removed: Marketing handles them. `v1`/`v2` retired 2026-11-12 | `op-routing` | `control` | `control` | `success.html`, `decision.html` | `design-specs/op-routing.html` |
@@ -2574,12 +2574,33 @@ renamed `◻︎ Superseded — … (not in proto)` on 2026-10-12.
   proto: 6px border, `px-3 py-1.5`, `text-sm`). Not fixed, flagged to Jussi.
   The `v6` notification uses `buildRegBadge`, which matches prod.
 
-## Similar cars — `v1` / `v2`
+## Similar cars — `v5`, the A/B test
 
 Shows the seller the highest offers dealerships made on AutoVex for cars like
-theirs, to anchor expectations to real offers. Started 2026-10-08. How similar
-the cars are, how many, and the sort order are open; Analytics is checking what
-data exists.
+theirs, to anchor expectations to real offers. Started 2026-10-08.
+
+- **The A/B test is control vs `v5`, and the prototype has only those two
+  arms** (Jussi, 2026-11-27). The developers build it from their own
+  technical plan (Chathura, Confluence): a server-side test assigned per
+  seller, similar cars = same make and model, close in model year and
+  mileage, sold cars first and competitive unsold auctions as the fallback.
+  Coverage figures from that plan stay out of this repo.
+  - `v1`–`v4` and `v6` are gone from `offers.html`, `decision.html` and
+    `submit-loader.html`; old links and remembered arms open `v5`. The last
+    commit with every arm is the git tag `similar-cars-arms` (local until
+    pushed). `submit-loader.html` is the `v5` screen alone, and with fewer
+    than `MIN_RESULTS` similar cars it goes straight to the success page,
+    as the plan does. The photo cards stay in `similar-cars.js`: the spec
+    draws them as an earlier iteration.
+  - **Copy approved** (Jussi, 2026-11-27). "Ilmoitus" is fine for
+    "myynti-ilmoitus" here; in a later terminology pass the contact step's
+    "Lähetä ilmoitus" could become "Lähetä myynti-ilmoitus".
+  - **The spec** describes the test (no change log), its three open
+    questions (offers page layout, unsold and removed ads in the list, other
+    tests on the decision page), and keeps the other variants collapsed at
+    the bottom under **Earlier iterations**.
+  - Everything below is the record of how the design got here; anything it
+    says about `v1`–`v4` or `v6` being switchable no longer holds.
 
 - **Decided direction (team, 2026-10-28): the table with highest offers, and
   `v5` on the submit loader.** Photo cards (`v2`) and accepted offers (`v3`)
@@ -2650,7 +2671,7 @@ data exists.
     Verified: history length unchanged by the hop.
   - Auto-seeds a car (`CAR_PAGES` in `proto-mock.js`), declares the
     `similar-cars` arms and Market data in Events, and is in Go to as
-    "Funnel · Submit loader (Similar cars)", which adds `?similar-cars=v1`
+    "Funnel · Submit loader (Similar cars)", which adds `?similar-cars=v5`
     when no arm is in force (Jussi could not reach the page: control sends it
     straight on, and the success page offers no Similar cars select). Go to
     also has "Funnel · Vehicle info loader", `details.html?plate=&km=` from
@@ -2710,7 +2731,8 @@ data exists.
     mean `highest_offer` over the newest 20 (`SL_TEASER_MAX`, the decision
     page's cap), rounded to the nearest 100 € (Claude's call, so it reads as
     an average, not as one car's price). Mock: 25 900 € Amarok, 17 100 €
-    Corolla. Fewer than `MIN_RESULTS` cars → no card. **Cut by the team:**
+    Corolla. Fewer than `MIN_RESULTS` cars → no loader at all (since
+    2026-11-27; the card alone was left out before). **Cut by the team:**
     the range ("19 800–31 200 €"), its period ("Viimeisen kuukauden aikana")
     and the note under the card ("Näet vastaavat autot ja niiden
     tarjoukset, kun ilmoituksesi on valmis.", `teaserNote`, removed). No

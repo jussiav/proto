@@ -101,7 +101,7 @@
     { href: 'submit-loader.html', label: 'Funnel · Submit loader (Similar cars)',
       url: function () {
         var arm = window.protoVariant ? window.protoVariant('similar-cars', 'control') : 'control';
-        return 'submit-loader.html' + (arm === 'control' ? '?similar-cars=v1' : '');
+        return 'submit-loader.html' + (arm === 'control' ? '?similar-cars=v5' : '');
       } },
     { href: 'success.html',   label: 'Funnel · Success' },
     { href: 'offers.html',    label: 'Offers' },

@@ -419,6 +419,8 @@ wrappers (B2B seller, dealership), which carry their own state logic;
 **Responsiveness:** container query at 520px of the block's own width — year
 and mileage columns fold into a meta line, and the card arrows appear.
 
-**Used on:** `offers.html`, `decision.html`, `submit-loader.html` (`similar-cars`
-arms), `design-specs/similar-cars.html`, `components.html`
+**Used on:** `offers.html` and `decision.html` (the table, `similar-cars` v5),
+`design-specs/similar-cars.html` (the table, and the photo cards as an earlier
+iteration), `components.html`. `submit-loader.html` reads only
+`SimilarCars.mock` and `MIN_RESULTS` for its average.
 
