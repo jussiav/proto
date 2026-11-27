@@ -28,23 +28,7 @@
         title: 'Miten arvioisit palveluamme?',
         low: 'Huono', high: 'Erinomainen'
       },
-      {
-        id: 'concerns', type: 'checkbox',
-        title: 'Mietityttääkö jokin päätöksenteossa?',
-        options: [
-          'Tarjouksen suuruus',
-          'Vastaavien autojen hinnat',
-          'Toinen saamani tarjous',
-          'Autoliike ostajana',
-          'Auton luovutus ja aikataulu',
-          'Maksun ajankohta',
-          'Uuden auton hankinta',
-          'Jokin muu',
-          'Ei mikään erityinen'
-        ],
-        comment: 'Jokin muu'
-      },
-      { id: 'comment', type: 'longtext', title: 'Haluatko kertoa meille vielä jotain?' }
+      { id: 'concerns', type: 'longtext', title: 'Mietityttääkö jokin päätöksenteossa?' }
     ]
   };
 
@@ -68,13 +52,9 @@
     '.cs-star.is-on path{stroke:' + ACCENT + '}' +
     '.cs-star:focus-visible{outline:2px solid ' + ACCENT + ';outline-offset:2px;border-radius:4px}' +
     '.cs-scale{display:flex;justify-content:space-between;gap:12px;margin-top:17px;font-size:13px;line-height:16px;color:#464646}' +
-    '.cs-options{display:flex;flex-direction:column;gap:10px;margin-top:16px}' +
-    '.cs-option{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:18px;color:#1f1f1f;cursor:pointer}' +
-    '.cs-option input{margin:1px 0 0;width:16px;height:16px;flex-shrink:0;accent-color:' + ACCENT + ';cursor:pointer}' +
-    '.cs-comment,.cs-text{display:block;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #C9CDD2;border-radius:4px;' +
+    '.cs-text{display:block;width:100%;margin-top:16px;min-height:88px;padding:8px 10px;border:1px solid #C9CDD2;border-radius:4px;' +
       'font:inherit;font-size:14px;line-height:18px;color:#000;background:#fff;resize:vertical}' +
-    '.cs-text{margin-top:16px;min-height:88px}' +
-    '.cs-comment:focus,.cs-text:focus{outline:2px solid ' + ACCENT + ';outline-offset:0;border-color:transparent}' +
+    '.cs-text:focus{outline:2px solid ' + ACCENT + ';outline-offset:0;border-color:transparent}' +
     '.cs-actions{display:flex;justify-content:flex-end;margin-top:18px}' +
     '.cs-actions button{height:32px;padding:0 17px;border:0;border-radius:4px;font:inherit;font-size:13px;' +
       'background:' + ACCENT + ';color:#fff;cursor:pointer}' +
@@ -104,7 +84,6 @@
 
   function isEmpty(q, a) {
     var v = a[q.id];
-    if (q.type === 'checkbox') return !v || !v.length;
     return v === undefined || v === null || v === '';
   }
 
@@ -129,18 +108,6 @@
              '<svg viewBox="0 0 40 38" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg></button>';
       }
       h += '</div><div class="cs-scale"><span>' + esc(q.low) + '</span><span>' + esc(q.high) + '</span></div>';
-    } else if (q.type === 'checkbox') {
-      var picked = a[q.id] || [];
-      h += '<div class="cs-options" role="group" aria-labelledby="' + uid + '-t">';
-      q.options.forEach(function (o, k) {
-        var on = picked.indexOf(o) !== -1;
-        h += '<label class="cs-option"><input type="checkbox" name="' + uid + '-' + q.id + '" value="' + esc(o) + '"' +
-             (on ? ' checked' : '') + ' data-opt="' + k + '"><span>' + esc(o) + '</span></label>';
-        if (q.comment === o && on) {
-          h += '<input type="text" class="cs-comment" data-comment="1" aria-label="' + esc(o) + '" value="' + esc(a[q.id + '_comment'] || '') + '">';
-        }
-      });
-      h += '</div>';
     } else if (q.type === 'longtext') {
       h += '<textarea class="cs-text" aria-labelledby="' + uid + '-t" data-text="1">' + esc(a[q.id] || '') + '</textarea>';
     }
@@ -181,7 +148,7 @@
         var f = el.querySelector(focusSel);
         if (f) {
           f.focus();
-          if ((f.type === 'text' || f.tagName === 'TEXTAREA') && f.value) f.setSelectionRange(f.value.length, f.value.length);
+          if (f.tagName === 'TEXTAREA' && f.value) f.setSelectionRange(f.value.length, f.value.length);
         }
       }
     }
@@ -212,20 +179,8 @@
         s.classList.toggle('is-on', parseInt(s.getAttribute('data-star'), 10) <= val);
       });
     };
-    el.onchange = function (e) {
-      var q = SURVEY.questions[i];
-      var inp = e.target;
-      if (!inp.matches('input[type="checkbox"]')) return;
-      var list = (a[q.id] || []).slice();
-      var v = inp.value, at = list.indexOf(v);
-      if (inp.checked && at === -1) list.push(v);
-      if (!inp.checked && at !== -1) list.splice(at, 1);
-      a[q.id] = list;
-      draw('input[data-opt="' + inp.getAttribute('data-opt') + '"]');
-    };
     el.oninput = function (e) {
       var q = SURVEY.questions[i];
-      if (e.target.matches('[data-comment]')) a[q.id + '_comment'] = e.target.value;
       if (e.target.matches('[data-text]')) {
         var wasEmpty = isEmpty(q, a);
         a[q.id] = e.target.value;

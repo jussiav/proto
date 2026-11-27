@@ -4219,11 +4219,12 @@ survey, and nothing on the visit that reveals the offers) is gone.
   something is wrong): a required 1-5 star rating, "Miten arvioisit
   palveluamme?", "Huono" / "Erinomainen", the same scale as the legacy Hotjar
   survey on the waiting screen so the two can be compared (that one asks about
-  ease); "Mietityttääkö jokin päätöksenteossa?" (checkboxes, Jussi-approved
-  list, "Jokin muu" with a comment field, "Ei mikään erityinen" last);
-  "Haluatko kertoa meille vielä jotain?"; thanks "Kiitos vastauksestasi!".
-  Jussi wrote "Kuinka arvioisit palvelumme?" and "joku"; the draft uses the
-  partitive and "jokin".
+  ease); then "Mietityttääkö jokin päätöksenteossa?" as an open, optional
+  long-text field; thanks "Kiitos vastauksestasi!". The team simplified it on
+  2026-11-27: no list of topics to tick, so the survey suggests nothing and the
+  seller writes in their own words (the checkbox list and the separate "Haluatko
+  kertoa meille vielä jotain?" question went with it). Jussi wrote "Kuinka
+  arvioisit palvelumme?" and "joku"; the draft uses the partitive and "jokin".
 - **Screenshot off** (Jussi: not needed, and not worth a separate legal
   check). Contentsquare's docs say screenshots follow Session Replay's
   suppression settings and mention no separate consent.
