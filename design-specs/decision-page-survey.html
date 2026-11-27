@@ -219,32 +219,33 @@
           <ul class="list-disc pl-5 space-y-1">
             <li><b>One empty element</b> with the id <code>decision-page-survey</code>, directly before the FAQ section on the consumer decision page (<code>C2BDecision.vue</code>). Contentsquare embeds the survey into it. The business decision page does not get it.</li>
             <li><b>Rendered only while the offers are open</b> (<a class="text-av-blue underline" href="#who">who sees it</a>), and removed on the same visit when the seller accepts or rejects. This is what keeps the survey to the right sellers: Contentsquare only knows the page address, which business sellers share.</li>
+            <li><b>No new state or logic.</b> The condition is one line built from values the page already computes, the same way the help banner directly above it is shown and hidden.</li>
             <li><b>Nothing for the warm-up.</b> The element sits with the FAQ in the results view, which the warm-up already replaces.</li>
             <li><b>Centred</b>, so the card lines up with the page's centred column. Nothing else: no copy, no styles of its own, no tracking calls. Contentsquare's tag is already on the page through Google Tag Manager.</li>
             <li><b>Keep the id stable.</b> The survey finds the element by it; a rename silently stops the survey.</li>
           </ul>
-          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> production already embeds a survey this way on the funnel's waiting screen (the empty <code>hotjar-survey</code> element) and on the business seller's success page. An element owned by the page is sturdier than a copied CSS path, which breaks on the next release.</p>
+          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> production already embeds a survey this way on the funnel's waiting screen (the empty <code>hotjar-survey</code> element). An element owned by the page is sturdier than a copied CSS path, which breaks on the next release.</p>
         </div>
 
         <div class="flex flex-col gap-5">
           <div class="bg-white rounded-lg border border-slate-200 p-5">
-            <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Sketch (match the page's own names)</p>
+            <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">The whole change, in <code>C2BDecision.vue</code></p>
 <pre class="bg-slate-900 text-slate-100 rounded-md p-4 text-xs leading-5 overflow-x-auto"><code>&lt;!-- Contentsquare embeds the decision page survey here. --&gt;
 &lt;div
-    v-if="showSurvey"
+    v-if="! allOffersWereRejected
+        &amp;&amp; ! hasAnAcceptedOffer
+        &amp;&amp; status !== POST_AUCTION_STATUS_OFFERS_EXPIRED"
     id="decision-page-survey"
     class="w-full flex justify-center"
 /&gt;
 
 &lt;!-- FAQs --&gt;
 &lt;Section ...&gt;</code></pre>
-<pre class="bg-slate-900 text-slate-100 rounded-md p-4 text-xs leading-5 overflow-x-auto mt-3"><code>const showSurvey = computed(() =&gt;
-    offers.value.length &gt; 0
-    &amp;&amp; ! hasAnAcceptedOffer.value
-    &amp;&amp; ! allOffersWereRejected.value
-    &amp;&amp; OPEN_STATUSES.includes(postAuctionStatus.value)
-)</code></pre>
-            <p class="font-dm text-xs text-slate-500 mt-3"><code>OPEN_STATUSES</code>: the four price tiers, <code>final_offer</code>, <code>negotiation_stopped</code>, <code>negotiation_counter_offer_sent</code> and <code>negotiation_dealer_replied</code>. Expired offers and no offers have statuses of their own and fall outside it.</p>
+            <ul class="font-dm text-xs text-slate-500 mt-3 list-disc pl-4 space-y-1">
+              <li><code>allOffersWereRejected</code>, <code>hasAnAcceptedOffer</code> and <code>status</code> already exist on the page; only the expired-offers status name needs importing.</li>
+              <li><code>allOffersWereRejected</code> is also true when there are no offers (it checks every offer of an empty list), so no offers needs no rule of its own. The help banner relies on the same behaviour.</li>
+              <li>If the import is unwanted, the expired part can go: the survey would then also show to a seller whose offers have just expired.</li>
+            </ul>
           </div>
           <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
             <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Acceptance criteria</p>

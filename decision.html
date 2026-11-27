@@ -3181,29 +3181,31 @@
          on, never after accepting or rejecting. */
       renderSimilarCars(req, offers.length > 0 && DECISION_OPEN.indexOf(pas) !== -1);
 
-      renderDecisionSurvey(offers, pas, DECISION_OPEN);
+      renderDecisionSurvey(offers, pas);
     }
 
-    /* Whether the page renders the survey element, or why not. The same rule
-       is the dev ask on the spec page: only while the seller still has offers
-       to decide on. The warm-up needs no rule, since this whole view is hidden
-       behind it. */
-    function decisionSurveyGate(offers, pas, decisionOpen) {
-      if (!offers.length) return { show: false, why: 'no offers to decide on' };
+    /* Whether the page renders the survey element, or why not. The same
+       one-line rule as the dev ask on the spec page, built only from values
+       prod's decision page already has: not all offers rejected (which is
+       also true with no offers, an empty list), none accepted, and the status
+       not "offers expired". The warm-up needs no rule, since this whole view
+       is hidden behind it. */
+    function decisionSurveyGate(offers, pas) {
+      var allRejected = offers.every(function (o) { return o.status === 2; });
+      if (allRejected) return { show: false, why: offers.length ? 'all offers were rejected, and the reject survey already asks' : 'no offers to decide on' };
       if (offers.some(function (o) { return o.status === 1; })) return { show: false, why: 'an offer was accepted' };
-      if (offers.every(function (o) { return o.status === 2; })) return { show: false, why: 'all offers were rejected, and the reject survey already asks' };
-      if (decisionOpen.indexOf(pas) === -1) return { show: false, why: 'the offers are no longer open' };
+      if (pas === 'offers_expired') return { show: false, why: 'the offers have expired' };
       return { show: true };
     }
 
     var _surveyKey = null;
-    function renderDecisionSurvey(offers, pas, decisionOpen) {
+    function renderDecisionSurvey(offers, pas) {
       var sec = document.getElementById('section-survey');
       var anchor = document.getElementById('decision-page-survey');
       var note = document.getElementById('decision-survey-devnote');
       if (SURVEY_ARM !== 'v1') { sec.classList.add('hidden'); sec.classList.remove('flex'); _surveyKey = null; return; }
 
-      var r = decisionSurveyGate(offers, pas, decisionOpen);
+      var r = decisionSurveyGate(offers, pas);
       var answered = r.show && window.DecisionSurvey.answered();
       var show = r.show && !answered;
       var key = (r.show ? 'open' : 'closed') + (show ? '+' : '-');

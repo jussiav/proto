@@ -4221,22 +4221,36 @@ survey, and nothing on the visit that reveals the offers) is gone.
 - **Type: Embedded.** Inline, covers nothing. Popover, full screen, button and
   bubble were ruled out: they open over the page or float over the bottom of
   a phone screen, where the offer buttons are.
-- **The page decides who sees it, not Contentsquare.** Dev ask: an empty
-  `<div v-if="showSurvey" id="decision-page-survey">` directly before the FAQ
-  section in `C2BDecision.vue` only, `w-full flex justify-center`;
+- **The page decides who sees it, not Contentsquare.** Dev ask (kept minimal
+  on purpose, 2026-11-27: a bigger dev task would push the team to a survey
+  type with no placeholder): one empty element directly before the FAQ
+  section in `C2BDecision.vue` only, `w-full flex justify-center`, with
+  `v-if="! allOffersWereRejected && ! hasAnAcceptedOffer && status !==
+  POST_AUCTION_STATUS_OFFERS_EXPIRED"`. All three values already exist on the
+  page (only the status name needs importing); `allOffersWereRejected` is also
+  true with no offers (`every` on an empty list), as the help banner relies on.
   Contentsquare's `Position on page` is `#decision-page-survey`. The route
   `/decision/{id}` is shared with B2B, so URL targeting alone would reach
-  business sellers. Prod precedent: `#hotjar-survey` in `Review.vue` and the
-  two empty anchors on the B2B success page.
-- **Who** (`decisionSurveyGate` in `decision.html`, the same rule as the
-  spec's dev ask): offers exist, none accepted, not all rejected, and the
-  status is in `DECISION_OPEN` (price tiers, final offer, the three
-  negotiation statuses). So: from the first visit right after "Katso
-  tulokset" (the warm-up hides the whole results view, FAQ included, so it
-  needs no rule), on later visits and during a negotiation; removed on the same
-  visit by an acceptance or a rejection; never with no offers, expired offers
-  or on B2B. Jussi's reasoning: low on the page, it does not distract from
-  acting on the offers.
+  business sellers. Prod precedent: `#hotjar-survey` in `Review.vue`
+  (component-scoped) and in the Astro layout (on every marketing page,
+  targeted by URL).
+- **Always-present element with a `data-state` was checked and set aside**
+  (2026-11-27). It would let Contentsquare decide by state through the
+  selector (`#decision-page-survey[data-state="..."]`; a selector that matches
+  nothing shows no survey), with `:key` on the state so a change drops the
+  embedded survey. But prod has no ready state value: the raw post-auction
+  status carries internal price tiers (`not_great_auction`) that should not be
+  in the DOM, so a coarse state would be new logic. Add it when a second
+  survey here needs different targeting. User attributes (`hj('identify',
+  null, {...})`) work too but are a tracking call; Contentsquare advises
+  against events for state changes.
+- **Who** (`decisionSurveyGate` in `decision.html`, the same rule as the dev
+  ask): from the first visit right after "Katso tulokset" (the warm-up hides
+  the whole results view, FAQ included, so it needs no rule), on later visits,
+  with a final offer and during a negotiation; removed on the same visit by an
+  acceptance or a rejection; never with no offers, expired offers or on B2B.
+  Jussi's reasoning: low on the page, it does not distract from acting on the
+  offers.
 - **Copy** (Jussi's direction: nothing that suggests the page is hard or
   something is wrong): a required 1-5 star rating, "Miten arvioisit
   palvelumme?", "Huono" / "Erinomainen", the same scale as the legacy Hotjar
