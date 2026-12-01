@@ -948,7 +948,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Hero theme | **Ideation** (2026-10-22) — seasonal decoration on the front page hero, all of it inside the hero section. `v1` **Syksy**: ruska leaves falling (birch, aspen, Norway maple), a birch on the left (from 992px) and a rowan branch with berries top right (from 1200px); narrower heroes get drooping birch twigs and a rowan sprig in the top corners instead. Fly agarics, chanterelles, lingonberries and fallen leaves in the bottom corners at every width. No copy | `hero-theme` | `control` | `control` | `index.html` (drawn by `hero-theme.js`) | none |
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Klaviyo consent | **Proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11), ships as on the spec — Klaviyo becomes the only store of marketing consent and a new email applies only once confirmed; both are the developers' plan, `v1` is our best-knowledge version of the profile page for it. Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once; the email field keeps the address in use and a line names the one waiting. | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
-| Decision page survey | **Draft, for team review** (2026-11-30): `v1` mocks one Contentsquare **popover** survey that opens bottom-right once the seller has scrolled halfway down the decision page; no developer work (Timo: an experiment, keep it simple), so it reaches every state and business sellers too. Copy is Jussi's direction, wording Claude's draft; Jussi builds the survey in Contentsquare himself | `decision-page-survey` | `control` | `control` | `decision.html` (drawn by `decision-survey.js`) | `design-specs/decision-page-survey.html` |
+| Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 
 **Completed initiatives:**
@@ -4210,72 +4210,66 @@ profile page**).
   copy is static, so a copy change in `translations.js` must be made in the
   spec's tables by hand too (the sync rule).
 
-## Decision page survey - `v1` (draft)
+## Decision page survey - live (VWO + Contentsquare)
 
-Started 2026-11-26: a Contentsquare survey (Voice of Customer, the Hotjar
-successor) on the consumer decision page, to hear how sellers rate the service
-and what is on their mind while deciding, without distracting them. Jussi
-builds the survey in Contentsquare by hand from the spec.
+A Contentsquare survey (Voice of Customer, the Hotjar successor) on the
+consumer decision page, to hear what is on a seller's mind while deciding,
+without distracting them. Live in production since 2026-12-01. Jussi owns
+both settings; no developer work and no app code.
 
-- **A popover, and no developer work** (2026-11-30, team feedback: Timo sees
-  it as an experiment, so scope stays simple). Contentsquare's Popover type,
-  bottom-right, Timing "when the user scrolls halfway down the page",
-  URL contains `/decision/`, frequency until response, screenshot off.
-  Expanded on desktop and tablet, minimized on phones (a bar showing the first
-  question); a minimized popover stays minimized on later pages (Contentsquare's
-  cookie). Picked over Bubble and Button (quieter, fewer answers) by Jussi.
-- **What no developer work costs:** Contentsquare knows only the address, so
-  the survey reaches every state (accepted, rejected, no offers, expired) and
-  business sellers, whose decision page has the same address. The questions
-  are written for sellers still deciding; the spec says so in "Who sees it"
-  and open question 1. Event Triggered Recording, if the plan has it, shows the
-  page state behind an answer.
-- **History, so it is not re-proposed by accident:** the first drafts
-  (2026-11-26/27) were an Embedded survey in an empty element developers would
-  add before the FAQ (`v-if="! allOffersWereRejected && ! hasAnAcceptedOffer &&
-  status !== POST_AUCTION_STATUS_OFFERS_EXPIRED"`), with a `data-state`
-  variant and an event fallback checked and set aside. Dropped for the
-  no-developer-work rule. Prod's own placeholders, for reference:
-  `#hotjar-survey` in `Review.vue` and in the Astro layout, and two named
-  anchors on the B2B success step.
-- **"Halfway" is not defined in Contentsquare's docs.** The proto reads it as
-  half of the distance the page can scroll (`checkSurveyScroll` in
-  `decision.html`), so a page that fits the screen never opens it. The warm-up
-  scrolls (it carries the footer), so a seller who scrolls it instead of
-  pressing "Katso tulokset" gets the survey there too. Check in production.
-- **Copy** (Jussi's direction: nothing that suggests the page is hard or
-  something is wrong): a required 1-5 star rating, "Miten arvioisit
-  palvelumme?", "Huono" / "Erinomainen", the same scale as the legacy Hotjar
-  survey on the waiting screen so the two can be compared (that one asks about
-  ease); then "Mietityttääkö jokin päätöksenteossa?" as an open, optional
-  long-text field; thanks "Kiitos vastauksestasi!". The team simplified it on
-  2026-11-27: no list of topics to tick, and the separate "Haluatko kertoa
-  meille vielä jotain?" question went with it. The rating question is Jussi's
-  wording (2026-11-27), "palvelumme" rather than the partitive "palveluamme";
-  "jokin", not "joku", in question 2. No comments on content with the format
-  change.
-- **No preview environment can show it.** Prod's preview config sets
-  `GTM_CONTAINER_ID: "false"` (`deploy/preview/templates/laravel-config.yaml`),
-  so GTM, and Contentsquare with it, never loads there. The spec's check is in
-  production: publish the survey with the URL rule `contains survey-test`,
-  open a decision page with `?survey-test=1&hjDebug=1`, then switch the rule to
-  `/decision/`.
-- **The mock is `decision-survey.js`**, host-agnostic: `popover({ persist,
-  bottom })` fixed bottom-right (lifted above the proto bar), `popover({ mount,
-  minimized })` inside an element for the spec's two live demos, and
-  `render(el)` for the card alone. The card approximates Contentsquare's from
-  the success page's measured Hotjar survey (320px, system font); the popover's
-  expanded and minimized states follow Contentsquare's help-centre picture;
-  accent #0B6DFF is the proposed Design > Color. The button labels (Seuraava,
-  Ohita on an empty optional question, Lähetä) are a guess at Contentsquare's
-  Finnish system text. Answers persist in `autovex_decision_survey` and the
-  minimized state in `autovex_decision_survey_min`; Reset and `?fresh=1` clear
-  both. Shown in test mode. Events → Decision page survey opens it without
-  scrolling, forgets the answers, or logs them. EN in `decision-i18n.js`.
-- **Spec** `design-specs/decision-page-survey.html`: who sees it, the popover
-  and its timing with live desktop and phone demos, the survey, the
-  Contentsquare settings table, the production check, every string, open
-  questions. Its copy tables are static (the sync rule).
+- **How it works.** VWO campaign #124 "C2B decision page survey -
+  Contentsquare trigger" (A/B, Control 1 % / Variation 1 99 %, pages
+  `https://autovex.fi/decision/*` and `https://staging.autovex.fi/decision/*`)
+  runs `vwo/c2b-decision-page-survey.js`. While a consumer offer card (found
+  by its distance row; business cards have none) shows a button starting
+  "Hyväksy", it puts `<section id="c2b-decision-page-survey">` directly before
+  the FAQ section (found by its heading) and sends `hj('event',
+  'c2b-decision-page-survey')` once. When no card can be accepted it removes
+  the section, so the OP banner can take the slot. `:empty { display: none }`
+  keeps an empty section from adding the grid's 48px gap (no statistics
+  consent, already answered). The 1 % control exists only because a VWO A/B
+  cannot send everyone to one arm; #124 is a placement, its results are not
+  read. Edit the file and the campaign together, then run
+  `node bin/vwo-spec-sync.mjs`.
+- **The survey.** Contentsquare "C2B decision page survey", type **Inline**,
+  Position on page `#c2b-decision-page-survey`, event `c2b-decision-page-survey`
+  (events override the URL rule `/decision/`), one optional Long text
+  question "Anna palautetta: Mietityttääkö jokin päätöksenteossa?" (Jussi,
+  2026-12-01), thanks "Kiitos vastauksestasi!", buttons "Ohita" / "Seuraava"
+  (Contentsquare's Finnish system text), colour #0B6DFF, frequency "Once per
+  response", Connect responses with analytics data **Never**, screenshot off.
+  Restyling needs Contentsquare's Pro plan; Jussi accepts its own look and
+  spacing.
+- **Who sees it, tested on staging 2026-12-01** with mock sellers (Filament →
+  Tender Requests, C2B, status "Inactive" with offers and an end within the
+  last day; "View as Seller (Incognito)"): shown with offers open and after
+  "Katso tulokset"; not on the warm-up, after accepting, with no offers, or for
+  business sellers. Removal on an in-page accept/reject, expired offers and
+  phone width were checked in the prototype only. Contentsquare loads only
+  after statistics consent (GTM, `analytics_storage`).
+- **Staging works, previews do not.** Staging's app pages load GTM, Cookiebot,
+  Contentsquare (the same site as production) and VWO; the staging front page
+  does not. Preview environments set `GTM_CONTAINER_ID: "false"`. VWO campaign
+  #114 "Offers staging text" greets visitors of staging's `/offers` with
+  "Greetings wizard!"; it is someone's VWO check, not ours.
+- **Risk:** the hooks are copy (the "Hyväksy" button text, the FAQ heading).
+  If production changes either, the survey silently stops appearing.
+- **History, so it is not re-proposed by accident:** drafts had a required
+  1-5 star rating ("Miten arvioisit palvelumme?") and were planned first as an
+  Embedded survey in a developer-added element, then (2026-11-30, "no
+  developer work") as a popover after scrolling halfway that reached every
+  state. VWO placing the element (Jussi, 2026-12-01) replaced both; the rating
+  was dropped before launch.
+- **Prototype:** `v1` loads the live VWO file from `<head>`, with a proto `hj`
+  that draws the mock (`decision-survey.js`, `DecisionSurvey.render`) into the
+  placeholder on the campaign's event, so the proto shows exactly where and
+  when production does. Answers persist in `autovex_decision_survey`; Reset and
+  `?fresh=1` clear it. Events → Decision page survey forgets or logs answers.
+  EN gloss in `decision-i18n.js`.
+- **Spec** `design-specs/decision-page-survey.html` is the record: who sees
+  it, the VWO settings and code (pasted by `bin/vwo-spec-sync.mjs`), the
+  Contentsquare settings, checking and stopping, every string. Its copy table
+  is static (the sync rule).
 
 ## Dealer impressions - A/B test (scope agreed)
 

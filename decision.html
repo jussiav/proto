@@ -64,6 +64,22 @@
       if (arm === 'v4') document.write('<link rel="stylesheet" href="op-chevin.css">');
     }());
   </script>
+  <!-- Decision page survey: variant 1 runs the live VWO campaign's code
+       (vwo/c2b-decision-page-survey.js). The prototype has no Contentsquare,
+       so this hj stands in for it: on the campaign's event it draws the mock
+       survey into the placeholder, as Contentsquare's Inline survey does. -->
+  <script>
+    (function () {
+      var arm = window.protoVariant('decision-page-survey', 'control');
+      if (arm !== 'v1') return;
+      window.hj = function (type, name) {
+        if (type !== 'event' || name !== 'c2b-decision-page-survey') return;
+        var el = document.getElementById('c2b-decision-page-survey');
+        if (el && !window.DecisionSurvey.answered()) window.DecisionSurvey.render(el, { persist: true });
+      };
+      document.write('<script src="vwo/c2b-decision-page-survey.js"><\/script>');
+    }());
+  </script>
   <!-- Informed decision: variant 6 runs its VWO test snippet itself
        (design-specs/informed-decision.html#build). -->
   <script>
@@ -3206,31 +3222,6 @@
       renderSimilarCars(req, offers.length > 0 && DECISION_OPEN.indexOf(pas) !== -1);
     }
 
-    /* Decision page survey, v1: a Contentsquare popover. Contentsquare knows
-       only the page address, so it opens on every decision page in every
-       state, warm-up included, once the visitor has scrolled halfway down.
-       The help centre does not define "halfway"; this reads it as half of the
-       distance the page can scroll, so a page that fits the screen never
-       opens it. Shown until the visitor answers. */
-    var _surveyPopover = null;
-    function surveyBarHeight() {
-      var bar = document.getElementById('proto-bar');
-      return bar && bar.getClientRects().length ? bar.offsetHeight : 0;
-    }
-    function openDecisionSurvey() {
-      if (_surveyPopover || SURVEY_ARM !== 'v1' || window.DecisionSurvey.answered()) return;
-      _surveyPopover = window.DecisionSurvey.popover({ persist: true, bottom: surveyBarHeight() });
-    }
-    function checkSurveyScroll() {
-      if (_surveyPopover || SURVEY_ARM !== 'v1') return;
-      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollable > 0 && window.scrollY >= scrollable / 2) openDecisionSurvey();
-    }
-    window.addEventListener('scroll', checkSurveyScroll, { passive: true });
-    window.addEventListener('resize', function () {
-      if (_surveyPopover) _surveyPopover.setBottom(surveyBarHeight());
-    });
-
     // ── Interactive modal state ──
     /* `errors`, `amount` and `message` mirror OfferActions.vue's own component
        state (formData + errors), which it resets in closeReveal so one action's
@@ -4269,7 +4260,7 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control - no survey (production today)' },
-            { id: 'v1',      label: 'Variant 1 - Contentsquare popover survey, after scrolling halfway (mock)' }
+            { id: 'v1',      label: 'Variant 1 - live: inline Contentsquare survey above the FAQ while an offer can be accepted (mock survey)' }
           ]
         },
         {
@@ -4304,12 +4295,8 @@
       }].concat(SURVEY_ARM === 'v1' ? [{
         label: 'Decision page survey',
         actions: [{
-          label: 'Open the survey now (skip the scroll)',
-          title: 'Contentsquare opens it once the visitor has scrolled halfway down the page',
-          run: function () { openDecisionSurvey(); }
-        }, {
           label: 'Forget answers (show the survey again)',
-          title: 'Contentsquare shows the survey until the visitor responds; this clears the stored response and the minimized state',
+          title: 'Contentsquare shows the survey once per response; this clears the stored response',
           run: function () { window.DecisionSurvey.forget(); window.location.reload(); }
         }, {
           label: 'Log captured answers to the console',

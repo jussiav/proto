@@ -117,7 +117,6 @@
     'empty': function () {                      // default hero, no progress card
       write(FUNNEL_KEY, null); write(OFFERS_KEY, null); write(DECISION_KEY, null);
       write('autovex_decision_survey', null);
-      write('autovex_decision_survey_min', null);
     },
     'draft-incomplete': function () {           // "launchingCar", continue mid-funnel
       var s = clone(CAR);

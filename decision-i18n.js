@@ -272,11 +272,8 @@ window.DECISION_I18N = {
     '(arkisin klo 10–16)':                   '(weekdays 10–16)',
 
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
-       only; 'Lähetä' is above. */
-    'Miten arvioisit palvelumme?':          'How would you rate our service?',
-    'Huono':                                 'Poor',
-    'Erinomainen':                           'Excellent',
-    'Mietityttääkö jokin päätöksenteossa?':  'Is anything on your mind as you decide?',
+       only. */
+    'Anna palautetta: Mietityttääkö jokin päätöksenteossa?': 'Give feedback: Is anything on your mind as you decide?',
     'Seuraava':                              'Next',
     'Ohita':                                 'Skip',
     'Kiitos vastauksestasi!':                'Thank you for your answer!',
