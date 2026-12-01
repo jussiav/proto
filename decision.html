@@ -851,7 +851,7 @@
        stand in for the bidder count. This field is what a tester moves to
        reach a genuinely thin auction. */
     var OV_BUYERS = _params.get('buyers') ? parseInt(_params.get('buyers'), 10) : null;
-    /* Dealer impressions: dealerships that opened the car during the auction. */
+    /* Dealer impressions: dealer users who saw the car card during the auction. */
     var OV_VIEWERS = _params.get('viewers') ? parseInt(_params.get('viewers'), 10) : null;
     /* COUNTER-OFFER CEILING — prod computes `counteroffer_ceiling` server-side
        (`ResolveCounterofferCeiling`). That rule is pricing logic and stays out
@@ -995,7 +995,7 @@
            keep two pages telling one story, but a tester naming the count is
            saying what the world IS. */
         bidders: bidders,
-        /* Every bidder opened the car, so this never reads below the bidders. */
+        /* Every bidder saw the car, so this never reads below the bidders. */
         viewers: Math.max(viewers || 0, bidders || 0)
       };
     }
@@ -2730,14 +2730,14 @@
             { label: 'Autoliikkeitä',     value: buyers,     icon: 'ph-bold-users-three' },
             { label: 'Korotuksia',        value: offerCount, icon: 'ph-bold-chart-bar' }
           ];
-          if (DI_V1) resultCells.push({ label: 'Kiinnostuneita', value: viewers, icon: 'eye' });
+          if (DI_V1) resultCells.push({ label: 'Nähty', value: viewers, icon: 'eye' });
           html = '<div data-auction-stats data-cells="'
             + JSON.stringify(resultCells).replace(/"/g, '&quot;') + '"></div>';
         } else if (DI_V1) {
           var gridCells = [
             { label: 'Tarjouksia yhteensä', value: offerCount, icon: 'ph-bold-chart-bar' },
             { label: 'Tarjoajat',           value: buyers,     icon: 'ph-bold-users-three' },
-            { label: 'Kiinnostuneet',       value: viewers,    icon: 'eye' }
+            { label: 'Nähty',               value: viewers,    icon: 'eye' }
           ];
           html = '<div data-auction-stats data-cells="'
             + JSON.stringify(gridCells).replace(/"/g, '&quot;') + '"></div>';
@@ -4277,7 +4277,7 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control - production today' },
-            { id: 'v1',      label: 'Variant 1 - A/B variant: aligned row + "Kiinnostuneet" (draft)' },
+            { id: 'v1',      label: 'Variant 1 - A/B variant: aligned row + "Nähty"' },
             { id: 'v2',      label: 'Variant 2 - A/B control: aligned row, two figures' }
           ]
         }
@@ -4335,8 +4335,8 @@
         { key: 'fair',    label: 'Fair offer',    placeholder: '0 = not fair', width: '110px' },
         { key: 'ceiling', label: 'Counter-offer ceiling €', placeholder: 'mock', width: '110px' }
       ].concat(DI_V1 ? [
-        /* Dealer impressions: dealerships that opened the car. */
-        { key: 'viewers', label: 'Opened the car', placeholder: 'mock', width: '110px' }
+        /* Dealer impressions: dealer users who saw the car card. */
+        { key: 'viewers', label: 'Saw the car card', placeholder: 'mock', width: '110px' }
       ] : []),
       actionsLabel: 'Dealer response',
       actions: [

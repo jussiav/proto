@@ -77,8 +77,7 @@ window.DECISION_I18N = {
     'Tarjoajat':                           'Bidders',
     'Tarjousta':                           'Offers',
     'Autoliikettä':                        'Dealerships',
-    'Kiinnostuneet':                       'Interested',
-    'Kiinnostuneita':                      'Interested',
+    'Nähty':                               'Seen',
     'Odotettu hinta':                      'Expected price',
 
     /* The resale chain. The lead FORKED on 2026-09-28 — v1 opens on the claim,

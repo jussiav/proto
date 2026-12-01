@@ -285,7 +285,7 @@
       var el = document.getElementById('timer-stats');
       if (el) el.dataset.layout = DI_ALIGNED ? 'aligned' : 'today';
     }());
-    /* World state: how many dealerships have opened the car. Bidders opened it
+    /* World state: how many dealer users have seen the car card. Bidders saw it
        too, so the figure is never shown below the bidder count. */
     var OV_VIEWERS = (function () {
       var n = parseInt(_offersParams.get('viewers'), 10);
@@ -349,7 +349,7 @@
     var LIVE_BUYERS = 19;
     var ENDED_VIEWERS = (window.PROTO_AUCTION && window.PROTO_AUCTION.endedViewers) || 61;
     var LIVE_VIEWERS  = 47;
-    var NO_BIDS_VIEWERS = 12;   // dealerships have opened the car, none has bid yet
+    var NO_BIDS_VIEWERS = 12;   // dealers have seen the car card, none has bid yet
 
     /* The drafts list shows the seller's own car, as prod does - the same
        funnel values BASE reads, so a draft and a published listing cannot show
@@ -1118,7 +1118,7 @@
           timerStats.dataset.cells = JSON.stringify([
             { label: 'Tarjouksia yhteensä', value: req.offer_count, icon: 'ph-bold-chart-bar' },
             { label: 'Tarjoajat',           value: req.buyers,      icon: 'ph-bold-users-three' },
-            { label: 'Kiinnostuneet',       value: viewerCount(req), icon: 'eye' }
+            { label: 'Nähty',               value: viewerCount(req), icon: 'eye' }
           ]);
         }
 
@@ -1775,16 +1775,16 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control - production today' },
-            { id: 'v1',      label: 'Variant 1 - A/B variant: aligned row + "Kiinnostuneet" (draft)' },
+            { id: 'v1',      label: 'Variant 1 - A/B variant: aligned row + "Nähty"' },
             { id: 'v2',      label: 'Variant 2 - A/B control: aligned row, two figures' }
           ]
         }
       ],
-      /* World state for Dealer impressions: dealerships that opened the car.
+      /* World state for Dealer impressions: dealer users who saw the car card.
          Shown in v1 only, the one arm that renders it. */
       fieldsLabel: DI_V1 ? 'Auction — dealerships' : undefined,
       fields: DI_V1 ? [
-        { key: 'viewers', label: 'Opened the car', placeholder: 'mock', width: '110px' }
+        { key: 'viewers', label: 'Saw the car card', placeholder: 'mock', width: '110px' }
       ] : undefined,
       /* A section of the bar's Events popover: what the similar-cars query
          returns (world state, applies to every variant). */

@@ -222,7 +222,7 @@
       prodArm: 'control'
     },
     /* v1 adds a third figure to the auction's stats row on offers.html (live
-       auction) and decision.html: how many dealerships opened the car. */
+       auction) and decision.html: how many dealer users saw the car card. */
     {
       slug: 'dealer-impressions',
       name: 'Dealer impressions',

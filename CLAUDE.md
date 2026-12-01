@@ -949,7 +949,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Klaviyo consent | **Proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11), ships as on the spec — Klaviyo becomes the only store of marketing consent and a new email applies only once confirmed; both are the developers' plan, `v1` is our best-knowledge version of the profile page for it. Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once; the email field keeps the address in use and a line names the one waiting. | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
 | Decision page survey | **Draft, for team review** (2026-11-30): `v1` mocks one Contentsquare **popover** survey that opens bottom-right once the seller has scrolled halfway down the decision page; no developer work (Timo: an experiment, keep it simple), so it reaches every state and business sellers too. Copy is Jussi's direction, wording Claude's draft; Jussi builds the survey in Contentsquare himself | `decision-page-survey` | `control` | `control` | `decision.html` (drawn by `decision-survey.js`) | `design-specs/decision-page-survey.html` |
-| Dealer impressions | **Draft, for team review** (2026-12-01): an A/B test, hypothesis that sellers who see how many dealerships opened their car accept offers more often. Part 1 (everyone, stays): one figures-row component on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant): third figure "Kiinnostuneet", prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Wider than the Asana ticket, which scopes the test to the decision page; the spec notes it. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant. Copy is Claude's draft | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
+| Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähty", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 
 **Completed initiatives:**
 
@@ -4277,11 +4277,11 @@ builds the survey in Contentsquare by hand from the spec.
   Contentsquare settings table, the production check, every string, open
   questions. Its copy tables are static (the sync rule).
 
-## Dealer impressions - A/B test (draft)
+## Dealer impressions - A/B test (scope agreed)
 
-Started 2026-11-30 (Jussi): show the seller how many dealerships opened the
-car's details (the car card in the dealer's list → the details view), whether
-or not they made an offer. **An A/B test** (Jussi, 2026-12-01): do sellers who
+Started 2026-11-30 (Jussi): show the seller how many dealers saw their car,
+whether or not they made an offer. (It began as PDV opens, "Kiinnostuneet";
+the team switched it to real impressions, "Nähty", on 2026-12-01.) **An A/B test** (Jussi, 2026-12-01): do sellers who
 see it accept offers more often? Two parts, and the spec says so first:
 
 - **Part 1, everyone, stays whatever the test shows:** one component for the
@@ -4292,21 +4292,24 @@ see it accept offers more often? Two parts, and the spec says so first:
   `Tarjoajat`; the chart's top line goes. Part 1 is live before the test, so
   both arms share the component and the test measures the figure alone
   (Jussi confirmed, 2026-12-01; the component stays whatever the result).
-- **Scope is wider than the Asana ticket** (Jussi, 2026-12-01). The ticket
-  scopes the work to the decision page (expose impressions there, A/B control
-  no figure vs variant). UX's proposed scope adds the new component on the
-  offers page and both decision pages, C2B and B2B, and the figure on the
-  offers page too. The spec carries this as a scope note in "In short" and is
-  otherwise not changed to match the ticket. **The figure, settled with
-  Jussi (2026-12-01):** unique dealer (buyer) users who clicked the car card
-  and opened the product details view (PDV) during the auction, the ticket's
-  "how many dealers saw and opened their car"; bidders always count, AutoVex
-  staff and sales advisors never (the ticket's exclusion). Not list
-  impressions, which is why the label is "Kiinnostuneet"; the initiative
-  keeps the ticket's name, "Dealer impressions", and the spec says why. Open:
-  whether opens from a link (no card click) count. The ticket's secondary
-  metrics (negotiations started, rejections) are not in the spec.
-- **Part 2, consumer sellers in the variant:** a third cell, **`Kiinnostuneet`**,
+- **Scope agreed with the team** (Jussi, 2026-12-01): the Asana ticket ("Show
+  dealer impressions on the decision page") covers the decision page; the team
+  accepted UX's widening, the component replacing the legacy rows wherever
+  they render (offers page, both decision pages, C2B and B2B). No longer a UX
+  proposal; the spec's scope note says "agreed". The design ticket is a child
+  of that ticket and covers only the component and its C2B/B2B support.
+- **The figure is real impressions** (team, 2026-12-01): unique dealer (buyer)
+  users who saw the car card while browsing during the auction; bidders always
+  count, AutoVex staff and sales advisors never (the ticket's exclusion).
+  Label **`Nähty`** (was `Kiinnostuneet`, PDV opens, dropped). Prod already
+  records impressions (AVA `impression`) and the back office shows distinct
+  dealer accounts daily; the seller resource's unused `impression` field is
+  raw, not unique. **Open question 1 in the spec, Jussi's:** can impressions
+  be counted accurately and close to live on the offers page, so a waiting
+  seller sees "Nähty" tick up (UX welcomes the engagement)? If not, the
+  figure shows on the decision page only. The ticket's secondary metrics
+  (negotiations started, rejections) are not in the spec.
+- **Part 2, consumer sellers in the variant:** a third cell, **`Nähty`**,
   prod's `eye` sprite icon (Jussi's pick, unused in prod so far), path
   verbatim in `vue-tests/src/utils/iconRegistry.js` with its own `0 0 24 24`
   viewBox. **Business sellers never see it** (Jussi, 2026-12-01), though the
@@ -4316,9 +4319,9 @@ see it accept offers more often? Two parts, and the spec says so first:
   `data-layout="today"`, prod's Timer look: icon right, regular weight; the
   decision `dl` with prod's own classes, no padding or slate colours), `v2` =
   the test's control (aligned row, two figures, both pages), `v1` = the test's
-  variant (aligned + `Kiinnostuneet`). `DI_ARM` / `DI_V1` / `DI_ALIGNED` in both
+  variant (aligned + `Nähty`). `DI_ARM` / `DI_V1` / `DI_ALIGNED` in both
   pages; decision.html's `statsGrid` includes `DI_ALIGNED`. Informed
-  decision's result row also gets the cell in `v1`, as `Kiinnostuneita`.
+  decision's result row also gets the cell in `v1`, as `Nähty`.
 - **AuctionStats gained** `layout` (`aligned` default, `today`). At most three
   cells; stacking 2 below 220, 3 below 320, the row's own width.
 - **`Hintavaraus` takes prod's `cash` icon** (Jussi's pick, 2026-12-01; used on
@@ -4343,7 +4346,7 @@ see it accept offers more often? Two parts, and the spec says so first:
   dealers / offers) was unused from mid-2024 and deleted 2026-03.
 - **Mock figures** (invented): `PROTO_AUCTION.endedViewers` 61, offers.html
   `LIVE_VIEWERS` 47, `NO_BIDS_VIEWERS` 12. `?viewers=` (Events → Auction —
-  dealerships → Opened the car, v1 only) on both pages; offers.html pins
+  dealerships → Saw the car card, v1 only) on both pages; offers.html pins
   `sharedViewers` beside `sharedOffers`/`sharedBidders`, and the figure is
   clamped to at least the bidders everywhere.
 - **What prod has** (2026-11-25 snapshot): AVA records `impression` (teaser
@@ -4359,9 +4362,9 @@ see it accept offers more often? Two parts, and the spec says so first:
   Gap: opening the request from a link (not a teaser) records no click unless
   the dealer bids.
 - **Copy:** Claude's draft, Finnish inline in both pages (no translation
-  key); EN glosses in `decision-i18n.js`. Open: the word
-  (Kiinnostuneet vs Katsoneet), how the gap to bidders reads on the decision
-  page, the zero state, freshness, accounts vs dealerships, no-offers, B2B.
+  key); EN gloss `Nähty` → "Seen" in `decision-i18n.js`. Open (spec): live
+  counting on the offers page, how the gap to bidders reads on the decision
+  page, the early-auction zero, no-offers.
 
 ## Refused link page — shipped, prod's `OVerificationLinkRefused`
 

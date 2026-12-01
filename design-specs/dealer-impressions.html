@@ -83,12 +83,12 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; A/B test &middot; offers page &middot; decision page</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Dealer impressions</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Are sellers more likely to accept an offer when they see how many dealers opened their car's details? This adds that figure, &ldquo;Kiinnostuneet&rdquo;, to the auction's row of figures, and first makes that row one component wherever it is shown.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Are sellers more likely to accept an offer when they see how many dealers saw their car? This adds that figure, &ldquo;Nähty&rdquo;, to the auction's row of figures, and first makes that row one component wherever it is shown.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Status: draft &middot; for team review
+          Status: scope agreed with the team &middot; open questions remain
         </span>
         <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">A/B test &middot; consumer sellers</span>
         <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">December 2026</span>
@@ -106,24 +106,24 @@
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">In short</h2>
       <div class="bg-info-50 border border-info-200 rounded-lg p-5 font-dm text-sm leading-6 text-info-900 mb-5 max-w-4xl">
-        <p class="font-bold mb-1">Scope: UX proposes more than the ticket</p>
-        <p>The ticket, &ldquo;Show dealer impressions on the decision page&rdquo;, scopes this work to the decision page: show the figure there and A/B test it. This spec is UX's proposed scope, which is wider in three ways:</p>
+        <p class="font-bold mb-1">Scope, agreed with the team</p>
+        <p>The ticket, &ldquo;Show dealer impressions on the decision page&rdquo;, covers the decision page: show the figure there and A/B test it. The team has widened it:</p>
         <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><b>A new component for the auction's figures</b>, replacing the old rows on the offers page and the decision page (<a class="underline" href="#part1">part 1</a>). It ships to everyone before the test and stays after it.</li>
-          <li><b>Support for business sellers</b>: their decision page takes the same component, with their &ldquo;Hintavaraus&rdquo; figure. They never see the new figure.</li>
-          <li><b>The new figure also on the offers page</b>, not only the decision page, for consumer sellers in the variant arm (<a class="underline" href="#part2">part 2</a>).</li>
+          <li><b>A new component for the auction's figures</b>, replacing the legacy rows wherever they are rendered today: the offers page and the decision page (<a class="underline" href="#part1">part 1</a>). It ships to everyone before the test and stays after it.</li>
+          <li><b>Consumer and business sellers.</b> The business decision page takes the same component, with its &ldquo;Hintavaraus&rdquo; figure. Business sellers never see the new figure.</li>
         </ul>
-        <p class="font-bold mt-4 mb-1">The name and the figure</p>
-        <p>The initiative keeps the ticket's name, &ldquo;Dealer impressions&rdquo;. The figure is not impressions in the usual sense, a car card shown in a dealer's list. It counts the unique dealer users who clicked the car card and opened the product details view (PDV), the ticket's &ldquo;how many dealers saw and opened their car&rdquo;. That is why its label is &ldquo;Kiinnostuneet&rdquo; (interested).</p>
+        <p class="mt-2">The new figure on the offers page as well, for consumer sellers in the variant arm, depends on whether it can be counted accurately there (<a class="underline" href="#open">open question 1</a>).</p>
+        <p class="font-bold mt-4 mb-1">The figure</p>
+        <p>&ldquo;Nähty&rdquo; counts real impressions: the unique dealer users who saw the car card while browsing for cars during the auction. It is the figure the ticket's name, &ldquo;Dealer impressions&rdquo;, describes.</p>
       </div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <ol class="list-decimal pl-5 space-y-2">
-            <li><b>Two parts.</b> <a class="text-av-blue underline" href="#part1">Part 1</a> builds one component for the auction's row of figures and uses it in all three places the row appears today. <a class="text-av-blue underline" href="#part2">Part 2</a> adds a new figure to it, &ldquo;Kiinnostuneet&rdquo;, with an eye icon.</li>
+            <li><b>Two parts.</b> <a class="text-av-blue underline" href="#part1">Part 1</a> builds one component for the auction's row of figures and uses it in all three places the row appears today. <a class="text-av-blue underline" href="#part2">Part 2</a> adds a new figure to it, &ldquo;Nähty&rdquo;, with an eye icon.</li>
             <li><b>Part 1 ships to every seller and stays</b>, whatever the test shows. It replaces the old rows; nothing else in those boxes changes.</li>
             <li><b>Part 2 is the A/B test.</b> Consumer sellers in the variant arm see the new figure on the offers page and the decision page. The control arm sees the same component with two figures (<a class="text-av-blue underline" href="#test">the test</a>).</li>
             <li><b>After the test</b> the new figure stays for every consumer seller, or it is taken out and the component goes on with two figures.</li>
-            <li><b>The figure needs a new count per car</b>: unique dealer users who opened the car's product details view during the auction (<a class="text-av-blue underline" href="#data">the data</a>).</li>
+            <li><b>The figure needs a count per car</b>: unique dealer users who saw the car card during the auction (<a class="text-av-blue underline" href="#data">the data</a>).</li>
           </ol>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
@@ -136,10 +136,10 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
-              <tr><td class="px-4 py-3 font-medium">Consumer seller, offers page</td><td class="px-4 py-3">Same two figures; the icon moves beside the figure and the figure turns bold</td><td class="px-4 py-3">+ Kiinnostuneet</td></tr>
-              <tr><td class="px-4 py-3 font-medium">Consumer seller, decision page</td><td class="px-4 py-3">The row above the chart is replaced by the component: framed, labels on top, icons, the offers page's labels</td><td class="px-4 py-3">+ Kiinnostuneet</td></tr>
-              <tr><td class="px-4 py-3 font-medium">Business seller, decision page</td><td class="px-4 py-3">Replaced the same way, keeping its &ldquo;Hintavaraus&rdquo; figure, now with the cash icon</td><td class="px-4 py-3 text-slate-600">Nothing. Business sellers never see &ldquo;Kiinnostuneet&rdquo;</td></tr>
-              <tr><td class="px-4 py-3 font-medium">Dealer</td><td class="px-4 py-3 text-slate-600">Nothing visible</td><td class="px-4 py-3 text-slate-600">Nothing visible. Opening a car is counted</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Consumer seller, offers page</td><td class="px-4 py-3">Same two figures; the icon moves beside the figure and the figure turns bold</td><td class="px-4 py-3">+ Nähty</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Consumer seller, decision page</td><td class="px-4 py-3">The row above the chart is replaced by the component: framed, labels on top, icons, the offers page's labels</td><td class="px-4 py-3">+ Nähty</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Business seller, decision page</td><td class="px-4 py-3">Replaced the same way, keeping its &ldquo;Hintavaraus&rdquo; figure, now with the cash icon</td><td class="px-4 py-3 text-slate-600">Nothing. Business sellers never see &ldquo;Nähty&rdquo;</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Dealer</td><td class="px-4 py-3 text-slate-600">Nothing visible</td><td class="px-4 py-3 text-slate-600">Nothing visible. Seeing a car card is counted</td></tr>
             </tbody>
           </table>
         </div>
@@ -155,7 +155,7 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Set-up</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><b>Hypothesis:</b> sellers who see how many dealers opened their car's details accept an offer more often. It shows the car went through a real auction, and that the offer is the best price the market will pay.</li>
+            <li><b>Hypothesis:</b> sellers who see how many dealers saw their car accept an offer more often. It shows the car went through a real auction, and that the offer is the best price the market will pay.</li>
             <li><b>Primary metric:</b> offer acceptance on the decision page, the share of auctions with offers where the seller accepts one.</li>
             <li><b>Who is in it:</b> consumer sellers whose car goes to auction. Business sellers are not.</li>
             <li><b>Assignment:</b> per seller. A seller sees the same arm on the offers page and the decision page, on every visit and device.</li>
@@ -174,7 +174,7 @@
             <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
               <tr><td class="px-4 py-3 font-medium">Control</td><td class="px-4 py-3">Component, two figures</td><td class="px-4 py-3">Component, two figures</td></tr>
               <tr><td class="px-4 py-3 font-medium">Variant</td><td class="px-4 py-3">Component, three figures</td><td class="px-4 py-3">Component, three figures</td></tr>
-              <tr><td class="px-4 py-3 font-medium">After the test</td><td class="px-4 py-3" colspan="2">The component stays. &ldquo;Kiinnostuneet&rdquo; is kept for every consumer seller if the variant wins, removed if not.</td></tr>
+              <tr><td class="px-4 py-3 font-medium">After the test</td><td class="px-4 py-3" colspan="2">The component stays. &ldquo;Nähty&rdquo; is kept for every consumer seller if the variant wins, removed if not.</td></tr>
             </tbody>
           </table>
         </div>
@@ -198,12 +198,12 @@
           <p class="mt-3">Both rows are written inside the boxes that show them; neither is a component of its own, and the component library has nothing for a row of figures. The dealer dashboard's figure cards were checked and do not fit: one figure per card, on the dealer side.</p>
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-5">What to build</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><b>One component in the component library</b>, built from the offers page's row, which is closest to the target. It shows two or three cells, each a label, an icon and a value. The third cell is either &ldquo;Kiinnostuneet&rdquo; (consumer sellers, test variant) or &ldquo;Hintavaraus&rdquo; (business sellers), never both: business sellers never see &ldquo;Kiinnostuneet&rdquo;, though the component has it.</li>
+            <li><b>One component in the component library</b>, built from the offers page's row, which is closest to the target. It shows two or three cells, each a label, an icon and a value. The third cell is either &ldquo;Nähty&rdquo; (consumer sellers, test variant) or &ldquo;Hintavaraus&rdquo; (business sellers), never both: business sellers never see &ldquo;Nähty&rdquo;, though the component has it.</li>
             <li><b>Use it in all three places</b> and remove the old rows. On the decision pages it replaces only the row; the chart and the dates stay.</li>
             <li><b>The decision page's chart loses its top line.</b> The framed row above it already separates the two; a line 12px under the frame reads as doubled. The line under the chart stays.</li>
             <li><b>Decision page labels follow the offers page's</b>: &ldquo;Tarjouksia yhteensä&rdquo; and &ldquo;Tarjoajat&rdquo; replace &ldquo;Tarjousta&rdquo; and &ldquo;Autoliikettä&rdquo;, so the singular forms go too.</li>
             <li><b>Clean-up:</b> the offers page still hands the box a count of offers with pickup that nothing has shown since early 2025. The component has no such cell, so that can go.</li>
-            <li><b>Stories</b> for the states below: two cells, three with &ldquo;Kiinnostuneet&rdquo;, three with &ldquo;Hintavaraus&rdquo;, no values yet, and the stacked row.</li>
+            <li><b>Stories</b> for the states below: two cells, three with &ldquo;Nähty&rdquo;, three with &ldquo;Hintavaraus&rdquo;, no values yet, and the stacked row.</li>
           </ul>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
@@ -217,7 +217,7 @@
               <tr><td class="px-4 py-3 font-medium">Value</td><td class="px-4 py-3">DM Sans bold, 14px, 16px from 460px wide, slate-800. Counts as whole numbers; a price as &ldquo;12 000 €&rdquo;</td></tr>
               <tr><td class="px-4 py-3 font-medium">No value yet</td><td class="px-4 py-3">&ldquo;_&rdquo;, as the offers page shows today before the auction has figures</td></tr>
               <tr><td class="px-4 py-3 font-medium">Stacking</td><td class="px-4 py-3">The cells sit side by side while each gets about 105px. Below that the row becomes one cell per line and the dividers turn horizontal: two cells below 220px of row width, three below 320px. The row's own width decides, not the screen's</td></tr>
-              <tr><td class="px-4 py-3 font-medium">Cells, in order</td><td class="px-4 py-3">Tarjouksia yhteensä &middot; Tarjoajat, then one of: Kiinnostuneet (consumer sellers, part 2) or Hintavaraus (business sellers). Never more than three cells</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Cells, in order</td><td class="px-4 py-3">Tarjouksia yhteensä &middot; Tarjoajat, then one of: Nähty (consumer sellers, part 2) or Hintavaraus (business sellers). Never more than three cells</td></tr>
             </tbody>
           </table>
         </div>
@@ -226,7 +226,7 @@
       <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">States</h3>
       <div class="grid md:grid-cols-2 gap-5 items-start font-dm">
         <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Two cells</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-2"></div></div></div>
-        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Three cells, with Kiinnostuneet</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-3"></div></div></div>
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Three cells, with Nähty</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-3"></div></div></div>
         <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Three cells, business seller</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-3b"></div></div></div>
         <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">No values yet</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-empty"></div></div></div>
         <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Stacked, three cells in a 280px row</p><div class="av-stage"><div class="bg-white rounded-xl p-5 max-w-[320px] mx-auto" data-demo="state-stacked"></div></div></div>
@@ -256,7 +256,7 @@
           <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="b2b-today"></div></div>
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">After part 1</p>
           <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="b2b-after"></div></div>
-          <p class="text-xs text-slate-500">No &ldquo;Kiinnostuneet&rdquo; here, in either test arm.</p>
+          <p class="text-xs text-slate-500">No &ldquo;Nähty&rdquo; here, in either test arm.</p>
         </div>
       </div>
       <p class="font-dm text-xs text-slate-500 mt-3">At most 720px wide, the pages' width on a computer. In a narrower column the labels wrap and the rows stack by the component's own rule. Figures are examples.</p>
@@ -266,14 +266,14 @@
     <!-- Part 2 -->
     <section class="av-band av-band-grey" id="part2">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Part 2 &ndash; The new figure, &ldquo;Kiinnostuneet&rdquo;</h2>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Part 2 &ndash; The new figure, &ldquo;Nähty&rdquo;</h2>
       <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Consumer sellers, variant arm</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Offers page &middot; decision page</span></div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><b>A third cell after &ldquo;Tarjoajat&rdquo;</b>: label &ldquo;Kiinnostuneet&rdquo;, the eye icon, and the number of unique dealer users who opened the car's product details view (<a class="text-av-blue underline" href="#data">the data</a>). Never lower than &ldquo;Tarjoajat&rdquo;.</li>
-            <li><b>Offers page:</b> from the start of the auction, also while the other two figures read 0. As current as the other two.</li>
+            <li><b>A third cell after &ldquo;Tarjoajat&rdquo;</b>: label &ldquo;Nähty&rdquo;, the eye icon, and the number of unique dealer users who saw the car card (<a class="text-av-blue underline" href="#data">the data</a>). Never lower than &ldquo;Tarjoajat&rdquo;.</li>
+            <li><b>Offers page:</b> from the start of the auction, also while the other two figures read 0, and as current as the other two, so a seller waiting there sees it go up. Whether the count can be that accurate and current is <a class="text-av-blue underline" href="#open">open question 1</a>.</li>
             <li><b>Decision page:</b> wherever the block shows today, with the figure as it was when the auction ended.</li>
             <li><b>No figure, no cell.</b> If the count is not available the row shows two figures. Never a 0 in place of an unknown.</li>
             <li><b>On a phone the row stacks</b> by the component's own rule: three cells side by side from about 400px of screen width, one per line below that, on both pages.</li>
@@ -311,7 +311,7 @@
           <tbody class="divide-y divide-slate-100 text-slate-800">
             <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="chart"></span></td><td class="px-4 py-3"><code>ph-bold-chart-bar</code></td><td class="px-4 py-3">Tarjouksia yhteensä</td><td class="px-4 py-3 text-slate-600">In use on the offers page today</td></tr>
             <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="users"></span></td><td class="px-4 py-3"><code>ph-bold-users-three</code></td><td class="px-4 py-3">Tarjoajat</td><td class="px-4 py-3 text-slate-600">In use on the offers page today</td></tr>
-            <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="eye"></span></td><td class="px-4 py-3"><code>eye</code></td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 font-medium">New in this component</td></tr>
+            <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="eye"></span></td><td class="px-4 py-3"><code>eye</code></td><td class="px-4 py-3">Nähty</td><td class="px-4 py-3 font-medium">New in this component</td></tr>
             <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="cash"></span></td><td class="px-4 py-3"><code>cash</code></td><td class="px-4 py-3">Hintavaraus</td><td class="px-4 py-3 font-medium">New in this component</td></tr>
           </tbody>
         </table>
@@ -326,28 +326,27 @@
     <!-- Data -->
     <section class="av-band av-band-grey" id="data">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">The data &ndash; what &ldquo;Kiinnostuneet&rdquo; counts</h2>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">The data &ndash; what &ldquo;Nähty&rdquo; counts</h2>
       <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Behind the scenes</span></div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Rules</p>
           <ol class="list-decimal pl-5 space-y-2">
-            <li><b>Unique dealer users who clicked the car card and opened the product details view (PDV)</b> during the auction. Each user counts once however many times they opened it. Not raw events, and not the card being shown in a list.</li>
-            <li><b>Dealer users only.</b> AutoVex staff and sales advisors who open the car do not count.</li>
+            <li><b>Unique dealer users who saw the car card</b> while browsing for cars, in a list or in search results, during the auction. Each user counts once however many times they saw it. Not raw events.</li>
+            <li><b>Dealer users only.</b> AutoVex staff and sales advisors do not count.</li>
             <li><b>Every dealer user who made an offer counts</b>, however they reached the car. So the figure is never lower than &ldquo;Tarjoajat&rdquo;.</li>
             <li><b>The same unit as &ldquo;Tarjoajat&rdquo;</b>, which counts dealer users who made an offer. A dealership with several users counts once per user in both.</li>
-            <li><b>Offers page: as current as the other two figures</b>, which change as offers arrive. A figure refreshed once a day would stand still for most of an auction.</li>
-            <li><b>Decision page: the figure when the auction ended.</b> Opens after the end do not count, so the figure stays put while the seller decides and matches what the offers page last showed.</li>
+            <li><b>Offers page: as current as the other two figures</b>, which change as offers arrive. A figure refreshed once a day would stand still for most of an auction. Open question 1.</li>
+            <li><b>Decision page: the figure when the auction ended.</b> Impressions after the end do not count, so the figure stays put while the seller decides and matches what the offers page last showed.</li>
             <li><b>Counted for every car</b>, in both arms, so the two arms can be compared on it.</li>
           </ol>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What production already has</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><b>Two events per car on the dealer side:</b> the car card shown in a dealer's list, and a click on it. Clicks on the offer and auto-bid buttons are recorded as clicks too.</li>
-            <li><b>The back office shows both per car</b> as Impressions and Clicks, each counted as distinct dealer accounts and refreshed once a day, for auctions that ended in the last 24 hours. Clicks is the closest existing figure to rule 1, though it also counts clicks on the offer and auto-bid buttons.</li>
-            <li><b>The seller app already receives an &ldquo;impression&rdquo; figure</b> for each car, and nothing shows it. It is not this figure: it counts every time the car card was shown in a list, not unique users and not opens of the details view.</li>
-            <li><b>Opening the details view some other way</b>, from a link in an email for example, records no click. By rule 1 such a dealer counts only if they make an offer (rule 3). Open question 4.</li>
+            <li><b>Impressions are recorded per car</b> on the dealer side: an event each time the car card is shown in a dealer's list.</li>
+            <li><b>The back office shows Impressions per car</b>, counted as distinct dealer accounts. It is refreshed once a day, and only for auctions that ended in the last 24 hours, so it is the closest existing figure to rule 1 but not current enough for rule 5.</li>
+            <li><b>The seller app already receives an &ldquo;impression&rdquo; figure</b> for each car, and nothing shows it. As it stands it is not this figure: it counts every time the card was shown, not unique users.</li>
           </ul>
         </div>
       </div>
@@ -372,7 +371,7 @@
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
             <tr><td class="px-4 py-3">Offers</td><td class="px-4 py-3">Tarjouksia yhteensä</td><td class="px-4 py-3 text-slate-600">Offers in total</td><td class="px-4 py-3 text-slate-600">Production, the offers page's label. Replaces &ldquo;Tarjousta&rdquo; / &ldquo;Tarjous&rdquo; on the decision pages</td></tr>
             <tr><td class="px-4 py-3">Bidders</td><td class="px-4 py-3">Tarjoajat</td><td class="px-4 py-3 text-slate-600">Bidders</td><td class="px-4 py-3 text-slate-600">Production, the offers page's label. Replaces &ldquo;Autoliikettä&rdquo; / &ldquo;Autoliike&rdquo; on the decision pages</td></tr>
-            <tr><td class="px-4 py-3">Interested (part 2)</td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 text-slate-600">Interested</td><td class="px-4 py-3 text-slate-600">New</td></tr>
+            <tr><td class="px-4 py-3">Seen (part 2)</td><td class="px-4 py-3">Nähty</td><td class="px-4 py-3 text-slate-600">Seen</td><td class="px-4 py-3 text-slate-600">New</td></tr>
             <tr><td class="px-4 py-3">Reserve price</td><td class="px-4 py-3">Hintavaraus</td><td class="px-4 py-3 text-slate-600">Reserve price</td><td class="px-4 py-3 text-slate-600">Production, unchanged. Business sellers only</td></tr>
           </tbody>
         </table>
@@ -388,7 +387,7 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Part 1</p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li>One component in the library, with stories for two cells, three with &ldquo;Kiinnostuneet&rdquo;, three with &ldquo;Hintavaraus&rdquo;, no values yet, and stacked.</li>
+            <li>One component in the library, with stories for two cells, three with &ldquo;Nähty&rdquo;, three with &ldquo;Hintavaraus&rdquo;, no values yet, and stacked.</li>
             <li>The offers page box, the consumer decision page and the business decision page all use it; the old rows are gone.</li>
             <li>Labels &ldquo;Tarjouksia yhteensä&rdquo; and &ldquo;Tarjoajat&rdquo; on every page; &ldquo;Hintavaraus&rdquo; with the cash icon for business sellers.</li>
             <li>Icon left of a bold value in every cell; values level across cells when a label wraps.</li>
@@ -399,11 +398,11 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Part 2</p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li>&ldquo;Kiinnostuneet&rdquo; with the eye icon, third, only for consumer sellers in the variant arm.</li>
+            <li>&ldquo;Nähty&rdquo; with the eye icon, third, only for consumer sellers in the variant arm.</li>
             <li>A seller's arm is the same on the offers page and the decision page, on every visit and device.</li>
             <li>The figure follows the rules in <a class="text-av-blue underline" href="#data">the data</a>: never below &ldquo;Tarjoajat&rdquo;, current on the offers page, frozen at the auction's end on the decision page.</li>
             <li>No cell when the count is not available.</li>
-            <li>Business sellers never see &ldquo;Kiinnostuneet&rdquo;, in either arm: their row has three cells, ending in &ldquo;Hintavaraus&rdquo;.</li>
+            <li>Business sellers never see &ldquo;Nähty&rdquo;, in either arm: their row has three cells, ending in &ldquo;Hintavaraus&rdquo;.</li>
             <li>Removing the figure after the test needs no change to the component: the page passes two cells instead of three.</li>
           </ul>
         </div>
@@ -416,11 +415,10 @@
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
       <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-2 max-w-3xl">
-        <li><b>How the gap reads on the decision page.</b> &ldquo;Kiinnostuneet 61&rdquo; beside &ldquo;Tarjoajat 25&rdquo; can read as reach, or as 36 dealerships that looked and passed. With one offer and many interested dealerships it reads more like the second. The test answers this; worth watching rejections as well as acceptance.</li>
+        <li><b>Live on the offers page.</b> Can impressions be counted accurately and shown close to live on the offers page? A seller waiting there for the auction to end would see &ldquo;Nähty&rdquo; go up. UX would welcome it: it gives the offers page something that changes while it otherwise stays the same until the auction ends. If the count cannot be accurate and current there, the figure shows on the decision page only.</li>
+        <li><b>How the gap reads on the decision page.</b> &ldquo;Nähty 61&rdquo; beside &ldquo;Tarjoajat 25&rdquo; can read as reach, or as 36 dealers who saw the car and passed. With one offer and a high &ldquo;Nähty&rdquo; it reads more like the second. The test answers this; worth watching rejections as well as acceptance.</li>
         <li><b>Early in the auction.</b> In its first minutes the figure can be 0 or small. Show it from the start, or from a first threshold?</li>
-        <li><b>How current on the offers page.</b> What delay is acceptable (data rule 5), and can the count come from where the events are recorded without a daily batch?</li>
-        <li><b>Opens from elsewhere.</b> Should a dealer who opens the product details view from a link, without clicking the car card, count too?</li>
-        <li><b>No offers.</b> The decision page hides this block when there are no offers. A seller with no offers might want to know how many looked, or be hurt by it. Not in this version.</li>
+        <li><b>No offers.</b> The decision page hides this block when there are no offers. A seller with no offers might want to know how many dealers saw the car, or be hurt by it. Not in this version.</li>
       </ol>
       </div>
     </section>
@@ -489,7 +487,7 @@
 
       var OFFERS = { label: 'Tarjouksia yhteensä', icon: 'chart' };
       var BIDDERS = { label: 'Tarjoajat', icon: 'users' };
-      var VIEWERS = { label: 'Kiinnostuneet', icon: 'eye' };
+      var VIEWERS = { label: 'Nähty', icon: 'eye' };
       var RESERVE = { label: 'Hintavaraus', icon: 'cash' };
       function cells(defs, values) { return defs.map(function (d, i) { return { label: d.label, icon: d.icon, value: values[i] }; }); }
 
