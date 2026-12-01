@@ -9,7 +9,7 @@
     aria-hidden="true"
     fill="currentColor"
   >
-    <path v-if="iconPath" :d="iconPath" />
+    <path v-if="iconPath" :d="iconPath" v-bind="strokeAttrs" />
     <use v-else :href="href" />
   </svg>
 </template>
@@ -17,7 +17,7 @@
 <script setup>
 import { computed } from 'vue'
 import { cva } from 'class-variance-authority'
-import { getSpriteUrl, spriteExists, iconPaths, iconViewBoxes } from '../utils/iconRegistry.js'
+import { getSpriteUrl, spriteExists, iconPaths, iconViewBoxes, iconStrokes } from '../utils/iconRegistry.js'
 import { AUTOVEX_INTENTS } from '../utils/constants.js'
 import useClassMerging from '../composables/useClassMerging.js'
 
@@ -55,6 +55,9 @@ const iconVariantClass = computed(() => iconVariants({ intent: props.intent }))
 const href = computed(() => getSpriteUrl(props.icon))
 const iconPath = computed(() => iconPaths[props.icon] || null)
 const iconViewBox = computed(() => iconViewBoxes[props.icon] || '0 0 256 256')
+const strokeAttrs = computed(() => (iconStrokes[props.icon]
+  ? { fill: 'none', stroke: 'currentColor', 'stroke-width': iconStrokes[props.icon], 'stroke-linecap': 'round' }
+  : {}))
 
 const { mergedClass, nonClassAttrs } = useClassMerging(iconVariantClass)
 </script>

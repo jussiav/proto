@@ -46,7 +46,12 @@
  * the registration badge. Pulled out so the decision page can show the same
  * figures the same way instead of its own three-column row.
  *
- * The third cell is the B2B seller's reserve price. Production already
+ * At most three cells. The third is either the consumer seller's
+ * "Kiinnostuneet" (Dealer impressions' variant, passed through `cells`) or the
+ * B2B seller's reserve price, never both: business sellers never see
+ * "Kiinnostuneet".
+ *
+ * The reserve price uses prod's stroked `cash` icon (Jussi, 2026-12-01). Production already
  * parameterises that column on `AuctionInsights` — `B2BDecision.vue` passes
  * `priceLabel` and the same `asking_price` the consumer page passes, so only the
  * word differs — and this keeps it available: pass `price` and the cell appears,
@@ -65,8 +70,8 @@ import UiIcon from './UiIcon.vue'
  * viewport gives this component very different widths depending on who hosts it
  * — a page's white card, a gallery panel, a sidebar — so the viewport cannot
  * answer "does the row still fit". A cell needs roughly 100px (10px padding
- * either side, an 18px icon, a 6px gap, and the value), so four cells stack
- * below 430px, three below 320px and two below 220px, and the dividing rule turns from vertical to
+ * either side, an 18px icon, a 6px gap, and the value), so three cells stack
+ * below 320px and two below 220px, and the dividing rule turns from vertical to
  * horizontal with them.
  *
  * Injected once from here rather than written as an SFC <style> block: each of
@@ -92,17 +97,8 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
 
    The row gap goes to 0 as well: 8px is right between side-by-side cells, but
    stacked it detached each row from the frame and from its own divider. */
-.av-stats-grid.av-stats--4,
 .av-stats-grid.av-stats--3,
 .av-stats-grid.av-stats--2 { row-gap: 0; }
-
-@container (max-width: 430px) {
-  .av-stats-grid.av-stats--4 { grid-template-columns: minmax(0, 1fr); }
-  .av-stats-grid.av-stats--4 > :not([hidden]) ~ :not([hidden]) {
-    border-left-width: 0;
-    border-top-width: 1px;
-  }
-}
 
 @container (max-width: 320px) {
   .av-stats-grid.av-stats--3 { grid-template-columns: minmax(0, 1fr); }
@@ -196,7 +192,7 @@ const resolvedCells = computed(() => {
         out.push({
             label: props.priceLabel || t('auction.auction_details.reserve_price'),
             value: currency(props.price),
-            icon: 'ph-fill-coins'
+            icon: 'cash'
         })
     }
     return out
@@ -205,7 +201,7 @@ const resolvedCells = computed(() => {
 /* The container query keys off these, so they follow the rendered count rather
    than `hasPrice` — a three-cell row stacks below 320px whichever way it was
    populated. */
-const cellCount = computed(() => Math.min(Math.max(resolvedCells.value.length, 2), 4))
-const gridCols = computed(() => ({ 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' })[cellCount.value])
+const cellCount = computed(() => (resolvedCells.value.length === 3 ? 3 : 2))
+const gridCols = computed(() => ({ 2: 'grid-cols-2', 3: 'grid-cols-3' })[cellCount.value])
 const stackClass = computed(() => 'av-stats--' + cellCount.value)
 </script>

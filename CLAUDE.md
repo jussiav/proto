@@ -949,7 +949,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Klaviyo consent | **Proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11), ships as on the spec — Klaviyo becomes the only store of marketing consent and a new email applies only once confirmed; both are the developers' plan, `v1` is our best-knowledge version of the profile page for it. Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once; the email field keeps the address in use and a line names the one waiting. | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
 | Decision page survey | **Draft, for team review** (2026-11-26): `v1` mocks one Contentsquare embedded survey above the FAQ, in an element the page renders only while the offers are open (from "Katso tulokset" until the seller accepts or rejects). Copy is Jussi's direction, wording Claude's draft; Jussi builds the survey in Contentsquare himself | `decision-page-survey` | `control` | `control` | `decision.html` (drawn by `decision-survey.js`) | `design-specs/decision-page-survey.html` |
-| Dealer impressions | **Draft, for team review** (2026-12-01): an A/B test, hypothesis that sellers who see how many dealerships opened their car accept offers more often. Part 1 (everyone, stays): one figures-row component on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant): third figure "Kiinnostuneet", prod's `eye` icon. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant. Copy is Claude's draft | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
+| Dealer impressions | **Draft, for team review** (2026-12-01): an A/B test, hypothesis that sellers who see how many dealerships opened their car accept offers more often. Part 1 (everyone, stays): one figures-row component on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant): third figure "Kiinnostuneet", prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Wider than the Asana ticket, which scopes the test to the decision page; the spec notes it. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant. Copy is Claude's draft | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 
 **Completed initiatives:**
 
@@ -4308,12 +4308,25 @@ see it accept offers more often? Two parts, and the spec says so first:
   pages (C2B, and B2B with its `Hintavaraus` cell). Labels top, icon LEFT of a
   BOLD value, framed row; decision-page labels become `Tarjouksia yhteensä` ·
   `Tarjoajat`; the chart's top line goes. Part 1 is live before the test, so
-  both arms share the component and the test measures the figure alone (my
-  call, 2026-12-01; Jussi said the component stays regardless).
+  both arms share the component and the test measures the figure alone
+  (Jussi confirmed, 2026-12-01; the component stays whatever the result).
+- **Scope is wider than the Asana ticket** (Jussi, 2026-12-01). The ticket
+  scopes the work to the decision page (expose impressions there, A/B control
+  no figure vs variant). UX's proposed scope adds the new component on the
+  offers page and both decision pages, C2B and B2B, and the figure on the
+  offers page too. The spec carries this as a scope note in "In short" and is
+  otherwise not changed to match the ticket. **Ticket vs spec, not yet
+  reconciled:** the ticket's figure is impressions ("Nähty 237 kertaa") and
+  lists opens as out of scope, where Jussi's brief and the spec count opens
+  of the car's details ("Kiinnostuneet"); the ticket also excludes staff and
+  sales advisor views and names secondary metrics (negotiations started,
+  rejections), which the spec does not carry.
 - **Part 2, consumer sellers in the variant:** a third cell, **`Kiinnostuneet`**,
   prod's `eye` sprite icon (Jussi's pick, unused in prod so far), path
   verbatim in `vue-tests/src/utils/iconRegistry.js` with its own `0 0 24 24`
-  viewBox. B2B is not in the test; the component holds four cells for later.
+  viewBox. **Business sellers never see it** (Jussi, 2026-12-01), though the
+  component has it: their row is three cells, `Tarjouksia yhteensä` ·
+  `Tarjoajat` · `Hintavaraus`. The component shows at most three cells.
 - **Arms:** `control` = prod today (offers page renders AuctionStats with
   `data-layout="today"`, prod's Timer look: icon right, regular weight; the
   decision `dl` with prod's own classes, no padding or slate colours), `v2` =
@@ -4321,12 +4334,14 @@ see it accept offers more often? Two parts, and the spec says so first:
   variant (aligned + `Kiinnostuneet`). `DI_ARM` / `DI_V1` / `DI_ALIGNED` in both
   pages; decision.html's `statsGrid` includes `DI_ALIGNED`. Informed
   decision's result row also gets the cell in `v1`, as `Kiinnostuneita`.
-- **AuctionStats gained** `layout` (`aligned` default, `today`) and four-cell
-  support (stacks below a 430px container). Stacking: 2 below 220, 3 below 320,
-  4 below 430, the row's own width. The proto never draws four (no B2B seller).
-- **The `Hintavaraus` icon is NOT picked** (Jussi picks): the spec shows a dashed
-  slot and lists it as open question 1. The proto's `ph-fill-coins` (Asking
-  price removal) is not prod's `coins-fill.svg`.
+- **AuctionStats gained** `layout` (`aligned` default, `today`). At most three
+  cells; stacking 2 below 220, 3 below 320, the row's own width.
+- **`Hintavaraus` takes prod's `cash` icon** (Jussi's pick, 2026-12-01; used on
+  the dealer dashboard). It is a STROKED glyph, so `iconRegistry.js` has
+  `iconStrokes` and `UiIcon` draws a stroked path for it (a fill would be a
+  blob). It replaced `ph-fill-coins` in AuctionStats; `dist/auction-stats.js`
+  and `dist/gallery.js` rebuilt (the gallery build's `dist/style.css` was
+  restored, the known shared-file clash).
 - **The spec names no other initiative** (Jussi, 2026-12-01: devs know only
   this one). It is a build brief: In short with an impact table, The test, Part
   1 (inventory, what to build, component table, states, three places Today /
