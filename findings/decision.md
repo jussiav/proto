@@ -125,3 +125,12 @@ modal and the reject flow.
 - **Last checked:** prod snapshot 2026-11-25, still present
 - **Next step:** Point the attribute at the counter-offer label, or give the two rules their own messages. Small ticket.
 - **Touches:** Asking price removal
+
+### DEC-17 · Decision page scrolls sideways at 360px
+- **Status:** Open · **Type:** UX · **Severity:** Low
+- **Where:** Decision page on a 360px-wide phone, in every state checked (accepted, rejected), with or without the OP routing banner
+- **Found:** 2026-11-27, Design QA of the OP routing test on staging; also in Timo's test plan for the same test
+- **Evidence:** At 360px the page's content is 364px wide, so it scrolls 4px sideways. At 375px it fits. The OP banner itself is 340px there, so the extra width comes from the page, not the banner. Which element is too wide was not traced.
+- **Last checked:** staging, 2026-11-27, present
+- **Next step:** Find the element that sets the 364px minimum (start with the offer cards and the auction chart) and let it shrink. Small dev ticket.
+- **Touches:** OP routing, any initiative that adds a block to the decision page

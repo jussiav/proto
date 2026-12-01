@@ -608,14 +608,6 @@
         <div id="banner-bottom-content"></div>
       </section>
 
-      <!-- Decision page survey initiative, v1. `#decision-page-survey` is the
-           empty element production would add (see the spec); Contentsquare embeds its
-           survey into it. The wrapper and the dev note are proto-only. -->
-      <section id="section-survey" class="hidden flex-col items-center gap-2">
-        <div id="decision-page-survey" class="w-full flex justify-center"></div>
-        <p id="decision-survey-devnote" data-proto-dev class="hidden max-w-md text-center font-dm text-xs leading-4 text-slate-500"></p>
-      </section>
-
       <!-- Section 5: FAQ -->
       <section>
         <h2 class="font-display font-bold flex space-x-2.5 mb-5 items-center text-xl">
@@ -3212,59 +3204,32 @@
       /* Same rule as the offers page: only while there are offers to decide
          on, never after accepting or rejecting. */
       renderSimilarCars(req, offers.length > 0 && DECISION_OPEN.indexOf(pas) !== -1);
-
-      renderDecisionSurvey(offers, pas);
     }
 
-    /* Whether the page renders the survey element, or why not. The same
-       one-line rule as the dev ask on the spec page, built only from values
-       prod's decision page already has: not all offers rejected (which is
-       also true with no offers, an empty list), none accepted, and the status
-       not "offers expired". The warm-up needs no rule, since this whole view
-       is hidden behind it. */
-    function decisionSurveyGate(offers, pas) {
-      var allRejected = offers.every(function (o) { return o.status === 2; });
-      if (allRejected) return { show: false, why: offers.length ? 'all offers were rejected, and the reject survey already asks' : 'no offers to decide on' };
-      if (offers.some(function (o) { return o.status === 1; })) return { show: false, why: 'an offer was accepted' };
-      if (pas === 'offers_expired') return { show: false, why: 'the offers have expired' };
-      return { show: true };
+    /* Decision page survey, v1: a Contentsquare popover. Contentsquare knows
+       only the page address, so it opens on every decision page in every
+       state, warm-up included, once the visitor has scrolled halfway down.
+       The help centre does not define "halfway"; this reads it as half of the
+       distance the page can scroll, so a page that fits the screen never
+       opens it. Shown until the visitor answers. */
+    var _surveyPopover = null;
+    function surveyBarHeight() {
+      var bar = document.getElementById('proto-bar');
+      return bar && bar.getClientRects().length ? bar.offsetHeight : 0;
     }
-
-    var _surveyKey = null;
-    function renderDecisionSurvey(offers, pas) {
-      var sec = document.getElementById('section-survey');
-      var anchor = document.getElementById('decision-page-survey');
-      var note = document.getElementById('decision-survey-devnote');
-      if (SURVEY_ARM !== 'v1') { sec.classList.add('hidden'); sec.classList.remove('flex'); _surveyKey = null; return; }
-
-      var r = decisionSurveyGate(offers, pas);
-      var answered = r.show && window.DecisionSurvey.answered();
-      var show = r.show && !answered;
-      var key = (r.show ? 'open' : 'closed') + (show ? '+' : '-');
-      /* renderMain runs after every action; redrawing would throw away a
-         half-answered survey. */
-      if (key === _surveyKey) return;
-      _surveyKey = key;
-
-      anchor.innerHTML = '';
-      if (show) window.DecisionSurvey.render(anchor, { persist: true });
-
-      var noteText = show
-        ? 'Mock of the Contentsquare embedded survey'
-        : answered
-          ? 'Survey hidden: already answered (shown until the seller responds). Events → Decision page survey → Forget answers.'
-          : 'No survey: ' + r.why + '.';
-      if (window.protoDev) {
-        note.textContent = noteText;
-        note.classList.remove('hidden');
-      } else {
-        note.classList.add('hidden');
-      }
-
-      var visible = show || window.protoDev;
-      sec.classList.toggle('hidden', !visible);
-      sec.classList.toggle('flex', visible);
+    function openDecisionSurvey() {
+      if (_surveyPopover || SURVEY_ARM !== 'v1' || window.DecisionSurvey.answered()) return;
+      _surveyPopover = window.DecisionSurvey.popover({ persist: true, bottom: surveyBarHeight() });
     }
+    function checkSurveyScroll() {
+      if (_surveyPopover || SURVEY_ARM !== 'v1') return;
+      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY >= scrollable / 2) openDecisionSurvey();
+    }
+    window.addEventListener('scroll', checkSurveyScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      if (_surveyPopover) _surveyPopover.setBottom(surveyBarHeight());
+    });
 
     // ── Interactive modal state ──
     /* `errors`, `amount` and `message` mirror OfferActions.vue's own component
@@ -4304,7 +4269,7 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control - no survey (production today)' },
-            { id: 'v1',      label: 'Variant 1 - Contentsquare embedded survey above the FAQ (mock)' }
+            { id: 'v1',      label: 'Variant 1 - Contentsquare popover survey, after scrolling halfway (mock)' }
           ]
         },
         {
@@ -4339,8 +4304,12 @@
       }].concat(SURVEY_ARM === 'v1' ? [{
         label: 'Decision page survey',
         actions: [{
+          label: 'Open the survey now (skip the scroll)',
+          title: 'Contentsquare opens it once the visitor has scrolled halfway down the page',
+          run: function () { openDecisionSurvey(); }
+        }, {
           label: 'Forget answers (show the survey again)',
-          title: 'Contentsquare shows the survey until the seller responds; this clears the stored response',
+          title: 'Contentsquare shows the survey until the visitor responds; this clears the stored response and the minimized state',
           run: function () { window.DecisionSurvey.forget(); window.location.reload(); }
         }, {
           label: 'Log captured answers to the console',

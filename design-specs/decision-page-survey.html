@@ -68,6 +68,9 @@
     .wf .wf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: transparent; padding: 0; }
     .wf .wf-row > div { border-radius: 6px; padding: 10px 12px; background: #fff; }
     .wf .wf-survey { background: #fff; border: 2px dashed #0B6DFF; color: #0F47BE; font-weight: 700; text-align: center; }
+    /* Live popover demos: the mock opens inside these instead of the window. */
+    .pop-stage { position: relative; overflow: hidden; background: #EEF6FA; border-radius: 8px; }
+    .pop-stage .wf { background: transparent; border-radius: 0; }
   </style>
 </head>
 <body class="font-body text-slate-900" style="background:#f5f5f5">
@@ -79,7 +82,7 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; decision page</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Decision page survey</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">A short Contentsquare survey on the consumer seller's decision page, to hear how sellers experience the page and what is on their mind while they decide. It sits inside the page, below the offers, rather than popping up, and it is there only while the seller still has offers to decide on. Production adds one empty element; the survey itself is built in Contentsquare.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">A short Contentsquare survey on the decision page, to hear how sellers rate the service and what is on their mind while they decide. An experiment that needs no developer work: a popover Contentsquare opens in the corner once the seller has scrolled halfway down the page.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
@@ -103,21 +106,22 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What the seller sees</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><b>A small survey card above the FAQ</b>, inline with the page and below everything the seller decides with. No pop-up, no overlay, nothing over the offers or their buttons (<a class="text-av-blue underline" href="#c2">section 2</a>).</li>
-            <li><b>Only while the offers are still open.</b> From the moment the results are shown, on the first visit too, until the seller accepts an offer or rejects the offers. Sellers with no offers or expired offers never see it (<a class="text-av-blue underline" href="#who">who sees it</a>).</li>
-            <li><b>One survey, two questions.</b> A 1&ndash;5 star rating, then an open field where the seller can write whatever is on their mind as they decide (<a class="text-av-blue underline" href="#c3">section 3</a>).</li>
+            <li><b>A small survey in the bottom-right corner</b>, once the seller has scrolled halfway down the decision page, past the offers (<a class="text-av-blue underline" href="#c1">section 1</a>).</li>
+            <li><b>Open on a computer or tablet, a slim bar on a phone.</b> The phone bar shows the first question; a tap opens the survey. A seller who minimizes it keeps it minimized.</li>
+            <li><b>Two questions:</b> a 1&ndash;5 star rating, then an open field for whatever is on their mind as they decide (<a class="text-av-blue underline" href="#c2">section 2</a>).</li>
             <li><b>Shown until the seller answers</b>, then gone.</li>
           </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?decision-page-survey=v1&amp;scenario=seen-offers" target="_blank" rel="noopener">See it in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;decision-page-survey=control" target="_blank" rel="noopener">see production today</a></p>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?decision-page-survey=v1&amp;scenario=seen-offers" target="_blank" rel="noopener">See it in the prototype</a> <span class="text-slate-500">(scroll down)</span> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;decision-page-survey=control" target="_blank" rel="noopener">see production today</a></p>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Who does what</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><b>Developers:</b> add one empty element to the consumer decision page, rendered only while the offers are open (<a class="text-av-blue underline" href="#c1">section 1</a>). No copy, no styling, no tracking code.</li>
-            <li><b>Design:</b> builds the survey in Contentsquare (<a class="text-av-blue underline" href="#c4">section 4</a>), checks it in production before opening it to everyone (<a class="text-av-blue underline" href="#c5">section 5</a>) and reads the answers.</li>
+            <li><b>Developers:</b> nothing. The Contentsquare tag is already on the page through Google Tag Manager.</li>
+            <li><b>Design:</b> builds the survey in Contentsquare (<a class="text-av-blue underline" href="#c3">section 3</a>), checks it in production before everyone sees it (<a class="text-av-blue underline" href="#c4">section 4</a>) and reads the answers.</li>
           </ul>
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Trying it in the prototype</p>
-          <p>Pick <b>Variants &rarr; Decision page survey &rarr; Variant 1</b>, then a scenario. In dev mode a grey line under the survey's place says whether it shows, or why not. <b>Events &rarr; Decision page survey</b> forgets your answers so the survey shows again.</p>
+          <p>Pick <b>Variants &rarr; Decision page survey &rarr; Variant 1</b>, then a scenario, and scroll down. <b>Events &rarr; Decision page survey</b> opens it without scrolling, or forgets your answers so it shows again.</p>
+          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why a popover:</b> the survey is an experiment, so it should need no developer work (team, 30 November 2026). A survey inside the page needs an element developers add; a popover does not. Waiting until the seller has scrolled halfway keeps it away from the offers.</p>
         </div>
       </div>
       </div>
@@ -140,38 +144,31 @@
           <tbody class="divide-y divide-slate-100 text-slate-800">
             <tr>
               <td class="px-4 py-3 font-bold">1</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c1">Survey element, while the offers are open</a></td>
-              <td class="px-4 py-3">Decision page, consumer sellers</td>
+              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c1">A popover after scrolling halfway</a></td>
+              <td class="px-4 py-3">Decision page, bottom-right corner</td>
               <td class="px-4 py-3 text-slate-600">See <a class="text-av-blue underline" href="#who">who sees it</a></td>
-              <td class="px-4 py-3">Developers</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-bold">2</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c2">Where the survey sits and how it looks</a></td>
-              <td class="px-4 py-3">Decision page, above the FAQ</td>
-              <td class="px-4 py-3 text-slate-600">Offers open</td>
               <td class="px-4 py-3">Contentsquare</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-bold">3</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c3">The survey</a></td>
-              <td class="px-4 py-3">Decision page</td>
-              <td class="px-4 py-3 text-slate-600">Offers open</td>
+              <td class="px-4 py-3 font-bold">2</td>
+              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c2">The survey</a></td>
+              <td class="px-4 py-3">The popover</td>
+              <td class="px-4 py-3 text-slate-600">&ndash;</td>
               <td class="px-4 py-3">Design, in Contentsquare</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-bold">4</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c4">Contentsquare settings</a></td>
+              <td class="px-4 py-3 font-bold">3</td>
+              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c3">Contentsquare settings</a></td>
               <td class="px-4 py-3">Contentsquare</td>
               <td class="px-4 py-3 text-slate-600">&ndash;</td>
               <td class="px-4 py-3">Design</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-bold">5</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c5">Checking it works, and the event fallback</a></td>
+              <td class="px-4 py-3 font-bold">4</td>
+              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c4">Checking it in production</a></td>
               <td class="px-4 py-3">Production, Contentsquare</td>
               <td class="px-4 py-3 text-slate-600">&ndash;</td>
-              <td class="px-4 py-3">Design, developers if needed</td>
+              <td class="px-4 py-3">Design</td>
             </tr>
           </tbody>
         </table>
@@ -182,26 +179,23 @@
     <section class="av-band av-band-grey" id="who">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Who sees it</h2>
-      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">Every consumer seller who still has offers to decide on. The survey sits low on the page, after the offers and the help banner, so a seller never has to pass it to act on an offer. Once the seller has accepted or rejected, the question no longer fits, and a seller who rejects already gets the rejection survey.</p>
+      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">Everyone who opens a decision page and scrolls halfway down it, until they answer. With no developer work Contentsquare knows only the page address, which is the same in every state of the page and for business sellers, so it cannot pick out the sellers who are still deciding. Those are the ones the questions are written for; the rest answer too.</p>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
         <table class="w-full font-dm text-sm text-left align-top">
           <thead>
             <tr class="border-b border-slate-200 text-slate-500">
               <th class="px-4 py-3 font-medium">Page state</th>
               <th class="px-4 py-3 font-medium">Survey</th>
-              <th class="px-4 py-3 font-medium">Why</th>
+              <th class="px-4 py-3 font-medium">Note</th>
               <th class="px-4 py-3 font-medium">Prototype</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
-            <tr><td class="px-4 py-3">Warm-up (&ldquo;Katso tulokset&rdquo;), results not shown yet</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">The warm-up has nothing below its button, so a survey there would sit right under it. It appears once the results are shown.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=new-offers" target="_blank" rel="noopener">New offers</a></td></tr>
-            <tr><td class="px-4 py-3">Results shown, offers open: the first visit after &ldquo;Katso tulokset&rdquo;, a later visit, or a final offer</td><td class="px-4 py-3 font-bold">Yes</td><td class="px-4 py-3 text-slate-600">The seller is weighing up the offers.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=new-offers" target="_blank" rel="noopener">New offers</a>, then &ldquo;Katso tulokset&rdquo; &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=seen-offers" target="_blank" rel="noopener">Seen offers</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=final-offer" target="_blank" rel="noopener">Final offer</a></td></tr>
-            <tr><td class="px-4 py-3">A counter offer sent, whatever the dealership has answered</td><td class="px-4 py-3 font-bold">Yes</td><td class="px-4 py-3 text-slate-600">The seller hasn't decided yet.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=counter-offer-sent" target="_blank" rel="noopener">Counter offer sent</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=dealer-replied" target="_blank" rel="noopener">Dealer replied</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=negotiation-stopped" target="_blank" rel="noopener">Closed by dealer</a></td></tr>
-            <tr><td class="px-4 py-3">An offer accepted</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">The decision is made. Accepting on the page removes the survey.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=accepted" target="_blank" rel="noopener">Accepted</a></td></tr>
-            <tr><td class="px-4 py-3">All offers rejected</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">The rejection survey already asks why.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=all-rejected" target="_blank" rel="noopener">All rejected</a></td></tr>
-            <tr><td class="px-4 py-3">No offers, or the offers have expired</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">Nothing to decide on.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=no-offers" target="_blank" rel="noopener">No offers</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=offers-auto-rejected" target="_blank" rel="noopener">Expired</a></td></tr>
-            <tr><td class="px-4 py-3">The seller has already answered</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">Contentsquare shows it until the seller responds.</td><td class="px-4 py-3 text-slate-500">&ndash;</td></tr>
-            <tr><td class="px-4 py-3">Business sellers</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">Same page address, different page; the questions are written for consumer sellers.</td><td class="px-4 py-3 text-slate-500">&ndash;</td></tr>
+            <tr><td class="px-4 py-3">Offers open: the first visit after &ldquo;Katso tulokset&rdquo;, a later visit, a final offer or a negotiation</td><td class="px-4 py-3 font-bold">Yes</td><td class="px-4 py-3 text-slate-600">The sellers the survey is for.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=new-offers" target="_blank" rel="noopener">New offers</a>, then &ldquo;Katso tulokset&rdquo; &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=seen-offers" target="_blank" rel="noopener">Seen offers</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=final-offer" target="_blank" rel="noopener">Final offer</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=counter-offer-sent" target="_blank" rel="noopener">Counter offer sent</a></td></tr>
+            <tr><td class="px-4 py-3">Warm-up (&ldquo;Katso tulokset&rdquo;)</td><td class="px-4 py-3 font-bold">If scrolled</td><td class="px-4 py-3 text-slate-600">Opens only if the seller scrolls halfway down the warm-up instead of pressing &ldquo;Katso tulokset&rdquo;.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=new-offers" target="_blank" rel="noopener">New offers</a></td></tr>
+            <tr><td class="px-4 py-3">An offer accepted, all offers rejected, no offers, or the offers expired</td><td class="px-4 py-3 font-bold">Yes</td><td class="px-4 py-3 text-slate-600">Contentsquare cannot leave these out. The second question may read oddly to a seller who has already decided.</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=accepted" target="_blank" rel="noopener">Accepted</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=all-rejected" target="_blank" rel="noopener">All rejected</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=no-offers" target="_blank" rel="noopener">No offers</a> &middot; <a class="text-av-blue underline" href="../decision.html?decision-page-survey=v1&amp;scenario=offers-auto-rejected" target="_blank" rel="noopener">Expired</a></td></tr>
+            <tr><td class="px-4 py-3">Business sellers</td><td class="px-4 py-3 font-bold">Yes</td><td class="px-4 py-3 text-slate-600">Their decision page has the same address.</td><td class="px-4 py-3 text-slate-500">&ndash;</td></tr>
+            <tr><td class="px-4 py-3">The seller has already answered</td><td class="px-4 py-3 text-slate-500">No</td><td class="px-4 py-3 text-slate-600">Shown until the seller responds.</td><td class="px-4 py-3 text-slate-500">&ndash;</td></tr>
           </tbody>
         </table>
       </div>
@@ -210,92 +204,46 @@
 
     <section class="av-band av-band-grey" id="c1">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">1 &ndash; Survey element, while the offers are open</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Decision page, consumer sellers</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">For developers</span></div>
-
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">1 &ndash; A popover after scrolling halfway</h2>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Decision page, bottom-right corner</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">No developer work</span></div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><b>One empty element</b> with the id <code>decision-page-survey</code>, directly before the FAQ section on the consumer decision page (<code>C2BDecision.vue</code>). Contentsquare embeds the survey into it. The business decision page does not get it.</li>
-            <li><b>Rendered only while the offers are open</b> (<a class="text-av-blue underline" href="#who">who sees it</a>), and removed on the same visit when the seller accepts or rejects. This is what keeps the survey to the right sellers: Contentsquare only knows the page address, which business sellers share.</li>
-            <li><b>No new state or logic.</b> The condition is one line built from values the page already computes, the same way the help banner directly above it is shown and hidden.</li>
-            <li><b>Nothing for the warm-up.</b> The element sits with the FAQ in the results view, which the warm-up already replaces.</li>
-            <li><b>Centred</b>, so the card lines up with the page's centred column. Nothing else: no copy, no styles of its own, no tracking calls. Contentsquare's tag is already on the page through Google Tag Manager.</li>
-            <li><b>Keep the id stable.</b> The survey finds the element by it; a rename silently stops the survey.</li>
+            <li><b>A Contentsquare popover in the bottom-right corner.</b> It sits over the page, not in it, so the page itself does not change.</li>
+            <li><b>It opens once the seller has scrolled halfway down the page.</b> On the decision page that is past the offers, so the first look at them is undisturbed.</li>
+            <li><b>Open on a computer or tablet, minimized on a phone.</b> Minimized it is a slim bar showing the first question; a tap opens it, and the arrow in the corner minimizes it again. Contentsquare remembers a minimized survey on later visits.</li>
+            <li><b>Contentsquare draws it.</b> Our part is its colour, AutoVex Blue (#0B6DFF), and hiding Contentsquare's branding if the plan allows. Its Finnish button labels are Contentsquare's own.</li>
           </ul>
-          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> production already embeds a survey this way on the funnel's waiting screen (the empty <code>hotjar-survey</code> element). An element owned by the page is sturdier than a copied CSS path, which breaks on the next release.</p>
+          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> a popover needs no developer work. Showing it only after scrolling, minimized on phones, keeps it as quiet as a popover can be. A bubble or a feedback button would be quieter still, but few sellers would open one.</p>
         </div>
-
-        <div class="flex flex-col gap-5">
-          <div class="bg-white rounded-lg border border-slate-200 p-5">
-            <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">The whole change, in <code>C2BDecision.vue</code></p>
-<pre class="bg-slate-900 text-slate-100 rounded-md p-4 text-xs leading-5 overflow-x-auto"><code>&lt;!-- Contentsquare embeds the decision page survey here. --&gt;
-&lt;div
-    v-if="! allOffersWereRejected
-        &amp;&amp; ! hasAnAcceptedOffer
-        &amp;&amp; status !== POST_AUCTION_STATUS_OFFERS_EXPIRED"
-    id="decision-page-survey"
-    class="w-full flex justify-center"
-/&gt;
-
-&lt;!-- FAQs --&gt;
-&lt;Section ...&gt;</code></pre>
-            <ul class="font-dm text-xs text-slate-500 mt-3 list-disc pl-4 space-y-1">
-              <li><code>allOffersWereRejected</code>, <code>hasAnAcceptedOffer</code> and <code>status</code> already exist on the page; only the expired-offers status name needs importing.</li>
-              <li><code>allOffersWereRejected</code> is also true when there are no offers (it checks every offer of an empty list), so no offers needs no rule of its own. The help banner relies on the same behaviour.</li>
-              <li>If the import is unwanted, the expired part can go: the survey would then also show to a seller whose offers have just expired.</li>
-            </ul>
+        <div class="flex flex-col gap-3">
+          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500">Computer: opens expanded</p>
+          <div class="pop-stage" id="demo-desktop" style="height:330px">
+            <div class="wf" aria-hidden="true">
+              <div>Tarjouskilpailun tulos</div>
+              <div>Tarvitsetko apua? &middot; Hylkää tarjouskilpailu</div>
+              <div>Usein kysytyt kysymykset</div>
+            </div>
           </div>
-          <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-            <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Acceptance criteria</p>
-            <ul class="list-disc pl-5 space-y-1">
-              <li>The element is not in the page during the warm-up.</li>
-              <li>Once the results are shown and the offers are open, it is in the page: on the visit that reveals them, on later visits, with a final offer and during a negotiation.</li>
-              <li>Accepting an offer or rejecting the offers removes it on the same visit.</li>
-              <li>It is never rendered with no offers, with expired offers, or on the business decision page.</li>
-              <li>Nothing else on the page moves or changes. The empty element takes no height of its own.</li>
-              <li>Only if section 5 asks for it: the page sends one Contentsquare event each time the element is added.</li>
-            </ul>
+          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">Phone: opens minimized, tap to open</p>
+          <div class="pop-stage mx-auto" id="demo-phone" style="height:330px;width:100%;max-width:375px">
+            <div class="wf" aria-hidden="true">
+              <div>Tarjouskilpailun tulos</div>
+              <div>Tarvitsetko apua?</div>
+              <div>Usein kysytyt kysymykset</div>
+            </div>
           </div>
+          <p class="font-dm text-xs text-slate-500">Live: click through them. An approximation of Contentsquare's popover; the real one may differ in detail. <button type="button" class="text-av-blue underline" data-restart="1">Start again</button></p>
         </div>
       </div>
-      <p class="mt-4 font-dm text-base"><a class="text-av-blue underline font-medium" href="../decision.html?decision-page-survey=v1&amp;scenario=new-offers" target="_blank" rel="noopener">Try the first visit in the prototype</a> <span class="text-slate-500">&ndash; warm-up: no survey; &ldquo;Katso tulokset&rdquo;: the survey is above the FAQ; accept an offer: it goes.</span></p>
       </div>
     </section>
 
     <section class="av-band av-band-grey" id="c2">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">2 &ndash; Where the survey sits and how it looks</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Decision page, above the FAQ</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Offers open</span></div>
-      <div class="grid lg:grid-cols-2 gap-5 items-start">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>An embedded Contentsquare survey</b>: a card inside the page, in reading order after everything the seller decides with, before the FAQ. It never covers content.</li>
-            <li><b>Not a pop-up, button or bubble.</b> A pop-up opens over the page on desktop; on a phone, its minimised bar and a floating feedback button sit over the bottom of the screen, where the offer buttons are.</li>
-            <li><b>Contentsquare draws the card.</b> Our part is its colour, AutoVex Blue (#0B6DFF), for the stars and the button, and hiding Contentsquare's branding if the plan allows. Its Finnish button labels are Contentsquare's own.</li>
-          </ul>
-          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> an inline card low on the page can be ignored without effort, which is what keeps it from distracting a seller in the middle of a decision.</p>
-        </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5">
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Where on the page</p>
-          <div class="wf" aria-label="Page outline">
-            <div class="wf-row"><div>Hero: &ldquo;Nyt on aikasi toimia!&rdquo;</div><div>Offer cards</div></div>
-            <div>Tarjouskilpailun tiedot</div>
-            <div>Tarvitsetko apua? &middot; Hylkää tarjouskilpailu</div>
-            <div class="wf-survey">Survey (embedded)</div>
-            <div>Usein kysytyt kysymykset</div>
-          </div>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <section class="av-band av-band-grey" id="c3">
-      <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">3 &ndash; The survey</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Decision page</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Offers open</span></div>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">2 &ndash; The survey</h2>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">The popover</span></div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Questions</p>
@@ -304,21 +252,20 @@
             <li><b>Long text, optional.</b> &ldquo;Mietityttääkö jokin päätöksenteossa?&rdquo; <span class="text-slate-500">(Is anything on your mind as you decide?)</span> An open field; the seller writes whatever they like, or skips it.</li>
           </ol>
           <p class="mt-3">Then: &ldquo;Kiitos vastauksestasi!&rdquo; <span class="text-slate-500">(Thank you for your answer!)</span></p>
-          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> the questions don't suggest that anything is hard or wrong. The rating uses the same 1&ndash;5 star scale as the survey on the funnel's waiting screen, so the two can be compared; that one asks how easy the service was, this one how the seller rates it. An open field instead of a list of topics keeps the survey short and leaves the seller's words their own, without suggesting what they might be unsure about. Contentsquare can tag long text answers and analyse their sentiment.</p>
+          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> the questions don't suggest that anything is hard or wrong. The rating uses the same 1&ndash;5 star scale as the survey on the funnel's waiting screen, so the two can be compared; that one asks how easy the service was, this one how the seller rates it. An open field instead of a list of topics keeps the survey short and leaves the seller's words their own. Contentsquare can tag long text answers and analyse their sentiment.</p>
         </div>
         <div class="flex flex-col gap-3">
           <div class="av-stage"><div id="demo-survey" class="w-full flex justify-center"></div></div>
-          <p class="font-dm text-xs text-slate-500">Live: click through it. An approximation of Contentsquare's card; the real one may differ in detail. <button type="button" class="text-av-blue underline" data-restart="1">Start again</button></p>
-          <p class="font-dm text-base"><a class="text-av-blue underline font-medium" href="../decision.html?decision-page-survey=v1&amp;scenario=seen-offers" target="_blank" rel="noopener">See it on the decision page</a></p>
+          <p class="font-dm text-xs text-slate-500">The survey card on its own. <button type="button" class="text-av-blue underline" data-restart="1">Start again</button></p>
         </div>
       </div>
       </div>
     </section>
 
-    <section class="av-band av-band-grey" id="c4">
+    <section class="av-band av-band-grey" id="c3">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">4 &ndash; Contentsquare settings</h2>
-      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">One survey. Build it once the element from section 1 is live in production, and follow section 5 before opening it to everyone.</p>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">3 &ndash; Contentsquare settings</h2>
+      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">One survey. Follow section 4 before opening it to everyone.</p>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
         <table class="w-full font-dm text-sm text-left align-top">
           <thead>
@@ -330,58 +277,40 @@
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
             <tr><td class="px-4 py-3">Create</td><td class="px-4 py-3">Name</td><td class="px-4 py-3">Decision page survey</td></tr>
-            <tr><td class="px-4 py-3">Create</td><td class="px-4 py-3">Questions</td><td class="px-4 py-3"><a class="text-av-blue underline" href="#c3">Section 3</a>. The rating is a Reaction question with Stars, required; the open field is a Long text answer, optional.</td></tr>
-            <tr><td class="px-4 py-3">Design</td><td class="px-4 py-3">Type</td><td class="px-4 py-3">Embedded</td></tr>
+            <tr><td class="px-4 py-3">Create</td><td class="px-4 py-3">Questions</td><td class="px-4 py-3"><a class="text-av-blue underline" href="#c2">Section 2</a>. The rating is a Reaction question with Stars, required; the open field is a Long text answer, optional.</td></tr>
+            <tr><td class="px-4 py-3">Design</td><td class="px-4 py-3">Type</td><td class="px-4 py-3">Popover</td></tr>
+            <tr><td class="px-4 py-3">Design</td><td class="px-4 py-3">Position</td><td class="px-4 py-3">Bottom right</td></tr>
             <tr><td class="px-4 py-3">Design</td><td class="px-4 py-3">Language</td><td class="px-4 py-3">Finnish (sets Contentsquare's own button labels and placeholders)</td></tr>
             <tr><td class="px-4 py-3">Design</td><td class="px-4 py-3">Color</td><td class="px-4 py-3">#0B6DFF</td></tr>
             <tr><td class="px-4 py-3">Design</td><td class="px-4 py-3">Branding</td><td class="px-4 py-3">Hidden, if the plan allows</td></tr>
             <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Devices</td><td class="px-4 py-3">Desktop, tablet and mobile</td></tr>
-            <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Pages</td><td class="px-4 py-3">Specific pages: URL contains <code>/decision/</code> (while testing: <code>survey-test</code>, see section 5)</td></tr>
-            <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Position on page</td><td class="px-4 py-3"><code>#decision-page-survey</code></td></tr>
-            <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Events</td><td class="px-4 py-3">None, unless section 5 needs the fallback: <code>decision_survey_ready</code></td></tr>
-            <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Users</td><td class="px-4 py-3">None (the page decides who gets the element)</td></tr>
+            <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Pages</td><td class="px-4 py-3">Specific pages: URL contains <code>/decision/</code> (while testing: <code>survey-test</code>, see section 4)</td></tr>
+            <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Users</td><td class="px-4 py-3">None</td></tr>
             <tr><td class="px-4 py-3">Target</td><td class="px-4 py-3">Traffic coverage</td><td class="px-4 py-3">100%</td></tr>
+            <tr><td class="px-4 py-3">Display rules</td><td class="px-4 py-3">Timing</td><td class="px-4 py-3">When the user scrolls halfway down the page</td></tr>
             <tr><td class="px-4 py-3">Display rules</td><td class="px-4 py-3">Frequency</td><td class="px-4 py-3">Until the user submits a response</td></tr>
             <tr><td class="px-4 py-3">Capture</td><td class="px-4 py-3">Screenshot</td><td class="px-4 py-3">Off. We don't need it, and leaving it off keeps it out of any privacy check.</td></tr>
-            <tr><td class="px-4 py-3">Capture</td><td class="px-4 py-3">Event Triggered Recording</td><td class="px-4 py-3">On, if the plan has it</td></tr>
+            <tr><td class="px-4 py-3">Capture</td><td class="px-4 py-3">Event Triggered Recording</td><td class="px-4 py-3">On, if the plan has it: the replay shows which state the page was in when the seller answered</td></tr>
             <tr><td class="px-4 py-3">Review</td><td class="px-4 py-3">Notifications</td><td class="px-4 py-3">Optional: Slack</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="font-dm text-xs text-slate-500 mt-3 max-w-3xl">The page address alone would also reach business sellers, whose decision page has the same address. The element is what keeps the survey on the consumer page.</p>
       </div>
     </section>
 
-    <section class="av-band av-band-grey" id="c5">
+    <section class="av-band av-band-grey" id="c4">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">5 &ndash; Checking it works, and the event fallback</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Production, Contentsquare</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Design; developers only for the fallback</span></div>
-      <div class="grid lg:grid-cols-2 gap-5 items-start">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Check in production, before everyone sees it</p>
-          <p class="mb-3">Preview environments don't load Google Tag Manager, so Contentsquare isn't there and the survey can't be tried in one. The empty element is invisible, so it can ship first and the survey can be checked in production:</p>
-          <ol class="list-decimal pl-5 space-y-1">
-            <li>Developers ship the element (section 1).</li>
-            <li>Build the survey with the URL rule <b>contains <code>survey-test</code></b> instead of <code>/decision/</code>, and publish it. No seller's address contains that.</li>
-            <li>Open a production decision page with open offers and add <code>?survey-test=1&amp;hjDebug=1</code> to its address. <code>hjDebug</code> makes Contentsquare log what it does in the browser console.</li>
-            <li>Check that the survey appears above the FAQ on load, that it looks right, and, on a request whose results haven't been shown yet, that it appears after &ldquo;Katso tulokset&rdquo;.</li>
-            <li>Change the URL rule to <code>/decision/</code>. Changes reach the site within 60 seconds.</li>
-          </ol>
-        </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Fallback: if the survey doesn't appear when the element arrives late</p>
-          <p class="mb-3">The decision page draws its content after its data loads, and on a first visit the element only arrives after &ldquo;Katso tulokset&rdquo;. Contentsquare's documentation only says the element must be on the page when the targeting rules match. If the survey is missing in step 4:</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Developers:</b> each time the element is added to the page, send one Contentsquare event:</li>
-          </ul>
-<pre class="bg-slate-900 text-slate-100 rounded-md p-4 text-xs leading-5 overflow-x-auto my-3"><code>window._uxa = window._uxa || []
-window._uxa.push(['event', 'decision_survey_ready'])</code></pre>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Design:</b> add <code>decision_survey_ready</code> under Target &rarr; Events. A survey with both a URL rule and an event shows when either one matches.</li>
-            <li>Whether the event makes an embedded survey look for its element again is not documented, so it needs the same check.</li>
-            <li>An event shows the survey wherever it fires, whatever the URL rule says, so the <code>survey-test</code> address doesn't limit it. With the event, the check happens right after publishing to everyone.</li>
-          </ul>
-        </div>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">4 &ndash; Checking it in production</h2>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Production, Contentsquare</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Design</span></div>
+      <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 max-w-3xl">
+        <p class="mb-3">Preview environments don't load Google Tag Manager, so Contentsquare isn't there and the survey can't be tried in one. Check it in production, limited to an address no seller uses:</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Build the survey with the URL rule <b>contains <code>survey-test</code></b> instead of <code>/decision/</code>, and publish it.</li>
+          <li>Open a production decision page with open offers and add <code>?survey-test=1&amp;hjDebug=1</code> to its address. <code>hjDebug</code> makes Contentsquare log what it does in the browser console.</li>
+          <li>Scroll down: the survey should open in the corner halfway down, expanded on a computer and minimized on a phone. Check that it covers nothing the seller needs and looks right with the page's own styles.</li>
+          <li>Change the URL rule to <code>/decision/</code>. Changes reach the site within 60 seconds.</li>
+        </ol>
+        <p class="mt-3 text-xs text-slate-500">Only one popover or full-screen survey shows at a time. If another one also targets the decision page, the most recently created one shows first.</p>
       </div>
       </div>
     </section>
@@ -401,7 +330,7 @@ window._uxa.push(['event', 'decision_survey_ready'])</code></pre>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
-            <tr><td class="px-4 py-3">Question 1</td><td class="px-4 py-3">Miten arvioisit palvelumme?</td><td class="px-4 py-3 text-slate-600">How would you rate our service?</td><td class="px-4 py-3 text-slate-600">Design</td></tr>
+            <tr><td class="px-4 py-3">Question 1, also the minimized bar</td><td class="px-4 py-3">Miten arvioisit palvelumme?</td><td class="px-4 py-3 text-slate-600">How would you rate our service?</td><td class="px-4 py-3 text-slate-600">Design</td></tr>
             <tr><td class="px-4 py-3">Rating labels</td><td class="px-4 py-3">Huono &middot; Erinomainen</td><td class="px-4 py-3 text-slate-600">Poor &middot; Excellent</td><td class="px-4 py-3 text-slate-600">Design</td></tr>
             <tr><td class="px-4 py-3">Question 2</td><td class="px-4 py-3">Mietityttääkö jokin päätöksenteossa?</td><td class="px-4 py-3 text-slate-600">Is anything on your mind as you decide?</td><td class="px-4 py-3 text-slate-600">Design</td></tr>
             <tr><td class="px-4 py-3">After the last answer</td><td class="px-4 py-3">Kiitos vastauksestasi!</td><td class="px-4 py-3 text-slate-600">Thank you for your answer!</td><td class="px-4 py-3 text-slate-600">Design</td></tr>
@@ -416,10 +345,10 @@ window._uxa.push(['event', 'decision_survey_ready'])</code></pre>
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
       <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-2 max-w-3xl">
+        <li><b>Answers from every seller on the page.</b> Sellers who have already accepted or rejected, sellers with no offers and business sellers answer too, mixed in with the ones still deciding. Keeping it to undecided consumer sellers would need developer work. Event Triggered Recording, if the plan has it, shows the page each answer came from.</li>
+        <li><b>What &ldquo;halfway&rdquo; means.</b> Contentsquare's help centre does not define it. The prototype reads it as half the distance the page can scroll, so a screen that fits without scrolling never opens the survey. Check in production.</li>
         <li><b>Contentsquare plan.</b> Traffic coverage, hidden branding and Event Triggered Recording depend on it. If something is missing, the survey still works with the defaults.</li>
-        <li><b>The element arriving after the page loads.</b> Checked in production (section 5); the event is the fallback.</li>
-        <li><b>The page's own text styles.</b> The page styles headings, paragraphs and buttons by element, which can restyle the survey. Contentsquare's troubleshooting names this and its fix: exclude the survey's classes from those rules, for example <code>button:not([class^="_hj"])</code>. Checked in production (section 5).</li>
-        <li><b>A production request to check with.</b> Section 5 needs a consumer request in production with open offers, ideally one whose results haven't been shown yet. To be found with the developers.</li>
+        <li><b>The page's own styles.</b> The page styles headings, paragraphs and buttons by element, which can restyle the survey. Contentsquare's own fix needs a developer, so check how it looks in production (section 4).</li>
       </ol>
       </div>
     </section>
@@ -444,8 +373,14 @@ window._uxa.push(['event', 'decision_survey_ready'])</code></pre>
 
   <script>
     (function () {
+      var pops = [];
       function demo() {
         window.DecisionSurvey.render(document.getElementById('demo-survey'), { persist: false });
+        pops.forEach(function (p) { p.remove(); });
+        pops = [
+          window.DecisionSurvey.popover({ mount: document.getElementById('demo-desktop'), minimized: false }),
+          window.DecisionSurvey.popover({ mount: document.getElementById('demo-phone'), minimized: true })
+        ];
       }
       demo();
       document.querySelectorAll('[data-restart]').forEach(function (b) {

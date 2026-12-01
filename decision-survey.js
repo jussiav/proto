@@ -1,19 +1,23 @@
-/* Decision page survey: a mock of the Contentsquare embedded survey the
- * `decision-page-survey` initiative proposes. Contentsquare draws the real
- * one; production only adds the empty element it is embedded into.
+/* Decision page survey: a mock of the Contentsquare popover survey the
+ * `decision-page-survey` initiative proposes. Contentsquare draws and places
+ * the real one; production code does not change.
  *
- * Host-agnostic: `decision.html` renders it into its element, and the spec
- * page renders the same survey as a live demo, so the two cannot drift apart.
+ * Host-agnostic: `decision.html` opens it as a popover, and the spec page
+ * renders the same survey as live demos, so the two cannot drift apart.
  *
- *   DecisionSurvey.render(el, { persist: true })
+ *   DecisionSurvey.popover({ persist: true, bottom: 30 })  // fixed, bottom-right
+ *   DecisionSurvey.popover({ mount: el, minimized: true })  // inside el, for demos
+ *   DecisionSurvey.render(el, { persist: false })           // the card alone
  *   DecisionSurvey.answered()   // true once the survey was submitted
- *   DecisionSurvey.forget()     // forget the stored answers
+ *   DecisionSurvey.forget()     // forget the stored answers and minimized state
  *
- * The look is an approximation of Contentsquare's widget, not AutoVex UI. Its
- * base is the Hotjar survey the success page already shows, which was measured
- * from a production screenshot (320px card, system font, 13px labels). The
- * accent is the colour proposed for the survey's Design > Color setting. The
- * button labels (Seuraava, Ohita, Lähetä) are Contentsquare's own Finnish
+ * The look is an approximation of Contentsquare's widget, not AutoVex UI. The
+ * card's base is the Hotjar survey the success page already shows, measured
+ * from a production screenshot (320px card, system font, 13px labels); the
+ * popover's two states (expanded with a down caret, minimized as a bar
+ * showing the first question) follow Contentsquare's own help-centre picture.
+ * The accent is the colour proposed for the survey's Design > Color setting.
+ * The button labels (Seuraava, Ohita, Lähetä) are Contentsquare's own Finnish
  * system text and are not confirmed.
  */
 (function () {
@@ -59,7 +63,26 @@
     '.cs-actions button{height:32px;padding:0 17px;border:0;border-radius:4px;font:inherit;font-size:13px;' +
       'background:' + ACCENT + ';color:#fff;cursor:pointer}' +
     '.cs-actions button:disabled{background:#EFF1F3;color:#A9ADB0;cursor:default}' +
-    '.cs-thanks{margin:0;font-size:16px;line-height:20px;text-align:center;padding:8px 0}';
+    '.cs-thanks{margin:0;font-size:16px;line-height:20px;text-align:center;padding:8px 0}' +
+    '.cs-pop{position:fixed;right:16px;bottom:0;z-index:2147482000;width:320px;max-width:calc(100% - 32px)}' +
+    '.cs-pop.cs-pop-inline{position:absolute}' +
+    '.cs-pop .cs-survey{border-radius:6px 6px 0 0;box-shadow:0 0 36px rgba(0,0,0,.14)}' +
+    '.cs-pop .cs-title{padding-right:28px}' +
+    '.cs-pop-full{position:relative}' +
+    '.cs-pop-toggle{position:absolute;top:10px;right:10px;width:28px;height:28px;padding:0;border:0;border-radius:4px;' +
+      'background:none;color:#6B6F7B;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+    '.cs-pop-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;' +
+      'padding:14px 16px;border:0;border-radius:6px 6px 0 0;background:#fff;box-shadow:0 0 36px rgba(0,0,0,.14);' +
+      'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;' +
+      'color:#000;text-align:left;cursor:pointer}' +
+    '.cs-pop-bar svg,.cs-pop-toggle svg{flex-shrink:0;color:#6B6F7B}' +
+    '.cs-pop-toggle:focus-visible,.cs-pop-bar:focus-visible{outline:2px solid ' + ACCENT + ';outline-offset:2px}' +
+    '.cs-pop.is-min .cs-pop-full{display:none}' +
+    '.cs-pop:not(.is-min) .cs-pop-min{display:none}';
+
+  var CARET_UP = '<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 8l6-6 6 6" fill="currentColor"/></svg>';
+  var CARET_DOWN = '<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="currentColor"/></svg>';
+  var MIN_KEY = 'autovex_decision_survey_min';
 
   function injectCss() {
     if (document.getElementById('cs-survey-css')) return;
@@ -194,13 +217,68 @@
     draw(null);
   }
 
+  /* Contentsquare opens a popover expanded on tablet and desktop and minimized
+     on phones, and keeps a popover the visitor minimized minimized on later
+     pages (a cookie). The minimized bar shows the first question. */
+  function popover(opts) {
+    opts = opts || {};
+    injectCss();
+    var wrap = document.createElement('div');
+    wrap.className = 'cs-pop' + (opts.mount ? ' cs-pop-inline' : '');
+    wrap.setAttribute('role', 'complementary');
+    wrap.setAttribute('aria-label', 'Kysely');
+    if (opts.bottom) wrap.style.bottom = opts.bottom + 'px';
+    wrap.innerHTML =
+      '<div class="cs-pop-min"><button type="button" class="cs-pop-bar" aria-expanded="false">' +
+        '<span data-bar-label>' + esc(SURVEY.questions[0].title) + '</span>' + CARET_UP + '</button></div>' +
+      '<div class="cs-pop-full"><div data-body></div>' +
+        '<button type="button" class="cs-pop-toggle" aria-expanded="true" aria-label="Pienennä">' + CARET_DOWN + '</button></div>';
+    (opts.mount || document.body).appendChild(wrap);
+
+    function setMin(min, remember) {
+      wrap.classList.toggle('is-min', min);
+      if (remember && opts.persist) {
+        try { localStorage.setItem(MIN_KEY, min ? '1' : '0'); } catch (e) {}
+      }
+    }
+
+    var stored = null;
+    if (opts.persist) {
+      try { stored = localStorage.getItem(MIN_KEY); } catch (e) {}
+    }
+    var startMin = typeof opts.minimized === 'boolean' ? opts.minimized
+      : stored !== null ? stored === '1'
+      : window.matchMedia('(max-width: 767px)').matches;
+    setMin(startMin, false);
+
+    wrap.querySelector('.cs-pop-bar').onclick = function () { setMin(false, true); };
+    wrap.querySelector('.cs-pop-toggle').onclick = function () { setMin(true, true); };
+
+    render(wrap.querySelector('[data-body]'), {
+      persist: opts.persist,
+      onSubmit: function (a) {
+        wrap.querySelector('[data-bar-label]').textContent = THANKS;
+        if (opts.onSubmit) opts.onSubmit(a);
+      }
+    });
+
+    return {
+      el: wrap,
+      setBottom: function (px) { wrap.style.bottom = (px || 0) + 'px'; },
+      remove: function () { wrap.remove(); }
+    };
+  }
+
   window.DecisionSurvey = {
     SURVEY: SURVEY,
     THANKS: THANKS,
     ACCENT: ACCENT,
     render: render,
+    popover: popover,
     answered: function () { return !!load().submitted; },
     answers: function () { return load(); },
-    forget: function () { try { localStorage.removeItem(KEY); } catch (e) {} }
+    forget: function () {
+      try { localStorage.removeItem(KEY); localStorage.removeItem(MIN_KEY); } catch (e) {}
+    }
   };
 })();
