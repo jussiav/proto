@@ -220,6 +220,14 @@
       name: 'Decision page survey',
       spec: 'design-specs/decision-page-survey.html',
       prodArm: 'control'
+    },
+    /* v1 adds a third figure to the auction's stats row on offers.html (live
+       auction) and decision.html: how many dealerships opened the car. */
+    {
+      slug: 'dealer-impressions',
+      name: 'Dealer impressions',
+      spec: 'design-specs/dealer-impressions.html',
+      prodArm: 'control'
     }
   ];
 

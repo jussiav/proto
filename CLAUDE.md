@@ -949,6 +949,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Klaviyo consent | **Proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11), ships as on the spec — Klaviyo becomes the only store of marketing consent and a new email applies only once confirmed; both are the developers' plan, `v1` is our best-knowledge version of the profile page for it. Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once; the email field keeps the address in use and a line names the one waiting. | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
 | Decision page survey | **Draft, for team review** (2026-11-26): `v1` mocks one Contentsquare embedded survey above the FAQ, in an element the page renders only while the offers are open (from "Katso tulokset" until the seller accepts or rejects). Copy is Jussi's direction, wording Claude's draft; Jussi builds the survey in Contentsquare himself | `decision-page-survey` | `control` | `control` | `decision.html` (drawn by `decision-survey.js`) | `design-specs/decision-page-survey.html` |
+| Dealer impressions | **Draft, for team review** (2026-11-30): `v1` adds a third figure, "Kiinnostuneet" with prod's `eye` icon, to the AuctionStats row: dealerships that opened the car (bidders included, never below them). Offers page's live auction box, and the decision page's `Tarjouskilpailun tiedot`, which takes the same row in place of its `dl` (Asking price removal's change 1, with a third cell; Jussi, 2026-12-01). Stacks on a phone; copy is Claude's draft | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 
 **Completed initiatives:**
 
@@ -4292,6 +4293,50 @@ survey, and nothing on the visit that reveals the offers) is gone.
   with acceptance criteria, placement sketch, the survey as a live demo, the
   Contentsquare settings table, the production check and event fallback, every
   string, open questions. Its copy tables are static (the sync rule).
+
+## Dealer impressions - `v1` (draft)
+
+Started 2026-11-30 (Jussi): show the seller how many dealerships opened the
+car's details (the car card in the dealer's list → the details view), whether
+or not they made an offer.
+
+- **`v1`: one row design on both pages** (Jussi, 2026-12-01), AuctionStats
+  through `data-cells`: `Tarjouksia yhteensä` · `Tarjoajat` ·
+  **`Kiinnostuneet`**. Offers page: `#timer-stats` (live auction only, also
+  before the first offer). Decision page: the same grid replaces control's
+  `dl` (`statsGrid = APR_V1 || idShow || DI_V1` in `buildInsights`), which is
+  Asking price removal's change 1 plus the third cell, chart's top rule
+  `border-b` with it; whichever initiative ships first brings the row.
+  Informed decision's result row also gets the cell, as `Kiinnostuneita`
+  (partitive, like its neighbours).
+- **Icon: prod's `eye` sprite** (Jussi's pick, 2026-12-01), path verbatim in
+  `vue-tests/src/utils/iconRegistry.js` with its own `0 0 24 24` viewBox;
+  `dist/auction-stats.js` rebuilt. Prod uses `eye` nowhere today (`eye-slash`
+  means hide on the dealer side).
+- **On a phone the row stacks to three rows** below a 320px container
+  (~400px viewport) on both pages, the component's own rule for three cells.
+  Jussi agreed (2026-12-01).
+- **Mock figures** (invented): `PROTO_AUCTION.endedViewers` 61, offers.html
+  `LIVE_VIEWERS` 47, `NO_BIDS_VIEWERS` 12. `?viewers=` (Events → Auction —
+  dealerships → Opened the car, v1 only) on both pages; offers.html pins
+  `sharedViewers` beside `sharedOffers`/`sharedBidders`, and the figure is
+  clamped to at least the bidders everywhere.
+- **What prod has** (2026-11-25 snapshot): AVA records `impression` (teaser
+  visible in a dealer list) and `click` (teaser click, and the offer/auto-bid
+  buttons) per tender request. `UpdateTenderRequestAnalytics` writes daily
+  distinct-user counts to `tender_requests.analytics_data`, shown in Filament as
+  Impressions / Clicks, only for auctions ended in the last 24 h.
+  `UserTenderRequestResource` already sends the seller an `impression` field
+  (all teaser impressions, not distinct, cached 1 h) that nothing reads; the
+  string `auction.auction_details.impression` "Ilmoituksen nähnyt" is a leftover
+  of a statistics card deleted as unused in March 2026. `buyers` counts dealer
+  USERS (`tender_offers.user_id`), so distinct clicking users is the same unit.
+  Gap: opening the request from a link (not a teaser) records no click unless
+  the dealer bids.
+- **Copy:** Claude's draft, Finnish inline in both pages (no translation
+  key); EN glosses in `decision-i18n.js`. Open: the word
+  (Kiinnostuneet vs Katsoneet), how the gap to bidders reads on the decision
+  page, the zero state, freshness, accounts vs dealerships, no-offers, B2B.
 
 ## Refused link page — shipped, prod's `OVerificationLinkRefused`
 

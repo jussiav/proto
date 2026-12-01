@@ -270,6 +270,23 @@
       if (['control', 'v5'].indexOf(arm) === -1) { window.protoVariantSet('similar-cars', null); return 'control'; }
       return arm;
     }());
+    /* "Dealer impressions" (design-specs/dealer-impressions.html): v1 adds a
+       third cell to the live auction's stats row. */
+    var DI_V1 = (function () {
+      var arm = window.protoVariant('dealer-impressions', 'control');
+      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('dealer-impressions', null); return false; }
+      return arm === 'v1';
+    }());
+    /* World state: how many dealerships have opened the car. Bidders opened it
+       too, so the figure is never shown below the bidder count. */
+    var OV_VIEWERS = (function () {
+      var n = parseInt(_offersParams.get('viewers'), 10);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    }());
+    function viewerCount(req) {
+      var n = OV_VIEWERS !== null ? OV_VIEWERS : (req.viewers != null ? req.viewers : ENDED_VIEWERS);
+      return Math.max(n, req.buyers || 0);
+    }
     /* World state, not a variant: what the Analytics query would return.
        Set from the Market data section of the bar's Events popover. */
     var SIMILAR_DATA = (function () {
@@ -322,6 +339,9 @@
     var ENDED_BUYERS= (window.PROTO_AUCTION && window.PROTO_AUCTION.endedBidders) || 25;
     var LIVE_BIDS   = 84;   // mid-auction, on the way to ENDED_BIDS
     var LIVE_BUYERS = 19;
+    var ENDED_VIEWERS = (window.PROTO_AUCTION && window.PROTO_AUCTION.endedViewers) || 61;
+    var LIVE_VIEWERS  = 47;
+    var NO_BIDS_VIEWERS = 12;   // dealerships have opened the car, none has bid yet
 
     /* The drafts list shows the seller's own car, as prod does - the same
        funnel values BASE reads, so a draft and a published listing cannot show
@@ -357,11 +377,11 @@
     var SCENARIOS = {
       'live-no-bids':   function() { return { requests: [Object.assign({}, BASE, {
         auction_ends_at: _now() + 18*3600, published_at: _now() - 18*3600,
-        offer_count: 0, buyers: 0, offers: [], offers_seen_at: null, has_final_offer: false,
+        offer_count: 0, buyers: 0, viewers: NO_BIDS_VIEWERS, offers: [], offers_seen_at: null, has_final_offer: false,
       })], negotiations: [] }; },
       'auction-live':   function() { return { requests: [Object.assign({}, BASE, {
         auction_ends_at: _now() + 20*3600, published_at: _now() - 16*3600,
-        offer_count: LIVE_BIDS, buyers: LIVE_BUYERS, offers: [{id:201,status:0},{id:202,status:0}], offers_seen_at: null, has_final_offer: false,
+        offer_count: LIVE_BIDS, buyers: LIVE_BUYERS, viewers: LIVE_VIEWERS, offers: [{id:201,status:0},{id:202,status:0}], offers_seen_at: null, has_final_offer: false,
       })], negotiations: [] }; },
       'new-offers':     function() { return { requests: [Object.assign({}, BASE, {
         auction_ends_at: _now() - 4*3600,  published_at: _now() - 40*3600,
@@ -415,7 +435,7 @@
       ] }; },
       'multi-car-live': function() { return { requests: [Object.assign({}, BASE, {
         auction_ends_at: _now() + 20*3600, published_at: _now() - 16*3600,
-        offer_count: LIVE_BIDS, buyers: LIVE_BUYERS, offers: [{id:201,status:0},{id:202,status:0}], offers_seen_at: null, has_final_offer: false,
+        offer_count: LIVE_BIDS, buyers: LIVE_BUYERS, viewers: LIVE_VIEWERS, offers: [{id:201,status:0},{id:202,status:0}], offers_seen_at: null, has_final_offer: false,
       })], negotiations: [], drafts: [
         Object.assign({ id: 502, status: 'in_review', created_at: _now() - 86400, booked: REVIEW_BOOKED, asking_price: 12000 }, OTHER_CAR),
         Object.assign({ id: 503, status: 'open', created_at: _now() - 3 * 86400 }, THIRD_CAR)
@@ -910,6 +930,7 @@
         _offs.sharedExpiryScenario = SCENARIO;
         _offs.sharedOffers = req.offer_count;
         _offs.sharedBidders = req.buyers;
+        _offs.sharedViewers = viewerCount(req);
         localStorage.setItem('autovex_offers', JSON.stringify(_offs));
       } catch(e) {}
       if (notifType === 'postRejection') { expiresAt = expiresAt + 86400 + 7*86400; }
@@ -1081,6 +1102,14 @@
         var timerStats = document.getElementById('timer-stats');
         timerStats.dataset.offers  = req.offer_count;
         timerStats.dataset.bidders = req.buyers;
+        /* Dealer impressions v1: prod's two cells unchanged, then the third. */
+        if (DI_V1) {
+          timerStats.dataset.cells = JSON.stringify([
+            { label: 'Tarjouksia yhteensä', value: req.offer_count, icon: 'ph-bold-chart-bar' },
+            { label: 'Tarjoajat',           value: req.buyers,      icon: 'ph-bold-users-three' },
+            { label: 'Kiinnostuneet',       value: viewerCount(req), icon: 'eye' }
+          ]);
+        }
 
         if (hasOffers) {
           timerInfo.classList.add('hidden');
@@ -1729,8 +1758,22 @@
             { id: 'control', label: 'Control — no similar cars block' },
             { id: 'v5',      label: 'Variant 5 — A/B test: table, 3 newest per car' }
           ]
+        },
+        {
+          slug:    'dealer-impressions',
+          default: 'control',
+          variants: [
+            { id: 'control', label: 'Control - two figures (production today)' },
+            { id: 'v1',      label: 'Variant 1 - third figure: dealerships that opened the car (draft)' }
+          ]
         }
       ],
+      /* World state for Dealer impressions: dealerships that opened the car.
+         Shown in v1 only, the one arm that renders it. */
+      fieldsLabel: DI_V1 ? 'Auction — dealerships' : undefined,
+      fields: DI_V1 ? [
+        { key: 'viewers', label: 'Opened the car', placeholder: 'mock', width: '110px' }
+      ] : undefined,
       /* A section of the bar's Events popover: what the similar-cars query
          returns (world state, applies to every variant). */
       actionsLabel: 'Market data — similar cars',

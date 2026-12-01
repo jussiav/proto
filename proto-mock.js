@@ -212,10 +212,13 @@
 
      The ended-auction counts are shared for the same reason: the offers page's
      live tally and the decision page's result block are one request in prod. */
+  /* `endedViewers` is Dealer impressions' figure: dealerships that opened the
+     car during the auction, bidders included, so never below `endedBidders`. */
   window.PROTO_AUCTION = {
     reactionSeconds: 86400,
     endedBids:       138,
-    endedBidders:    25
+    endedBidders:    25,
+    endedViewers:    61
   };
 
   /* ── Seed car exceptions ────────────────────────────────────────────────

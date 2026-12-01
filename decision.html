@@ -729,6 +729,13 @@
       if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('decision-page-survey', null); return 'control'; }
       return arm;
     }());
+    /* "Dealer impressions" (design-specs/dealer-impressions.html): v1 adds a
+       third cell to the auction's stats row. */
+    var DI_V1 = (function () {
+      var arm = window.protoVariant('dealer-impressions', 'control');
+      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('dealer-impressions', null); return false; }
+      return arm === 'v1';
+    }());
     /* World state, not a variant: what the Analytics query would return.
        Set from the Market data section of the bar's Events popover. */
     var SIMILAR_DATA = ['same', 'mixed', 'few', 'none'].indexOf(_params.get('similar')) !== -1 ? _params.get('similar') : 'same';
@@ -848,6 +855,8 @@
        stand in for the bidder count. This field is what a tester moves to
        reach a genuinely thin auction. */
     var OV_BUYERS = _params.get('buyers') ? parseInt(_params.get('buyers'), 10) : null;
+    /* Dealer impressions: dealerships that opened the car during the auction. */
+    var OV_VIEWERS = _params.get('viewers') ? parseInt(_params.get('viewers'), 10) : null;
     /* COUNTER-OFFER CEILING — prod computes `counteroffer_ceiling` server-side
        (`ResolveCounterofferCeiling`). That rule is pricing logic and stays out
        of this public repo, so the proto's default is a stand-in that only
@@ -979,13 +988,19 @@
     function auctionCounts(req) {
       var store = _sharedAuction();
       var same  = store.sharedExpiryScenario === SCENARIO;
+      var bidders = OV_BUYERS !== null ? OV_BUYERS
+                  : (same && store.sharedBidders != null ? store.sharedBidders : req.buyers);
+      var viewers = OV_VIEWERS !== null ? OV_VIEWERS
+                  : (same && store.sharedViewers != null ? store.sharedViewers
+                  : (window.PROTO_AUCTION && window.PROTO_AUCTION.endedViewers) || 61);
       return {
         offers:  same && store.sharedOffers  != null ? store.sharedOffers  : req.offer_count,
         /* An explicit `?buyers=` beats the offers-page pin: the pin exists to
            keep two pages telling one story, but a tester naming the count is
            saying what the world IS. */
-        bidders: OV_BUYERS !== null ? OV_BUYERS
-               : (same && store.sharedBidders != null ? store.sharedBidders : req.buyers)
+        bidders: bidders,
+        /* Every bidder opened the car, so this never reads below the bidders. */
+        viewers: Math.max(viewers || 0, bidders || 0)
       };
     }
 
@@ -2645,6 +2660,7 @@
       var _counts    = auctionCounts(req);
       var offerCount = _counts.offers || offers.length;
       var buyers     = _counts.bidders || 0;
+      var viewers    = _counts.viewers;
       var startFmt   = new Date(req.published_at * 1000).toLocaleDateString('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
       var endFmt     = new Date(req.auction_ends_at * 1000).toLocaleDateString('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -2683,7 +2699,10 @@
          combination — it is this arm asking for the row the other one proposes,
          because the block below it argues from those two figures and a row that
          looks like a spec sheet is the wrong frame for that. */
-      if (APR_V1 || idShow) {
+      /* Dealer impressions v1 takes the grid too: its third cell follows the
+         row the offers page already draws, so both pages show one design. */
+      var statsGrid = APR_V1 || idShow || DI_V1;
+      if (statsGrid) {
         /* The AuctionStats Vue component — the same one the offers page mounts,
            so the two pages cannot drift. It reads its figures from the data
            attributes and mounts itself when this markup lands in the DOM. */
@@ -2715,8 +2734,17 @@
             { label: 'Autoliikkeitä',     value: buyers,     icon: 'ph-bold-users-three' },
             { label: 'Korotuksia',        value: offerCount, icon: 'ph-bold-chart-bar' }
           ];
+          if (DI_V1) resultCells.push({ label: 'Kiinnostuneita', value: viewers, icon: 'eye' });
           html = '<div data-auction-stats data-cells="'
             + JSON.stringify(resultCells).replace(/"/g, '&quot;') + '"></div>';
+        } else if (DI_V1) {
+          var gridCells = [
+            { label: 'Tarjouksia yhteensä', value: offerCount, icon: 'ph-bold-chart-bar' },
+            { label: 'Tarjoajat',           value: buyers,     icon: 'ph-bold-users-three' },
+            { label: 'Kiinnostuneet',       value: viewers,    icon: 'eye' }
+          ];
+          html = '<div data-auction-stats data-cells="'
+            + JSON.stringify(gridCells).replace(/"/g, '&quot;') + '"></div>';
         } else {
           html = '<div data-auction-stats data-offers="' + offerCount + '" data-bidders="' + buyers + '"></div>';
         }
@@ -2774,7 +2802,7 @@
         /* The stats block above carries its own frame in v1, so the chart's top
            rule would sit a few pixels under it as a second line. Control keeps
            prod's `border-y`, where the row above has no frame of its own. */
-        html += '<div class="my-3 py-3 ' + ((APR_V1 || idShow) ? 'border-b' : 'border-y') + ' border-slate-200 overflow-visible">' +
+        html += '<div class="my-3 py-3 ' + (statsGrid ? 'border-b' : 'border-y') + ' border-slate-200 overflow-visible">' +
           '<svg viewBox="0 0 ' + W + ' ' + TOTAL_H + '" class="w-full" style="height:auto;display:block">' +
             // Fill area under bid line
             '<polygon points="' + fillPts + '" fill="#EEF6FA" opacity="0.8"/>' +
@@ -4324,7 +4352,10 @@
            fair offer off; anything else leaves the scenario's own value. */
         { key: 'fair',    label: 'Fair offer',    placeholder: '0 = not fair', width: '110px' },
         { key: 'ceiling', label: 'Counter-offer ceiling €', placeholder: 'mock', width: '110px' }
-      ],
+      ].concat(DI_V1 ? [
+        /* Dealer impressions: dealerships that opened the car. */
+        { key: 'viewers', label: 'Opened the car', placeholder: 'mock', width: '110px' }
+      ] : []),
       actionsLabel: 'Dealer response',
       actions: [
         {
