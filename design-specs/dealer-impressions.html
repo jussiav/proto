@@ -83,7 +83,7 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; A/B test &middot; offers page &middot; decision page</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Dealer impressions</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Are sellers more likely to accept an offer when they see how many dealerships opened their car? This adds that figure, &ldquo;Kiinnostuneet&rdquo;, to the auction's row of figures, and first makes that row one component wherever it is shown.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Are sellers more likely to accept an offer when they see how many dealers opened their car's details? This adds that figure, &ldquo;Kiinnostuneet&rdquo;, to the auction's row of figures, and first makes that row one component wherever it is shown.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
@@ -107,11 +107,14 @@
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">In short</h2>
       <div class="bg-info-50 border border-info-200 rounded-lg p-5 font-dm text-sm leading-6 text-info-900 mb-5 max-w-4xl">
         <p class="font-bold mb-1">Scope: UX proposes more than the ticket</p>
-        <p>The ticket scopes this work to the decision page: show the figure there and A/B test it. This spec is UX's proposed scope, which is wider in two ways:</p>
+        <p>The ticket, &ldquo;Show dealer impressions on the decision page&rdquo;, scopes this work to the decision page: show the figure there and A/B test it. This spec is UX's proposed scope, which is wider in three ways:</p>
         <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><b>A new component for the auction's figures</b>, replacing the old rows on the offers page and the decision page, for consumer and business sellers (<a class="underline" href="#part1">part 1</a>). It ships to everyone before the test and stays after it.</li>
+          <li><b>A new component for the auction's figures</b>, replacing the old rows on the offers page and the decision page (<a class="underline" href="#part1">part 1</a>). It ships to everyone before the test and stays after it.</li>
+          <li><b>Support for business sellers</b>: their decision page takes the same component, with their &ldquo;Hintavaraus&rdquo; figure. They never see the new figure.</li>
           <li><b>The new figure also on the offers page</b>, not only the decision page, for consumer sellers in the variant arm (<a class="underline" href="#part2">part 2</a>).</li>
         </ul>
+        <p class="font-bold mt-4 mb-1">The name and the figure</p>
+        <p>The initiative keeps the ticket's name, &ldquo;Dealer impressions&rdquo;. The figure is not impressions in the usual sense, a car card shown in a dealer's list. It counts the unique dealer users who clicked the car card and opened the product details view (PDV), the ticket's &ldquo;how many dealers saw and opened their car&rdquo;. That is why its label is &ldquo;Kiinnostuneet&rdquo; (interested).</p>
       </div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
@@ -120,7 +123,7 @@
             <li><b>Part 1 ships to every seller and stays</b>, whatever the test shows. It replaces the old rows; nothing else in those boxes changes.</li>
             <li><b>Part 2 is the A/B test.</b> Consumer sellers in the variant arm see the new figure on the offers page and the decision page. The control arm sees the same component with two figures (<a class="text-av-blue underline" href="#test">the test</a>).</li>
             <li><b>After the test</b> the new figure stays for every consumer seller, or it is taken out and the component goes on with two figures.</li>
-            <li><b>The figure needs a new count per car</b>: dealer accounts that opened the car during the auction (<a class="text-av-blue underline" href="#data">the data</a>).</li>
+            <li><b>The figure needs a new count per car</b>: unique dealer users who opened the car's product details view during the auction (<a class="text-av-blue underline" href="#data">the data</a>).</li>
           </ol>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
@@ -152,7 +155,7 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Set-up</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><b>Hypothesis:</b> sellers who see how many dealerships opened their car accept an offer more often.</li>
+            <li><b>Hypothesis:</b> sellers who see how many dealers opened their car's details accept an offer more often. It shows the car went through a real auction, and that the offer is the best price the market will pay.</li>
             <li><b>Primary metric:</b> offer acceptance on the decision page, the share of auctions with offers where the seller accepts one.</li>
             <li><b>Who is in it:</b> consumer sellers whose car goes to auction. Business sellers are not.</li>
             <li><b>Assignment:</b> per seller. A seller sees the same arm on the offers page and the decision page, on every visit and device.</li>
@@ -269,7 +272,7 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><b>A third cell after &ldquo;Tarjoajat&rdquo;</b>: label &ldquo;Kiinnostuneet&rdquo;, the eye icon, and the number of dealer accounts that opened the car (<a class="text-av-blue underline" href="#data">the data</a>). Never lower than &ldquo;Tarjoajat&rdquo;.</li>
+            <li><b>A third cell after &ldquo;Tarjoajat&rdquo;</b>: label &ldquo;Kiinnostuneet&rdquo;, the eye icon, and the number of unique dealer users who opened the car's product details view (<a class="text-av-blue underline" href="#data">the data</a>). Never lower than &ldquo;Tarjoajat&rdquo;.</li>
             <li><b>Offers page:</b> from the start of the auction, also while the other two figures read 0. As current as the other two.</li>
             <li><b>Decision page:</b> wherever the block shows today, with the figure as it was when the auction ended.</li>
             <li><b>No figure, no cell.</b> If the count is not available the row shows two figures. Never a 0 in place of an unknown.</li>
@@ -329,9 +332,10 @@
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Rules</p>
           <ol class="list-decimal pl-5 space-y-2">
-            <li><b>Dealer accounts that opened the car's details during the auction</b>, each counted once however many times it opened them.</li>
-            <li><b>Every account that made an offer counts</b>, wherever it opened the car from. So the figure is never lower than &ldquo;Tarjoajat&rdquo;.</li>
-            <li><b>The same unit as &ldquo;Tarjoajat&rdquo;</b>, which counts dealer accounts that made an offer. A dealership with several accounts counts once per account in both.</li>
+            <li><b>Unique dealer users who clicked the car card and opened the product details view (PDV)</b> during the auction. Each user counts once however many times they opened it. Not raw events, and not the card being shown in a list.</li>
+            <li><b>Dealer users only.</b> AutoVex staff and sales advisors who open the car do not count.</li>
+            <li><b>Every dealer user who made an offer counts</b>, however they reached the car. So the figure is never lower than &ldquo;Tarjoajat&rdquo;.</li>
+            <li><b>The same unit as &ldquo;Tarjoajat&rdquo;</b>, which counts dealer users who made an offer. A dealership with several users counts once per user in both.</li>
             <li><b>Offers page: as current as the other two figures</b>, which change as offers arrive. A figure refreshed once a day would stand still for most of an auction.</li>
             <li><b>Decision page: the figure when the auction ended.</b> Opens after the end do not count, so the figure stays put while the seller decides and matches what the offers page last showed.</li>
             <li><b>Counted for every car</b>, in both arms, so the two arms can be compared on it.</li>
@@ -341,9 +345,9 @@
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What production already has</p>
           <ul class="list-disc pl-5 space-y-2">
             <li><b>Two events per car on the dealer side:</b> the car card shown in a dealer's list, and a click on it. Clicks on the offer and auto-bid buttons are recorded as clicks too.</li>
-            <li><b>The back office shows both per car</b> as Impressions and Clicks, each counted as distinct dealer accounts and refreshed once a day, for auctions that ended in the last 24 hours. Clicks is the closest existing figure to rule 1.</li>
-            <li><b>The seller app already receives an &ldquo;impression&rdquo; figure</b> for each car, and nothing shows it. It is not this figure: it counts every time the car card was shown in a list, not distinct accounts and not opens.</li>
-            <li><b>A gap against rule 1:</b> a dealer who opens the car from somewhere other than a card in a list, a link in an email for example, records no click unless they make an offer. Recording the opening of the car's details, wherever it happens, closes it.</li>
+            <li><b>The back office shows both per car</b> as Impressions and Clicks, each counted as distinct dealer accounts and refreshed once a day, for auctions that ended in the last 24 hours. Clicks is the closest existing figure to rule 1, though it also counts clicks on the offer and auto-bid buttons.</li>
+            <li><b>The seller app already receives an &ldquo;impression&rdquo; figure</b> for each car, and nothing shows it. It is not this figure: it counts every time the car card was shown in a list, not unique users and not opens of the details view.</li>
+            <li><b>Opening the details view some other way</b>, from a link in an email for example, records no click. By rule 1 such a dealer counts only if they make an offer (rule 3). Open question 4.</li>
           </ul>
         </div>
       </div>
@@ -368,7 +372,7 @@
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
             <tr><td class="px-4 py-3">Offers</td><td class="px-4 py-3">Tarjouksia yhteensä</td><td class="px-4 py-3 text-slate-600">Offers in total</td><td class="px-4 py-3 text-slate-600">Production, the offers page's label. Replaces &ldquo;Tarjousta&rdquo; / &ldquo;Tarjous&rdquo; on the decision pages</td></tr>
             <tr><td class="px-4 py-3">Bidders</td><td class="px-4 py-3">Tarjoajat</td><td class="px-4 py-3 text-slate-600">Bidders</td><td class="px-4 py-3 text-slate-600">Production, the offers page's label. Replaces &ldquo;Autoliikettä&rdquo; / &ldquo;Autoliike&rdquo; on the decision pages</td></tr>
-            <tr><td class="px-4 py-3">Interested (part 2)</td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 text-slate-600">Interested</td><td class="px-4 py-3 text-slate-600">New, draft (open question 1)</td></tr>
+            <tr><td class="px-4 py-3">Interested (part 2)</td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 text-slate-600">Interested</td><td class="px-4 py-3 text-slate-600">New</td></tr>
             <tr><td class="px-4 py-3">Reserve price</td><td class="px-4 py-3">Hintavaraus</td><td class="px-4 py-3 text-slate-600">Reserve price</td><td class="px-4 py-3 text-slate-600">Production, unchanged. Business sellers only</td></tr>
           </tbody>
         </table>
@@ -412,11 +416,10 @@
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
       <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-2 max-w-3xl">
-        <li><b>The word.</b> &ldquo;Kiinnostuneet&rdquo; says interested, and a dealer who opened the car out of curiosity counts too. A neutral option: &ldquo;Katsoneet&rdquo; (viewed).</li>
         <li><b>How the gap reads on the decision page.</b> &ldquo;Kiinnostuneet 61&rdquo; beside &ldquo;Tarjoajat 25&rdquo; can read as reach, or as 36 dealerships that looked and passed. With one offer and many interested dealerships it reads more like the second. The test answers this; worth watching rejections as well as acceptance.</li>
         <li><b>Early in the auction.</b> In its first minutes the figure can be 0 or small. Show it from the start, or from a first threshold?</li>
-        <li><b>How current on the offers page.</b> What delay is acceptable (data rule 4), and can the count come from where the events are recorded without a daily batch?</li>
-        <li><b>Dealer accounts or dealerships.</b> Both figures count accounts. Counting dealerships instead would change &ldquo;Tarjoajat&rdquo; too.</li>
+        <li><b>How current on the offers page.</b> What delay is acceptable (data rule 5), and can the count come from where the events are recorded without a daily batch?</li>
+        <li><b>Opens from elsewhere.</b> Should a dealer who opens the product details view from a link, without clicking the car card, count too?</li>
         <li><b>No offers.</b> The decision page hides this block when there are no offers. A seller with no offers might want to know how many looked, or be hurt by it. Not in this version.</li>
       </ol>
       </div>

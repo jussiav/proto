@@ -4315,12 +4315,15 @@ see it accept offers more often? Two parts, and the spec says so first:
   no figure vs variant). UX's proposed scope adds the new component on the
   offers page and both decision pages, C2B and B2B, and the figure on the
   offers page too. The spec carries this as a scope note in "In short" and is
-  otherwise not changed to match the ticket. **Ticket vs spec, not yet
-  reconciled:** the ticket's figure is impressions ("Nähty 237 kertaa") and
-  lists opens as out of scope, where Jussi's brief and the spec count opens
-  of the car's details ("Kiinnostuneet"); the ticket also excludes staff and
-  sales advisor views and names secondary metrics (negotiations started,
-  rejections), which the spec does not carry.
+  otherwise not changed to match the ticket. **The figure, settled with
+  Jussi (2026-12-01):** unique dealer (buyer) users who clicked the car card
+  and opened the product details view (PDV) during the auction, the ticket's
+  "how many dealers saw and opened their car"; bidders always count, AutoVex
+  staff and sales advisors never (the ticket's exclusion). Not list
+  impressions, which is why the label is "Kiinnostuneet"; the initiative
+  keeps the ticket's name, "Dealer impressions", and the spec says why. Open:
+  whether opens from a link (no card click) count. The ticket's secondary
+  metrics (negotiations started, rejections) are not in the spec.
 - **Part 2, consumer sellers in the variant:** a third cell, **`Kiinnostuneet`**,
   prod's `eye` sprite icon (Jussi's pick, unused in prod so far), path
   verbatim in `vue-tests/src/utils/iconRegistry.js` with its own `0 0 24 24`
