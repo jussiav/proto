@@ -130,7 +130,7 @@ when the card's internals changed — `buildRegBadge()` renders the same markup
 | `bidders` | Number | No | Dealerships behind them. `null` renders `_` |
 | `price` | Number | No | **B2B only.** Reserve price in €. `null` (default) hides the third cell and the row stays two columns |
 | `priceLabel` | String | No | Overrides that cell's label; defaults to production's `reserve_price` — **Hintavaraus** |
-| `cells` | Array | No | Replaces the default cells: `[{ label, value, icon }]`, pre-formatted. Dealer impressions' "Nähty" (consumer sellers only) and Informed decision's result row use it |
+| `cells` | Array | No | Replaces the default cells: `[{ label, value, icon }]`, pre-formatted. Dealer impressions' "Nähneet ostajat" (consumer sellers only) and Informed decision's result row use it |
 | `layout` | String | No | `aligned` (default): icon left of a bold value. `today`: production's timer box, value regular, icon at the right edge |
 
 The figures an auction is described by, in the frame the offers page has always
@@ -148,9 +148,9 @@ consumer auction stays two cells. No prototype surface passes it (there is no
 B2B seller here), so it is previewed in the gallery only. Its icon is
 production's stroked `cash` (UiIcon draws it as a stroke via `iconStrokes`).
 
-**At most three cells.** The third is either "Nähty" (Dealer
+**At most three cells.** The third is either "Nähneet ostajat" (Dealer
 impressions' variant, consumer sellers) or the reserve price (business
-sellers), never both: business sellers never see "Nähty".
+sellers), never both: business sellers never see "Nähneet ostajat".
 
 **Layout:** label on top, then the icon to the LEFT of the value, which is bold.
 Production right-aligns the icon and leaves the value at normal weight; this is

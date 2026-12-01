@@ -47,9 +47,9 @@
  * figures the same way instead of its own three-column row.
  *
  * At most three cells. The third is either the consumer seller's
- * "Nähty" (Dealer impressions' variant, passed through `cells`) or the
+ * "Nähneet ostajat" (Dealer impressions' variant, passed through `cells`) or the
  * B2B seller's reserve price, never both: business sellers never see
- * "Nähty".
+ * "Nähneet ostajat".
  *
  * The reserve price uses prod's stroked `cash` icon (Jussi, 2026-12-01). Production already
  * parameterises that column on `AuctionInsights` — `B2BDecision.vue` passes
