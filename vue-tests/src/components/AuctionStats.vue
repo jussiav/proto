@@ -15,7 +15,13 @@
             <span class="text-slate-500 text-xs xs:text-sm text-wrap truncate">
                 {{ cell.label }}
             </span>
-            <div class="mt-auto w-full flex items-center gap-1.5">
+            <div v-if="layout === 'today'" class="mt-auto w-full flex justify-between items-baseline">
+                <span class="text-slate-800 text-sm xs:text-base">{{ cell.value }}</span>
+                <span class="text-blue-400 mt-1">
+                    <UiIcon :icon="cell.icon" width="18" height="18" />
+                </span>
+            </div>
+            <div v-else class="mt-auto w-full flex items-center gap-1.5">
                 <UiIcon
                     :icon="cell.icon"
                     width="18"
@@ -59,8 +65,8 @@ import UiIcon from './UiIcon.vue'
  * viewport gives this component very different widths depending on who hosts it
  * — a page's white card, a gallery panel, a sidebar — so the viewport cannot
  * answer "does the row still fit". A cell needs roughly 100px (10px padding
- * either side, an 18px icon, a 6px gap, and the value), so three cells stack
- * below 320px and two below 220px, and the dividing rule turns from vertical to
+ * either side, an 18px icon, a 6px gap, and the value), so four cells stack
+ * below 430px, three below 320px and two below 220px, and the dividing rule turns from vertical to
  * horizontal with them.
  *
  * Injected once from here rather than written as an SFC <style> block: each of
@@ -86,8 +92,17 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
 
    The row gap goes to 0 as well: 8px is right between side-by-side cells, but
    stacked it detached each row from the frame and from its own divider. */
+.av-stats-grid.av-stats--4,
 .av-stats-grid.av-stats--3,
 .av-stats-grid.av-stats--2 { row-gap: 0; }
+
+@container (max-width: 430px) {
+  .av-stats-grid.av-stats--4 { grid-template-columns: minmax(0, 1fr); }
+  .av-stats-grid.av-stats--4 > :not([hidden]) ~ :not([hidden]) {
+    border-left-width: 0;
+    border-top-width: 1px;
+  }
+}
 
 @container (max-width: 320px) {
   .av-stats-grid.av-stats--3 { grid-template-columns: minmax(0, 1fr); }
@@ -147,6 +162,16 @@ const props = defineProps({
     cells: {
         type: Array,
         default: null
+    },
+
+    /**
+     * 'aligned' (default) puts the icon left of a bold value. 'today' is the
+     * offers page's timer box as production draws it: value at regular weight,
+     * icon pushed to the right edge. Dealer impressions' control arm uses it.
+     */
+    layout: {
+        type: String,
+        default: 'aligned'
     }
 })
 
@@ -180,6 +205,7 @@ const resolvedCells = computed(() => {
 /* The container query keys off these, so they follow the rendered count rather
    than `hasPrice` — a three-cell row stacks below 320px whichever way it was
    populated. */
-const gridCols = computed(() => (resolvedCells.value.length === 3 ? 'grid-cols-3' : 'grid-cols-2'))
-const stackClass = computed(() => (resolvedCells.value.length === 3 ? 'av-stats--3' : 'av-stats--2'))
+const cellCount = computed(() => Math.min(Math.max(resolvedCells.value.length, 2), 4))
+const gridCols = computed(() => ({ 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' })[cellCount.value])
+const stackClass = computed(() => 'av-stats--' + cellCount.value)
 </script>

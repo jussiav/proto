@@ -44,7 +44,8 @@ function mountInto(el) {
     /* B2B only, and no prototype surface passes it — the mount reads it so a
        host that does needs no change here. */
     price: num(el.dataset.price),
-    cells: cells(el.dataset.cells)
+    cells: cells(el.dataset.cells),
+    layout: el.dataset.layout || 'aligned'
   })
 
   createApp({
@@ -52,7 +53,8 @@ function mountInto(el) {
       offers: state.offers,
       bidders: state.bidders,
       price: state.price,
-      cells: state.cells
+      cells: state.cells,
+      layout: state.layout
     })
   }).mount(el)
 
@@ -62,7 +64,8 @@ function mountInto(el) {
     state.bidders = num(el.dataset.bidders)
     state.price = num(el.dataset.price)
     state.cells = cells(el.dataset.cells)
-  }).observe(el, { attributes: true, attributeFilter: ['data-offers', 'data-bidders', 'data-price', 'data-cells'] })
+    state.layout = el.dataset.layout || 'aligned'
+  }).observe(el, { attributes: true, attributeFilter: ['data-offers', 'data-bidders', 'data-price', 'data-cells', 'data-layout'] })
 }
 
 function scan(root) {

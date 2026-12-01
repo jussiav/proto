@@ -729,13 +729,17 @@
       if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('decision-page-survey', null); return 'control'; }
       return arm;
     }());
-    /* "Dealer impressions" (design-specs/dealer-impressions.html): v1 adds a
-       third cell to the auction's stats row. */
-    var DI_V1 = (function () {
+    /* "Dealer impressions" (design-specs/dealer-impressions.html). control is
+       production today; v2 is the A/B test's control arm (the aligned figures
+       row, two figures); v1 is its variant (the aligned row plus the third
+       figure). */
+    var DI_ARM = (function () {
       var arm = window.protoVariant('dealer-impressions', 'control');
-      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('dealer-impressions', null); return false; }
-      return arm === 'v1';
+      if (['control', 'v1', 'v2'].indexOf(arm) === -1) { window.protoVariantSet('dealer-impressions', null); return 'control'; }
+      return arm;
     }());
+    var DI_V1 = DI_ARM === 'v1';
+    var DI_ALIGNED = DI_ARM !== 'control';
     /* World state, not a variant: what the Analytics query would return.
        Set from the Market data section of the bar's Events popover. */
     var SIMILAR_DATA = ['same', 'mixed', 'few', 'none'].indexOf(_params.get('similar')) !== -1 ? _params.get('similar') : 'same';
@@ -2701,7 +2705,7 @@
          looks like a spec sheet is the wrong frame for that. */
       /* Dealer impressions v1 takes the grid too: its third cell follows the
          row the offers page already draws, so both pages show one design. */
-      var statsGrid = APR_V1 || idShow || DI_V1;
+      var statsGrid = APR_V1 || idShow || DI_ALIGNED;
       if (statsGrid) {
         /* The AuctionStats Vue component — the same one the offers page mounts,
            so the two pages cannot drift. It reads its figures from the data
@@ -2750,8 +2754,8 @@
         }
       } else {
         html = '<dl class="flex flex-row divide-x divide-slate-200 text-center">';
-        html += '<div class="flex-auto flex flex-col px-2 py-1"><dt class="order-1 text-xs text-slate-500">' + bidsLabel + '</dt><dd class="font-bold text-slate-800">' + offerCount + '</dd></div>';
-        html += '<div class="flex-auto flex flex-col px-2 py-1"><dt class="order-1 text-xs text-slate-500">' + buyersLabel + '</dt><dd class="font-bold text-slate-800">' + buyers + '</dd></div>';
+        html += '<div class="flex-auto flex flex-col"><dt class="order-1 text-xs">' + bidsLabel + '</dt><dd class="font-bold">' + offerCount + '</dd></div>';
+        html += '<div class="flex-auto flex flex-col"><dt class="order-1 text-xs">' + buyersLabel + '</dt><dd class="font-bold">' + buyers + '</dd></div>';
         html += '</dl>';
       }
 
@@ -4301,6 +4305,15 @@
           variants: [
             { id: 'control', label: 'Control - no survey (production today)' },
             { id: 'v1',      label: 'Variant 1 - Contentsquare embedded survey above the FAQ (mock)' }
+          ]
+        },
+        {
+          slug:    'dealer-impressions',
+          default: 'control',
+          variants: [
+            { id: 'control', label: 'Control - production today' },
+            { id: 'v1',      label: 'Variant 1 - A/B variant: aligned row + "Kiinnostuneet" (draft)' },
+            { id: 'v2',      label: 'Variant 2 - A/B control: aligned row, two figures' }
           ]
         }
       ],

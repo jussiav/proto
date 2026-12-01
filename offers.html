@@ -270,12 +270,20 @@
       if (['control', 'v5'].indexOf(arm) === -1) { window.protoVariantSet('similar-cars', null); return 'control'; }
       return arm;
     }());
-    /* "Dealer impressions" (design-specs/dealer-impressions.html): v1 adds a
-       third cell to the live auction's stats row. */
-    var DI_V1 = (function () {
+    /* "Dealer impressions" (design-specs/dealer-impressions.html). control is
+       production today; v2 is the A/B test's control arm (the aligned figures
+       row, two figures); v1 is its variant (the aligned row plus the third
+       figure). */
+    var DI_ARM = (function () {
       var arm = window.protoVariant('dealer-impressions', 'control');
-      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('dealer-impressions', null); return false; }
-      return arm === 'v1';
+      if (['control', 'v1', 'v2'].indexOf(arm) === -1) { window.protoVariantSet('dealer-impressions', null); return 'control'; }
+      return arm;
+    }());
+    var DI_V1 = DI_ARM === 'v1';
+    var DI_ALIGNED = DI_ARM !== 'control';
+    (function () {
+      var el = document.getElementById('timer-stats');
+      if (el) el.dataset.layout = DI_ALIGNED ? 'aligned' : 'today';
     }());
     /* World state: how many dealerships have opened the car. Bidders opened it
        too, so the figure is never shown below the bidder count. */
@@ -1102,6 +1110,9 @@
         var timerStats = document.getElementById('timer-stats');
         timerStats.dataset.offers  = req.offer_count;
         timerStats.dataset.bidders = req.buyers;
+        /* Production's timer box draws the value at regular weight with the
+           icon at the right edge; the aligned row is Dealer impressions'. */
+        timerStats.dataset.layout = DI_ALIGNED ? 'aligned' : 'today';
         /* Dealer impressions v1: prod's two cells unchanged, then the third. */
         if (DI_V1) {
           timerStats.dataset.cells = JSON.stringify([
@@ -1763,8 +1774,9 @@
           slug:    'dealer-impressions',
           default: 'control',
           variants: [
-            { id: 'control', label: 'Control - two figures (production today)' },
-            { id: 'v1',      label: 'Variant 1 - third figure: dealerships that opened the car (draft)' }
+            { id: 'control', label: 'Control - production today' },
+            { id: 'v1',      label: 'Variant 1 - A/B variant: aligned row + "Kiinnostuneet" (draft)' },
+            { id: 'v2',      label: 'Variant 2 - A/B control: aligned row, two figures' }
           ]
         }
       ],

@@ -12,6 +12,9 @@
     tailwind.config = {
       theme: {
         extend: {
+          /* Production's `xs` breakpoint, which the figure labels and values
+             step up at. Only `xs` is added, so the page's own breakpoints stay. */
+          screens: { xs: '460px' },
           colors: {
             blue: {
               DEFAULT: '#0B6DFF',
@@ -58,9 +61,20 @@
     .av-band-grey  { background: linear-gradient(to bottom, #fdfdfd, #f5f5f5 58%); }
     .av-band + .av-band { border-top: 1px solid #EDEFF3; }
     code { overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
     .av-stage { background: #EEF6FA; border-radius: 8px; padding: 24px 16px; }
-    /* The stats row's own cell divider, as prod's divide-x draws it. */
-    .st-grid > * + * { border-left: 1px solid #E5E7EB; }
+    /* The row's dividers, drawn by hand because the replicas are built by
+       script after the Tailwind CDN's first pass. */
+    .st-grid  > * + * { border-left: 1px solid #E5E7EB; }
+    .st-stack > * + * { border-top: 1px solid #E5E7EB; }
+    /* The component's stacking rule, by the row's own width. */
+    .st-wrap { container-type: inline-size; }
+    @container (max-width: 220px) { .st-n2 { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .st-n2 > * + * { border-left: 0; border-top: 1px solid #E5E7EB; } }
+    @container (max-width: 320px) { .st-n3 { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .st-n3 > * + * { border-left: 0; border-top: 1px solid #E5E7EB; } }
+    @container (max-width: 430px) { .st-n4 { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .st-n4 > * + * { border-left: 0; border-top: 1px solid #E5E7EB; } }
+    .st-dl    > * + * { border-left: 1px solid #E2E8F0; }
+    /* The business seller's reserve-price cell: its icon is not picked yet. */
+    .icon-pending { display: inline-block; width: 18px; height: 18px; border: 1px dashed #94A3B8; border-radius: 4px; flex-shrink: 0; vertical-align: middle; }
   </style>
 </head>
 <body class="font-body text-slate-900" style="background:#f5f5f5">
@@ -70,16 +84,17 @@
       <img src="../assets/3052c32b-59c9-4847-a303-88ace8a9bed7.svg" alt="AutoVex"
            class="w-[107px] h-[22px] flex-shrink-0 object-contain" style="filter:brightness(0) invert(1);" />
       <div class="flex flex-col gap-4">
-        <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; offers page &middot; decision page</p>
+        <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; A/B test &middot; offers page &middot; decision page</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Dealer impressions</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">A third figure beside the offers and the dealerships that made them: how many dealerships opened the seller's car, whether they made an offer or not. One row of figures on both pages: the offers page while the auction runs, and the decision page after it.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Are sellers more likely to accept an offer when they see how many dealerships opened their car? This adds that figure, &ldquo;Kiinnostuneet&rdquo;, to the auction's row of figures, and first makes that row one component wherever it is shown.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
           Status: draft &middot; for team review
         </span>
-        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">November 2026</span>
+        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">A/B test &middot; consumer sellers</span>
+        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">December 2026</span>
       </div>
     </div>
     <svg class="av-arc av-arc-down" viewBox="0 0 407 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -89,183 +104,230 @@
 
   <main>
 
+    <!-- In short -->
     <section class="av-band av-band-grey">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Summary</h2>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">In short</h2>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What the seller sees</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>A third figure, &ldquo;Kiinnostuneet&rdquo;, with an eye icon</b>, after the two figures production shows today (<a class="text-av-blue underline" href="#c1">section 1</a>).</li>
-            <li><b>One row design on both pages.</b> The decision page takes the row of figures the offers page already draws, so the three figures look and read the same on both (<a class="text-av-blue underline" href="#c2">section 2</a>).</li>
-            <li><b>It counts dealerships that opened the car</b>, the ones that made an offer included, so it is never lower than the number of dealerships that made one (<a class="text-av-blue underline" href="#c3">section 3</a>).</li>
-            <li><b>While the auction runs</b> it shows that dealerships are looking, also before the first offer, when the other two figures read 0.</li>
-          </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=auction-live&amp;dealer-impressions=v1" target="_blank" rel="noopener">Offers page in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v1" target="_blank" rel="noopener">decision page</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=control" target="_blank" rel="noopener">production today</a></p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><b>Two parts.</b> <a class="text-av-blue underline" href="#part1">Part 1</a> builds one component for the auction's row of figures and uses it in all three places the row appears today. <a class="text-av-blue underline" href="#part2">Part 2</a> adds a new figure to it, &ldquo;Kiinnostuneet&rdquo;, with an eye icon.</li>
+            <li><b>Part 1 ships to every seller and stays</b>, whatever the test shows. It replaces the old rows; nothing else in those boxes changes.</li>
+            <li><b>Part 2 is the A/B test.</b> Consumer sellers in the variant arm see the new figure on the offers page and the decision page. The control arm sees the same component with two figures (<a class="text-av-blue underline" href="#test">the test</a>).</li>
+            <li><b>After the test</b> the new figure stays for every consumer seller, or it is taken out and the component goes on with two figures.</li>
+            <li><b>The figure needs a new count per car</b>: dealer accounts that opened the car during the auction (<a class="text-av-blue underline" href="#data">the data</a>).</li>
+          </ol>
         </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What it needs</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>A count per car in the seller app.</b> Production already records when a dealer clicks a car card, and the back office shows a daily figure from it. The seller needs that figure counted as in section 3, and on the offers page close to live.</li>
-            <li><b>One more cell</b> in the offers page's row of figures, and that row in place of the decision page's own, with the copy below.</li>
-            <li><b>Design:</b> the final wording (<a class="text-av-blue underline" href="#open">open questions</a>).</li>
-          </ul>
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Trying it in the prototype</p>
-          <p>Pick <b>Variants &rarr; Dealer impressions &rarr; Variant 1</b>, then a scenario. <b>Events &rarr; Auction &mdash; dealerships &rarr; Opened the car</b> sets the figure; it never drops below the dealerships that made an offer.</p>
+        <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <table class="w-full font-dm text-sm text-left align-top">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="px-4 py-3 font-medium">Who</th>
+                <th class="px-4 py-3 font-medium">Part 1 &middot; everyone</th>
+                <th class="px-4 py-3 font-medium">Part 2 &middot; test variant</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+              <tr><td class="px-4 py-3 font-medium">Consumer seller, offers page</td><td class="px-4 py-3">Same two figures; the icon moves beside the figure and the figure turns bold</td><td class="px-4 py-3">+ Kiinnostuneet</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Consumer seller, decision page</td><td class="px-4 py-3">The row above the chart is replaced by the component: framed, labels on top, icons, the offers page's labels</td><td class="px-4 py-3">+ Kiinnostuneet</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Business seller, decision page</td><td class="px-4 py-3">Replaced the same way, keeping its &ldquo;Hintavaraus&rdquo; figure</td><td class="px-4 py-3 text-slate-600">Nothing. Not in the test</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Dealer</td><td class="px-4 py-3 text-slate-600">Nothing visible</td><td class="px-4 py-3 text-slate-600">Nothing visible. Opening a car is counted</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
       </div>
     </section>
 
-    <section class="av-band av-band-grey">
+    <!-- The test -->
+    <section class="av-band av-band-grey" id="test">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Change log</h2>
-      <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
-        <table class="w-full font-dm text-sm text-left">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">The test</h2>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Set-up</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>Hypothesis:</b> sellers who see how many dealerships opened their car accept an offer more often.</li>
+            <li><b>Primary metric:</b> offer acceptance on the decision page, the share of auctions with offers where the seller accepts one.</li>
+            <li><b>Who is in it:</b> consumer sellers whose car goes to auction. Business sellers are not.</li>
+            <li><b>Assignment:</b> per seller. A seller sees the same arm on the offers page and the decision page, on every visit and device.</li>
+            <li><b>Part 1 is live for everyone before the test starts</b>, so both arms get the same component and the test measures the new figure alone, not the new look.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <table class="w-full font-dm text-sm text-left align-top">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="px-4 py-3 font-medium">Arm</th>
+                <th class="px-4 py-3 font-medium">Offers page</th>
+                <th class="px-4 py-3 font-medium">Decision page</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+              <tr><td class="px-4 py-3 font-medium">Control</td><td class="px-4 py-3">Component, two figures</td><td class="px-4 py-3">Component, two figures</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Variant</td><td class="px-4 py-3">Component, three figures</td><td class="px-4 py-3">Component, three figures</td></tr>
+              <tr><td class="px-4 py-3 font-medium">After the test</td><td class="px-4 py-3" colspan="2">The component stays. &ldquo;Kiinnostuneet&rdquo; is kept for every consumer seller if the variant wins, removed if not.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Part 1 -->
+    <section class="av-band av-band-grey" id="part1">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Part 1 &ndash; One component for the auction's figures</h2>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Every seller</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Ships before the test, stays after it</span></div>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What exists today</p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><b>Offers page, the box shown while the auction runs</b> (consumer sellers only; the business offers page has no such box). Two figures in a framed row, labels on top, the figure at regular weight and its icon at the right edge.</li>
+            <li><b>Decision page, &ldquo;Tarjouskilpailun tiedot&rdquo;, consumer sellers.</b> A plain row above the chart: figure on top, label under it, no frame, no icons. Labels &ldquo;Tarjousta&rdquo; and &ldquo;Autoliikettä&rdquo;, in the singular at 1.</li>
+            <li><b>The same block for business sellers</b>, with a third figure, &ldquo;Hintavaraus&rdquo;.</li>
+          </ol>
+          <p class="mt-3">Both rows are written inside the boxes that show them; neither is a component of its own, and the component library has nothing for a row of figures. The dealer dashboard's figure cards were checked and do not fit: one figure per card, on the dealer side.</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-5">What to build</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>One component in the component library</b>, built from the offers page's row, which is closest to the target. It takes 2 to 4 cells, each a label, an icon and a value, in the order given.</li>
+            <li><b>Use it in all three places</b> and remove the old rows. On the decision pages it replaces only the row; the chart and the dates stay.</li>
+            <li><b>The decision page's chart loses its top line.</b> The framed row above it already separates the two; a line 12px under the frame reads as doubled. The line under the chart stays.</li>
+            <li><b>Decision page labels follow the offers page's</b>: &ldquo;Tarjouksia yhteensä&rdquo; and &ldquo;Tarjoajat&rdquo; replace &ldquo;Tarjousta&rdquo; and &ldquo;Autoliikettä&rdquo;, so the singular forms go too.</li>
+            <li><b>Clean-up:</b> the offers page still hands the box a count of offers with pickup that nothing has shown since early 2025. The component has no such cell, so that can go.</li>
+            <li><b>Stories</b> for the states below: two cells, three cells, four cells, no values yet, and the stacked row.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 px-4 pt-4">The component</p>
+          <table class="w-full font-dm text-sm text-left align-top">
+            <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+              <tr><td class="px-4 py-3 font-medium w-32">Frame</td><td class="px-4 py-3">1px slate-200 border, 8px radius, a 1px divider between cells, 8px gap</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Cell</td><td class="px-4 py-3">10px padding. Label on top, then icon and value on one line at the bottom of the cell, so values stay level when a label wraps</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Label</td><td class="px-4 py-3">DM Sans 12px, 14px from 460px wide, slate-500. Wraps when it does not fit</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Icon</td><td class="px-4 py-3">18px, blue-400, left of the value, 6px gap</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Value</td><td class="px-4 py-3">DM Sans bold, 14px, 16px from 460px wide, slate-800. Counts as whole numbers; a price as &ldquo;12 000 €&rdquo;</td></tr>
+              <tr><td class="px-4 py-3 font-medium">No value yet</td><td class="px-4 py-3">&ldquo;_&rdquo;, as the offers page shows today before the auction has figures</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Stacking</td><td class="px-4 py-3">The cells sit side by side while each gets about 105px. Below that the row becomes one cell per line and the dividers turn horizontal: two cells below 220px of row width, three below 320px, four below 430px. The row's own width decides, not the screen's</td></tr>
+              <tr><td class="px-4 py-3 font-medium">Cells, in order</td><td class="px-4 py-3">Tarjouksia yhteensä &middot; Tarjoajat &middot; Kiinnostuneet (part 2) &middot; Hintavaraus (business sellers). Leave out any cell a page does not show</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">States</h3>
+      <div class="grid md:grid-cols-2 gap-5 items-start font-dm">
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Two cells</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-2"></div></div></div>
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Three cells, with Kiinnostuneet</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-3"></div></div></div>
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Three cells, business seller</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-3b"></div></div></div>
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Four cells</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-4"></div></div><p class="text-xs text-slate-500">Not shown to anyone in this version: business sellers are not in the test. Built so the component holds it.</p></div>
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">No values yet</p><div class="av-stage"><div class="bg-white rounded-xl p-5" data-demo="state-empty"></div></div></div>
+        <div class="flex flex-col gap-2"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Stacked, three cells in a 280px row</p><div class="av-stage"><div class="bg-white rounded-xl p-5 max-w-[320px] mx-auto" data-demo="state-stacked"></div></div></div>
+      </div>
+
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Where it goes</h3>
+      <div class="grid xl:grid-cols-3 gap-5 items-start font-dm">
+        <div class="flex flex-col gap-2">
+          <p class="text-sm font-bold text-slate-800">1 &middot; Offers page, while the auction runs</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Today</p>
+          <div class="av-stage"><div class="max-w-[720px] mx-auto" data-demo="offers-today"></div></div>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">After part 1</p>
+          <div class="av-stage"><div class="max-w-[720px] mx-auto" data-demo="offers-after"></div></div>
+          <p class="text-xs text-slate-500">Progress bar, countdown, end date and plate badge unchanged.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <p class="text-sm font-bold text-slate-800">2 &middot; Decision page, consumer seller</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Today</p>
+          <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="decision-today"></div></div>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">After part 1</p>
+          <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="decision-after"></div></div>
+          <p class="text-xs text-slate-500">Chart and dates unchanged, apart from the chart's top line.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <p class="text-sm font-bold text-slate-800">3 &middot; Decision page, business seller</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Today</p>
+          <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="b2b-today"></div></div>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">After part 1</p>
+          <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="b2b-after"></div></div>
+          <p class="text-xs text-slate-500">The &ldquo;Hintavaraus&rdquo; icon is still to be picked (<a class="text-av-blue underline" href="#open">open question 1</a>).</p>
+        </div>
+      </div>
+      <p class="font-dm text-xs text-slate-500 mt-3">At most 720px wide, the pages' width on a computer. In a narrower column the labels wrap and the rows stack by the component's own rule. Figures are examples.</p>
+      </div>
+    </section>
+
+    <!-- Part 2 -->
+    <section class="av-band av-band-grey" id="part2">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Part 2 &ndash; The new figure, &ldquo;Kiinnostuneet&rdquo;</h2>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Consumer sellers, variant arm</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Offers page &middot; decision page</span></div>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>A third cell after &ldquo;Tarjoajat&rdquo;</b>: label &ldquo;Kiinnostuneet&rdquo;, the eye icon, and the number of dealer accounts that opened the car (<a class="text-av-blue underline" href="#data">the data</a>). Never lower than &ldquo;Tarjoajat&rdquo;.</li>
+            <li><b>Offers page:</b> from the start of the auction, also while the other two figures read 0. As current as the other two.</li>
+            <li><b>Decision page:</b> wherever the block shows today, with the figure as it was when the auction ended.</li>
+            <li><b>No figure, no cell.</b> If the count is not available the row shows two figures. Never a 0 in place of an unknown.</li>
+            <li><b>On a phone the row stacks</b> by the component's own rule: three cells side by side from about 400px of screen width, one per line below that, on both pages.</li>
+            <li>Same label, icon and rules on both pages. Nothing else on either page changes.</li>
+          </ul>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=live-no-bids&amp;dealer-impressions=v1" target="_blank" rel="noopener">Offers page, no offers yet</a> &middot; <a class="text-av-blue underline font-medium" href="../offers.html?scenario=auction-live&amp;dealer-impressions=v1" target="_blank" rel="noopener">offers coming in</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v1" target="_blank" rel="noopener">decision page</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v1&amp;buyers=1" target="_blank" rel="noopener">one dealership made an offer</a></p>
+        </div>
+        <div class="flex flex-col gap-3 font-dm">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Offers page, variant</p>
+          <div class="av-stage"><div class="max-w-[720px] mx-auto" data-demo="offers-variant"></div></div>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">Decision page, variant</p>
+          <div class="av-stage"><div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto" data-demo="decision-variant"></div></div>
+          <p class="text-xs text-slate-500">Figures are examples.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Icons -->
+    <section class="av-band av-band-grey" id="icons">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Icons</h2>
+      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">All from the production icon sprite. &ldquo;eye&rdquo; is already in it and not used anywhere yet, so no new file is needed. Its source is below as it is in the sprite.</p>
+      <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto mb-4">
+        <table class="w-full font-dm text-sm text-left align-middle">
           <thead>
             <tr class="border-b border-slate-200 text-slate-500">
-              <th class="px-4 py-3 font-medium">#</th>
-              <th class="px-4 py-3 font-medium">Change</th>
-              <th class="px-4 py-3 font-medium">Where</th>
-              <th class="px-4 py-3 font-medium">Scenario</th>
+              <th class="px-4 py-3 font-medium">Icon</th>
+              <th class="px-4 py-3 font-medium">Sprite name</th>
+              <th class="px-4 py-3 font-medium">Cell</th>
+              <th class="px-4 py-3 font-medium">Status</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800">
-            <tr>
-              <td class="px-4 py-3 font-bold">1</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c1">Third figure while the auction runs</a></td>
-              <td class="px-4 py-3">Offers page, &ldquo;Tarjouskauppa käynnissä&rdquo;</td>
-              <td class="px-4 py-3 text-slate-600">Auction live, with or without offers</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-bold">2</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c2">The same row, with the third figure, in the auction details</a></td>
-              <td class="px-4 py-3">Decision page, &ldquo;Tarjouskilpailun tiedot&rdquo;</td>
-              <td class="px-4 py-3 text-slate-600">Wherever the block shows today</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-bold">3</td>
-              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c3">What the figure counts</a></td>
-              <td class="px-4 py-3">Behind the scenes</td>
-              <td class="px-4 py-3 text-slate-600">&ndash;</td>
-            </tr>
+            <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="chart"></span></td><td class="px-4 py-3"><code>ph-bold-chart-bar</code></td><td class="px-4 py-3">Tarjouksia yhteensä</td><td class="px-4 py-3 text-slate-600">In use on the offers page today</td></tr>
+            <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="users"></span></td><td class="px-4 py-3"><code>ph-bold-users-three</code></td><td class="px-4 py-3">Tarjoajat</td><td class="px-4 py-3 text-slate-600">In use on the offers page today</td></tr>
+            <tr><td class="px-4 py-3 text-blue-400"><span data-icon-demo="eye"></span></td><td class="px-4 py-3"><code>eye</code></td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 font-medium">New in this component</td></tr>
+            <tr><td class="px-4 py-3"><span class="icon-pending" title="Icon to be picked"></span></td><td class="px-4 py-3 text-slate-600">To be picked</td><td class="px-4 py-3">Hintavaraus</td><td class="px-4 py-3 text-slate-600">Open question 1</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">eye.svg, 24&times;24, drawn at 18px</p>
+      <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto"><code id="eye-source"></code></pre>
       </div>
     </section>
 
-    <section class="av-band av-band-grey" id="c1">
+    <!-- Data -->
+    <section class="av-band av-band-grey" id="data">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">1 &ndash; Third figure while the auction runs</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Offers page, &ldquo;Tarjouskauppa käynnissä&rdquo;</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Auction live, with or without offers</span></div>
-      <div class="grid lg:grid-cols-2 gap-5 items-start">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>A third cell after &ldquo;Tarjoajat&rdquo;</b>, in the same frame and style as the two before it: label &ldquo;Kiinnostuneet&rdquo; on top, icon and figure beneath.</li>
-            <li><b>The icon is the sprite's &ldquo;eye&rdquo;</b>, in the same colour and size as the other two.</li>
-            <li><b>Shown from the start of the auction</b>, also while &ldquo;Odotetaan tarjouskilpailun alkamista&rdquo; is on and the other two figures read 0.</li>
-            <li><b>On a phone the row stacks.</b> Three figures do not fit side by side below about 400px of screen width, so they become three rows, as the same row already does for a business seller's three figures. From about 400px they sit side by side.</li>
-            <li>The two existing cells, the progress bar, the countdown and the date line do not change.</li>
-          </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=live-no-bids&amp;dealer-impressions=v1" target="_blank" rel="noopener">Live, no offers yet</a> &middot; <a class="text-av-blue underline font-medium" href="../offers.html?scenario=auction-live&amp;dealer-impressions=v1" target="_blank" rel="noopener">Live, offers coming in</a></p>
-          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> before the first offer the seller sees two zeros and a waiting message. A figure that grows as dealerships open the car says the listing is being looked at.</p>
-        </div>
-        <div class="flex flex-col gap-3">
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500">Today</p>
-          <div class="av-stage">
-            <div class="bg-white border border-gray-200 shadow-sm rounded-xl p-4 space-y-4 max-w-[720px] mx-auto">
-              <div class="flex items-center justify-between space-x-4">
-                <div class="relative w-full bg-blue-100 rounded-lg h-7 overflow-hidden"><div class="h-full bg-blue-600" style="width:44%"></div></div>
-                <span class="font-mono text-sm text-nowrap font-medium text-slate-900">19h 59m 59s</span>
-              </div>
-              <div class="st-grid grid grid-cols-2 gap-2 border border-slate-200 rounded-lg">
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Tarjouksia yhteensä</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="chart" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">84</span></div></div>
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Tarjoajat</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="users" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">19</span></div></div>
-              </div>
-            </div>
-          </div>
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">After</p>
-          <div class="av-stage">
-            <div class="bg-white border border-gray-200 shadow-sm rounded-xl p-4 space-y-4 max-w-[720px] mx-auto">
-              <div class="flex items-center justify-between space-x-4">
-                <div class="relative w-full bg-blue-100 rounded-lg h-7 overflow-hidden"><div class="h-full bg-blue-600" style="width:44%"></div></div>
-                <span class="font-mono text-sm text-nowrap font-medium text-slate-900">19h 59m 59s</span>
-              </div>
-              <div class="st-grid grid grid-cols-3 gap-2 border border-slate-200 rounded-lg">
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Tarjouksia yhteensä</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="chart" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">84</span></div></div>
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Tarjoajat</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="users" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">19</span></div></div>
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Kiinnostuneet</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="eye" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">47</span></div></div>
-              </div>
-            </div>
-          </div>
-          <p class="font-dm text-xs text-slate-500">The box at 720px, the offers page's width on a computer. Figures are examples.</p>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <section class="av-band av-band-grey" id="c2">
-      <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">2 &ndash; The same row, with the third figure, in the auction details</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Decision page, &ldquo;Tarjouskilpailun tiedot&rdquo;</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Wherever the block shows today</span></div>
-      <div class="grid lg:grid-cols-2 gap-5 items-start">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>The row of figures becomes the offers page's</b>, with all three cells of section 1: one component for both pages. Labels on top (&ldquo;Tarjouksia yhteensä&rdquo;, &ldquo;Tarjoajat&rdquo;, &ldquo;Kiinnostuneet&rdquo;), each figure with its icon beneath, in a framed row. It replaces the decision page's own row (&ldquo;Tarjousta&rdquo;, &ldquo;Autoliikettä&rdquo;, labels under the figures, no icons).</li>
-            <li><b>This is the row Asking price removal proposes for this block</b> (its change 1), here with a third cell. Whichever initiative ships first brings the row; the other then only adds or keeps its part.</li>
-            <li><b>The chart loses its top line.</b> The framed row above it already separates the two, so a line 12px under the frame would read as doubled. The line under the chart stays.</li>
-            <li><b>The figure is the one at the end of the auction</b> and does not change while the seller decides (<a class="text-av-blue underline" href="#c3">section 3</a>).</li>
-            <li><b>On a phone the row stacks</b>, as on the offers page: three rows below about 400px of screen width, side by side from there.</li>
-            <li>The chart itself and the date line under it do not change.</li>
-          </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v1" target="_blank" rel="noopener">Offers seen</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;dealer-impressions=v1" target="_blank" rel="noopener">New offers</a>, then &ldquo;Katso tulokset&rdquo; &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v1&amp;buyers=1" target="_blank" rel="noopener">One dealership made an offer</a></p>
-          <p class="font-dm text-xs text-slate-500 mt-4"><b>Why:</b> the seller sees how far the car reached in the auction, not only the dealerships that made an offer, and reads it in the same row they saw while the auction ran. How the gap between the two figures reads is the first open question.</p>
-        </div>
-        <div class="flex flex-col gap-3">
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500">Today</p>
-          <div class="av-stage">
-            <div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto">
-              <dl class="flex flex-row divide-x divide-slate-200 text-center font-dm">
-                <div class="flex-auto flex flex-col px-2 py-1"><dt class="order-1 text-xs text-slate-500">Tarjousta</dt><dd class="font-bold text-slate-800">138</dd></div>
-                <div class="flex-auto flex flex-col px-2 py-1"><dt class="order-1 text-xs text-slate-500">Autoliikettä</dt><dd class="font-bold text-slate-800">25</dd></div>
-              </dl>
-              <div class="mt-3 border-t border-slate-200 pt-3 text-xs text-slate-400 text-center">Chart and dates, unchanged</div>
-            </div>
-          </div>
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mt-2">After</p>
-          <div class="av-stage">
-            <div class="w-full p-5 bg-white rounded-xl max-w-[720px] mx-auto">
-              <div class="st-grid grid grid-cols-3 gap-2 border border-slate-200 rounded-lg font-dm">
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Tarjouksia yhteensä</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="chart" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">138</span></div></div>
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Tarjoajat</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="users" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">25</span></div></div>
-                <div class="flex flex-col p-2.5"><span class="text-slate-500 text-sm">Kiinnostuneet</span><div class="mt-auto flex items-center gap-1.5"><svg data-icon="eye" width="18" height="18" class="text-blue-400"></svg><span class="text-slate-800 text-base font-bold">61</span></div></div>
-              </div>
-              <div class="mt-3 pt-3 text-xs text-slate-400 text-center">Chart and dates, unchanged; no line above the chart</div>
-            </div>
-          </div>
-          <p class="font-dm text-xs text-slate-500">The block at 720px, the decision page's width on a computer. Figures are examples.</p>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <section class="av-band av-band-grey" id="c3">
-      <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">3 &ndash; What the figure counts</h2>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">The data &ndash; what &ldquo;Kiinnostuneet&rdquo; counts</h2>
       <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Behind the scenes</span></div>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Rules</p>
           <ol class="list-decimal pl-5 space-y-2">
             <li><b>Dealer accounts that opened the car's details during the auction</b>, each counted once however many times it opened them.</li>
-            <li><b>Every account that made an offer counts</b>, wherever it opened the car from. So the figure is never lower than &ldquo;Tarjoajat&rdquo; and &ldquo;Autoliikettä&rdquo;.</li>
-            <li><b>The same unit as those two.</b> They count dealer accounts that made an offer, so this counts dealer accounts too. A dealership with several accounts counts once per account in all three.</li>
+            <li><b>Every account that made an offer counts</b>, wherever it opened the car from. So the figure is never lower than &ldquo;Tarjoajat&rdquo;.</li>
+            <li><b>The same unit as &ldquo;Tarjoajat&rdquo;</b>, which counts dealer accounts that made an offer. A dealership with several accounts counts once per account in both.</li>
             <li><b>Offers page: as current as the other two figures</b>, which change as offers arrive. A figure refreshed once a day would stand still for most of an auction.</li>
             <li><b>Decision page: the figure when the auction ended.</b> Opens after the end do not count, so the figure stays put while the seller decides and matches what the offers page last showed.</li>
-            <li><b>No figure, no cell.</b> If the count is not available, the row stays as it is today with two figures. Never a 0 in place of an unknown.</li>
+            <li><b>Counted for every car</b>, in both arms, so the two arms can be compared on it.</li>
           </ol>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
@@ -273,7 +335,7 @@
           <ul class="list-disc pl-5 space-y-2">
             <li><b>Two events per car on the dealer side:</b> the car card shown in a dealer's list, and a click on it. Clicks on the offer and auto-bid buttons are recorded as clicks too.</li>
             <li><b>The back office shows both per car</b> as Impressions and Clicks, each counted as distinct dealer accounts and refreshed once a day, for auctions that ended in the last 24 hours. Clicks is the closest existing figure to rule 1.</li>
-            <li><b>The seller app already receives an &ldquo;impression&rdquo; figure</b> for each car, and nothing shows it. It is not this figure: it counts every time the car card was shown in a list, not distinct accounts and not opens. An earlier, unused statistics card labelled it &ldquo;Ilmoituksen nähnyt&rdquo;, and that string is still in production's translations.</li>
+            <li><b>The seller app already receives an &ldquo;impression&rdquo; figure</b> for each car, and nothing shows it. It is not this figure: it counts every time the car card was shown in a list, not distinct accounts and not opens.</li>
             <li><b>A gap against rule 1:</b> a dealer who opens the car from somewhere other than a card in a list, a link in an email for example, records no click unless they make an offer. Recording the opening of the car's details, wherever it happens, closes it.</li>
           </ul>
         </div>
@@ -281,41 +343,101 @@
       </div>
     </section>
 
+    <!-- Strings -->
     <section class="av-band av-band-grey" id="copy">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Every string</h2>
-      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">Claude's draft; the wording is open (open question 2). English is a reading aid, not copy; production has no English for these rows.</p>
+      <p class="font-dm text-sm leading-6 text-slate-700 mb-4 max-w-3xl">English is a reading aid, not copy.</p>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
         <table class="w-full font-dm text-sm text-left align-top">
           <thead>
             <tr class="border-b border-slate-200 text-slate-500">
-              <th class="px-4 py-3 font-medium">Where</th>
+              <th class="px-4 py-3 font-medium">Cell</th>
               <th class="px-4 py-3 font-medium">Finnish</th>
               <th class="px-4 py-3 font-medium">English gloss</th>
               <th class="px-4 py-3 font-medium">Source</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
-            <tr><td class="px-4 py-3">Both pages, third cell</td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 text-slate-600">Interested</td><td class="px-4 py-3 text-slate-600">New</td></tr>
-            <tr><td class="px-4 py-3">Both pages, first two cells</td><td class="px-4 py-3">Tarjouksia yhteensä &middot; Tarjoajat</td><td class="px-4 py-3 text-slate-600">Offers in total &middot; Bidders</td><td class="px-4 py-3 text-slate-600">Production, the offers page's row. On the decision page they replace &ldquo;Tarjousta&rdquo; &middot; &ldquo;Autoliikettä&rdquo;</td></tr>
+            <tr><td class="px-4 py-3">Offers</td><td class="px-4 py-3">Tarjouksia yhteensä</td><td class="px-4 py-3 text-slate-600">Offers in total</td><td class="px-4 py-3 text-slate-600">Production, the offers page's label. Replaces &ldquo;Tarjousta&rdquo; / &ldquo;Tarjous&rdquo; on the decision pages</td></tr>
+            <tr><td class="px-4 py-3">Bidders</td><td class="px-4 py-3">Tarjoajat</td><td class="px-4 py-3 text-slate-600">Bidders</td><td class="px-4 py-3 text-slate-600">Production, the offers page's label. Replaces &ldquo;Autoliikettä&rdquo; / &ldquo;Autoliike&rdquo; on the decision pages</td></tr>
+            <tr><td class="px-4 py-3">Interested (part 2)</td><td class="px-4 py-3">Kiinnostuneet</td><td class="px-4 py-3 text-slate-600">Interested</td><td class="px-4 py-3 text-slate-600">New, draft (open question 2)</td></tr>
+            <tr><td class="px-4 py-3">Reserve price</td><td class="px-4 py-3">Hintavaraus</td><td class="px-4 py-3 text-slate-600">Reserve price</td><td class="px-4 py-3 text-slate-600">Production, unchanged. Business sellers only</td></tr>
           </tbody>
         </table>
       </div>
       </div>
     </section>
 
+    <!-- Acceptance -->
+    <section class="av-band av-band-grey" id="acceptance">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Acceptance criteria</h2>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Part 1</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>One component in the library, with stories for two, three and four cells, no values yet, and stacked.</li>
+            <li>The offers page box, the consumer decision page and the business decision page all use it; the old rows are gone.</li>
+            <li>Labels &ldquo;Tarjouksia yhteensä&rdquo; and &ldquo;Tarjoajat&rdquo; on every page; &ldquo;Hintavaraus&rdquo; kept for business sellers.</li>
+            <li>Icon left of a bold value in every cell; values level across cells when a label wraps.</li>
+            <li>Stacks at the widths in the component table, judged by the row's own width; no sideways scrolling at 360px.</li>
+            <li>The decision page chart has no top line; everything else in the three boxes is unchanged.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Part 2</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>&ldquo;Kiinnostuneet&rdquo; with the eye icon, third, only for consumer sellers in the variant arm.</li>
+            <li>A seller's arm is the same on the offers page and the decision page, on every visit and device.</li>
+            <li>The figure follows the rules in <a class="text-av-blue underline" href="#data">the data</a>: never below &ldquo;Tarjoajat&rdquo;, current on the offers page, frozen at the auction's end on the decision page.</li>
+            <li>No cell when the count is not available.</li>
+            <li>Business sellers see no change from part 2.</li>
+            <li>Removing the figure after the test needs no change to the component: the page passes two cells instead of three.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Open questions -->
     <section class="av-band av-band-grey" id="open">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
       <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-2 max-w-3xl">
-        <li><b>How the gap reads on the decision page.</b> &ldquo;Kiinnostuneet 61&rdquo; beside &ldquo;Tarjoajat 25&rdquo; can read as reach, or as 36 dealerships that looked and passed. With one offer and many interested dealerships it reads more like the second. Worth testing before it ships, against acceptance on the decision page.</li>
-        <li><b>The word.</b> &ldquo;Kiinnostuneet&rdquo; says interested, and a dealer who opened the car out of curiosity counts too. A neutral option: &ldquo;Katsoneet&rdquo; (viewed). Production's old &ldquo;Ilmoituksen nähnyt&rdquo; would say the dealer saw the listing in a list, which is the other event.</li>
+        <li><b>The &ldquo;Hintavaraus&rdquo; icon</b> for business sellers. Design picks it from the sprite before part 1 is built.</li>
+        <li><b>The word.</b> &ldquo;Kiinnostuneet&rdquo; says interested, and a dealer who opened the car out of curiosity counts too. A neutral option: &ldquo;Katsoneet&rdquo; (viewed).</li>
+        <li><b>How the gap reads on the decision page.</b> &ldquo;Kiinnostuneet 61&rdquo; beside &ldquo;Tarjoajat 25&rdquo; can read as reach, or as 36 dealerships that looked and passed. With one offer and many interested dealerships it reads more like the second. The test answers this; worth watching rejections as well as acceptance.</li>
         <li><b>Early in the auction.</b> In its first minutes the figure can be 0 or small. Show it from the start, or from a first threshold?</li>
-        <li><b>How current on the offers page.</b> What delay is acceptable (rule 4), and can the count come from where the events are recorded without a daily batch?</li>
-        <li><b>Dealer accounts or dealerships.</b> All three figures count accounts. Counting dealerships instead would change the two existing figures too.</li>
+        <li><b>How current on the offers page.</b> What delay is acceptable (data rule 4), and can the count come from where the events are recorded without a daily batch?</li>
+        <li><b>Dealer accounts or dealerships.</b> Both figures count accounts. Counting dealerships instead would change &ldquo;Tarjoajat&rdquo; too.</li>
         <li><b>No offers.</b> The decision page hides this block when there are no offers. A seller with no offers might want to know how many looked, or be hurt by it. Not in this version.</li>
-        <li><b>Business sellers</b> see the same decision page block with a third figure of their own, the reserve price (&ldquo;Hintavaraus&rdquo;). Not in this version.</li>
+        <li><b>Business sellers and &ldquo;Kiinnostuneet&rdquo;.</b> Not in this test. The component holds four cells if they get it later.</li>
       </ol>
+      </div>
+    </section>
+
+    <!-- Prototype -->
+    <section class="av-band av-band-grey" id="prototype">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">In the prototype</h2>
+      <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+        <table class="w-full font-dm text-sm text-left align-top">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="px-4 py-3 font-medium">What</th>
+              <th class="px-4 py-3 font-medium">Offers page</th>
+              <th class="px-4 py-3 font-medium">Decision page</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+            <tr><td class="px-4 py-3">Production today</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../offers.html?scenario=auction-live&amp;dealer-impressions=control" target="_blank" rel="noopener">Auction live</a></td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=control" target="_blank" rel="noopener">Offers seen</a></td></tr>
+            <tr><td class="px-4 py-3">Test control (part 1)</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../offers.html?scenario=auction-live&amp;dealer-impressions=v2" target="_blank" rel="noopener">Auction live</a></td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v2" target="_blank" rel="noopener">Offers seen</a></td></tr>
+            <tr><td class="px-4 py-3">Test variant (part 1 + 2)</td><td class="px-4 py-3"><a class="text-av-blue underline" href="../offers.html?scenario=auction-live&amp;dealer-impressions=v1" target="_blank" rel="noopener">Auction live</a> &middot; <a class="text-av-blue underline" href="../offers.html?scenario=live-no-bids&amp;dealer-impressions=v1" target="_blank" rel="noopener">no offers yet</a></td><td class="px-4 py-3"><a class="text-av-blue underline" href="../decision.html?scenario=seen-offers&amp;dealer-impressions=v1" target="_blank" rel="noopener">Offers seen</a> &middot; <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;dealer-impressions=v1" target="_blank" rel="noopener">new offers</a>, then &ldquo;Katso tulokset&rdquo;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="font-dm text-sm leading-6 text-slate-700 mt-4 max-w-3xl">In the prototype's bar: <b>Variants &rarr; Dealer impressions</b>, where &ldquo;Variant 2&rdquo; is the test's control and &ldquo;Variant 1&rdquo; its variant. <b>Events &rarr; Auction &mdash; dealerships &rarr; Opened the car</b> sets the figure in the variant. The prototype has no business seller, so place 3 is shown on this page only.</p>
       </div>
     </section>
   </main>
@@ -338,21 +460,82 @@
   </footer>
 
   <script>
-    /* Prod's sprite paths for the row's three icons, as the prototype's stats
-       component draws them. */
+    /* Replicas of the rows, built from one description each so they cannot
+       drift apart. Icon paths are production's sprite files. */
     (function () {
       var ICONS = {
         chart: { box: '0 0 19 18', d: 'M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z' },
-        users: { box: '0 0 19 18', d: 'M11.8904 12.7341C12.4095 12.2259 12.7654 11.5746 12.9127 10.8632C13.06 10.1519 12.9922 9.41282 12.7177 8.74024C12.4433 8.06766 11.9747 7.49208 11.3718 7.08691C10.7688 6.68174 10.0589 6.46536 9.33246 6.46536C8.60604 6.46536 7.89608 6.68174 7.29315 7.08691C6.69022 7.49208 6.22165 8.06766 5.9472 8.74024C5.67275 9.41282 5.60487 10.1519 5.75221 10.8632C5.89956 11.5746 6.25545 12.2259 6.77449 12.7341C5.89571 13.2012 5.16507 13.9049 4.66511 14.7654C4.55805 14.9589 4.53121 15.1866 4.59036 15.3997C4.64951 15.6127 4.78993 15.794 4.98141 15.9046C5.17289 16.0152 5.40012 16.0462 5.61422 15.9909C5.82831 15.9357 6.01216 15.7986 6.12621 15.6092C6.45591 15.0521 6.92503 14.5905 7.48736 14.2699C8.0497 13.9493 8.68585 13.7807 9.33316 13.7807C9.98048 13.7807 10.6166 13.9493 11.179 14.2699C11.7413 14.5905 12.2104 15.0521 12.5401 15.6092C12.5944 15.7072 12.6677 15.7935 12.7557 15.863C12.8437 15.9324 12.9446 15.9836 13.0526 16.0136C13.1606 16.0436 13.2736 16.0518 13.3848 16.0376C13.496 16.0235 13.6032 15.9873 13.7003 15.9313C13.7974 15.8752 13.8823 15.8004 13.9501 15.7111C14.018 15.6219 14.0673 15.52 14.0953 15.4115C14.1233 15.3029 14.1295 15.1899 14.1133 15.079C14.0971 14.968 14.059 14.8614 14.0012 14.7654C13.5009 13.9047 12.7697 13.201 11.8904 12.7341ZM7.36371 10.1255C7.36371 9.7361 7.47917 9.35546 7.6955 9.0317C7.91183 8.70794 8.21931 8.4556 8.57905 8.30659C8.93879 8.15758 9.33464 8.11859 9.71654 8.19456C10.0984 8.27052 10.4492 8.45803 10.7246 8.73336C10.9999 9.0087 11.1874 9.3595 11.2634 9.74139C11.3393 10.1233 11.3004 10.5191 11.1513 10.8789C11.0023 11.2386 10.75 11.5461 10.4262 11.7624C10.1025 11.9788 9.72184 12.0942 9.33246 12.0942C8.81031 12.0942 8.30955 11.8868 7.94034 11.5176C7.57113 11.1484 7.36371 10.6476 7.36371 10.1255ZM17.7144 10.7998C17.6258 10.8664 17.5249 10.9149 17.4175 10.9425C17.3101 10.9701 17.1984 10.9763 17.0886 10.9607C16.9788 10.9451 16.8732 10.908 16.7778 10.8516C16.6824 10.7951 16.599 10.7204 16.5325 10.6317C15.9468 9.85196 15.1368 9.25431 14.4702 9.11017C14.293 9.07183 14.1328 8.97742 14.0134 8.84091C13.894 8.7044 13.8218 8.53307 13.8075 8.3523C13.7931 8.17153 13.8374 7.99095 13.9337 7.83731C14.03 7.68366 14.1733 7.56514 14.3422 7.49931C14.5526 7.41719 14.7401 7.28562 14.8889 7.11572C15.0376 6.94582 15.1433 6.74259 15.1969 6.52322C15.2505 6.30385 15.2505 6.0748 15.1969 5.85543C15.1433 5.63606 15.0376 5.43283 14.8889 5.26293C14.7401 5.09303 14.5526 4.96146 14.3422 4.87934C14.1319 4.79723 13.9048 4.76698 13.6803 4.79116C13.4558 4.81534 13.2403 4.89324 13.0523 5.01827C12.8642 5.1433 12.7091 5.31178 12.5999 5.50946C12.5481 5.60964 12.4768 5.69842 12.3901 5.77056C12.3034 5.8427 12.2032 5.89674 12.0953 5.92948C11.9874 5.96221 11.874 5.97299 11.7618 5.96116C11.6497 5.94934 11.5411 5.91515 11.4424 5.86063C11.3436 5.8061 11.2569 5.73235 11.1872 5.64371C11.1174 5.55508 11.0662 5.45338 11.0364 5.3446C11.0067 5.23583 10.9991 5.1222 11.014 5.01042C11.0289 4.89865 11.0661 4.791 11.1233 4.69384C11.3321 4.32466 11.6146 4.00236 11.9532 3.74694C12.2918 3.49153 12.6793 3.30846 13.0916 3.20912C13.5039 3.10977 13.9323 3.09627 14.35 3.16944C14.7678 3.24262 15.166 3.40091 15.5201 3.63448C15.8741 3.86806 16.1763 4.17193 16.4079 4.52722C16.6395 4.88252 16.7956 5.28164 16.8665 5.6998C16.9374 6.11796 16.9215 6.54623 16.8199 6.95801C16.7183 7.36978 16.5331 7.75626 16.2758 8.09345C16.8949 8.50586 17.4384 9.02175 17.8825 9.61853C18.0168 9.79746 18.0746 10.0224 18.0431 10.2439C18.0115 10.4655 17.8933 10.6654 17.7144 10.7998ZM4.19472 9.11228C3.52816 9.25642 2.71816 9.85407 2.13246 10.6345C1.99773 10.8135 1.79743 10.9315 1.57564 10.9628C1.35385 10.994 1.12873 10.9359 0.949802 10.8012C0.770874 10.6665 0.652797 10.4662 0.621545 10.2444C0.590294 10.0226 0.648429 9.79745 0.783161 9.61853C1.22745 9.02194 1.7709 8.50608 2.3898 8.09345C2.13253 7.75626 1.94734 7.36978 1.84572 6.95801C1.74411 6.54623 1.72825 6.11796 1.79912 5.6998C1.87 5.28164 2.0261 4.88252 2.25772 4.52722C2.48935 4.17193 2.79155 3.86806 3.14556 3.63448C3.49958 3.40091 3.89784 3.24262 4.3156 3.16944C4.73337 3.09627 5.16172 3.10977 5.57404 3.20912C5.98637 3.30846 6.37386 3.49153 6.71246 3.74694C7.05105 4.00236 7.33352 4.32466 7.5423 4.69384C7.59953 4.791 7.63671 4.89865 7.65163 5.01042C7.66655 5.1222 7.65891 5.23583 7.62917 5.3446C7.59943 5.45338 7.54818 5.55508 7.47847 5.64371C7.40875 5.73235 7.32197 5.8061 7.22326 5.86063C7.12456 5.91515 7.01592 5.94934 6.90378 5.96116C6.79163 5.97299 6.67826 5.96221 6.57035 5.92948C6.46244 5.89674 6.36219 5.8427 6.27552 5.77056C6.18885 5.69842 6.11751 5.60964 6.06574 5.50946C5.95656 5.31178 5.80138 5.1433 5.61333 5.01827C5.42527 4.89324 5.20987 4.81534 4.98534 4.79116C4.76081 4.76698 4.53376 4.79723 4.3234 4.87934C4.11303 4.96146 3.92553 5.09303 3.77677 5.26293C3.628 5.43283 3.52234 5.63606 3.46872 5.85543C3.4151 6.0748 3.4151 6.30385 3.46872 6.52322C3.52234 6.74259 3.628 6.94582 3.77677 7.11572C3.92553 7.28562 4.11303 7.41719 4.3234 7.49931C4.49236 7.56514 4.63562 7.68366 4.73194 7.83731C4.82826 7.99095 4.87252 8.17153 4.85816 8.3523C4.8438 8.53307 4.77159 8.7044 4.65221 8.84091C4.53284 8.97742 4.37267 9.07183 4.19543 9.11017L4.19472 9.11228Z' }
-        ,eye: { box: '0 0 24 24', d: 'M12.015 7c4.751 0 8.063 3.012 9.504 4.636-1.401 1.837-4.713 5.364-9.504 5.364-4.42 0-7.93-3.536-9.478-5.407 1.493-1.647 4.817-4.593 9.478-4.593zm0-2c-7.569 0-12.015 6.551-12.015 6.551s4.835 7.449 12.015 7.449c7.733 0 11.985-7.449 11.985-7.449s-4.291-6.551-11.985-6.551zm-.015 3c-2.209 0-4 1.792-4 4 0 2.209 1.791 4 4 4s4-1.791 4-4c0-2.208-1.791-4-4-4z' }
+        users: { box: '0 0 19 18', d: 'M11.8904 12.7341C12.4095 12.2259 12.7654 11.5746 12.9127 10.8632C13.06 10.1519 12.9922 9.41282 12.7177 8.74024C12.4433 8.06766 11.9747 7.49208 11.3718 7.08691C10.7688 6.68174 10.0589 6.46536 9.33246 6.46536C8.60604 6.46536 7.89608 6.68174 7.29315 7.08691C6.69022 7.49208 6.22165 8.06766 5.9472 8.74024C5.67275 9.41282 5.60487 10.1519 5.75221 10.8632C5.89956 11.5746 6.25545 12.2259 6.77449 12.7341C5.89571 13.2012 5.16507 13.9049 4.66511 14.7654C4.55805 14.9589 4.53121 15.1866 4.59036 15.3997C4.64951 15.6127 4.78993 15.794 4.98141 15.9046C5.17289 16.0152 5.40012 16.0462 5.61422 15.9909C5.82831 15.9357 6.01216 15.7986 6.12621 15.6092C6.45591 15.0521 6.92503 14.5905 7.48736 14.2699C8.0497 13.9493 8.68585 13.7807 9.33316 13.7807C9.98048 13.7807 10.6166 13.9493 11.179 14.2699C11.7413 14.5905 12.2104 15.0521 12.5401 15.6092C12.5944 15.7072 12.6677 15.7935 12.7557 15.863C12.8437 15.9324 12.9446 15.9836 13.0526 16.0136C13.1606 16.0436 13.2736 16.0518 13.3848 16.0376C13.496 16.0235 13.6032 15.9873 13.7003 15.9313C13.7974 15.8752 13.8823 15.8004 13.9501 15.7111C14.018 15.6219 14.0673 15.52 14.0953 15.4115C14.1233 15.3029 14.1295 15.1899 14.1133 15.079C14.0971 14.968 14.059 14.8614 14.0012 14.7654C13.5009 13.9047 12.7697 13.201 11.8904 12.7341ZM7.36371 10.1255C7.36371 9.7361 7.47917 9.35546 7.6955 9.0317C7.91183 8.70794 8.21931 8.4556 8.57905 8.30659C8.93879 8.15758 9.33464 8.11859 9.71654 8.19456C10.0984 8.27052 10.4492 8.45803 10.7246 8.73336C10.9999 9.0087 11.1874 9.3595 11.2634 9.74139C11.3393 10.1233 11.3004 10.5191 11.1513 10.8789C11.0023 11.2386 10.75 11.5461 10.4262 11.7624C10.1025 11.9788 9.72184 12.0942 9.33246 12.0942C8.81031 12.0942 8.30955 11.8868 7.94034 11.5176C7.57113 11.1484 7.36371 10.6476 7.36371 10.1255ZM17.7144 10.7998C17.6258 10.8664 17.5249 10.9149 17.4175 10.9425C17.3101 10.9701 17.1984 10.9763 17.0886 10.9607C16.9788 10.9451 16.8732 10.908 16.7778 10.8516C16.6824 10.7951 16.599 10.7204 16.5325 10.6317C15.9468 9.85196 15.1368 9.25431 14.4702 9.11017C14.293 9.07183 14.1328 8.97742 14.0134 8.84091C13.894 8.7044 13.8218 8.53307 13.8075 8.3523C13.7931 8.17153 13.8374 7.99095 13.9337 7.83731C14.03 7.68366 14.1733 7.56514 14.3422 7.49931C14.5526 7.41719 14.7401 7.28562 14.8889 7.11572C15.0376 6.94582 15.1433 6.74259 15.1969 6.52322C15.2505 6.30385 15.2505 6.0748 15.1969 5.85543C15.1433 5.63606 15.0376 5.43283 14.8889 5.26293C14.7401 5.09303 14.5526 4.96146 14.3422 4.87934C14.1319 4.79723 13.9048 4.76698 13.6803 4.79116C13.4558 4.81534 13.2403 4.89324 13.0523 5.01827C12.8642 5.1433 12.7091 5.31178 12.5999 5.50946C12.5481 5.60964 12.4768 5.69842 12.3901 5.77056C12.3034 5.8427 12.2032 5.89674 12.0953 5.92948C11.9874 5.96221 11.874 5.97299 11.7618 5.96116C11.6497 5.94934 11.5411 5.91515 11.4424 5.86063C11.3436 5.8061 11.2569 5.73235 11.1872 5.64371C11.1174 5.55508 11.0662 5.45338 11.0364 5.3446C11.0067 5.23583 10.9991 5.1222 11.014 5.01042C11.0289 4.89865 11.0661 4.791 11.1233 4.69384C11.3321 4.32466 11.6146 4.00236 11.9532 3.74694C12.2918 3.49153 12.6793 3.30846 13.0916 3.20912C13.5039 3.10977 13.9323 3.09627 14.35 3.16944C14.7678 3.24262 15.166 3.40091 15.5201 3.63448C15.8741 3.86806 16.1763 4.17193 16.4079 4.52722C16.6395 4.88252 16.7956 5.28164 16.8665 5.6998C16.9374 6.11796 16.9215 6.54623 16.8199 6.95801C16.7183 7.36978 16.5331 7.75626 16.2758 8.09345C16.8949 8.50586 17.4384 9.02175 17.8825 9.61853C18.0168 9.79746 18.0746 10.0224 18.0431 10.2439C18.0115 10.4655 17.8933 10.6654 17.7144 10.7998ZM4.19472 9.11228C3.52816 9.25642 2.71816 9.85407 2.13246 10.6345C1.99773 10.8135 1.79743 10.9315 1.57564 10.9628C1.35385 10.994 1.12873 10.9359 0.949802 10.8012C0.770874 10.6665 0.652797 10.4662 0.621545 10.2444C0.590294 10.0226 0.648429 9.79745 0.783161 9.61853C1.22745 9.02194 1.7709 8.50608 2.3898 8.09345C2.13253 7.75626 1.94734 7.36978 1.84572 6.95801C1.74411 6.54623 1.72825 6.11796 1.79912 5.6998C1.87 5.28164 2.0261 4.88252 2.25772 4.52722C2.48935 4.17193 2.79155 3.86806 3.14556 3.63448C3.49958 3.40091 3.89784 3.24262 4.3156 3.16944C4.73337 3.09627 5.16172 3.10977 5.57404 3.20912C5.98637 3.30846 6.37386 3.49153 6.71246 3.74694C7.05105 4.00236 7.33352 4.32466 7.5423 4.69384C7.59953 4.791 7.63671 4.89865 7.65163 5.01042C7.66655 5.1222 7.65891 5.23583 7.62917 5.3446C7.59943 5.45338 7.54818 5.55508 7.47847 5.64371C7.40875 5.73235 7.32197 5.8061 7.22326 5.86063C7.12456 5.91515 7.01592 5.94934 6.90378 5.96116C6.79163 5.97299 6.67826 5.96221 6.57035 5.92948C6.46244 5.89674 6.36219 5.8427 6.27552 5.77056C6.18885 5.69842 6.11751 5.60964 6.06574 5.50946C5.95656 5.31178 5.80138 5.1433 5.61333 5.01827C5.42527 4.89324 5.20987 4.81534 4.98534 4.79116C4.76081 4.76698 4.53376 4.79723 4.3234 4.87934C4.11303 4.96146 3.92553 5.09303 3.77677 5.26293C3.628 5.43283 3.52234 5.63606 3.46872 5.85543C3.4151 6.0748 3.4151 6.30385 3.46872 6.52322C3.52234 6.74259 3.628 6.94582 3.77677 7.11572C3.92553 7.28562 4.11303 7.41719 4.3234 7.49931C4.49236 7.56514 4.63562 7.68366 4.73194 7.83731C4.82826 7.99095 4.87252 8.17153 4.85816 8.3523C4.8438 8.53307 4.77159 8.7044 4.65221 8.84091C4.53284 8.97742 4.37267 9.07183 4.19543 9.11017L4.19472 9.11228Z' },
+        eye:   { box: '0 0 24 24', d: 'M12.015 7c4.751 0 8.063 3.012 9.504 4.636-1.401 1.837-4.713 5.364-9.504 5.364-4.42 0-7.93-3.536-9.478-5.407 1.493-1.647 4.817-4.593 9.478-4.593zm0-2c-7.569 0-12.015 6.551-12.015 6.551s4.835 7.449 12.015 7.449c7.733 0 11.985-7.449 11.985-7.449s-4.291-6.551-11.985-6.551zm-.015 3c-2.209 0-4 1.792-4 4 0 2.209 1.791 4 4 4s4-1.791 4-4c0-2.208-1.791-4-4-4z' }
       };
-      document.querySelectorAll('svg[data-icon]').forEach(function (svg) {
-        var i = ICONS[svg.getAttribute('data-icon')];
-        svg.setAttribute('viewBox', i.box);
-        svg.setAttribute('fill', 'currentColor');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.innerHTML = '<path d="' + i.d + '"/>';
-      });
+      var EYE_SOURCE = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12.015 7c4.751 0 8.063 3.012 9.504 4.636-1.401 1.837-4.713 5.364-9.504 5.364-4.42 0-7.93-3.536-9.478-5.407 1.493-1.647 4.817-4.593 9.478-4.593zm0-2c-7.569 0-12.015 6.551-12.015 6.551s4.835 7.449 12.015 7.449c7.733 0 11.985-7.449 11.985-7.449s-4.291-6.551-11.985-6.551zm-.015 3c-2.209 0-4 1.792-4 4 0 2.209 1.791 4 4 4s4-1.791 4-4c0-2.208-1.791-4-4-4z"/></svg>';
+
+      function svg(name) {
+        if (!name) return '<span class="icon-pending" title="Icon to be picked"></span>';
+        var i = ICONS[name];
+        return '<svg width="18" height="18" viewBox="' + i.box + '" fill="currentColor" aria-hidden="true" class="flex-shrink-0"><path d="' + i.d + '"/></svg>';
+      }
+
+      var OFFERS = { label: 'Tarjouksia yhteensä', icon: 'chart' };
+      var BIDDERS = { label: 'Tarjoajat', icon: 'users' };
+      var VIEWERS = { label: 'Kiinnostuneet', icon: 'eye' };
+      var RESERVE = { label: 'Hintavaraus', icon: null };
+      function cells(defs, values) { return defs.map(function (d, i) { return { label: d.label, icon: d.icon, value: values[i] }; }); }
+
+      /* The component, as part 1 specifies it. */
+      function aligned(list, stacked) {
+        var cols = stacked ? 'grid-cols-1 st-stack' : ('grid-cols-' + list.length + ' gap-2 st-grid st-n' + list.length);
+        return '<div class="st-wrap"><div class="grid ' + cols + ' border border-slate-200 rounded-lg font-dm">' + list.map(function (c) {
+          return '<div class="flex flex-col p-2.5"><span class="text-slate-500 text-xs xs:text-sm">' + c.label + '</span>' +
+            '<div class="mt-auto flex items-center gap-1.5 text-blue-400">' + svg(c.icon) +
+            '<span class="text-slate-800 text-sm xs:text-base font-bold whitespace-nowrap">' + c.value + '</span></div></div>';
+        }).join('') + '</div></div>';
+      }
+
+      /* The offers page's row as production draws it today. */
+      function offersRow(list) {
+        return '<div class="grid grid-cols-2 gap-2 st-grid border border-slate-200 rounded-lg font-dm">' + list.map(function (c) {
+          return '<div class="flex flex-col p-2.5"><span class="text-slate-500 text-xs xs:text-sm">' + c.label + '</span>' +
+            '<div class="mt-auto w-full flex justify-between items-baseline"><span class="text-slate-800 text-sm xs:text-base">' + c.value + '</span>' +
+            '<span class="text-blue-400 mt-1">' + svg(c.icon) + '</span></div></div>';
+        }).join('') + '</div>';
+      }
+
+      /* The decision page's row as production draws it today. */
+      function dl(list) {
+        return '<dl class="flex flex-row st-dl text-center font-dm">' + list.map(function (c) {
+          return '<div class="flex-auto flex flex-col"><dt class="order-1 text-xs">' + c.label + '</dt><dd class="font-bold">' + c.value + '</dd></div>';
+        }).join('') + '</dl>';
+      }
+
+      function timerBox(row) {
+        return '<div class="bg-white border border-gray-200 shadow-sm rounded-xl p-4 space-y-4">' +
+          '<div class="flex items-center justify-between space-x-4"><div class="relative w-full bg-blue-100 rounded-lg h-7 overflow-hidden"><div class="h-full bg-blue-600" style="width:44%"></div></div>' +
+          '<span class="font-mono text-sm text-nowrap font-medium text-slate-900">19h 59m 59s</span></div>' + row + '</div>';
+      }
+      function chart(topLine) {
+        return '<div class="my-3 py-3 ' + (topLine ? 'border-y' : 'border-b') + ' border-slate-200 h-16 flex items-center justify-center text-xs text-slate-400 font-dm">Chart</div>';
+      }
+
+      var DEMOS = {
+        'state-2':          function () { return aligned(cells([OFFERS, BIDDERS], [138, 25])); },
+        'state-3':          function () { return aligned(cells([OFFERS, BIDDERS, VIEWERS], [138, 25, 61])); },
+        'state-3b':         function () { return aligned(cells([OFFERS, BIDDERS, RESERVE], [42, 9, '12 000 €'])); },
+        'state-4':          function () { return aligned(cells([OFFERS, BIDDERS, VIEWERS, RESERVE], [42, 9, 23, '12 000 €'])); },
+        'state-empty':      function () { return aligned(cells([OFFERS, BIDDERS], ['_', '_'])); },
+        'state-stacked':    function () { return aligned(cells([OFFERS, BIDDERS, VIEWERS], [138, 25, 61]), true); },
+        'offers-today':     function () { return timerBox(offersRow(cells([OFFERS, BIDDERS], [84, 19]))); },
+        'offers-after':     function () { return timerBox(aligned(cells([OFFERS, BIDDERS], [84, 19]))); },
+        'offers-variant':   function () { return timerBox(aligned(cells([OFFERS, BIDDERS, VIEWERS], [84, 19, 47]))); },
+        'decision-today':   function () { return dl(cells([{ label: 'Tarjousta' }, { label: 'Autoliikettä' }], [138, 25])) + chart(true); },
+        'decision-after':   function () { return aligned(cells([OFFERS, BIDDERS], [138, 25])) + chart(false); },
+        'decision-variant': function () { return aligned(cells([OFFERS, BIDDERS, VIEWERS], [138, 25, 61])) + chart(false); },
+        'b2b-today':        function () { return dl(cells([{ label: 'Tarjousta' }, { label: 'Autoliikettä' }, { label: 'Hintavaraus' }], [42, 9, '12 000 €'])) + chart(true); },
+        'b2b-after':        function () { return aligned(cells([OFFERS, BIDDERS, RESERVE], [42, 9, '12 000 €'])) + chart(false); }
+      };
+      document.querySelectorAll('[data-demo]').forEach(function (el) { el.innerHTML = DEMOS[el.getAttribute('data-demo')](); });
+      document.querySelectorAll('[data-icon-demo]').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-icon-demo')); });
+      document.getElementById('eye-source').textContent = EYE_SOURCE;
     })();
   </script>
 </body>
