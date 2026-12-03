@@ -934,7 +934,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Initiative | Stage | Slug / param | Page default | Prod arm | Pages | Spec |
 |---|---|---|---|---|---|---|
 | Seller file upload | Live | `seller-file-upload` | `control` | `control` | `photos.html` | `design-specs/seller-file-upload.html` |
-| Seller intent | **In production A/B test** | `seller-intent` | `control` | `control` | `price.html` | `design-specs/seller-intent.html` |
+| Seller intent | **In production A/B test** (`104_combi`); **next round in progress** (2026-12-03): proto has `control` + `v3` (reveal, Jussi's proposal) + `v4` (follow-ups always visible) + `v5` (`v3` without the free-text field), spec describes all three for the team to evaluate | `seller-intent` | `control` | `control` | `price.html` | `design-specs/seller-intent.html` |
 | Asking price removal | Live | `asking-price-removal` | `control` | `control` | `decision.html` | `design-specs/asking-price-removal.html` |
 | Enhanced success page | Live | `enhanced-success-page` | `control` | `control` | `success.html` | `design-specs/enhanced-success-page.html` |
 | Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
@@ -1936,9 +1936,43 @@ promoted in the 2026-10-23 dump, and neither reads the asking price any more.
 estimate field, to learn how ready the seller actually is to sell — today the
 review call is decided from the car alone (`can_review`), so two identical cars
 get identical treatment whether the seller is handing the keys over next week or
-idly curious. Arms: `v1` handover timing as five options, `v2` the same question
-verbatim as a native date field (min today, max +1 year) and nothing else, `v3`
-selling situation as five options. `control` asks nothing.
+idly curious. `control` asks nothing.
+
+**Next round (2026-12-03, Jussi): the proto has `control`, `v3`, `v4` and `v5`; Jussi proposes `v3`.**
+`v1` (handover timing, options) and `v2` (the same question as a date field) are
+gone from `price.html`; an old `?seller-intent=v1|v2` link renders control. The
+new answer set is fixed (it is being built into the backend): "Olen myymässä
+autoani ja ..." with four follow-ups that complete its sentence (bought / found
+but not bought / still looking / not buying a replacement), "Haluan vain
+tutustua palveluun", and "Jokin muu". The arms share it and differ only in
+layout:
+
+An option with follow-ups or a text field is one card: its own row on top and
+what belongs to it inside, indented to the label, with the card drawing the
+outline (Jussi likes the follow-up embedded in the main-level selector).
+
+- **`v3`, reveal (Jussi's proposal)**: "Olen myymässä autoani ja ... (valitse)"
+  and its four follow-ups, which appear inside its card once it is selected,
+  the way prod's ServiceInfo.vue reveals follow-ups. "Jokin muu, mikä?" opens
+  an optional free-text field (placeholder "Kerro lyhyesti") inside its card.
+- **`v4`, as Eemeli described**: the same card with the four follow-ups
+  visible from the start. The selling line is still a selectable option, and
+  picking a follow-up selects it too. Eemeli's reason: with a reveal, a seller
+  trading their car in may not read "Olen myymässä autoani" as them and never
+  see the follow-ups that fit. Its "Jokin muu" keeps the plain label.
+- **`v5`**: `v3` without the free-text field, because the backend spec stores
+  no text; its option reads plain "Jokin muu", since "mikä?" asks for text it
+  cannot take.
+
+Store: `sellerIntentQuestion` (`selling-situation-followups` for v3,
+`selling-situation-grouped` for v4, `selling-situation-followups-no-text` for
+v5), `sellerIntentAnswer`,
+`sellerIntentFollowUp`, `sellerIntentText`; changing the top-level answer drops
+the other two. FI copy is Jussi's; EN a working translation. The spec page
+(rewritten 2026-12-03) shows replicas of all three, a side-by-side table, the
+answer set and open questions, with the live `104_combi` test as a collapsed
+record whose copy is inlined there; its keys (`intent.timing*` and the old
+`situation*` options) are gone from `translations.js`.
 
 **Its own initiative, not an arm of Review/No review, because it ships first.**
 It therefore does NOT hide `#price-what-happens-next` and does NOT change the

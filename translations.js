@@ -1142,14 +1142,11 @@ window.TRANSLATIONS = {
     },
 
     /* ── Seller intent A/B (design-specs/seller-intent.html) ──
-       One question per arm, below the price estimate, for sellers inside the
-       review segment only. The FI copy here is EXACTLY what prod's live A/B test
-       (VWO `104_combi`) ships — verified against the 2026-08-31 dump, string for
-       string. Change one and change the other. EN is a working translation; prod
-       has no English for this yet.
-
-       Option keys are the stable ids the data contract uses (asap, within-week,
-       …), so renaming a label never changes what was stored. */
+       One question below the price estimate, for sellers inside the review
+       segment only. header, note, situationQuestion and situationOther are what
+       prod's live A/B test (VWO `104_combi`) ships; the answers below them are
+       the next round's, which replaces that test's three questions. EN is a
+       working translation; prod has no English for this. */
     intent: {
       /* Section header between the estimate field and the question. */
       header:            'Jotta voimme palvella sinua parhaiten:',
@@ -1158,21 +1155,22 @@ window.TRANSLATIONS = {
          already uses, so the two optional fields on this step say so the same way. */
       note:              'Vastaaminen on vapaaehtoista eikä velvoita myymään.',
 
-      /* v1 + v2 share this stem: same question, different input. */
-      timingQuestion:    'Jos saat hyvän tarjouksen, milloin voisit aikaisintaan luovuttaa autosi ostajalle?',
-      timingAsap:            'Mahdollisimman pian',
-      timingWithinWeek:      'Viikon sisällä',
-      timingComingMonths:    'Lähikuukausina',
-      timingLater:           'Myöhemmin',
-      timingJustExploring:   'Tutkailen vasta vaihtoehtoja',
-
-      /* v3 */
       situationQuestion:      'Mikä kuvaa tilannettasi parhaiten?',
-      situationBuyingAnother: 'Olen myymässä autoani, koska tiedän jo hankkivani toisen auton',
-      situationNotBuying:     'Olen myymässä autoani, ja en aio ostaa toista',
-      situationCuriousValue:  'Haluan vain tietää autoni tämänhetkisen arvon',
-      situationExploring:     'Haluan tutustua palveluun',
       situationOther:         'Jokin muu',
+
+      /* Next round (v3, v4, v5). Copy from Jussi (2026-12-03). The four follow-ups
+         complete situationSelling's sentence, which is why they start lower-case. */
+      situationSelling:        'Olen myymässä autoani ja ... (valitse)',
+      situationBoughtNext:     'olen jo ostanut seuraavan autoni',
+      situationFoundNext:      'olen jo löytänyt seuraavan autoni, mutta en ole vielä ostanut sitä',
+      situationLookingNext:    'etsin vielä seuraavaa autoani',
+      situationNotBuyingNext:  'en aio ostaa autoa tilalle',
+      situationExploringOnly:  'Haluan vain tutustua palveluun',
+      /* v3: "Jokin muu" with a free-text field under it, so the label asks
+         for the text. v4 and v5 keep situationOther. */
+      situationOtherWhich:     'Jokin muu, mikä?',
+      /* v3 + v4: placeholder of the "Jokin muu" field. */
+      otherPlaceholder:        'Kerro lyhyesti',
     },
 
     /* ── Contact page ── */
@@ -2210,19 +2208,17 @@ window.TRANSLATIONS = {
       header:            'So we can serve you best:',
       note:              'Answering is optional and does not commit you to selling.',
 
-      timingQuestion:    'If you get a good offer, how soon could you hand the car over to the buyer?',
-      timingAsap:            'As soon as possible',
-      timingWithinWeek:      'Within a week',
-      timingComingMonths:    'In the coming months',
-      timingLater:           'Later',
-      timingJustExploring:   'Just exploring my options',
-
       situationQuestion:      'What best describes your situation?',
-      situationBuyingAnother: 'I\'m selling because I already know I\'ll buy another car',
-      situationNotBuying:     'I\'m selling and don\'t plan to buy another',
-      situationCuriousValue:  'I just want to know what my car is worth right now',
-      situationExploring:     'I want to explore the service',
       situationOther:         'Something else',
+
+      situationSelling:        'I\'m selling my car and ... (choose)',
+      situationBoughtNext:     'I\'ve already bought my next car',
+      situationFoundNext:      'I\'ve found my next car but haven\'t bought it yet',
+      situationLookingNext:    'I\'m still looking for my next car',
+      situationNotBuyingNext:  'I\'m not buying a car to replace it',
+      situationExploringOnly:  'I just want to get to know the service',
+      situationOtherWhich:     'Something else, what?',
+      otherPlaceholder:        'Tell us briefly',
     },
 
     contact: {

@@ -59,14 +59,16 @@
     }
     .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; }
     .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
-    /* Native date input: Chrome renders its own "dd.mm.yyyy" hint from the
-       BROWSER's locale, not the page's lang, so it cannot be translated from
-       here. While the field is empty the internal text is made invisible and a
-       Finnish placeholder span is shown over it instead. The picker popup's own
-       month names and buttons stay browser-locale — nothing on the page can
-       reach them. */
-    .intent-date:not(.has-value)::-webkit-datetime-edit { color: transparent; }
-    .intent-date::-webkit-calendar-picker-indicator { cursor: pointer; }
+    /* The intent question is built by JS, so its utilities would arrive a tick
+       after the Play CDN scans; the values that matter for layout are written
+       by hand. An option with follow-ups or a text field is a card holding its
+       own row and, under it, what belongs to it, so the card, not the row,
+       draws Chip.vue's outline, and its selected state follows the row inside. */
+    .intent-card { outline: 1px solid #6B7280; outline-offset: 0; position: relative; }
+    .intent-card:has(> [aria-checked="true"]) { outline: 2px solid #0B6DFF; outline-offset: -1px; z-index: 10; }
+    .intent-card-body { display: flex; flex-direction: column; gap: 0.875rem; padding: 0 1rem 1rem 2.5rem; }
+    .intent-card-body[hidden] { display: none; }
+    .intent-other-text { line-height: 21px; resize: vertical; }
     /* The cream column has nothing to show at this step, and on a phone it
        stacks under the form as a bare 64px strip of padding. Prod hides the whole
        sidebar on mobile here for the same reason — Sidebar.vue's
@@ -108,7 +110,7 @@
        every arm still lands on the in-review success state. deriveOutcome()
        below is the single place phase 2 edits. */
     var SELLER_INTENT_ARM = (function () {
-      var ARMS = ['control', 'v1', 'v2', 'v3'];
+      var ARMS = ['control', 'v3', 'v4', 'v5'];
       var arm = window.protoVariant('seller-intent', 'control');
       if (ARMS.indexOf(arm) === -1) { window.protoVariantSet('seller-intent', null); return 'control'; }
       return arm;
@@ -212,21 +214,9 @@
           <h2 id="price-intent-header" class="w-full font-dm font-bold text-black text-xl lg:text-2xl leading-[28px] text-center"></h2>
           <div class="w-full flex flex-col gap-4">
             <div id="price-intent-question" class="font-dm text-base text-slate-900"></div>
-            <!-- v2 only. Same shell as the price field above so the two inputs on
-                 this step look like one family. The Finnish placeholder is our own
-                 overlay: a native date input's own placeholder text comes from the
-                 BROWSER's locale and cannot be set from the page, so while the
-                 field is empty its internal text is hidden (see the CSS in <head>)
-                 and this span shows "pp.kk.vvvv" instead. -->
-            <div id="price-intent-date-wrap" class="price-input-wrapper relative w-full h-14 border border-gray-500 rounded-lg bg-white px-4 flex items-center transition-colors" style="display:none">
-              <input id="price-intent-date" type="date" lang="fi"
-                class="intent-date flex-1 border-none outline-none bg-transparent font-dm text-base text-slate-900" />
-              <span id="price-intent-date-placeholder"
-                class="pointer-events-none absolute left-4 font-dm text-base text-slate-300">pp.kk.vvvv</span>
-            </div>
             <!-- Option rows use the funnel's existing radio pattern verbatim
                  (services.html's .radio-btn cards). -->
-            <div id="price-intent-options" class="flex flex-col gap-3.5 radio-group"></div>
+            <div id="price-intent-options" role="radiogroup" aria-labelledby="price-intent-question" class="flex flex-col gap-3.5 radio-group"></div>
             <!-- Optional is said here, not as a suffix on the question: the same
                  info-icon line the estimate field above uses, so both optional
                  fields on this step are marked the same way. -->
@@ -531,9 +521,9 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control — no intent question' },
-            { id: 'v1',      label: 'Variant 1 — handover timing, options' },
-            { id: 'v2',      label: 'Variant 2 — handover timing, date' },
-            { id: 'v3',      label: 'Variant 3 — selling situation' }
+            { id: 'v3',      label: 'Variant 3 — selling situation, follow-ups on select' },
+            { id: 'v4',      label: 'Variant 4 — selling situation, follow-ups always visible' },
+            { id: 'v5',      label: 'Variant 5 — as variant 3, no free-text field' }
           ]
         }
       ]
@@ -541,40 +531,54 @@
 
 
     /* ── "Seller intent A/B" ───────────────────────────────────────────────
-       One question per arm. Ids — both the question's and each option's — are
-       the data contract (seller_intent_question / seller_intent_answer), so they
-       are stable strings here, never the rendered label. services.html stores a
-       radio group's label TEXT, which is why its mock data has to match the copy
-       character for character; not repeating that for a field devs will consume. */
+       Ids — the question's, each option's and each follow-up's — are the data
+       contract, so they are stable strings here, never the rendered label.
+       services.html stores a radio group's label TEXT, which is why its mock data
+       has to match the copy character for character; not repeating that for a
+       field devs will consume.
+
+       v3, v4 and v5 share one answer set (it is what the backend stores). An
+       option with follow-ups or a text field is a card that holds them under its
+       own row, so they read as part of that option:
+       - v3: the follow-ups and the "Jokin muu" field appear once their option is
+         selected, the way prod's ServiceInfo.vue reveals follow-up questions.
+       - v4: the selling option's follow-ups are visible from the start, so a
+         seller who is trading their car in recognises "olen jo ostanut
+         seuraavan autoni" without first having to pick a line that may not
+         sound like them. Picking one selects the option above it.
+       - v5: v3 without the free-text field, which the backend does not store. */
+    var SITUATION_FOLLOW_UPS = [
+      { id: 'bought-next-car',      key: 'intent.situationBoughtNext' },
+      { id: 'found-next-car',       key: 'intent.situationFoundNext' },
+      { id: 'looking-for-next-car', key: 'intent.situationLookingNext' },
+      { id: 'not-buying-another',   key: 'intent.situationNotBuyingNext' }
+    ];
     var INTENT_QUESTIONS = {
-      v1: {
-        id: 'handover-timing',
-        stem: 'intent.timingQuestion',
-        options: [
-          { id: 'asap',           key: 'intent.timingAsap' },
-          { id: 'within-week',    key: 'intent.timingWithinWeek' },
-          { id: 'coming-months',  key: 'intent.timingComingMonths' },
-          { id: 'later',          key: 'intent.timingLater' },
-          { id: 'just-exploring', key: 'intent.timingJustExploring' }
-        ]
-      },
-      /* Same stem as v1, different input: the arms test question FORMAT, not two
-         different questions. Date only — no options, so the answer is either a
-         date or nothing. */
-      v2: {
-        id: 'handover-date',
-        stem: 'intent.timingQuestion',
-        date: true,
-        options: []
-      },
       v3: {
-        id: 'selling-situation',
+        id: 'selling-situation-followups',
         stem: 'intent.situationQuestion',
         options: [
-          { id: 'buying-another',    key: 'intent.situationBuyingAnother' },
-          { id: 'not-buying',        key: 'intent.situationNotBuying' },
-          { id: 'curious-value',     key: 'intent.situationCuriousValue' },
-          { id: 'exploring-service', key: 'intent.situationExploring' },
+          { id: 'selling', key: 'intent.situationSelling', followUps: SITUATION_FOLLOW_UPS },
+          { id: 'exploring-service', key: 'intent.situationExploringOnly' },
+          { id: 'other',             key: 'intent.situationOtherWhich', freeText: true }
+        ]
+      },
+      v4: {
+        id: 'selling-situation-grouped',
+        followUpsAlwaysOpen: true,
+        stem: 'intent.situationQuestion',
+        options: [
+          { id: 'selling', key: 'intent.situationSelling', followUps: SITUATION_FOLLOW_UPS },
+          { id: 'exploring-service', key: 'intent.situationExploringOnly' },
+          { id: 'other',             key: 'intent.situationOther', freeText: true }
+        ]
+      },
+      v5: {
+        id: 'selling-situation-followups-no-text',
+        stem: 'intent.situationQuestion',
+        options: [
+          { id: 'selling', key: 'intent.situationSelling', followUps: SITUATION_FOLLOW_UPS },
+          { id: 'exploring-service', key: 'intent.situationExploringOnly' },
           { id: 'other',             key: 'intent.situationOther' }
         ]
       }
@@ -593,29 +597,24 @@
       return ctx.inSegment ? 'review' : 'publish';
     }
 
-    function intentDateBounds() {
-      var now = new Date();
-      var max = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
-      function iso(d) {
-        return d.getFullYear() + '-' +
-          String(d.getMonth() + 1).padStart(2, '0') + '-' +
-          String(d.getDate()).padStart(2, '0');
-      }
-      return { min: iso(now), max: iso(max) };
+    function intentOption(question, id) {
+      return question.options.filter(function (o) { return o.id === id; })[0] || null;
     }
 
-    function isIntentOptionId(question, value) {
-      return question.options.some(function (o) { return o.id === value; });
-    }
-
-    function saveIntentAnswer(question, answer) {
+    /* A follow-up or free text belongs to one top-level option, so changing the
+       top-level answer drops it: what is stored is always what is on screen. */
+    function saveIntent(question, answer, followUp, text) {
       var s = getStore();
-      if (answer) {
+      delete s.sellerIntentQuestion;
+      delete s.sellerIntentAnswer;
+      delete s.sellerIntentFollowUp;
+      delete s.sellerIntentText;
+      if (question && answer) {
+        var option = intentOption(question, answer);
         s.sellerIntentQuestion = question.id;
         s.sellerIntentAnswer = answer;
-      } else {
-        delete s.sellerIntentQuestion;
-        delete s.sellerIntentAnswer;
+        if (followUp && option && option.followUps) s.sellerIntentFollowUp = followUp;
+        if (text && option && option.freeText) s.sellerIntentText = text;
       }
       setStore(s);
     }
@@ -623,15 +622,127 @@
     /* Selected state is services.html's exactly: aria-checked swaps the 1px grey
        outline for prod Chip.vue's 2px blue one and the dot fills. An outline takes
        no layout space, so selecting never moves the page. */
-    function paintIntentSelection(selectedId) {
-      var rows = document.querySelectorAll('#price-intent-options .radio-btn');
-      [].forEach.call(rows, function (row) {
-        var on = row.getAttribute('data-intent-option') === selectedId;
-        row.setAttribute('aria-checked', on ? 'true' : 'false');
-        var dot = row.querySelector('.radio-dot');
-        dot.classList.toggle('bg-av-blue', on);
-        dot.classList.toggle('bg-white', !on);
-        row.querySelector('.radio-inner').classList.toggle('hidden', !on);
+    function paintRadio(row, on) {
+      row.setAttribute('aria-checked', on ? 'true' : 'false');
+      var dot = row.querySelector('.radio-dot');
+      dot.classList.toggle('bg-av-blue', on);
+      dot.classList.toggle('bg-white', !on);
+      row.querySelector('.radio-inner').classList.toggle('hidden', !on);
+    }
+
+    function paintIntent() {
+      var s = getStore();
+      var answer = s.sellerIntentAnswer || null;
+      var followUp = answer === 'selling' ? (s.sellerIntentFollowUp || null) : null;
+      [].forEach.call(document.querySelectorAll('#price-intent-options [data-intent-option]'), function (row) {
+        paintRadio(row, row.getAttribute('data-intent-option') === answer);
+      });
+      [].forEach.call(document.querySelectorAll('#price-intent-options [data-intent-followup]'), function (row) {
+        paintRadio(row, row.getAttribute('data-intent-followup') === followUp);
+      });
+      [].forEach.call(document.querySelectorAll('#price-intent-options [data-intent-reveal]'), function (body) {
+        body.hidden = body.getAttribute('data-intent-reveal') !== answer;
+      });
+      if (answer !== 'other') {
+        [].forEach.call(document.querySelectorAll('#price-intent-options .intent-other-text'), function (field) {
+          field.value = '';
+        });
+      }
+    }
+
+    /* prod PriceInfo.vue renders these options with Chips, so each row is
+       Chip.vue: text-base font-display (Barlow) p-4, label span font-semibold.
+       `bare` drops the row's own outline when the card around it draws one. */
+    function intentRow(labelKey, labelId, bare) {
+      var row = document.createElement('div');
+      row.className = bare
+        ? 'radio-btn flex w-full p-4 items-center gap-2 cursor-pointer'
+        : 'radio-btn flex w-full outline outline-1 outline-gray-500 outline-offset-0 aria-checked:outline-2 aria-checked:outline-blue aria-checked:outline-offset-[-1px] aria-checked:z-10 rounded-lg bg-white p-4 items-center gap-2 cursor-pointer';
+      row.setAttribute('role', 'radio');
+      row.innerHTML =
+        '<div class="radio-dot w-4 h-4 rounded-full border border-gray-500 bg-white flex-shrink-0 flex items-center justify-center">' +
+          '<div class="radio-inner w-2 h-2 rounded-full bg-white hidden"></div>' +
+        '</div>' +
+        '<span class="font-barlow font-semibold text-base text-black"></span>';
+      var span = row.querySelector('span');
+      span.id = labelId;
+      span.textContent = t(labelKey);
+      return row;
+    }
+
+    /* prod's funnel TextArea.vue (p-4 text-base leading-2 border-gray-500
+       rounded-lg), two rows rather than its default six: this is a short
+       "something else", not a damage report. The placeholder is what tells a
+       seller the empty box is a field. */
+    function intentOtherField(question, option, labelId, s) {
+      var field = document.createElement('textarea');
+      field.className = 'intent-other-text w-full border border-gray-500 rounded-lg bg-white p-4 font-dm text-base text-slate-900 transition-colors';
+      field.rows = 2;
+      field.placeholder = t('intent.otherPlaceholder');
+      field.setAttribute('aria-labelledby', labelId);
+      field.value = (s.sellerIntentAnswer === option.id && s.sellerIntentText) || '';
+      field.addEventListener('input', function () {
+        saveIntent(question, option.id, null, field.value.trim() ? field.value : null);
+      });
+      return field;
+    }
+
+    function selectOption(question, option) {
+      if (getStore().sellerIntentAnswer === option.id) return;
+      saveIntent(question, option.id);
+      paintIntent();
+    }
+
+    function buildIntentOptions(list, question, s) {
+      question.options.forEach(function (option) {
+        var labelId = 'intent-label-' + option.id;
+
+        if (!option.followUps && !option.freeText) {
+          var row = intentRow(option.key, labelId);
+          row.setAttribute('data-intent-option', option.id);
+          row.addEventListener('click', function () { selectOption(question, option); });
+          list.appendChild(row);
+          return;
+        }
+
+        var card = document.createElement('div');
+        card.className = 'intent-card rounded-lg bg-white';
+        var cardRow = intentRow(option.key, labelId, true);
+        cardRow.setAttribute('data-intent-option', option.id);
+        cardRow.addEventListener('click', function () { selectOption(question, option); });
+        card.appendChild(cardRow);
+
+        /* Indented to the option's label so the follow-ups read as the rest of
+           its sentence. */
+        var body = document.createElement('div');
+        body.className = 'intent-card-body';
+        var alwaysOpen = option.followUps && question.followUpsAlwaysOpen;
+        if (!alwaysOpen) {
+          body.setAttribute('data-intent-reveal', option.id);
+          body.hidden = true;
+        }
+
+        if (option.followUps) {
+          /* One radio set across the whole question, so the follow-ups are a
+             labelled group inside it rather than a radiogroup of their own. */
+          body.setAttribute('role', 'group');
+          body.setAttribute('aria-labelledby', labelId);
+          option.followUps.forEach(function (followUp) {
+            var sub = intentRow(followUp.key, 'intent-label-' + followUp.id);
+            sub.setAttribute('data-intent-followup', followUp.id);
+            sub.addEventListener('click', function () {
+              saveIntent(question, option.id, followUp.id);
+              paintIntent();
+            });
+            body.appendChild(sub);
+          });
+        }
+        if (option.freeText) {
+          body.appendChild(intentOtherField(question, option, labelId, s));
+        }
+
+        card.appendChild(body);
+        list.appendChild(card);
       });
     }
 
@@ -645,9 +756,10 @@
       /* An answer exists only if the question was actually asked. Switching arm
          or leaving the segment therefore drops it rather than leaving a stored
          answer to a question this page no longer shows. */
-      var stale = !shown || s.sellerIntentQuestion !== question.id;
+      var stale = !shown || s.sellerIntentQuestion !== question.id ||
+        !intentOption(question, s.sellerIntentAnswer);
       if (stale && (s.sellerIntentQuestion || s.sellerIntentAnswer)) {
-        saveIntentAnswer(null, null);
+        saveIntent(null, null);
         s = getStore();
       }
 
@@ -658,59 +770,11 @@
       document.getElementById('price-intent-question').textContent = t(question.stem);
       document.getElementById('price-intent-note').textContent = t('intent.note');
 
-      var stored = s.sellerIntentAnswer || null;
-      var dateWrap = document.getElementById('price-intent-date-wrap');
-      var dateInput = document.getElementById('price-intent-date');
-      var bounds = intentDateBounds();
-
-      dateWrap.style.display = question.date ? '' : 'none';
-      if (question.date) {
-        dateInput.min = bounds.min;
-        dateInput.max = bounds.max;
-        dateInput.value = (stored && !isIntentOptionId(question, stored)) ? stored : '';
-        syncDatePlaceholder();
-      }
-
       var list = document.getElementById('price-intent-options');
       list.innerHTML = '';
-      question.options.forEach(function (option) {
-        var row = document.createElement('div');
-        /* prod PriceInfo.vue renders these options with Chips, so each row is
-           Chip.vue: text-base font-display (Barlow) p-4, label span font-semibold. */
-        row.className = 'radio-btn flex w-full outline outline-1 outline-gray-500 outline-offset-0 aria-checked:outline-2 aria-checked:outline-blue aria-checked:outline-offset-[-1px] aria-checked:z-10 rounded-lg bg-white p-4 items-center gap-2 cursor-pointer';
-        row.setAttribute('role', 'radio');
-        row.setAttribute('data-intent-option', option.id);
-        row.innerHTML =
-          '<div class="radio-dot w-4 h-4 rounded-full border border-gray-500 bg-white flex-shrink-0 flex items-center justify-center">' +
-            '<div class="radio-inner w-2 h-2 rounded-full bg-white hidden"></div>' +
-          '</div>' +
-          '<span class="font-barlow font-semibold text-base text-black"></span>';
-        row.querySelector('span').textContent = t(option.key);
-        row.addEventListener('click', function () {
-          saveIntentAnswer(question, option.id);
-          paintIntentSelection(option.id);
-        });
-        list.appendChild(row);
-      });
-
-      paintIntentSelection(stored && isIntentOptionId(question, stored) ? stored : null);
+      buildIntentOptions(list, question, s);
+      paintIntent();
     }
-
-    /* The overlay is only correct while the field is empty. */
-    function syncDatePlaceholder() {
-      var input = document.getElementById('price-intent-date');
-      var hint = document.getElementById('price-intent-date-placeholder');
-      var filled = !!input.value;
-      input.classList.toggle('has-value', filled);
-      hint.style.display = filled ? 'none' : '';
-    }
-
-    document.getElementById('price-intent-date').addEventListener('change', function () {
-      syncDatePlaceholder();
-      var question = intentQuestion();
-      if (!question || !question.date) return;
-      saveIntentAnswer(question, this.value || null);
-    });
 
     /* Owned by applyPriceVariant, not data-i18n, so the variant survives a
        language switch. */
