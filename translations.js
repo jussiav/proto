@@ -1171,6 +1171,17 @@ window.TRANSLATIONS = {
       situationOtherWhich:     'Jokin muu, mikä?',
       /* v3 + v4: placeholder of the "Jokin muu" field. */
       otherPlaceholder:        'Kerro lyhyesti',
+
+      /* v6: one level, no follow-ups. Copy from Timo (2026-12-03), including
+         the question's own word order. */
+      flatQuestion:            'Mikä kuvaa parhaiten tilannettasi?',
+      flatBoughtNext:          'Olen jo ostanut seuraavan autoni',
+      flatFoundNext:           'Olen löytänyt seuraavan autoni, mutten ole vielä ostanut sitä',
+      flatLookingNext:         'Etsin vielä seuraavaa autoani',
+      flatNotBuyingNext:       'Olen myymässä autoani hankkimatta toista',
+      flatCheckingValue:       'Haluan vain selvittää autoni arvon',
+      flatExploringService:    'Haluan tutustua AutoVexin palveluun',
+      flatOther:               'Muu syy',
     },
 
     /* ── Contact page ── */
@@ -2219,6 +2230,15 @@ window.TRANSLATIONS = {
       situationExploringOnly:  'I just want to get to know the service',
       situationOtherWhich:     'Something else, what?',
       otherPlaceholder:        'Tell us briefly',
+
+      flatQuestion:            'What best describes your situation?',
+      flatBoughtNext:          'I\'ve already bought my next car',
+      flatFoundNext:           'I\'ve found my next car but haven\'t bought it yet',
+      flatLookingNext:         'I\'m still looking for my next car',
+      flatNotBuyingNext:       'I\'m selling my car without getting another',
+      flatCheckingValue:       'I just want to find out what my car is worth',
+      flatExploringService:    'I want to get to know AutoVex\'s service',
+      flatOther:               'Other reason',
     },
 
     contact: {

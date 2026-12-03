@@ -110,7 +110,7 @@
        every arm still lands on the in-review success state. deriveOutcome()
        below is the single place phase 2 edits. */
     var SELLER_INTENT_ARM = (function () {
-      var ARMS = ['control', 'v3', 'v4', 'v5'];
+      var ARMS = ['control', 'v3', 'v4', 'v5', 'v6'];
       var arm = window.protoVariant('seller-intent', 'control');
       if (ARMS.indexOf(arm) === -1) { window.protoVariantSet('seller-intent', null); return 'control'; }
       return arm;
@@ -523,7 +523,8 @@
             { id: 'control', label: 'Control — no intent question' },
             { id: 'v3',      label: 'Variant 3 — selling situation, follow-ups on select' },
             { id: 'v4',      label: 'Variant 4 — selling situation, follow-ups always visible' },
-            { id: 'v5',      label: 'Variant 5 — as variant 3, no free-text field' }
+            { id: 'v5',      label: 'Variant 5 — as variant 3, no free-text field' },
+            { id: 'v6',      label: 'Variant 6 — one level, seven answers (Timo)' }
           ]
         }
       ]
@@ -546,7 +547,10 @@
          seller who is trading their car in recognises "olen jo ostanut
          seuraavan autoni" without first having to pick a line that may not
          sound like them. Picking one selects the option above it.
-       - v5: v3 without the free-text field, which the backend does not store. */
+       - v5: v3 without the free-text field, which the backend does not store.
+       v6 is Timo's flat alternative: one level, seven answers, no follow-ups and
+       no text field. Its set is not the one above: it adds "Haluan vain
+       selvittää autoni arvon", and its wording is its own. */
     var SITUATION_FOLLOW_UPS = [
       { id: 'bought-next-car',      key: 'intent.situationBoughtNext' },
       { id: 'found-next-car',       key: 'intent.situationFoundNext' },
@@ -580,6 +584,19 @@
           { id: 'selling', key: 'intent.situationSelling', followUps: SITUATION_FOLLOW_UPS },
           { id: 'exploring-service', key: 'intent.situationExploringOnly' },
           { id: 'other',             key: 'intent.situationOther' }
+        ]
+      },
+      v6: {
+        id: 'selling-situation-flat',
+        stem: 'intent.flatQuestion',
+        options: [
+          { id: 'bought-next-car',      key: 'intent.flatBoughtNext' },
+          { id: 'found-next-car',       key: 'intent.flatFoundNext' },
+          { id: 'looking-for-next-car', key: 'intent.flatLookingNext' },
+          { id: 'not-buying-another',   key: 'intent.flatNotBuyingNext' },
+          { id: 'checking-value',       key: 'intent.flatCheckingValue' },
+          { id: 'exploring-service',    key: 'intent.flatExploringService' },
+          { id: 'other',                key: 'intent.flatOther' }
         ]
       }
     };

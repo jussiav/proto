@@ -103,14 +103,14 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative · ad creation funnel</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Seller intent</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">The next round asks every seller in the review segment one question on the price step: what describes their situation. Its answers are fixed and being built into the backend. This page shows three ways to lay the question out, for the team to choose from.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">The next round asks every seller in the review segment one question on the price step: what describes their situation. v3, v4 and v5 lay out the answer set being built into the backend in three ways; v6 is Timo's flat list of seven answers. All four are here for the team to choose from.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-info-100 text-info-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Status: next round, three variants for the team to evaluate
+          Status: next round, four variants for the team to evaluate
         </span>
-        <span class="bg-white text-blue-800 font-medium rounded-full px-3 py-1 shadow-lg">Variants: control · v3 · v4 · v5</span>
+        <span class="bg-white text-blue-800 font-medium rounded-full px-3 py-1 shadow-lg">Variants: control · v3 · v4 · v5 · v6</span>
         <span class="bg-info-100 text-info-800 font-medium rounded-full px-3 py-1 shadow-lg">Prototype param: <code>?seller-intent=</code></span>
         <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">December 2026</span>
       </div>
@@ -130,7 +130,8 @@
         <div class="bg-white rounded-lg p-5 border border-slate-200">
           <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What is fixed</p>
           <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2">
-            <li><b>One question, three answers.</b> "Olen myymässä autoani ja ..." with four follow-ups that finish its sentence, "Haluan vain tutustua palveluun", and "Jokin muu". The answer set is being built into the backend and does not change between variants.</li>
+            <li><b>v3–v5: one question, three answers.</b> "Olen myymässä autoani ja ..." with four follow-ups that finish its sentence, "Haluan vain tutustua palveluun", and "Jokin muu". This is the answer set being built into the backend, and it does not change between the three.</li>
+            <li><b>v6: one level, seven answers.</b> Timo's alternative: no follow-ups and no text field, with its own wording and one answer the set above does not have, "Haluan vain selvittää autoni arvon".</li>
             <li><b>Where it sits.</b> On the price step, under the price estimate, for cars in the review segment only. A car outside the segment gets no question.</li>
             <li><b>Optional.</b> Skipping is silent, as in the test running today.</li>
           </ul>
@@ -138,6 +139,7 @@
         <div class="bg-white rounded-lg p-5 border border-slate-200">
           <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What the variants decide</p>
           <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2">
+            <li><b>Two levels or one.</b> v3–v5 group four answers under "Olen myymässä autoani ja ..."; v6 lists every answer at the same level.</li>
             <li><b>When the four follow-ups show.</b> v3 and v5 show them once "Olen myymässä autoani ja ..." is selected; v4 shows them from the start.</li>
             <li><b>Whether "Jokin muu" takes free text.</b> v3 and v4 open a text field; v5 has none, which matches the backend as specified today.</li>
             <li><b>The same building block in all three.</b> An option with follow-ups or a text field is one card: its own row on top, what belongs to it inside, indented to the label. Follow-up labels are a weight lighter than the answers, the funnel's existing lighter option label.</li>
@@ -150,7 +152,7 @@
     <!-- The variants -->
     <section class="av-band av-band-grey">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Three variants</h2>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Four variants</h2>
       <p class="font-dm text-sm text-slate-700 mb-4 max-w-3xl">Inert replicas of the price step's question, in Finnish, at phone width. Each shows the state that tells the variants apart; the links open the real step in the prototype.</p>
       <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5 items-start">
 
@@ -180,6 +182,14 @@
           <p class="font-dm text-sm mt-5"><a class="text-av-blue underline font-medium" href="https://jussiav.github.io/proto/price.html?seller-intent=v5&amp;scenario=price-estimate">Open v5 in the prototype</a></p>
         </div>
 
+        <div class="bg-white rounded-lg p-5 border border-slate-200">
+          <h3 class="font-barlow font-bold text-xl text-black mb-1">v6 — one level (Timo)</h3>
+          <p class="font-dm text-sm text-slate-700 mb-4">Seven answers in one list, all visible and all one tap. Nothing opens and nothing is grouped: "Muu syy" takes no text.</p>
+          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Before any selection</p>
+          <div id="spec-v6-default"></div>
+          <p class="font-dm text-sm mt-5"><a class="text-av-blue underline font-medium" href="https://jussiav.github.io/proto/price.html?seller-intent=v6&amp;scenario=price-estimate">Open v6 in the prototype</a></p>
+        </div>
+
       </div>
       </div>
     </section>
@@ -196,19 +206,21 @@
               <th class="px-5 py-3 font-medium">v3</th>
               <th class="px-5 py-3 font-medium">v4</th>
               <th class="px-5 py-3 font-medium">v5</th>
+              <th class="px-5 py-3 font-medium">v6</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800">
-            <tr><td class="px-5 py-3 font-bold">Follow-ups visible before a selection</td><td class="px-5 py-3">No</td><td class="px-5 py-3">Yes</td><td class="px-5 py-3">No</td></tr>
-            <tr><td class="px-5 py-3 font-bold">Picking a follow-up</td><td class="px-5 py-3" colspan="3">Selects "Olen myymässä autoani ja ... (valitse)" too, in all three. In v3 and v5 the follow-ups can only be reached after selecting it.</td></tr>
-            <tr><td class="px-5 py-3 font-bold">"Olen myymässä autoani ja ..." alone</td><td class="px-5 py-3" colspan="3">A valid answer in all three, since the whole question is optional.</td></tr>
-            <tr><td class="px-5 py-3 font-bold">"Jokin muu"</td><td class="px-5 py-3">"Jokin muu, mikä?" + text field</td><td class="px-5 py-3">"Jokin muu" + text field</td><td class="px-5 py-3">"Jokin muu", no field</td></tr>
-            <tr><td class="px-5 py-3 font-bold">Height of the question at 375px, before a selection</td><td class="px-5 py-3">364px</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">364px</td></tr>
-            <tr><td class="px-5 py-3 font-bold">With the follow-ups open</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">718px</td></tr>
+            <tr><td class="px-5 py-3 font-bold">Levels</td><td class="px-5 py-3">Two</td><td class="px-5 py-3">Two</td><td class="px-5 py-3">Two</td><td class="px-5 py-3">One</td></tr>
+            <tr><td class="px-5 py-3 font-bold">Follow-ups visible before a selection</td><td class="px-5 py-3">No</td><td class="px-5 py-3">Yes</td><td class="px-5 py-3">No</td><td class="px-5 py-3">—</td></tr>
+            <tr><td class="px-5 py-3 font-bold">Picking a follow-up</td><td class="px-5 py-3" colspan="3">Selects "Olen myymässä autoani ja ... (valitse)" too, in all three. In v3 and v5 the follow-ups can only be reached after selecting it.</td><td class="px-5 py-3">—</td></tr>
+            <tr><td class="px-5 py-3 font-bold">"Olen myymässä autoani ja ..." alone</td><td class="px-5 py-3" colspan="3">A valid answer in all three, since the whole question is optional.</td><td class="px-5 py-3">—</td></tr>
+            <tr><td class="px-5 py-3 font-bold">"Jokin muu"</td><td class="px-5 py-3">"Jokin muu, mikä?" + text field</td><td class="px-5 py-3">"Jokin muu" + text field</td><td class="px-5 py-3">"Jokin muu", no field</td><td class="px-5 py-3">"Muu syy", no field</td></tr>
+            <tr><td class="px-5 py-3 font-bold">Height of the question at 375px, before a selection</td><td class="px-5 py-3">364px</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">364px</td><td class="px-5 py-3">692px</td></tr>
+            <tr><td class="px-5 py-3 font-bold">With the follow-ups open</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">718px</td><td class="px-5 py-3">692px, nothing opens</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="grid md:grid-cols-3 gap-5 items-start">
+      <div class="grid md:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg p-5 border border-slate-200">
           <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">For showing the follow-ups</p>
           <p class="font-dm text-sm leading-6 text-slate-800">A seller who is trading their car in may not read "Olen myymässä autoani" as them. If the follow-ups are hidden, they never see "olen jo ostanut seuraavan autoni", the answer that fits them, and pick "Jokin muu" instead. v4 removes that risk.</p>
@@ -221,6 +233,10 @@
           <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">On the text field</p>
           <p class="font-dm text-sm leading-6 text-slate-800">The backend as specified stores no free text, so v5 can be built as it stands. v3 and v4 need a text field stored with the answer, and a length limit.</p>
         </div>
+        <div class="bg-white rounded-lg p-5 border border-slate-200">
+          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">On one level (v6)</p>
+          <p class="font-dm text-sm leading-6 text-slate-800">Every answer is visible and one tap, with nothing to open or understand as a group, and a trade-in seller sees "Olen jo ostanut seuraavan autoni" straight away. It is nearly as tall as v4 (692px at 375px), and it is a different answer set: the backend would need "Haluan vain selvittää autoni arvon" and the separate answers instead of one answer with follow-ups.</p>
+        </div>
       </div>
       </div>
     </section>
@@ -229,7 +245,7 @@
     <section class="av-band av-band-grey">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The answer set</h2>
-      <p class="font-dm text-sm text-slate-700 mb-4 max-w-3xl">The same in every variant. Ids are the prototype's; production uses the backend's own values for the same answers.</p>
+      <p class="font-dm text-sm text-slate-700 mb-4 max-w-3xl">The same in v3, v4 and v5. Ids are the prototype's; production uses the backend's own values for the same answers.</p>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
         <table class="w-full font-dm text-sm text-left">
           <thead>
@@ -243,6 +259,19 @@
           <tbody class="divide-y divide-slate-100 text-slate-800" id="answer-table"></tbody>
         </table>
       </div>
+      <p class="font-dm text-sm text-slate-700 mt-6 mb-4 max-w-3xl"><b>v6 has its own set:</b> seven answers at one level, in Timo's wording.</p>
+      <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+        <table class="w-full font-dm text-sm text-left">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="px-5 py-3 font-medium">Answer</th>
+              <th class="px-5 py-3 font-medium">Finnish</th>
+              <th class="px-5 py-3 font-medium">English (reading aid)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800" id="answer-table-flat"></tbody>
+        </table>
+      </div>
       </div>
     </section>
 
@@ -252,7 +281,7 @@
       <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Behaviour</h2>
       <div class="bg-white rounded-lg p-5 border border-slate-200">
         <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-2">
-          <li><b>One selection across the whole question.</b> The four follow-ups belong to "Olen myymässä autoani ja ... (valitse)". Picking one selects it; picking another answer clears the follow-up.</li>
+          <li><b>One selection across the whole question.</b> In v3–v5 the four follow-ups belong to "Olen myymässä autoani ja ... (valitse)". Picking one selects it; picking another answer clears the follow-up.</li>
           <li><b>Changing the answer drops what belonged to the old one.</b> Leaving "Olen myymässä autoani ja ..." clears its follow-up; leaving "Jokin muu" clears its text. What is stored is always what is on screen.</li>
           <li><b>Optional, and visibly so.</b> The info line under the answers reads "Vastaaminen on vapaaehtoista eikä velvoita myymään.", as the price estimate above it says the same of itself. No validation, no nudge, no blocked Jatka. The text under "Jokin muu" is optional too.</li>
           <li><b>Review segment only.</b> A car outside the segment gets no question on any variant and sees the asking-price step as today.</li>
@@ -278,13 +307,13 @@
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-800">
             <tr><td class="px-5 py-3 whitespace-nowrap font-bold">Variant</td><td class="px-5 py-3">Which layout the seller saw, so answers can be read against it. Control stores nothing.</td></tr>
-            <tr><td class="px-5 py-3 whitespace-nowrap font-bold">Answer</td><td class="px-5 py-3">One of the three answers above, or nothing.</td></tr>
-            <tr><td class="px-5 py-3 whitespace-nowrap font-bold">Follow-up</td><td class="px-5 py-3">One of the four follow-ups, only when the answer is "Olen myymässä autoani ja ...". Can be empty there.</td></tr>
+            <tr><td class="px-5 py-3 whitespace-nowrap font-bold">Answer</td><td class="px-5 py-3">One of the answers above, or nothing.</td></tr>
+            <tr><td class="px-5 py-3 whitespace-nowrap font-bold">Follow-up</td><td class="px-5 py-3">v3–v5 only: one of the four follow-ups, only when the answer is "Olen myymässä autoani ja ...". Can be empty there.</td></tr>
             <tr><td class="px-5 py-3 whitespace-nowrap font-bold">Text</td><td class="px-5 py-3">v3 and v4 only: the free text, only when the answer is "Jokin muu". Can be empty there.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="font-dm text-xs text-slate-500 mt-3">In the prototype these are <code>sellerIntentQuestion</code> (<code>selling-situation-followups</code> for v3, <code>selling-situation-grouped</code> for v4, <code>selling-situation-followups-no-text</code> for v5), <code>sellerIntentAnswer</code>, <code>sellerIntentFollowUp</code> and <code>sellerIntentText</code>.</p>
+      <p class="font-dm text-xs text-slate-500 mt-3">In the prototype these are <code>sellerIntentQuestion</code> (<code>selling-situation-followups</code> for v3, <code>selling-situation-grouped</code> for v4, <code>selling-situation-followups-no-text</code> for v5, <code>selling-situation-flat</code> for v6), <code>sellerIntentAnswer</code>, <code>sellerIntentFollowUp</code> and <code>sellerIntentText</code>.</p>
       </div>
     </section>
 
@@ -292,7 +321,7 @@
     <section class="av-band av-band-grey">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Copy (FI / EN)</h2>
-      <p class="font-dm text-sm text-slate-700 mb-4 max-w-3xl">Finnish from the team and Jussi; the English is a working translation. Read from the prototype's <code>translations.js</code>, so the table is what the step renders.</p>
+      <p class="font-dm text-sm text-slate-700 mb-4 max-w-3xl">Finnish from the team, Jussi and, for v6, Timo; the English is a working translation. Read from the prototype's <code>translations.js</code>, so the table is what the step renders.</p>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
         <table class="w-full font-dm text-sm text-left">
           <thead>
@@ -329,6 +358,7 @@
             <tr class="bg-blue-50"><td class="px-4 py-3 whitespace-nowrap font-bold">v3</td><td class="px-4 py-3">In segment</td><td class="px-4 py-3">Follow-ups on select, "Jokin muu, mikä?" with a text field.</td><td class="px-4 py-3"><a class="text-av-blue underline break-all" href="https://jussiav.github.io/proto/price.html?seller-intent=v3&amp;scenario=price-estimate">price.html?seller-intent=v3&amp;scenario=price-estimate</a></td></tr>
             <tr class="bg-blue-50"><td class="px-4 py-3 whitespace-nowrap font-bold">v4</td><td class="px-4 py-3">In segment</td><td class="px-4 py-3">Follow-ups always visible, "Jokin muu" with a text field.</td><td class="px-4 py-3"><a class="text-av-blue underline break-all" href="https://jussiav.github.io/proto/price.html?seller-intent=v4&amp;scenario=price-estimate">price.html?seller-intent=v4&amp;scenario=price-estimate</a></td></tr>
             <tr class="bg-blue-50"><td class="px-4 py-3 whitespace-nowrap font-bold">v5</td><td class="px-4 py-3">In segment</td><td class="px-4 py-3">Follow-ups on select, "Jokin muu" without a text field.</td><td class="px-4 py-3"><a class="text-av-blue underline break-all" href="https://jussiav.github.io/proto/price.html?seller-intent=v5&amp;scenario=price-estimate">price.html?seller-intent=v5&amp;scenario=price-estimate</a></td></tr>
+            <tr class="bg-blue-50"><td class="px-4 py-3 whitespace-nowrap font-bold">v6</td><td class="px-4 py-3">In segment</td><td class="px-4 py-3">One level, seven answers, no text field.</td><td class="px-4 py-3"><a class="text-av-blue underline break-all" href="https://jussiav.github.io/proto/price.html?seller-intent=v6&amp;scenario=price-estimate">price.html?seller-intent=v6&amp;scenario=price-estimate</a></td></tr>
             <tr><td class="px-4 py-3 whitespace-nowrap font-bold">any</td><td class="px-4 py-3">Outside segment</td><td class="px-4 py-3">No question on any variant: the asking-price step, unchanged.</td><td class="px-4 py-3"><a class="text-av-blue underline break-all" href="https://jussiav.github.io/proto/price.html?seller-intent=v3&amp;scenario=asking-price">price.html?seller-intent=v3&amp;scenario=asking-price</a></td></tr>
           </tbody>
         </table>
@@ -342,10 +372,12 @@
       <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Open questions</h2>
       <div class="bg-white rounded-lg p-5 border border-slate-200">
         <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2">
-          <li><b>Which variant goes ahead:</b> v3, v4 or v5.</li>
+          <li><b>Which variant goes ahead:</b> v3, v4, v5 or v6.</li>
+          <li><b>v6's answer set.</b> It adds "Haluan vain selvittää autoni arvon" and splits the selling answer into four answers of their own. Choosing v6 changes what the backend stores.</li>
+          <li><b>The question's wording.</b> v3–v5 ask "Mikä kuvaa tilannettasi parhaiten?", v6 "Mikä kuvaa parhaiten tilannettasi?". One of them should go ahead whichever layout wins.</li>
           <li><b>Free text for "Jokin muu".</b> The backend as specified has no text field. Choosing v3 or v4 means adding one, with a length limit.</li>
           <li><b>v4's "Jokin muu" label.</b> It opens a text field like v3's but reads plain "Jokin muu". If v4 is chosen, it should probably read "Jokin muu, mikä?" too.</li>
-          <li><b>"Olen myymässä autoani ja ..." without a follow-up.</b> All three variants accept it, since the question is optional. Confirm the backend accepts that answer on its own.</li>
+          <li><b>"Olen myymässä autoani ja ..." without a follow-up.</b> v3, v4 and v5 accept it, since the question is optional. Confirm the backend accepts that answer on its own.</li>
           <li><b>How the result is read.</b> Which metric decides whether the question works should be agreed before the test starts.</li>
           <li><b>English.</b> Every English string here is a working translation; production runs Finnish only.</li>
         </ul>
@@ -450,9 +482,9 @@
       return '<textarea class="intent-other-text w-full border border-gray-500 rounded-lg bg-white p-4 font-dm text-base text-slate-900" rows="2" readonly tabindex="-1" aria-hidden="true" placeholder="' +
         pick(FI, 'intent.otherPlaceholder') + '"></textarea>';
     }
-    function replica(optionsHtml) {
+    function replica(optionsHtml, stemKey) {
       return '<div class="max-w-[375px] flex flex-col gap-4">' +
-        '<div class="font-dm text-base text-slate-900">' + pick(FI, 'intent.situationQuestion') + '</div>' +
+        '<div class="font-dm text-base text-slate-900">' + pick(FI, stemKey || 'intent.situationQuestion') + '</div>' +
         '<div class="flex flex-col gap-3.5">' + optionsHtml + '</div>' +
         '<div class="flex items-start gap-2"><svg width="16" height="16" viewBox="0 0 30 31" fill="#0B6DFF" class="flex-shrink-0 mt-0.5" aria-hidden="true"><circle cx="15" cy="15.3" r="12"/></svg>' +
         '<p class="font-dm text-sm text-slate-700">' + pick(FI, 'intent.note') + '</p></div></div>';
@@ -475,6 +507,23 @@
       row('intent.situationExploringOnly', false) +
       row('intent.situationOther', false));
 
+    /* v6's answers, as price.html defines them: one level, ids are the data contract. */
+    const FLAT = [
+      ['bought-next-car',      'intent.flatBoughtNext'],
+      ['found-next-car',       'intent.flatFoundNext'],
+      ['looking-for-next-car', 'intent.flatLookingNext'],
+      ['not-buying-another',   'intent.flatNotBuyingNext'],
+      ['checking-value',       'intent.flatCheckingValue'],
+      ['exploring-service',    'intent.flatExploringService'],
+      ['other',                'intent.flatOther']
+    ];
+    document.getElementById('spec-v6-default').innerHTML = replica(
+      FLAT.map(([, key]) => row(key, false)).join(''), 'intent.flatQuestion');
+    document.getElementById('answer-table-flat').innerHTML = FLAT.map(([id, key]) =>
+      '<tr><td class="px-5 py-3"><code>' + id + '</code></td><td class="px-5 py-3">' + pick(FI, key) +
+      '</td><td class="px-5 py-3 text-slate-600">' + pick(EN, key) + '</td></tr>'
+    ).join('');
+
     document.getElementById('answer-table').innerHTML = [
       ['selling', FOLLOW_UPS[0][0], 'intent.situationSelling', FOLLOW_UPS[0][1]],
       ['', FOLLOW_UPS[1][0], null, FOLLOW_UPS[1][1]],
@@ -492,16 +541,24 @@
 
     document.getElementById('copy-table').innerHTML = [
       ['Header above the question', 'all', 'intent.header'],
-      ['Question', 'all', 'intent.situationQuestion'],
-      ['First answer', 'all', 'intent.situationSelling'],
-      ['Follow-up 1', 'all', 'intent.situationBoughtNext'],
-      ['Follow-up 2', 'all', 'intent.situationFoundNext'],
-      ['Follow-up 3', 'all', 'intent.situationLookingNext'],
-      ['Follow-up 4', 'all', 'intent.situationNotBuyingNext'],
-      ['Second answer', 'all', 'intent.situationExploringOnly'],
+      ['Question', 'v3–v5', 'intent.situationQuestion'],
+      ['First answer', 'v3–v5', 'intent.situationSelling'],
+      ['Follow-up 1', 'v3–v5', 'intent.situationBoughtNext'],
+      ['Follow-up 2', 'v3–v5', 'intent.situationFoundNext'],
+      ['Follow-up 3', 'v3–v5', 'intent.situationLookingNext'],
+      ['Follow-up 4', 'v3–v5', 'intent.situationNotBuyingNext'],
+      ['Second answer', 'v3–v5', 'intent.situationExploringOnly'],
       ['Third answer', 'v3', 'intent.situationOtherWhich'],
       ['Third answer', 'v4, v5', 'intent.situationOther'],
       ['Text field placeholder', 'v3, v4', 'intent.otherPlaceholder'],
+      ['Question', 'v6', 'intent.flatQuestion'],
+      ['Answer 1', 'v6', 'intent.flatBoughtNext'],
+      ['Answer 2', 'v6', 'intent.flatFoundNext'],
+      ['Answer 3', 'v6', 'intent.flatLookingNext'],
+      ['Answer 4', 'v6', 'intent.flatNotBuyingNext'],
+      ['Answer 5', 'v6', 'intent.flatCheckingValue'],
+      ['Answer 6', 'v6', 'intent.flatExploringService'],
+      ['Answer 7', 'v6', 'intent.flatOther'],
       ['Note under the answers', 'all', 'intent.note']
     ].map(([where, arms, key]) =>
       '<tr><td class="px-5 py-3">' + where + '</td><td class="px-5 py-3 whitespace-nowrap">' + arms + '</td>' +
