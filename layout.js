@@ -79,7 +79,7 @@
             '</select>' +
           '</div>' +
           '<span class="font-dm font-normal" data-i18n="footer.copyright">© 2026 All rights reserved</span>' +
-          '<span class="font-dm font-normal opacity-50 text-sm">Updated 1.12.26 klo 15.39</span>' +
+          '<span class="font-dm font-normal opacity-50 text-sm">Updated 3.12.26 klo 09.27</span>' +
         '</div>' +
       '</div>' +
       '<div class="w-full max-w-[1388px] px-5">' +

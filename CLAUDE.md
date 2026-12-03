@@ -4237,9 +4237,23 @@ both settings; no developer work and no app code.
   question "Anna palautetta: Mietityttääkö jokin päätöksenteossa?" (Jussi,
   2026-12-01), thanks "Kiitos vastauksestasi!", buttons "Ohita" / "Seuraava"
   (Contentsquare's Finnish system text), colour #0B6DFF, frequency "Once per
-  response", Connect responses with analytics data **Never**, screenshot off.
-  Restyling needs Contentsquare's Pro plan; Jussi accepts its own look and
-  spacing.
+  response", Connect responses with analytics data **Automatically** (since
+  2026-12-03; it was Never at launch, so the first responses have no replay),
+  screenshot off. Restyling needs Contentsquare's Pro plan; Jussi accepts its
+  own look and spacing.
+- **Replays need two settings, not one.** Linking a response to its replay
+  needs the survey's Automatically AND a recorded session. Contentsquare's
+  project-level **Replay targeting** (Settings → Replays, carried over from
+  Hotjar) starts a replay only on URLs matching a rule: the ad creation funnel
+  (`/tarjouspyynto`, set in the Hotjar days to save session quota) and, since
+  2026-12-03, the decision page
+  (`^https://(www\.)?autovex\.fi/decision/[^/?#]+/?([?#].*)?$`, regex). Without
+  that rule a decision-page session is recorded only if it passed the funnel,
+  which a seller arriving from an email days later does not. Not yet checked:
+  whether the rule fires when the seller reaches the decision page from the
+  offers page (an in-app navigation, no page load). Contentsquare asks that
+  visitors are told responses may be linked to analytics data; whether the
+  privacy policy covers it is for its owner, not settled here.
 - **Who sees it, tested on staging 2026-12-01** with mock sellers (Filament →
   Tender Requests, C2B, status "Inactive" with offers and an end within the
   last day; "View as Seller (Incognito)"): shown with offers open and after
