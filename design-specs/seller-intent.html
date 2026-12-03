@@ -140,7 +140,7 @@
           <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2">
             <li><b>When the four follow-ups show.</b> v3 and v5 show them once "Olen myymässä autoani ja ..." is selected; v4 shows them from the start.</li>
             <li><b>Whether "Jokin muu" takes free text.</b> v3 and v4 open a text field; v5 has none, which matches the backend as specified today.</li>
-            <li><b>The same building block in all three.</b> An option with follow-ups or a text field is one card: its own row on top, what belongs to it inside, indented to the label.</li>
+            <li><b>The same building block in all three.</b> An option with follow-ups or a text field is one card: its own row on top, what belongs to it inside, indented to the label. Follow-up labels are a weight lighter than the answers, the funnel's existing lighter option label.</li>
           </ul>
         </div>
       </div>
@@ -424,26 +424,27 @@
     ];
 
     /* Inert replicas of price.html's markup: Chip.vue rows (p-4, 14px apart,
-       Barlow semibold), and a card that draws the outline for an option holding
-       follow-ups or a text field. */
+       Barlow semibold; follow-ups take RadioButtons.vue's lighter font-medium),
+       and a card that draws the outline for an option holding follow-ups or a
+       text field. */
     function dot(on) {
       return '<div class="w-4 h-4 rounded-full border border-gray-500 ' + (on ? 'bg-av-blue' : 'bg-white') +
         ' flex-shrink-0 flex items-center justify-center">' +
         (on ? '<div class="w-2 h-2 rounded-full bg-white"></div>' : '') + '</div>';
     }
-    function row(key, on, bare) {
+    function row(key, on, bare, light) {
       const frame = bare ? '' : (on
         ? ' outline outline-2 outline-blue outline-offset-[-1px] relative z-10 rounded-lg bg-white'
         : ' outline outline-1 outline-gray-500 outline-offset-0 rounded-lg bg-white');
       return '<div class="flex w-full' + frame + ' p-4 items-center gap-2">' + dot(on) +
-        '<span class="font-barlow font-semibold text-base text-black">' + pick(FI, key) + '</span></div>';
+        '<span class="font-barlow ' + (light ? 'font-medium' : 'font-semibold') + ' text-base text-black">' + pick(FI, key) + '</span></div>';
     }
     function card(key, on, inner) {
       return '<div class="intent-card rounded-lg bg-white' + (on ? ' is-on' : '') + '">' + row(key, on, true) +
         (inner ? '<div class="intent-card-body">' + inner + '</div>' : '') + '</div>';
     }
     function followUps(selected) {
-      return FOLLOW_UPS.map(([id, key]) => row(key, id === selected)).join('');
+      return FOLLOW_UPS.map(([id, key]) => row(key, id === selected, false, true)).join('');
     }
     function textField() {
       return '<textarea class="intent-other-text w-full border border-gray-500 rounded-lg bg-white p-4 font-dm text-base text-slate-900" rows="2" readonly tabindex="-1" aria-hidden="true" placeholder="' +

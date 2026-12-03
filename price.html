@@ -652,8 +652,11 @@
 
     /* prod PriceInfo.vue renders these options with Chips, so each row is
        Chip.vue: text-base font-display (Barlow) p-4, label span font-semibold.
-       `bare` drops the row's own outline when the card around it draws one. */
-    function intentRow(labelKey, labelId, bare) {
+       `bare` drops the row's own outline when the card around it draws one.
+       `light` is for the follow-ups, a step below the answers they finish: the
+       funnel's other option component, RadioButtons.vue, labels with
+       font-medium, which lands on Barlow 400 since no 500 face is shipped. */
+    function intentRow(labelKey, labelId, bare, light) {
       var row = document.createElement('div');
       row.className = bare
         ? 'radio-btn flex w-full p-4 items-center gap-2 cursor-pointer'
@@ -663,7 +666,7 @@
         '<div class="radio-dot w-4 h-4 rounded-full border border-gray-500 bg-white flex-shrink-0 flex items-center justify-center">' +
           '<div class="radio-inner w-2 h-2 rounded-full bg-white hidden"></div>' +
         '</div>' +
-        '<span class="font-barlow font-semibold text-base text-black"></span>';
+        '<span class="font-barlow ' + (light ? 'font-medium' : 'font-semibold') + ' text-base text-black"></span>';
       var span = row.querySelector('span');
       span.id = labelId;
       span.textContent = t(labelKey);
@@ -728,7 +731,7 @@
           body.setAttribute('role', 'group');
           body.setAttribute('aria-labelledby', labelId);
           option.followUps.forEach(function (followUp) {
-            var sub = intentRow(followUp.key, 'intent-label-' + followUp.id);
+            var sub = intentRow(followUp.key, 'intent-label-' + followUp.id, false, true);
             sub.setAttribute('data-intent-followup', followUp.id);
             sub.addEventListener('click', function () {
               saveIntent(question, option.id, followUp.id);

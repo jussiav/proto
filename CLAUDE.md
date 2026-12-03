@@ -1949,7 +1949,10 @@ layout:
 
 An option with follow-ups or a text field is one card: its own row on top and
 what belongs to it inside, indented to the label, with the card drawing the
-outline (Jussi likes the follow-up embedded in the main-level selector).
+outline (Jussi likes the follow-up embedded in the main-level selector). The
+follow-ups are a weight lighter than the answers: RadioButtons.vue's
+`font-medium` (Barlow 400 on screen) against Chip.vue's `font-semibold`, the
+one place the two option weights meet, on Jussi's call.
 
 - **`v3`, reveal (Jussi's proposal)**: "Olen myymässä autoani ja ... (valitse)"
   and its four follow-ups, which appear inside its card once it is selected,
