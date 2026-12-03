@@ -934,7 +934,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Initiative | Stage | Slug / param | Page default | Prod arm | Pages | Spec |
 |---|---|---|---|---|---|---|
 | Seller file upload | Live | `seller-file-upload` | `control` | `control` | `photos.html` | `design-specs/seller-file-upload.html` |
-| Seller intent | **In production A/B test** (`104_combi`); **next round in progress** (2026-12-03): proto has `control` + `v3` (reveal, Jussi's proposal) + `v4` (follow-ups always visible) + `v5` (`v3` without the free-text field) + `v6` (Timo's one-level list), spec describes all four for the team to evaluate | `seller-intent` | `control` | `control` | `price.html` | `design-specs/seller-intent.html` |
+| Seller intent | **In production A/B test** (`104_combi`); **next round: `v6` chosen** (2026-12-03, Timo's one-level list of seven answers), spec is its build brief; `v3`–`v5` not chosen, still switchable in the proto and recorded at the bottom of the spec | `seller-intent` | `control` | `control` | `price.html` | `design-specs/seller-intent.html` |
 | Asking price removal | Live | `asking-price-removal` | `control` | `control` | `decision.html` | `design-specs/asking-price-removal.html` |
 | Enhanced success page | Live | `enhanced-success-page` | `control` | `control` | `success.html` | `design-specs/enhanced-success-page.html` |
 | Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
@@ -1938,7 +1938,9 @@ review call is decided from the car alone (`can_review`), so two identical cars
 get identical treatment whether the seller is handing the keys over next week or
 idly curious. `control` asks nothing.
 
-**Next round (2026-12-03, Jussi): the proto has `control`, `v3`, `v4`, `v5` and `v6`; Jussi proposes `v3`.**
+**Next round (2026-12-03, Jussi): the team chose `v6`.** The proto still has
+`control`, `v3`, `v4`, `v5` and `v6`; the bar lists `v6` first as chosen and the
+other three as "Not chosen". Before the decision Jussi had proposed `v3`.
 `v1` (handover timing, options) and `v2` (the same question as a date field) are
 gone from `price.html`; an old `?seller-intent=v1|v2` link renders control. The
 new answer set is fixed (it is being built into the backend): "Olen myymässä
@@ -1975,11 +1977,17 @@ Store: `sellerIntentQuestion` (`selling-situation-followups` for v3,
 `selling-situation-grouped` for v4, `selling-situation-followups-no-text` for
 v5, `selling-situation-flat` for v6), `sellerIntentAnswer`,
 `sellerIntentFollowUp`, `sellerIntentText`; changing the top-level answer drops
-the other two. FI copy is Jussi's (v6's Timo's); EN a working translation. The spec page
-(rewritten 2026-12-03) shows replicas of all three, a side-by-side table, the
-answer set and open questions, with the live `104_combi` test as a collapsed
-record whose copy is inlined there; its keys (`intent.timing*` and the old
-`situation*` options) are gone from `translations.js`.
+the other two. FI copy is Jussi's (v6's Timo's); EN a working translation.
+
+**The spec page is `v6`'s build brief** (rewritten again 2026-12-03 after the
+decision): what to build, behaviour, the seven answers with ids, what is
+stored, copy, try-it links and open questions (how it ships, the metric). It
+says the backend's answer set has to change, since the backend was being built
+for `v3`–`v5`'s set. A muted "Not chosen" band at the bottom holds `v3`–`v5`
+(replicas, their answer set) and the live `104_combi` test, both collapsed,
+with "Do not build from this part". The old `104_combi` copy is inlined there;
+its keys (`intent.timing*` and the old `situation*` options) are gone from
+`translations.js`.
 
 **Its own initiative, not an arm of Review/No review, because it ships first.**
 It therefore does NOT hide `#price-what-happens-next` and does NOT change the
