@@ -95,14 +95,13 @@ window.DECISION_I18N = {
     'Nettiauton hinnat eivät vertaudu tarjoukseesi. Tarjouksesi on summa, jonka saat autostasi nyt.':
       'Nettiauto prices are not comparable to your offer. Your offer is the amount you get for your car now.',
     'Ymmärrän, jatka':                     'Understood, continue',
-    /* v4's warm-up keeps every word of prod's card and adds only this line,
-       so its keys are prod's plus one. */
-    'Kiitos, että odotit tarjouskilpailun loppuun!':
-      'Thanks for waiting until the auction ended!',
-    'Ilmoituksesi sai lisänäkyvyyttä ja tavoitti satojen autoliikkeiden verkoston.':
-      'Your listing got extra visibility and reached a network of hundreds of dealerships.',
-    'Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun. Kun hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.':
-      'Your listing got extra visibility because you waited until the auction ended. When you accept the offer, the dealership will contact you. Together you agree on the handover of the car, the schedule, the purchase agreement and the payment.',
+    /* AutoVex exclusive v2: a yes-seller's warm-up and hero */
+    'Kiitos sitoutumisestasi!':
+      'Thanks for your commitment!',
+    'Koska pidit autosi myynnissä vain AutoVexissä tarjouskilpailun ajan, annoimme ilmoituksellesi ilmaista lisänäkyvyyttä. Tavoitit satojen autoliikkeiden verkoston.':
+      'Because you kept your car on sale only in AutoVex during the auction, we gave your listing free extra visibility. You reached a network of hundreds of dealerships.',
+    'Ilmoituksesi sai lisänäkyvyyttä, koska pidit autosi myynnissä vain AutoVexissä. Kun hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.':
+      'Your listing got extra visibility because you kept your car on sale only in AutoVex. When you accept the offer, the dealership will contact you. Together you agree on the handover of the car, the schedule, the purchase agreement and the payment.',
     /* Seller protection — "AutoVex-turva" is a name and stays as it is. */
     'Me olemme tukenasi myös tarjouksen hyväksymisen jälkeen':
       'We support you after accepting the offer too',

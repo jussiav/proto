@@ -3037,15 +3037,23 @@ cleared on load.
 - **Decision page** (`decision.html`, `AE_YES` = arm `v2` + saved answer, or
   `?exclusive=yes|no`, or Seed car's AutoVex exclusive row): yes-sellers are
   thanked inside the existing copy, no new element. Warm-up, prod's
-  offers-waiting card only: "Kiitos, että odotit tarjouskilpailun loppuun!" /
-  "Ilmoituksesi sai lisänäkyvyyttä ja tavoitti satojen autoliikkeiden
-  verkoston." Hero, only while it is `HERO_OFFERS_PENDING`: heading unchanged,
-  the WHOLE body replaced (`AE_HERO_DESC`, Jussi's copy, 2026-12-07):
-  "Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun. Kun
-  hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton
-  luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta." Any other hero
-  replaces it, which is intended. EN glosses in `decision-i18n.js`. The hero
-  was briefly taken out of scope the same day and then put back into the test.
+  offers-waiting card only: "Kiitos sitoutumisestasi!" / "Koska pidit autosi
+  myynnissä vain AutoVexissä tarjouskilpailun ajan, annoimme ilmoituksellesi
+  ilmaista lisänäkyvyyttä. Tavoitit satojen autoliikkeiden verkoston." Hero,
+  only while it is `HERO_OFFERS_PENDING`: heading unchanged, the WHOLE body
+  replaced (`AE_HERO_DESC`): "Ilmoituksesi sai lisänäkyvyyttä, koska pidit
+  autosi myynnissä vain AutoVexissä. Kun hyväksyt tarjouksen, autoliike ottaa
+  sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta,
+  kauppasopimuksesta ja maksusta." Any other hero replaces it, which is
+  intended. EN glosses in `decision-i18n.js`. The hero was briefly taken out
+  of scope the same day and then put back into the test.
+  **The thanks names the commitment, not the wait** (Timo, 2026-12-07): the
+  visibility is given because the seller kept the car on sale only in AutoVex,
+  not for waiting until the auction ended. The warm-up is his example with
+  "AutoVexillä" corrected to "AutoVexissä" (the brand's form, as the buyer
+  tag "Vain AutoVexissä"); the hero's first sentence is Claude's, following
+  it. "Kiitos sitoutumisestasi!" names the commitment after the ask, which the
+  copy guidelines avoid; kept as Timo wrote it, flagged to Jussi.
 - **Period:** submit → auction end, "noin 5 arkipäivää" as the starting
   figure, tested in a follow-up A/B. Customer-service contacts about the
   commitment are followed and the copy iterated on them.
