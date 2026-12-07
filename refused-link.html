@@ -144,8 +144,9 @@
        answers 404 and the page draws the new-ad version with no car.
        `car` mirrors VerificationLinkRefusalResource: plate and mileage go out
        unless the ad is deleted, its account deleted or it has no email.
-       `emailChange` is the profile's email-change link, which is not in
-       production yet: kept until that change ships. */
+       `emailChange` is design's proposal for the profile's email-change link.
+       The email change shipped in the 2026-12-03 snapshot without it: a used,
+       replaced or expired link there opens the generic 403 error page. */
     var SCENARIOS = {
       'login':        { ver: 'login',  car: true },
       'email-change': { ver: 'login',  car: false, emailChange: true },
@@ -316,7 +317,7 @@
       scenarios: [
         { group: 'Log in to continue · the ad has an account', items: [
           { id: 'login',        label: 'Any refused link to an ad with an account' },
-          { id: 'email-change', label: 'Profile email-change link (not in production yet)' }
+          { id: 'email-change', label: 'Profile email-change link (design only; prod shows the generic error page)' }
         ] },
         { group: 'New confirmation email · no account yet', items: [
           { id: 'resend',       label: 'Any refused link to an open ad' },

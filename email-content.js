@@ -542,34 +542,27 @@
       cta: btn('Valitse salasana', 'reset-password.html?newLink=1', "route('auth.password.reset', ['token' => $token])")
     },
 
-    /* NOT IN PRODUCTION. The Klaviyo consent initiative's v1 adds it: the
-       developers built it on a branch that is not in production code yet, and the copy is
-       the design spec's, approved by UX on 2026-11-11. */
     {
       id: 'email-change-confirmation',
       rendered: true,
-      proposed: {
-        slug: 'klaviyo-consent',
-        name: 'Klaviyo consent',
-        arm: 'v1',
-        spec: 'design-specs/klaviyo-consent.html#c3',
-        status: 'Proposal sent to the team, ready to build if they agree. Copy approved by UX on 11 November 2026',
-        builtAs: 'Not known: the developers\' branch is not in production code yet. Shown with exactly the parts the spec lists (greeting, body, button, closing line). If it is built like the reset email, Laravel also adds the salutation and the fallback-URL subcopy'
-      },
+      shape: 'mailmessage',
       group: 'Profile',
       recipient: '[new email address]',
+      tags: ['type:verify-new-email', 'market:c2b', 'role:seller'],
       state: 'Seller saved a new email address on the profile page',
-      trigger: 'Saving a new address with "Päivitä" on Profiilin muokkaus. In production today the address changes at once and no email is sent',
-      timing: 'Immediately. The link is valid for [minutes] minutes (not decided yet); saving another address sends a new link that replaces it',
-      template: 'not in production code',
-      note: 'Goes to the new address only; a notice to the old address is an open question on the spec. The button opens the profile page in v1 and confirms the address waiting there. With nothing waiting, the link would be used or replaced, and that page is not designed yet.',
+      trigger: 'App\\Notifications\\VerifyNewEmail, sent by RequestEmailChange from PATCH /api/user ("Päivitä" on Profiilin muokkaus) when the address differs from the one in use',
+      timing: 'Immediately. The link is valid for 60 minutes. Saving another address sends a new link and voids this one, since the link is tied to the address it was sent to. At most 3 changes a minute and 10 a day per account',
+      template: 'built from MailMessage, rendered by resources/views/vendor/notifications/email.blade.php',
+      langKeys: ['email.verify_new_email.*', 'email.regards', 'email.subcopy'],
+      ctaBold: true,
+      note: 'Goes to the new address only; nothing is sent to the old one. The address in use stays until the link is opened. Opening it changes the address, marks it verified and opens the profile page with a toast; a link that is used, replaced or expired opens the generic 403 error page. If another account took the address meanwhile, the change is dropped and the profile page opens with nothing said. Built from the Klaviyo consent initiative\'s design, copy word for word. Filament\'s transactional email preview shows it for new.address@example.com.',
       subject: 'Vahvista uusi sähköpostiosoitteesi',
       body:
         '<h1>Hei!</h1>' +
-        '<p>Pyysit vaihtamaan AutoVex-profiilisi sähköpostiosoitteeksi tämän osoitteen. Vahvista se alla olevasta painikkeesta. Linkki on voimassa <var data-src="link lifetime, set by the developers">[minutes]</var> minuuttia.</p>' +
+        '<p>Pyysit vaihtamaan AutoVex-profiilisi sähköpostiosoitteeksi tämän osoitteen. Vahvista se alla olevasta painikkeesta. Linkki on voimassa 60 minuuttia.</p>' +
         '{{BUTTON}}' +
         '<p>Jos et pyytänyt vaihtoa, sinun ei tarvitse tehdä mitään. Profiilisi sähköpostiosoite ei muutu.</p>',
-      cta: btn('Vahvista sähköpostiosoite', 'profile.html?klaviyo-consent=v1&emailConfirm=1', 'the confirmation link (not in production code)')
+      cta: btn('Vahvista sähköpostiosoite', 'profile.html?emailConfirm=1', "URL::temporarySignedRoute('users.email.verify', now()->addMinutes(60), ['user' => $user->id, 'hash' => sha1($email)])")
     }
   ];
 
@@ -585,7 +578,7 @@
   };
 
   /* ── Events sent to Klaviyo — listed, never rendered ──────────────────────
-     Every notification class in the 2026-11-25 prod snapshot that posts an event to
+     Every notification class in the 2026-12-03 prod snapshot that posts an event to
      Klaviyo's API (KlaviyoChannel, or the NotifiesViaKlaviyo trait). All go to
      the car's owner, LoginInfo to any user. They are sent in production only
      and never for a B2B seller, so preview environments and Mailpit never show
@@ -658,7 +651,7 @@
     /* Where the copy came from, shown on the page so nobody mistakes the shell
        for a rendered export. */
     source: {
-      snapshot: 'prod/autovex-2026-11-25-415c769f4d5d',
+      snapshot: 'prod/autovex-2026-12-03-91a6968cc9f2',
       lang: 'resources/lang/fi/email.php',
       views: 'resources/views/mail/',
       preview: 'app/Filament/Pages/TransactionalEmails.php'

@@ -135,9 +135,11 @@
               placeholder="matti@sahkoposti.fi" data-i18n-placeholder="profile.emailPlaceholder"
               class="text-base font-normal leading-relaxed block w-full border rounded-lg px-4 py-3.5 transition focus:outline-none focus:ring appearance-none disabled:bg-gray-100 disabled:border-gray-300 border-slate-400 bg-white" />
           </div>
-          <!-- Klaviyo consent v1: the address waiting for its confirmation link, in
-               the field-error style Input.vue uses (and the password errors here). -->
-          <p id="email-pending" class="kc-v1 text-red-500 text-sm leading-[16px] mt-1.5" aria-live="polite" style="display:none"></p>
+          <!-- UserDetails.vue's pending-email notice: the address waiting for its
+               confirmation link, in the field-error style Input.vue uses. Prod puts it
+               after the field with -mt-2.5 against the field's 16px margin, which lands
+               6px under it, as here. -->
+          <p id="email-pending" class="text-red-500 text-sm leading-[16px] mt-1.5" aria-live="polite" style="display:none"></p>
         </label>
       </div>
 
@@ -197,8 +199,8 @@
     </div>
   </main>
 
-  <!-- Klaviyo consent v1: the confirmation link's email, standing in for the
-       seller's inbox. Shown in test mode too, since the flow continues
+  <!-- The new address's confirmation email (VerifyNewEmail), standing in for
+       the seller's inbox. Shown in test mode too, since the flow continues
        through it. -->
   <div id="kc-toast" role="dialog" aria-labelledby="kc-toast-title">
     <div class="flex items-center gap-2">
@@ -349,12 +351,17 @@
     kcRow.addEventListener('click', toggleConsent);
     kcSwitch.addEventListener('click', function (e) { e.stopPropagation(); toggleConsent(); });
 
-    /* A new email waits for its confirmation link (the developers' branch).
-       The field keeps showing the address in use; the line under it names
-       the one waiting. A later change replaces it and sends a new link. */
+    /* Addresses that belong to other accounts, from the bar's Events field
+       (?taken=a@x.fi,b@y.fi). The proto has no other users to check against. */
+    var TAKEN = (new URLSearchParams(window.location.search).get('taken') || '')
+      .split(',').map(function (a) { return a.trim().toLowerCase(); }).filter(Boolean);
+
+    /* A new email waits for its confirmation link (RequestEmailChange). The
+       field keeps showing the address in use; the line under it names the one
+       waiting. A later change replaces it and sends a new link, which voids
+       the old one: the link's hash pins the address it was sent to. */
     function pendingEmail() { return (getStore().account || {}).pendingEmail || null; }
     function renderPending() {
-      if (!KC_V1) return;
       var p = el('email-pending'), addr = pendingEmail();
       p.style.display = addr ? 'block' : 'none';
       p.innerHTML = addr ? esc(t('profile.emailPendingNote')).replace('{email}', '<b>' + esc(addr) + '</b>') : '';
@@ -369,9 +376,18 @@
       clearTimeout(inboxTimer);
       el('kc-toast').classList.remove('is-on');
       if (!addr) return;
-      /* The change applies now, and prod's User::updated then copies it onto
-         the seller's ads. Klaviyo's profile moves to the new address with its
-         consent (the developers' phase 5). */
+      /* ConfirmEmailChange: an address another account took in the meantime
+         is dropped, and the redirect carries no email_changed flag, so the
+         page opens with nothing said. */
+      if (TAKEN.indexOf(addr.toLowerCase()) !== -1) {
+        account.pendingEmail = null;
+        saveAccount();
+        renderPending();
+        return;
+      }
+      /* The change applies now and marks the address verified; User::updated
+         then copies it onto the seller's ads. The profile page opens with
+         ?email_changed=1, toasts once and drops the flag. */
       var s = getStore();
       s.contact = s.contact || {};
       s.contact.sahkoposti = addr;
@@ -386,18 +402,17 @@
       window.protoToastr(t('profile.emailChanged'), 'success');
     }
     el('kc-toast-open').addEventListener('click', confirmEmail);
-    if (KC_V1) {
-      readConsent();
-      renderPending();
-      document.addEventListener('av:langchange', function () { renderConsent(); renderPending(); });
-      /* The confirmation email's button, from the email tool. With no address
-         waiting, the link is used or replaced; that page is not designed yet. */
-      var linkParams = new URLSearchParams(window.location.search);
-      if (linkParams.get('emailConfirm') === '1') {
-        linkParams.delete('emailConfirm');
-        history.replaceState(null, '', location.pathname + (linkParams.toString() ? '?' + linkParams : '') + location.hash);
-        confirmEmail();
-      }
+    renderPending();
+    document.addEventListener('av:langchange', function () { renderConsent(); renderPending(); });
+    if (KC_V1) readConsent();
+    /* The confirmation email's button, from the email tool. With no address
+       waiting, prod's link is used, replaced or expired and answers with the
+       generic 403 error page, which the proto does not draw: nothing happens. */
+    var linkParams = new URLSearchParams(window.location.search);
+    if (linkParams.get('emailConfirm') === '1') {
+      linkParams.delete('emailConfirm');
+      history.replaceState(null, '', location.pathname + (linkParams.toString() ? '?' + linkParams : '') + location.hash);
+      confirmEmail();
     }
 
     /* ── PhoneNumberInput ── */
@@ -544,11 +559,6 @@
       return m[1].length >= 7 && m[1].length <= 15;
     }
 
-    /* Addresses that belong to other accounts, from the bar's Events field
-       (?taken=a@x.fi,b@y.fi). The proto has no other users to check against. */
-    var TAKEN = (new URLSearchParams(window.location.search).get('taken') || '')
-      .split(',').map(function (a) { return a.trim().toLowerCase(); }).filter(Boolean);
-
     /* PATCH /user, UpdateUserFormRequest. An implicit rule (filled, accepted)
        that fails ends that field's checks. An empty phone is swapped for the
        saved one before validation, so it neither errors nor changes.
@@ -577,13 +587,14 @@
       if (!body.terms_conditions) errors.terms_conditions = ['Kenttä Käyttöehdot tulee hyväksyä.'];
       if (taken) errors.user_already_exists = ['This email is already in use.'];
       if (Object.keys(errors).length) return { status: 422, errors: errors };
-      /* Control: the new email applies at once, with no confirmation, nothing
-         sent to either address, and the seller stays verified. User::updated
-         then copies the email, phone and name onto every one of the seller's
-         ads. Klaviyo consent v1: a new email waits for its link instead, and
-         marketing_permission is no longer sent. */
+      /* The name and phone save at once; a new email does not. UserService
+         keeps the address in use, and RequestEmailChange stores the new one as
+         pending and mails it a link (VerifyNewEmail, 60 minutes). The answer
+         then carries a message, so this save toasts. User::updated copies the
+         name and phone onto the seller's ads now and the email once it is
+         confirmed. Klaviyo consent v1 also stops sending marketing_permission. */
       var current = savedContact.sahkoposti || '';
-      var pending = KC_V1 && body.email.toLowerCase() !== current.toLowerCase() ? body.email : null;
+      var pending = body.email.toLowerCase() !== current.toLowerCase() ? body.email : null;
       var s = getStore();
       s.contact = s.contact || {};
       s.contact.kokoNimi = body.name;
@@ -598,9 +609,30 @@
       return { status: 200, pending: pending, current: current };
     }
 
-    /* Prod's handleResponse toasts `data.message`, and this endpoint answers
-       with an empty array, so a successful save shows nothing. Field errors
-       are not drawn either: getErrors reads a prop that is never passed. */
+    /* The route's `email-change` rate limiter (FortifyServiceProvider) counts
+       only a save whose email differs from the one in use: three a minute and
+       ten a day per account. It runs before validation, so a refused address
+       counts too, and a request over the limit saves nothing at all. */
+    var EMAIL_CHANGE_LIMITS = [[60 * 1000, 3], [24 * 60 * 60 * 1000, 10]];
+    function emailChangeThrottled(email) {
+      var current = (getStore().contact || {}).sahkoposti || '';
+      if (!email || email.toLowerCase() === current.toLowerCase()) return false;
+      var now = Date.now();
+      var hits = (account.emailChangeHits || []).filter(function (at) { return now - at < EMAIL_CHANGE_LIMITS[1][0]; });
+      var over = EMAIL_CHANGE_LIMITS.some(function (l) {
+        return hits.filter(function (at) { return now - at < l[0]; }).length >= l[1];
+      });
+      if (!over) hits.push(now);
+      account.emailChangeHits = hits;
+      saveAccount();
+      return over;
+    }
+
+    /* Prod's handleResponse toasts `data.message`. This endpoint answers an
+       email change with a message and every other save with an empty array,
+       so only an email change shows anything. Field errors are not drawn
+       either: getErrors reads a prop that is never passed. A 429 carries no
+       `errors`, so handleResponseError says nothing. */
     el('update-user').addEventListener('click', function () {
       if (!hasAcceptedLatestTerms && termsCb.checked) {
         hasAcceptedLatestTerms = true;
@@ -608,6 +640,7 @@
         account.termsPending = false;
         saveAccount();
       }
+      if (emailChangeThrottled(user.email)) return;
       var res = patchUser({
         name: user.name,
         telephone: user.telephone,
@@ -706,25 +739,27 @@
         slug: 'klaviyo-consent',
         default: 'control',
         variants: [
-          { id: 'control', label: 'Control — consent saved in AutoVex, new email applies at once' },
-          { id: 'v1',      label: 'v1 — consent from Klaviyo, new email applies once confirmed' }
+          { id: 'control', label: 'Control — consent saved in AutoVex' },
+          { id: 'v1',      label: 'v1 — consent read from and saved to Klaviyo' }
         ]
       } ],
-      /* What happens in Klaviyo and in the seller's inbox, v1 only. A change
-         made elsewhere shows when the page next reads Klaviyo, so each action
+      /* What happens in Klaviyo (v1 only) and in the seller's inbox. A change
+         made in Klaviyo shows when the page next reads it, so each action
          reads it again. */
-      actionSections: KC_V1 ? [
+      actionSections: (KC_V1 ? [
         { label: 'Klaviyo — marketing consent', actions: [
           { label: 'Subscribed', title: 'The person is subscribed in Klaviyo', run: function () { setKlaviyo({ status: 'subscribed' }); readConsent(); } },
           { label: 'Unsubscribed from an email', title: 'The person used the unsubscribe link in a Klaviyo email', run: function () { setKlaviyo({ status: 'unsubscribed' }); readConsent(); } },
           { label: 'Never subscribed', title: 'The funnel box was left unticked', run: function () { setKlaviyo({ status: 'never' }); readConsent(); } },
           { label: 'Klaviyo not responding', title: 'Reading and saving the setting fail', run: function () { setKlaviyo({ unavailable: true }); readConsent(); } },
           { label: 'Klaviyo responds again', title: 'Reading and saving work again', run: function () { setKlaviyo({ unavailable: false }); readConsent(); } }
-        ] },
-        { label: 'Email change', actions: [
-          { label: 'Open the confirmation link', title: 'Works while a new address is waiting for confirmation', run: confirmEmail }
         ] }
-      ] : []
+      ] : []).concat([
+        { label: 'Email change', actions: [
+          { label: 'Open the confirmation link', title: 'Works while a new address is waiting for confirmation. An address listed under Accounts — other users is dropped instead, as prod does when another account took it meanwhile', run: confirmEmail },
+          { label: 'Clear the change limit', title: 'Forgets the email-change requests counted against the limit (3 a minute, 10 a day)', run: function () { account.emailChangeHits = []; saveAccount(); } }
+        ] }
+      ])
     };
   })();
   </script>

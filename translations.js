@@ -90,14 +90,16 @@ window.TRANSLATIONS = {
       newPassword:          'Uusi salasana',
       passwordConfirmation: 'Salasana uudelleen',
       save:                 'Tallenna',
-      /* Klaviyo consent v1. Final, approved by UX (Jussi) 2026-11-11, as on
-         design-specs/klaviyo-consent.html. emailPendingToast is the
-         developers' wording. */
+      /* Klaviyo consent v1, the consent setting. Final, approved by UX (Jussi)
+         2026-11-11, as on design-specs/klaviyo-consent.html. */
       consentTitle:         'Markkinointiviestit',
       consentLoading:       'Haetaan asetusta…',
       consentUnavailable:   'Asetusta ei juuri nyt saatu haettua. Yritä hetken päästä uudelleen.',
       consentSaved:         'Asetus tallennettu.',
       consentSaveFailed:    'Asetusta ei saatu tallennettua. Yritä hetken päästä uudelleen.',
+      /* The email change, prod's app.profile.email_change_pending, .pending_email
+         and .email_changed (prod has no English). emailToast* is the proto's
+         stand-in inbox; its subject is prod's email.verify_new_email.subject. */
       emailPendingToast:    'Lähetimme vahvistuslinkin osoitteeseen {email}. Sähköpostiosoitteesi vaihtuu, kun vahvistat uuden osoitteen.',
       emailPendingNote:     'Uusi osoite {email} odottaa vahvistusta. Tarkista sähköpostisi.',
       emailChanged:         'Sähköpostiosoitteesi on vaihdettu.',

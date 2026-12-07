@@ -947,7 +947,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Price guess | **Ideation** (2026-10-20) — not meant for the funnel. `v1` adds a front-page section linking to `price-guess.html`, a slot-machine "hinta-arvaus" that lands on a deliberately cheap number, then "Haluatko tietää autosi oikean arvon?" into the funnel with the car already found. `v2` (2026-10-21) is the same design as **Arviokone**, an estimate machine, after the team found "guess" offered no value to someone looking for an estimate. `v3` (2026-10-21) is a Christmas campaign on its own page, **Kirje Joulupukille**: the wish is a letter, Santa replies with the estimate; copy is Claude's draft. `v4` (rebuilt 2026-10-23) replaces prod's `/hinta-arvio` on its own page, `hinta-arvio.html`: a **car value tracker** modelled on Motorway's, value + history after an email-link login, then an estimated auction result into the funnel; copy is Claude's draft. `v5` (2026-11-18) is the same page as an email sign-up, from Marketing's review of `v4`: no tracker, the estimate shown after the email step (marketing consent there) and in a mocked welcome email; copy is Claude's draft. `v6` (2026-11-19) is `v5` after Legal's ruling that marketing consent cannot be a condition of the service: the funnel's contact step (name, phone, email, terms, optional consent), a verification link, then the estimate on the logged-in pages' blue and as a transactional email; only consenters join Klaviyo; copy is Claude's draft, built on the free, authentic **AutoVex-arvio** | `price-guess` | `control` | `control` | `index.html`, `price-guess.html`, `santa.html`, `hinta-arvio.html` | `design-specs/price-guess.html` (v6; v1–v5 collapsed) |
 | Hero theme | **Ideation** (2026-10-22) — seasonal decoration on the front page hero, all of it inside the hero section. `v1` **Syksy**: ruska leaves falling (birch, aspen, Norway maple), a birch on the left (from 992px) and a rowan branch with berries top right (from 1200px); narrower heroes get drooping birch twigs and a rowan sprig in the top corners instead. Fly agarics, chanterelles, lingonberries and fallen leaves in the bottom corners at every width. No copy | `hero-theme` | `control` | `control` | `index.html` (drawn by `hero-theme.js`) | none |
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
-| Klaviyo consent | **Proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11), ships as on the spec — Klaviyo becomes the only store of marketing consent and a new email applies only once confirmed; both are the developers' plan, `v1` is our best-knowledge version of the profile page for it. Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once; the email field keeps the address in use and a line names the one waiting. | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
+| Klaviyo consent | **Email change shipped in the 2026-12-03 snapshot** (changes 2 and 3, copy word for word), so control now has it and `v1` differs only in the consent setting (change 1), which is still a **proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11). Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once. Open since the snapshot: Klaviyo is not told about an email change, and prod now has a switch atom (`ASwitch`) the setting could use (spec questions 7 and 8). | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 
@@ -958,7 +958,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Delivery distance A/B test | **Variant 1 promoted, October 2026** (VWO `105_combi`): +9 % relative (not percentage points) average offer acceptance rate on the decision page, breakdown not analysed yet. `details.html` renders what ships (Jussi, 2026-10-19, initiative closed): V1's plain km field (no default, `50–500` placeholder) with the label **"Kuinka kauas voit tarvittaessa toimittaa auton?"** and V2's info line (`deliveryImpactNote`, black like prod's inherited text). `deliveryRangeNoteCurrent` is gone from `translations.js`; the spec's tested-arm demos inline their old copy. Registry entry and `?delivery=` are gone. **V2 was recorded as the winner on 2026-10-12 by mistake and corrected 2026-10-16**; the −/+ stepper survives only on the spec's retired V2 demo. **Rollout confirmed in the 2026-10-23 dump**: label and info line match prod's `maximum_distance` / `maximum_distance_tip` word for word. The same pass aligned the field to prod's `EquipmentInfo.vue`: a 64px input (`h-16 py-4`), the field 16px under the question and the info line 8px under it, the "Arvo korjattiin välille 50–500 km." notice in slate-500 and only when a value is pulled into range (snapping to 10 km stays silent), and an empty field at Jatka marked on the input itself (red border, `bg-red-500/10`) with prod's "Pakollinen tieto" (`err.mandatoryInformation`). Prod also validates 50–500 server-side now; since the 2026-11-20 snapshot the server also accepts 0 km for pickup-only ads, which the seller's field never offers. All three arms are restorable from the git tag `delivery-distance-arms` | `design-specs/delivery-distance.html` |
 | Enhanced negotiations | **All 18 changes shipped, October 2026** (1–8 and 17 by the 2026-10-07 dump, 9–16 and 18 in the 2026-10-15 dump, from PRs 2526 and 2543). No arms remain — `decision.html` and the email tool render the shipped design unasked, and the registry entry is gone. The `v1`-only message placeholder was dropped, not shipped | `design-specs/enhanced-negotiations.html` |
 | Review/No review | **Changes 1–3 shipped, September 2026**; change 4 closed as no change; change 5 still with the PM, Marketing-owned. No arms remain — `price.html` and `contact.html` render the shipped design unasked, and the registry entry is gone | `design-specs/review-no-review.html` |
-| Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked not in production, until that change ships | `design-specs/refused-link.html` |
+| Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked design only: the email change shipped in the 2026-12-03 snapshot without it, and its refused link opens the generic 403 error page | `design-specs/refused-link.html` |
 
 **One is in a live production A/B test** — Seller intent (VWO `104_combi`),
 registered since the 2026-09-07 dump — so its arms are being measured against
@@ -983,6 +983,7 @@ to a discarded one dates a comment badly:
 | `89_combi` delayed negotiation CTA | live, **to be revisited later** | Sends a nudge email to a seller with offers and no negotiation. Overlaps Enhanced negotiations; deliberately not reconciled yet |
 | `73_combi`, `91_combi` | registered, no consumer | Cleanup only |
 | Offer expiry reminder SMS (`OfferExpiryReminderSms`, 2026-11-24 snapshot) | internal A/B test, **not VWO**: half the C2B requests get an SMS three hours before their offers expire, half are the control. Off until the Filament SMS setting turns it on | None in the proto's pages; the email tool lists the two texts under Text messages |
+| `120_combi` Delivery vs Pickup (2026-12-03 snapshot) | registered for Filament's experiment indicator only (`config/vwo.php`): half the sellers see a Delivery/Pickup selector in the funnel, and a pickup-only ad is stored as delivery distance 0 (accepted server-side since the 2026-11-20 snapshot). No app code draws the selector, so the variant lives in VWO | None: the proto's details step renders control, and the variant's design is not in the code |
 
 **Seller arms reach the dealer side since the 2026-11-20 snapshot.** The dealer's
 request page publishes the seller's stored VWO arms (`*_combi`, the draft's first,
@@ -1827,9 +1828,11 @@ note under Enhanced negotiations). The asking-price spec records it as
 *Resolved · October 2026* under *Not in this initiative yet*, which now also
 lists the dealer side. Since the 2026-11-24 snapshot dealers no longer see a
 C2B listing's asking price in the UI or API (search teaser label, request page,
-search filter and sort are gone for C2B, `shouldHideC2BAskingPriceFromBuyers`);
-it still reaches them in the new-leads email, and the minimum first bid is
-still derived from it (findings EML-05, BO-02).
+search filter and sort are gone for C2B, `shouldHideC2BAskingPriceFromBuyers`).
+The 2026-12-03 snapshot moved it both ways: the new-leads email no longer
+prints it, but the search filter on it came back, labelled "Hinta" (outside
+B2B's active tab), and saved searches and the new-leads email narrow by that
+range. The minimum first bid is still derived from it (findings EML-05, BO-02).
 
 **The block is not a component in prod.** It is markup inside `Timer.vue`, which
 also draws the progress bar, end date and reg badge — so the spec asks for the
@@ -4173,16 +4176,17 @@ advisors; the page never says so. The initiative names that help
 - **Related:** findings DEC-09 (nothing says who buys the car). Timo (PM) has
   his own local prototype of the idea; not used as the base.
 
-## Klaviyo consent — `v1` (proposal sent, copy approved)
+## Klaviyo consent — email change shipped, `v1` = the consent setting (proposal sent, copy approved)
 
 Started 2026-11-11 from the developers' plan doc ("Klaviyo Consent and Data
 Retention Plan", by Esa, who is the same person as the doc's byline Ehsan) and
 the Slack thread around it. Most of that plan is back end (deleting a person's
 Klaviyo profile at erasure, an export for marketing's cleanup, dropping the
 `marketing_permission` column, billing). Two parts reach the seller, both on
-`profile.html`, and `v1` is our best-knowledge version of them. Nothing in
-control changes: it is prod as of the 2026-11-11 dump (see **Account menu and
-profile page**).
+`profile.html`, and `v1` was our best-knowledge version of them. **The email
+change shipped in the 2026-12-03 snapshot** (with the Klaviyo profile deletion
+at erasure, back end only), so control has it now and `v1` adds only the
+consent setting. Control is prod (see **Account menu and profile page**).
 
 - **Consent (the plan's decision 2, open).** Jaakko's answer in Slack: link
   Klaviyo's preference page, or, if that is not good enough, keep the checkbox
@@ -4225,31 +4229,28 @@ profile page**).
   - **Single opt-in is assumed.** With double opt-in, ticking only sends a
     confirmation email and the page would need a waiting state; marketing has
     not answered.
-- **Email change (the plan's decision 12, built on a branch, not in a dump).**
-  "Päivitä" with a new address saves the name and phone, keeps the email field
-  on the address in use, and toasts the developers' after-save message
-  (`profile.emailPendingToast`, Esa's draft). A line under the field names the
-  address waiting and asks the seller to check their email
-  (`profile.emailPendingNote`, wording Jussi's; the plan's decision 17 option
-  "show the pending address on the profile"), in red at the field-error style
-  `Input.vue` uses (`text-red-500 text-sm leading-[16px] mt-1.5`, Jussi's call:
-  the address is not in use until confirmed); it survives a reload
-  (`store.account.pendingEmail`). Saving another address replaces it. The
-  confirmation email is a proto-only inbox toast (`#kc-toast`, hinta-arvio's
-  pattern, shown in test mode too); "Avaa linkki" applies the address, moves
-  `store.draftEmail` with it (prod's copy onto the ads), and toasts
-  "Sähköpostiosoitteesi on vaihdettu." Klaviyo consent stays with the person
-  (the plan's phase 5 moves the profile to the new address).
-- **Events (v1 only):** "Klaviyo — marketing consent" sets the person's state
+- **Email change (the plan's decision 12): SHIPPED in the 2026-12-03
+  snapshot**, word for word, so it is control now and no longer part of `v1`
+  (see **Account menu and profile page → Changing the email**). What `v1`
+  designed and prod built alike: "Päivitä" with a new address saves the name
+  and phone, keeps the field on the address in use, toasts
+  `app.profile.email_change_pending`, and a red line under the field
+  (`app.profile.pending_email`, Jussi's wording) names the address waiting; the
+  link toasts `app.profile.email_changed`. Where prod answered the spec's open
+  question 4: the link lasts 60 minutes, a used, replaced or expired one opens
+  the generic 403 error page, and the old address gets no notice. Not built:
+  the Klaviyo move (the plan's phase 5), so Klaviyo is not told about the
+  change (spec question 7).
+- **Events:** "Klaviyo — marketing consent" (v1 only) sets the person's state
   in Klaviyo (subscribed, unsubscribed from an email, never subscribed) or
   makes Klaviyo stop and start answering; each action reads the setting again.
-  "Email change" opens the confirmation link. State is `store.klaviyo`
+  "Email change" (every arm) opens the confirmation link and clears the
+  change limit. State is `store.klaviyo`
   (`status`, `unavailable`), seeded from the funnel's box: the funnel
   subscribes a ticked email and does nothing otherwise.
 - **Not built:** the complete-profile page (same checkbox, reached by a
-  logged-in user with no phone, which a verified seller always has), the
-  notice to the old address (decision 17),
-  the page for an expired or replaced link, and anything about what an
+  logged-in user with no phone, which a verified seller always has), and
+  anything about what an
   unsubscribe stops. Jussi expects unsubscribing from marketing to leave
   transactional emails (offers, negotiations) untouched; that is being
   confirmed with the developers, since Jaakko's answer was that no Klaviyo
@@ -4419,7 +4420,7 @@ see it accept offers more often? Two parts, and the spec says so first:
   dealerships → Saw the car card, v1 only) on both pages; offers.html pins
   `sharedViewers` beside `sharedOffers`/`sharedBidders`, and the figure is
   clamped to at least the bidders everywhere.
-- **What prod has** (2026-11-25 snapshot): AVA records `impression` (teaser
+- **What prod has** (2026-11-25 snapshot, unchanged in 2026-12-03): AVA records `impression` (teaser
   visible in a dealer list) and `click` (teaser click, and the offer/auto-bid
   buttons) per tender request. `UpdateTenderRequestAnalytics` writes daily
   distinct-user counts to `tender_requests.analytics_data`, shown in Filament as
@@ -4995,19 +4996,35 @@ name and the hidden username follow every keystroke before saving (ACC-08).
 Ticking pending terms accepts them before the save, so they stay accepted even
 when the save then fails.
 
-**Changing the email (prod as of the 2026-11-11 dump).** "Päivitä" saves the
-new address at once, exactly like the name or phone: no confirmation step, no
-email to the new or the old address, no toast (ACC-01), and the seller stays
-verified (`email_verified_at` is untouched; Fortify's own profile action, which
-would clear it, is not enabled). `User::updated` then copies the email, phone
-and name onto **every one of the seller's ads**, so later auction emails go to
-the new address too; the proto mirrors that by moving `store.draftEmail` with
-it. The only refusal is an address another account already uses (the row
-above), which the proto reaches through **Events → Accounts — other users**
-(`?taken=a@x.fi,b@y.fi`); the seller's own saved address never counts, and
-case is ignored. Klaviyo is not told about the change. A version that applies
-the new address only after it is confirmed exists on a branch and is not in a
-dump yet; the planned Klaviyo consent initiative covers it.
+**Changing the email (prod since the 2026-12-03 snapshot; it used to apply at
+once).** "Päivitä" with an address that differs from the one in use (case
+ignored) saves the name and phone as before, but `UserService` keeps the email
+and `RequestEmailChange` stores the new one as `pending_email` and mails it a
+link (`VerifyNewEmail`, see the email tool). The answer carries a message, so
+this one save toasts "Lähetimme vahvistuslinkin osoitteeseen … Sähköpostiosoitteesi
+vaihtuu, kun vahvistat uuden osoitteen." (`app.profile.email_change_pending`);
+every other save still shows nothing (ACC-01). The field goes back to the
+address in use and a red line under it (`app.profile.pending_email`, in the
+field-error style) names the one waiting, also after a reload; saving another
+address replaces it and voids the earlier link, whose hash pins the address.
+The link (signed, 60 minutes, `VerifyUserEmailController`) changes the address,
+marks it verified and opens the profile page with `?email_changed=1`, which
+toasts "Sähköpostiosoitteesi on vaihdettu." once and drops the flag.
+`User::updated` then copies the email onto **every one of the seller's ads**;
+the proto moves `store.draftEmail` with it. Klaviyo is not told about the change.
+
+Refusals and limits, all reproduced: an address another account already uses
+is refused before any link is sent (the row above; **Events → Accounts — other
+users**, `?taken=a@x.fi,b@y.fi`); an address another account took after the
+link was sent is dropped when the link is opened, with nothing said (the proto
+drops it when the address is in the `taken` list); and the route's
+`email-change` limiter allows three changes a minute and ten a day per account,
+counting every save whose email differs (refused ones too), after which a save
+does nothing at all and says nothing (a 429 has no `errors`). **Not modelled:**
+a used, replaced or expired link opens prod's generic 403 error page, which the
+proto does not draw; the proto's link simply does nothing then. The proto's
+inbox notice and Events → Email change stand in for the email; Events → Clear
+the change limit forgets the counted changes.
 
 **Divergences, all invisible or forced:** any non-empty current password is
 accepted (the proto keeps none, so "wrong current password" cannot be shown);
@@ -8165,6 +8182,8 @@ condition that sends it, links to the other two with theirs, and the findings
 entry. The only group today is `auction-ended-offers`; the no-offers email stays
 outside it, since offer count, not the asking price, picks it.
 
+**Re-checked against the 2026-12-03 snapshot (2026-12-07).** One new consumer email, the new address's confirmation (`VerifyNewEmail`), which replaced the tool's "Not in production" entry for it. No other consumer-seller email, template or Klaviyo event changed: the Klaviyo work in the snapshot is profile deletion when an account is erased (`DeleteKlaviyoProfile`, from `users:delete`) and skipping anonymised users, neither a seller-facing event. The dealer emails' asking price wording changed (`NegotiationAskingPriceFinal` says "vastatarjous", the new-leads email drops the price), and the B2B post-auction emails changed; both are outside this tool.
+
 **Re-checked against the 2026-11-24 and 2026-11-25 snapshots (2026-11-26).** No email copy changed. The verification email gained a send limit and an address-bound link (its trigger and note say so), `TenderRequestDraftEmailVerified` now also sets the Klaviyo profile's location, and the expiry reminder SMS test is new: the tool lists it in a **Text messages** section after the Klaviyo events, with its copy from `sms-messages.php` (`EMAIL_CONTENT.sms`). MailMessage lines are now escaped (`vendor/notifications/email.blade.php`), which changes nothing in the two consumer emails built that way: their lines are plain text.
 
 **Re-checked against the 2026-11-20 snapshot (2026-11-20): no consumer-seller email, template or Klaviyo event changed.** Business Squad's new B2B emails in that snapshot are out of this tool's scope; `prod-watch.json` leaves them out and business-proto watches them. The tool now says "production code" where it said "dump".
@@ -8194,15 +8213,15 @@ amber chip on the list row, a dashed amber banner under the subject, and an
 says the copy is the spec's and the chrome assumed, "Built as" takes `builtAs`,
 the Arm row is dropped, the inbox count splits "in production" from "not in
 production", and an entry may name its own `recipient`. It always renders: there
-is no production version to switch to. The first one is Klaviyo consent `v1`'s
-**"Vahvista uusi sähköpostiosoitteesi"** (2026-11-12, group **Profile**), to the
-new address, with the parts the spec lists (greeting "Hei!", body, button,
-closing line) and no Laravel salutation or subcopy, since how the developers
-build it is not in a dump. Its button opens
-`profile.html?klaviyo-consent=v1&emailConfirm=1`, which confirms the address
-waiting there (the same thing the inbox notice's "Avaa linkki" does) and drops
-`emailConfirm` from the address; with nothing waiting it does nothing, since
-the used or replaced link page is not designed.
+is no production version to switch to. **No entry uses it today.** The first
+one, Klaviyo consent `v1`'s **"Vahvista uusi sähköpostiosoitteesi"**
+(2026-11-12), shipped in the 2026-12-03 snapshot and is now a production entry
+(group **Profile**, `VerifyNewEmail`, a MailMessage, so Laravel adds the
+salutation and the fallback-URL subcopy; link 60 minutes). Its button opens
+`profile.html?emailConfirm=1`, which confirms the address waiting there (the
+same thing the inbox notice's "Avaa linkki" does) and drops `emailConfirm` from
+the address; with nothing waiting it does nothing, where prod's used or
+replaced link opens the generic 403 error page.
 
 The tool is dev-only: reachable from the bar's **Go to** row, absent from every
 seller-facing nav, and replaced by a short notice in `?mode=test`.
