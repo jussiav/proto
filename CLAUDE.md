@@ -941,7 +941,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Seller edits before review | **Agreed, with the devs for technical assessment** (2026-10-05) — changes 1 and 2 (seller side) in `v1`; one open question (contact details mid-edit) | `seller-edits-before-review` | `control` | `control` | `offers.html` (+ funnel via `funnel-guard.js`) | `design-specs/seller-edits-before-review.html` |
 | Huutokaupat routing | **Decided: `v6`** (2026-10-12) — to ship as a VWO A/B test, ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
 | Similar cars | **Production A/B test, built by the developers** (2026-11-27): control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy approved. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
-| AutoVex exclusive | **`v2` chosen** (2026-10-19) — painted-door test, required yes/no on the contact step + thanks on the decision page; `v1`/`v3` concluded no-go and removed; copy is Claude's draft, Jussi iterates | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
+| AutoVex exclusive | **Ready to build** (2026-12-07): `v2`, copy approved, no open questions — required yes/no on the contact step + thanks on the decision page's warm-up and hero; ships together with the buyer side, which is its own ticket; `v1`/`v3` concluded no-go and removed | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
 | Informed ad creation | **Draft** (2026-10-15) — `v1` "what the ad needs" panel under the details step's subtitle, in prod's `ContextHelp` (the photo tips' component); copy is Claude's draft, Jussi iterates | `informed-ad-creation` | `control` | `control` | `details.html` | `design-specs/informed-ad-creation.html` |
 | OP routing | **In discussion** (2026-11-17): two designs, two placements, one VWO test across both pages. `v3` AutoVex's dashed coupon block (OP accepted the design) and `v4` OP's own banner "Muista vakuuttaa uusi autosi" built as HTML (which copy to use, OP's approval and the OP Chevin web-font licence are open). Both on the success page (verified, in review or published) and on the decision page after an offer is accepted or the offers rejected, linking OP's per-placement `cmpid` URLs. Emails removed: Marketing handles them. `v1`/`v2` retired 2026-11-12 | `op-routing` | `control` | `control` | `success.html`, `decision.html` | `design-specs/op-routing.html` |
 | Price guess | **Ideation** (2026-10-20) — not meant for the funnel. `v1` adds a front-page section linking to `price-guess.html`, a slot-machine "hinta-arvaus" that lands on a deliberately cheap number, then "Haluatko tietää autosi oikean arvon?" into the funnel with the car already found. `v2` (2026-10-21) is the same design as **Arviokone**, an estimate machine, after the team found "guess" offered no value to someone looking for an estimate. `v3` (2026-10-21) is a Christmas campaign on its own page, **Kirje Joulupukille**: the wish is a letter, Santa replies with the estimate; copy is Claude's draft. `v4` (rebuilt 2026-10-23) replaces prod's `/hinta-arvio` on its own page, `hinta-arvio.html`: a **car value tracker** modelled on Motorway's, value + history after an email-link login, then an estimated auction result into the funnel; copy is Claude's draft. `v5` (2026-11-18) is the same page as an email sign-up, from Marketing's review of `v4`: no tracker, the estimate shown after the email step (marketing consent there) and in a mocked welcome email; copy is Claude's draft. `v6` (2026-11-19) is `v5` after Legal's ruling that marketing consent cannot be a condition of the service: the funnel's contact step (name, phone, email, terms, optional consent), a verification link, then the estimate on the logged-in pages' blue and as a transactional email; only consenters join Klaviyo; copy is Claude's draft, built on the free, authentic **AutoVex-arvio** | `price-guess` | `control` | `control` | `index.html`, `price-guess.html`, `santa.html`, `hinta-arvio.html` | `design-specs/price-guess.html` (v6; v1–v5 collapsed) |
@@ -2998,12 +2998,16 @@ theirs, to anchor expectations to real offers. Started 2026-10-08.
   `colKm`, `highestOffer` are prod; title, years, colCar, prev/next,
   loadEarlier and the recency labels are draft. Prod has no English for any of them.
 
-## AutoVex exclusive — `v2` (painted door)
+## AutoVex exclusive — `v2`
 
-Started 2026-10-14. A painted-door test: does a seller hold off selling or
+Started 2026-10-14 as a painted-door test: does a seller hold off selling or
 listing the car elsewhere until the AutoVex auction ends, in exchange for free
-extra visibility? Nothing checks the answer and buyer-side visibility is not
-built. **`v2` is the chosen direction (2026-10-19); `v1` and `v3` were
+extra visibility? Nothing checks the answer. **No longer a painted door**
+(Jussi, 2026-12-07): the buyer side (the "Vain AutoVexissä" tag) is its own
+design ticket, handed over from business-proto, and **ships at the same time
+as this seller side**, so the promised visibility is delivered. The seller
+spec deliberately does not link or describe it. Legal is not a concern; the
+team presents it to stakeholders before deploying. **`v2` is the chosen direction (2026-10-19); `v1` and `v3` were
 concluded no-go and deleted from the proto and the spec** with every
 exploration that led to `v2` (git history before 2026-10-19 has them). The arm
 id stays `v2` so existing links keep resolving; a remembered `v1`/`v3` is
@@ -3025,23 +3029,30 @@ cleared on load.
     autoliikkeille tavalliseen tapaan."
   Missing choice → `err.selectionRequired` via `setGroupError`. State
   `contact.autovexVisibility` = `exclusive` | `standard`, restored on revisit.
-  Copy `contact.visibility*` + `contact.exclusiveBadge`, Claude's draft, Jussi
-  approves; English is a working translation.
+  Copy `contact.visibility*` + `contact.exclusiveBadge`, **approved by Jussi
+  2026-12-07** (may change as usual); English is a working translation.
 - **Decision page** (`decision.html`, `AE_YES` = arm `v2` + saved answer, or
-  `?exclusive=yes|no`, or Seed car's AutoVex exclusive row): yes-sellers are thanked inside the
-  existing copy, no new element. Warm-up, prod's offers-waiting card only:
-  "Kiitos, että odotit tarjouskilpailun loppuun!" / "Ilmoituksesi sai
-  lisänäkyvyyttä ja tavoitti satojen autoliikkeiden verkoston." Hero, only
-  while it is `HERO_OFFERS_PENDING`: the body leads with "Ilmoituksesi sai
-  lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun." Any other hero
-  replaces it, which is intended. EN glosses in `decision-i18n.js`.
+  `?exclusive=yes|no`, or Seed car's AutoVex exclusive row): yes-sellers are
+  thanked inside the existing copy, no new element. Warm-up, prod's
+  offers-waiting card only: "Kiitos, että odotit tarjouskilpailun loppuun!" /
+  "Ilmoituksesi sai lisänäkyvyyttä ja tavoitti satojen autoliikkeiden
+  verkoston." Hero, only while it is `HERO_OFFERS_PENDING`: heading unchanged,
+  the WHOLE body replaced (`AE_HERO_DESC`, Jussi's copy, 2026-12-07):
+  "Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun. Kun
+  hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton
+  luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta." Any other hero
+  replaces it, which is intended. EN glosses in `decision-i18n.js`. The hero
+  was briefly taken out of scope the same day and then put back into the test.
 - **Period:** submit → auction end, "noin 5 arkipäivää" as the starting
   figure, tested in a follow-up A/B. Customer-service contacts about the
   commitment are followed and the copy iterated on them.
 - **Spec page** is variant 2 only: summary, change log (1 contact step,
-  2 decision page), what to read, open questions (undelivered visibility, 36 h
-  vs 5 business days, period starts at submit, both decision-page touches or
-  one, option order, legal read).
+  2 warm-up and hero), what to read. **No open questions** (all closed
+  2026-12-07, so the section is gone): undelivered visibility (buyer side
+  ships with it), legal, both decision-page touches (both stay), option order
+  (**fixed, yes first, the same for every seller, never randomised**), 36 h vs
+  about 5 business days (not a concern). "Period starts at submit" moved under
+  the yes rate in What to read.
 - **Not done:** the five funnel pages' `case 'contact'` completeness check
   ignores the choice.
 - **Figma:** file `sHQk3FUhEZM7EFbYaAcjxX`, page `AutoVex exclusive (AI
@@ -3050,7 +3061,8 @@ cleared on load.
   `Visibility question` `7363:27` (legend + yes/no). Iteration 1 = wrapper
   `7363:48` "✅ Variant 2 — … (IN PROTO)": desktop contact step `7363:51`
   (nothing selected), mobile `7363:203` (yes selected), decision column
-  `7363:299` (warm-up, hero desktop + mobile), notes. Contact screens are
+  `7363:299` (warm-up, hero desktop + mobile; the hero frames show the old
+  one-sentence lead, not the 2026-12-07 body), notes. Contact screens are
   clones of the funnel page's `4570:18700` / `4570:18802` with the submit set
   to prod's "Lähetä ilmoitus"; the mobile clone keeps that page's older title
   "Miten voimme tavoittaa sinut?". Keep every pushed iteration; rename a

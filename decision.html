@@ -830,13 +830,13 @@
        is the contract rather than a simplification. */
     var OV_FAIR = _params.get('fair') === '0' ? false : null;
     /* AUTOVEX EXCLUSIVE (design-specs/autovex-exclusive.html). In v2 the contact
-       step asked a required yes/no; a seller who answered yes is thanked here,
-       on the warm-up and under the hero, while the decision is open. The answer
-       is world state: the funnel's saved one, set by the seller or by Seed
-       car's AutoVex exclusive row, or `?exclusive=yes|no` in the URL. The
-       copy assumes the seller kept to it (CLAUDE.md copy guidelines) and is
-       baked into the card's and the hero's own copy, so it goes away with them
-       when a negotiation or final offer replaces the hero. */
+       step asked a required yes/no; a seller who answered yes is thanked on the
+       warm-up card, and the offers-waiting hero's body is replaced. Any other
+       hero (negotiation, final offer, closed) replaces it, and the thanks goes
+       with it. The answer is world state: the funnel's saved one, set by the
+       seller or by Seed car's AutoVex exclusive row, or `?exclusive=yes|no` in
+       the URL. The copy assumes the seller kept to it (CLAUDE.md copy
+       guidelines). */
     var AE_ARM = (function () {
       var ARMS = ['control', 'v2'];
       var arm = window.protoVariant('autovex-exclusive', 'control');
@@ -856,7 +856,7 @@
       heading: 'Kiitos, että odotit tarjouskilpailun loppuun!',
       message: 'Ilmoituksesi sai lisänäkyvyyttä ja tavoitti satojen autoliikkeiden verkoston.'
     };
-    var AE_HERO_LEAD = 'Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun.';
+    var AE_HERO_DESC = 'Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun. Kun hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.';
     /* HOW MANY DEALERSHIPS BID — the world state, not how many cards show.
        Production returns ONE `tender_offers` row per bidding dealership and
        builds both numbers from that same collection
@@ -3008,10 +3008,8 @@
       // Hero as direct grid child
       var heroEl = document.createElement('div');
       heroEl.className = 'mb-auto' + (selected.length === 0 || selected.length === 2 ? ' md:col-span-2' : '');
-      /* Only while the hero is prod's offers-waiting one; a negotiation, final
-         offer or closed hero replaces it, and the thanks goes with it. */
       if (AE_YES && hc === HERO_OFFERS_PENDING) {
-        hc = { title: hc.title, desc: AE_HERO_LEAD + ' ' + hc.desc };
+        hc = { title: hc.title, desc: AE_HERO_DESC };
       }
       heroEl.innerHTML = buildHero(hc, carPhoto);
       grid.appendChild(heroEl);

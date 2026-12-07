@@ -101,8 +101,8 @@ window.DECISION_I18N = {
       'Thanks for waiting until the auction ended!',
     'Ilmoituksesi sai lisänäkyvyyttä ja tavoitti satojen autoliikkeiden verkoston.':
       'Your listing got extra visibility and reached a network of hundreds of dealerships.',
-    'Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun. Hyväksy tarjous, niin autoliike ottaa sinuun yhteyttä.':
-      'Your listing got extra visibility because you waited until the auction ended. Accept the offer and the dealership will contact you.',
+    'Ilmoituksesi sai lisänäkyvyyttä, koska odotit tarjouskilpailun loppuun. Kun hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.':
+      'Your listing got extra visibility because you waited until the auction ended. When you accept the offer, the dealership will contact you. Together you agree on the handover of the car, the schedule, the purchase agreement and the payment.',
     /* Seller protection — "AutoVex-turva" is a name and stays as it is. */
     'Me olemme tukenasi myös tarjouksen hyväksymisen jälkeen':
       'We support you after accepting the offer too',
