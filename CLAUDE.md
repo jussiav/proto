@@ -3053,7 +3053,8 @@ cleared on load.
   "AutoVexillä" corrected to "AutoVexissä" (the brand's form, as the buyer
   tag "Vain AutoVexissä"); the hero's first sentence is Claude's, following
   it. "Kiitos sitoutumisestasi!" names the commitment after the ask, which the
-  copy guidelines avoid; kept as Timo wrote it, flagged to Jussi.
+  copy guidelines avoid; Jussi kept it (2026-12-07), so do not reword it to
+  the guideline's thanks form.
 - **Period:** submit → auction end, "noin 5 arkipäivää" as the starting
   figure, tested in a follow-up A/B. Customer-service contacts about the
   commitment are followed and the copy iterated on them.
