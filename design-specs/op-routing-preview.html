@@ -29,15 +29,15 @@
     }
   </script>
   <script src="../tw-tokens.js"></script>
-  <!-- ?page= picks a trimmed copy of a production screen; ?variant=v3 or v4
+  <!-- ?page= picks a trimmed copy of a production screen; ?variant=v3, v4 or v5
        runs that build snippet on it, exactly as VWO would. -->
   <script>
     var PAGE = new URLSearchParams(location.search).get('page') || 'success-review';
     var VARIANT = new URLSearchParams(location.search).get('variant');
-    if (VARIANT === 'v3' || VARIANT === 'v4') {
+    if (VARIANT === 'v3' || VARIANT === 'v4' || VARIANT === 'v5') {
       document.write('<script src="../vwo/op-routing-' + VARIANT + '.js"><\/script>');
     }
-    if (VARIANT === 'v4') document.write('<link rel="stylesheet" href="../op-chevin.css">');
+    if (VARIANT === 'v4' || VARIANT === 'v5') document.write('<link rel="stylesheet" href="../op-chevin.css">');
   </script>
   <style>body { margin: 0; }</style>
 </head>
@@ -90,7 +90,7 @@
     // also scroll the spec page that embeds it).
     window.addEventListener('load', function () {
       setTimeout(function () {
-        var el = document.querySelector('#av-op-v3, #av-op-v4');
+        var el = document.querySelector('#av-op-v3, #av-op-v4, #av-op-v5');
         if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24));
       }, 300);
     });
