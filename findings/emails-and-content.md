@@ -50,3 +50,21 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Last checked:** prod snapshot 2026-12-03, present
 - **Next step:** Decide what picks the email when the asking price is not something the seller sees: one email for every auction with offers, or a reference the seller does see. A copy and logic change, with no proposal yet
 - **Touches:** Asking price removal, Informed decision (its result block judges the offer on the decision page by a different reference)
+
+### EML-07 · The missing-photos email does not say which photos are missing
+- **Status:** Open · **Type:** UX · **Severity:** Medium
+- **Where:** Transactional email ":first_name, lisää vielä puuttuvat kuvat", sent when an advisor rejects with "Reject: Ad quality"
+- **Found:** 2026-12-08, reading prod snapshot 2026-12-03 while planning the mandatory service book photos test
+- **Evidence:** The email asks the seller to add the missing photos "asiantuntijamme kanssa käymäsi puhelun mukaisesti" and links to the photos step. Which photos the call asked for is not stored, so the email cannot name them, and the photos step does not either. A seller who forgot the call does not know what to add
+- **Last checked:** prod snapshot 2026-12-03, present
+- **Next step:** Store what the advisor asked for and name it in the email and on the photos step (with FUN-26). The mandatory service book photos test lives with this (2026-12-08)
+- **Touches:** Mandatory service book photos, review call process
+
+### EML-08 · A Klaviyo email tells sellers a counter offer does not bind them
+- **Status:** Open · **Type:** Copy · **Severity:** Medium
+- **Where:** Klaviyo flow "C. Auction ended", message "Email 1: Auction ended <90%" (subject "[first name], tarjous odottaa profiilissasi"), sent to a consumer seller whose highest offer is under 90 % of the asking price
+- **Found:** 2026-12-09, reading Klaviyo (read only) while reviewing the asking price sunset branch
+- **Evidence:** The email's counter-offer paragraph says "Vastatarjous ei sido sinua mihinkään ja aiempi tarjous pysyy edelleen voimassa" (a counter offer doesn't bind you, and the earlier offer stays valid). The second half is true; the first is not. In production a dealership can accept the seller's counter offer, which runs the same acceptance as the seller's own accept and closes the sale at the counter price. The negotiation modal says so at the moment of sending ("Autoliike voi hyväksyä vastatarjouksesi, jolloin kaupat syntyvät", `negotiation.counter_offer_outcomes`), so a seller who reads both gets two answers
+- **Last checked:** Klaviyo 2026-12-09, present. Not in the codebase, so prod snapshots do not show it
+- **Next step:** Marketing rewords the sentence, for example to "Aiempi tarjous pysyy voimassa, vaikka tekisit vastatarjouksen", and searches their other templates for it. Only this message was read; the flow's other branches (90-100 %, over 100 %) and its reminder emails were not
+- **Touches:** Marketing's Klaviyo flows; the negotiation copy shipped with Enhanced negotiations

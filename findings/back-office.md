@@ -47,7 +47,7 @@ experiment registration.
 - **Status:** Open · **Type:** Cleanup
 - **Where:** `VwoExperiment` enum and `config/vwo.php`: `73_combi`, `91_combi`, `93_combi`
 - **Found:** 2026-09-07, experiment review
-- **Evidence:** Still registered; the only consumers copy their cookie and list them in a Filament widget. No frontend or backend check reads them. `93_combi` (remove service book upload) is not progressing by the team's call.
+- **Evidence:** Still registered; the only consumers copy their cookie and list them in a Filament widget. No frontend or backend check reads them. `93_combi` (remove service book upload) was registered on 2026-05-08 as a flag only, described as removing the service book upload "from the decision page" (probably meaning the funnel's photos step), and no screen ever read it. It was recorded as not progressing by the team's call on 2026-09-07, but on 2026-12-08 its status was unclear to UX: whether a VWO campaign for it ever ran, and whether it should be deleted, is a question for the developers. It tests the opposite of the mandatory service book photos idea (2026-12-08), so it should go before that test starts.
 - **Last checked:** prod snapshot 2026-12-03, still present. Both files changed in that snapshot only to register a new test, `120_combi` (delivery vs pickup); the three above are unchanged
 
 ### BO-07 · Skip-review segments publish ads the funnel treated as reviewable

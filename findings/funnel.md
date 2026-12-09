@@ -200,3 +200,39 @@ editing an ad before review (PR 2546).
 - **Last checked:** prod snapshot 2026-12-03, present
 - **Next step:** Return to the ad after login.
 - **Touches:** Refused-link page, login
+
+### FUN-26 · After a "Reject: Ad quality" call, re-publishing checks only the photo count
+- **Status:** Open · **Type:** UX · **Severity:** Medium
+- **Where:** The photos step opened from the missing-photos email ("Lisää kuvat"), then Jatka or "Lisään kuvat myöhemmin"
+- **Found:** 2026-12-08, reading prod snapshot 2026-12-03 while planning the mandatory service book photos test
+- **Evidence:** An advisor rejects with the single "Reject: Ad quality" tag whether the call asked for service book, interior or other photos; nothing records which. From the email's link the funnel goes from the photos step straight to publishing, which skips the review (`DoNotReviewAdQualityRejections`) and validates only the five-photo minimum. A seller who already had five photos publishes the ad by pressing Jatka without adding the photos the call asked for
+- **Last checked:** prod snapshot 2026-12-03, present
+- **Next step:** Record which photos were asked for in the call and check for them before re-publishing. The mandatory service book photos test lives with this as it is (2026-12-08)
+- **Touches:** Mandatory service book photos, review call process
+
+### FUN-27 · The missing-photos upload's "done" event carries no draft id
+- **Status:** Open · **Type:** Defect · **Severity:** Low
+- **Where:** Analytics for the photos step opened from the missing-photos email
+- **Found:** 2026-12-08, reading prod snapshot 2026-12-03
+- **Evidence:** The funnel tracks `missing_image_upload` with `event: 'start'` when the link opens the step, and with `event: 'done'` on Jatka. The done event reads `props.tenderRequestDraft`, which the photos step does not have, so its draft id and status are always empty and it cannot be joined to the start event
+- **Last checked:** prod snapshot 2026-12-03, present
+- **Next step:** Read the draft from the step's own `draft` prop or the form state, as the start event does. The mandatory service book photos test lives with this (2026-12-08); return rates come from other data until it is fixed
+- **Touches:** Mandatory service book photos
+
+### FUN-28 · "Lisäsitkö…?" offers "Jatka ilman kuvia" to a seller who has added photos
+- **Status:** Open · **Type:** Copy · **Severity:** Low
+- **Where:** Photos step, the "Lisäsitkö kuvat huoltokirjasta?" modal and its three siblings (`ImageConfirmationModal`)
+- **Found:** 2026-12-08, matching the proto's photos step to prod
+- **Evidence:** The modal opens only when the seller has at least five photos but left the exterior, interior, service book or tyre section empty. Its second button reuses `images_step.continue_without_images`, "Jatka ilman kuvia", though the seller is continuing with photos, only without that section's
+- **Last checked:** prod snapshot 2026-12-03, present
+- **Next step:** A label that names what is skipped, if this modal's copy is touched
+- **Touches:** Mandatory service book photos
+
+### FUN-29 · The funnel's entry page still promises every seller a price estimate
+- **Status:** Open · **Type:** Copy · **Severity:** Low
+- **Where:** Funnel entry page (`/tarjouspyynto`), the "Näin se käy" steps, step 3
+- **Found:** 2026-12-09, Design QA of the asking price removal in a preview environment
+- **Evidence:** Step 3 reads "Saat hinta-arvion" / "Autamme sinua hinnoittelemaan autosi." (`tenderform` lang file). Once the asking price and the seller's own estimate leave the funnel, no seller is asked about price, and only sellers who are review-called talk price with an advisor; a seller published straight away gets no estimate at all. The copy was already true only for review-called sellers before this change
+- **Last checked:** prod snapshot 2026-12-03 and the asking price removal branch, present in both
+- **Next step:** Reword step 3 so it promises nothing that depends on a review call, or name what every seller gets (the auction result)
+- **Touches:** Asking price removal; Review/No review (the same no-call-promise rule)
