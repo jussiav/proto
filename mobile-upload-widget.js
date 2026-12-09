@@ -458,6 +458,10 @@
   // ── QR banner ────────────────────────────────────────────────────────────────
 
   function injectQrBanner() {
+    /* prod's Sidebar.vue hides the QR box during a seller edit: its link opens
+       the funnel on a phone without the edit marker, which would land on the
+       waiting screen instead of the photos step. */
+    if (window.FunnelGuard && window.FunnelGuard.reviewEdit()) return;
     var rightCol = document.getElementById('right-col');
     if (!rightCol) return;
 

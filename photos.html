@@ -592,6 +592,7 @@
       skip:      { title: 'photos.skipModalTitle', p1: 'photos.skipModalP1', p2: 'photos.skipModalP2', primary: 'photos.skipModalUpload', secondary: 'plain', next: skipStep },
       notEnough: { title: 'photos.notEnoughTitle', p1: 'photos.notEnoughP1', p2: 'photos.notEnoughP2', primary: 'photos.uploadNow',       secondary: 'plain', next: submitPhotos },
       tooMany:   { title: 'photos.tooManyTitle',   p1: 'photos.tooManyP1',   p2: null,                 primary: 'photos.tooManyRemove',   secondary: null },
+      notEnoughLocked: { title: 'photos.notEnoughTitle', p1: 'photos.notEnoughP1', p2: null,           primary: 'photos.uploadNow',       secondary: null },
     };
 
     /* ImageConfirmationModal's copy, picked from which of the four sections
@@ -667,10 +668,18 @@
       window.location = 'success.html';
     }
 
+    /* prod's isEditingSubmittedAd: during a seller edit before review the
+       minimum is hard. No skip link, no skip modal, and "Kuvia puuttuu" keeps
+       only its first paragraph and its upload button. */
+    function editingSubmittedAd() {
+      return !!(window.FunnelGuard && FunnelGuard.reviewEdit());
+    }
+
     /* Jatka: ImageSections.vue's handleSubmit, in its order. */
     function ctaNavigate() {
-      if (totalUploaded === 0) { openPhotoModal('skip'); return; }
-      if (totalUploaded < MIN_IMAGES) { openPhotoModal('notEnough'); return; }
+      const editing = editingSubmittedAd();
+      if (totalUploaded === 0 && !editing) { openPhotoModal('skip'); return; }
+      if (totalUploaded < MIN_IMAGES) { openPhotoModal(editing ? 'notEnoughLocked' : 'notEnough'); return; }
       if (totalUploaded > MAX_IMAGES) { openPhotoModal('tooMany'); return; }
       const firstFourFilled = ['ulkopuoli', 'sisatilat', 'huoltokirja', 'renkaat'].every(n => sectionCounts[n] > 0);
       if (!HAD_IMAGES_ON_LOAD && !firstFourFilled) { openPhotoModal('confirm'); return; }
@@ -1001,6 +1010,7 @@
       HAD_IMAGES_ON_LOAD = _PHOTO_SCENARIO === 'filled' ||
         (_PHOTO_SCENARIO !== 'empty' && Object.values(getStore().photos || {}).some(a => a && a.length > 0));
       setUpServiceSection();
+      if (editingSubmittedAd()) document.getElementById('add-later-row').style.display = 'none';
       if (_PHOTO_SCENARIO === 'filled') {
         _clearPhotosNow();
         _loadFilledScenario();
@@ -1151,8 +1161,9 @@
         </div>
 
         <!-- "Lisään kuvat myöhemmin": prod's UiButton link + neutral, right-aligned
-             above the sections, always shown. -->
-        <div class="flex justify-between items-center">
+             above the sections. Gone during a seller edit (v-if on
+             isEditingSubmittedAd). -->
+        <div id="add-later-row" class="flex justify-between items-center">
           <p class="mb-0 text-base"></p>
           <button type="button" id="add-later-btn" onclick="skipPhotos()" data-testid="upload-image-later"
             class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 text-base leading-tight relative bg-transparent border-none p-0 h-auto rounded-none shadow-none hover:underline text-slate-700">

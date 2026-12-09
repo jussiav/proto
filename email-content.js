@@ -589,7 +589,7 @@
      outside Klaviyo; `notSent` marks a class nothing in prod sends. */
   var KLAVIYO = [
     { stage: 'Draft', event: 'NewTenderRequestDraft',                 cls: 'NewTenderRequestDraft',                 state: 'A draft was created with an email address, or the address was changed on the waiting screen' },
-    { stage: 'Draft', event: 'TenderRequestDraftUpdated',             cls: 'TenderRequestDraftUpdated',             state: 'The seller saved a funnel step' },
+    { stage: 'Draft', event: 'TenderRequestDraftUpdated',             cls: 'TenderRequestDraftUpdated',             state: 'The seller saved a funnel step. Not sent for a save made while editing an ad before review (since the 2026-12-07 build)' },
     { stage: 'Draft', event: 'TenderRequestDraftEmailVerified',       cls: 'TenderRequestDraftEmailVerified',       state: 'The seller verified their email from the link. Since the 2026-11-24 snapshot it also sets the Klaviyo profile\'s location (postcode, city, region) from the draft\'s postcode, unless the seller has a newer verified draft' },
     { stage: 'Draft', event: 'TenderRequestDraftMarkedForReview',     cls: 'TenderRequestDraftMarkedForReview',     state: 'The draft went to review when it was published (also posted to Slack)' },
     { stage: 'Draft', event: 'TenderRequestDraftQueuedForPublishing', cls: 'TenderRequestDraftQueuedForPublishing', state: 'The draft waits for email verification before it publishes' },
@@ -651,7 +651,7 @@
     /* Where the copy came from, shown on the page so nobody mistakes the shell
        for a rendered export. */
     source: {
-      snapshot: 'prod/autovex-2026-12-03-91a6968cc9f2',
+      snapshot: 'prod/autovex-2026-12-07-3907e63abf37',
       lang: 'resources/lang/fi/email.php',
       views: 'resources/views/mail/',
       preview: 'app/Filament/Pages/TransactionalEmails.php'

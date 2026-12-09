@@ -344,14 +344,6 @@
           ]
         },
         {
-          slug:    'seller-edits-before-review',
-          default: 'control',
-          variants: [
-            { id: 'control', label: 'Control — current design' },
-            { id: 'v1',      label: 'Variant 1 — edit while waiting for review' }
-          ]
-        },
-        {
           slug:    'op-routing',
           default: 'control',
           variants: [
@@ -623,14 +615,14 @@
       'in-review-verified':       'in_review',
       'queued':                   'queued_for_publishing_after_verification'
     };
-    /* "Seller edits before review" v1: the waiting screen's car card gets the
-       same "Muokkaa tietoja" as the offers page, for an ad in review or one
-       queued until the seller verifies their email. prod's CarCard already has
-       the primary-button slot; its funnel preview fills only the secondary one. */
-    var SEBR_V1 = window.protoVariant('seller-edits-before-review', 'control') === 'v1';
+    /* prod's Preview.vue on the waiting screen (Sidebar isOnWaitingScreen): the
+       car card gets "Muokkaa tietoja" for an ad in review or one queued until
+       the seller verifies their email, while can_seller_edit holds. Not
+       modelled: a queued ad an advisor already accepted in review is outside
+       the edit window. */
     var EDITABLE_WAITING = ['in_review', 'queued_for_publishing_after_verification'];
     function cardPrimaryCta() {
-      if (!SEBR_V1 || EDITABLE_WAITING.indexOf(currentDraftStatus()) === -1) return null;
+      if (EDITABLE_WAITING.indexOf(currentDraftStatus()) === -1) return null;
       if (getStore().reviewBooked) return null;
       return {
         text: 'Muokkaa tietoja',

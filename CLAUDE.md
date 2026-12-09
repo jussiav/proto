@@ -4,7 +4,7 @@ All project context lives in `/docs/`. Read the relevant files before making dec
 
 ## Reference Source Locations (updated 2026-11-20)
 
-- **Production codebase (read-only reference):** `../prod/current/`, a snapshot of the private repo `alltvex/autovex` taken from GitHub, OUTSIDE this repo (since 2026-11-20; ZIP dumps from Bitbucket before that). `current` is the newest successful production deploy from master, and the folder name says when it went live: `autovex-<live date>-<commit>`. `node ../prod/bin/prod-update.mjs --status` says which snapshot it is and how far behind live; the command without options updates it and writes a private change report to `../prod/reports/`. Guide: `../prod/README.md`. **Older versions** come back with `--at <commit>`; the ZIP dumps' names (`autovex-2026-08-14-435a41f68ebc` … `autovex-2026-11-11-dc54e9a95415`) end in their commit, so each one can be rebuilt exactly. In those old names the date is the download date, not the date of the code. **`prod-watch.json`** in this repo lists which prod files each page, initiative and spec transcribes; the report sorts every change by it, so keep it current when a page or initiative starts depending on a prod file. Never copy a report or a PR title into this repo: it is mirrored publicly. Never push or edit a snapshot; nothing in the proto depends on it at run time. `Prod-codebase/` stays in `.gitignore` and `deploy-filter.txt` in case code is ever dropped in the old place.
+- **Production codebase (read-only reference):** `../prod/current/`, a snapshot of the private repo `alltvex/autovex` taken from GitHub, OUTSIDE this repo (since 2026-11-20; ZIP dumps from Bitbucket before that). `current` is the newest successful production deploy from master, and the folder name says when it went live: `autovex-<live date>-<commit>`. **Production can run a branch** before it reaches master; since 2026-12-09 `current` is such a deploy, `autovex-2026-12-07-3907e63abf37` (`feat/intent-question-rollout`), and `prod-update` keeps a `current` that already contains the newest master deploy (`../prod/README.md`). `node ../prod/bin/prod-update.mjs --status` says which snapshot it is and how far behind live; the command without options updates it and writes a private change report to `../prod/reports/`. Guide: `../prod/README.md`. **Older versions** come back with `--at <commit>`; the ZIP dumps' names (`autovex-2026-08-14-435a41f68ebc` … `autovex-2026-11-11-dc54e9a95415`) end in their commit, so each one can be rebuilt exactly. In those old names the date is the download date, not the date of the code. **`prod-watch.json`** in this repo lists which prod files each page, initiative and spec transcribes; the report sorts every change by it, so keep it current when a page or initiative starts depending on a prod file. Never copy a report or a PR title into this repo: it is mirrored publicly. Never push or edit a snapshot; nothing in the proto depends on it at run time. `Prod-codebase/` stays in `.gitignore` and `deploy-filter.txt` in case code is ever dropped in the old place.
 - **Astro reference app (retired):** the Astro dev server (`localhost:4321`) no longer runs — its production copy was removed 2026-08-13. The custom proto pages/components (offers.astro, decision/, tarjouspyynto/, mocks) are archived at `../_archive-astro-proto/resources/astro/` — read the `.astro` source for structure and scenario mock data.
 - All `resources/assets/js/...` paths in this file resolve inside `../prod/current/`; `resources/astro/...` paths resolve inside the archive.
 
@@ -934,11 +934,9 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Initiative | Stage | Slug / param | Page default | Prod arm | Pages | Spec |
 |---|---|---|---|---|---|---|
 | Seller file upload | Live | `seller-file-upload` | `control` | `control` | `photos.html` | `design-specs/seller-file-upload.html` |
-| Seller intent | **In production A/B test** (`104_combi`); **next round: `v6` chosen** (2026-12-03, Timo's one-level list of seven answers), spec is its build brief; `v3`–`v5` not chosen, still switchable in the proto and recorded at the bottom of the spec | `seller-intent` | `control` | `control` | `price.html` | `design-specs/seller-intent.html` |
 | Asking price removal | Live | `asking-price-removal` | `control` | `control` | `decision.html` | `design-specs/asking-price-removal.html` |
 | Enhanced success page | Live | `enhanced-success-page` | `control` | `control` | `success.html` | `design-specs/enhanced-success-page.html` |
 | Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
-| Seller edits before review | **Agreed, with the devs for technical assessment** (2026-10-05) — changes 1 and 2 (seller side) in `v1`; one open question (contact details mid-edit) | `seller-edits-before-review` | `control` | `control` | `offers.html` (+ funnel via `funnel-guard.js`) | `design-specs/seller-edits-before-review.html` |
 | Huutokaupat routing | **Decided: `v6`** (2026-10-12) — to ship as a VWO A/B test, ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
 | Similar cars | **Production A/B test, built by the developers** (2026-11-27): control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy approved. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
 | AutoVex exclusive | **Ready to build** (2026-12-07): `v2`, copy approved, no open questions — required yes/no on the contact step + thanks on the decision page's warm-up and hero; ships together with the buyer side, which is its own ticket; `v1`/`v3` concluded no-go and removed | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
@@ -958,14 +956,16 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Delivery distance A/B test | **Variant 1 promoted, October 2026** (VWO `105_combi`): +9 % relative (not percentage points) average offer acceptance rate on the decision page, breakdown not analysed yet. `details.html` renders what ships (Jussi, 2026-10-19, initiative closed): V1's plain km field (no default, `50–500` placeholder) with the label **"Kuinka kauas voit tarvittaessa toimittaa auton?"** and V2's info line (`deliveryImpactNote`, black like prod's inherited text). `deliveryRangeNoteCurrent` is gone from `translations.js`; the spec's tested-arm demos inline their old copy. Registry entry and `?delivery=` are gone. **V2 was recorded as the winner on 2026-10-12 by mistake and corrected 2026-10-16**; the −/+ stepper survives only on the spec's retired V2 demo. **Rollout confirmed in the 2026-10-23 dump**: label and info line match prod's `maximum_distance` / `maximum_distance_tip` word for word. The same pass aligned the field to prod's `EquipmentInfo.vue`: a 64px input (`h-16 py-4`), the field 16px under the question and the info line 8px under it, the "Arvo korjattiin välille 50–500 km." notice in slate-500 and only when a value is pulled into range (snapping to 10 km stays silent), and an empty field at Jatka marked on the input itself (red border, `bg-red-500/10`) with prod's "Pakollinen tieto" (`err.mandatoryInformation`). Prod also validates 50–500 server-side now; since the 2026-11-20 snapshot the server also accepts 0 km for pickup-only ads, which the seller's field never offers. All three arms are restorable from the git tag `delivery-distance-arms` | `design-specs/delivery-distance.html` |
 | Enhanced negotiations | **All 18 changes shipped, October 2026** (1–8 and 17 by the 2026-10-07 dump, 9–16 and 18 in the 2026-10-15 dump, from PRs 2526 and 2543). No arms remain — `decision.html` and the email tool render the shipped design unasked, and the registry entry is gone. The `v1`-only message placeholder was dropped, not shipped | `design-specs/enhanced-negotiations.html` |
 | Review/No review | **Changes 1–3 shipped, September 2026**; change 4 closed as no change; change 5 still with the PM, Marketing-owned. No arms remain — `price.html` and `contact.html` render the shipped design unasked, and the registry entry is gone | `design-specs/review-no-review.html` |
+| Seller intent | **`v6` shipped to every seller, 2026-12-07** (live branch deploy, snapshot `autovex-2026-12-07-3907e63abf37`); VWO `104_combi` removed. Production's copy differs from the `v6` brief: the question keeps the old test's word order ("Mikä kuvaa tilannettasi parhaiten?"), the two purchase answers say "hankkinut" (Eemeli's wording), the fourth reads "Olen myymässä autoni hankkimatta toista tilalle", the last "Jokin muu", and it shows under the asking price too, not only in the review segment. Stored as `user_intent: { variant: 'selling_situation', value }`, value null for a skip. `price.html` renders it unasked with prod's keys (`intent.options.*`); arms, registry entry and the `v1`–`v6` copy are gone, restorable from the git tag `seller-intent-arms`; the spec inlines the retired copy | `design-specs/seller-intent.html` |
+| Seller edits before review | **Shipped, 2026-12-07** (live branch deploy, same snapshot): both changes as designed, the toasts word for word. Production settled the open question by locking the contact step during an edit (name, phone, email shown disabled, terms hidden, marketing disabled; the completion ignores them) and added: a third toast "Muokkaus ei ole enää mahdollista." when the ad left the edit window, a "changes not saved" error toast, a hard photo minimum during an edit (no "Lisään kuvat myöhemmin", no skip in "Kuvia puuttuu"), no QR box while editing, and no `TenderRequestDraftUpdated` Klaviyo event for an edit's saves. The proto renders it unasked (offers, success, funnel); registry entry gone, restorable from the git tag `seller-edits-before-review-arms` | `design-specs/seller-edits-before-review.html` |
 | Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked design only: the email change shipped in the 2026-12-03 snapshot without it, and its refused link opens the generic 403 error page | `design-specs/refused-link.html` |
 
-**One is in a live production A/B test** — Seller intent (VWO `104_combi`),
-registered since the 2026-09-07 dump — so its arms are being measured against
-real sellers and it has no winner yet. (Delivery distance, VWO `105_combi`, was
-the other until it was decided in October 2026.) Its `prodArm` stays `control`
-and its page default stays `control`: that is what the proto renders unasked, which is what a user-test
-participant must land in, and it is the arm the eventual result gets read
+**No live initiative is in a production A/B test now.** Seller intent (VWO
+`104_combi`) was the last: its test was removed and `v6` shipped to every seller
+in the 2026-12-07 build. (Delivery distance, VWO `105_combi`, was decided in
+October 2026.) While an initiative is in a production test its `prodArm` and page
+default stay `control`: that is what the proto renders unasked, which is what a
+user-test participant must land in, and it is the arm the result gets read
 against. Nothing gets deleted until one is promoted.
 
 **The rest of prod's experiment list, as of the 2026-09-07 dump.** Worth keeping
@@ -1934,6 +1934,10 @@ requires.
 warning and its counter-offer ceiling: `103_combi`'s arm for those was
 **discarded**. The ceiling was then settled by its own test, `106_combi`,
 promoted in the 2026-10-23 dump, and neither reads the asking price any more.
+
+**SELLER INTENT IS COMPLETED (2026-12-09).** `v6` shipped to every seller in
+the 2026-12-07 build, with production's own wording (see Completed initiatives),
+and the proto has no arms any more. Everything below is the record.
 
 **Seller intent** asks one question per arm on the price step, below the
 estimate field, to learn how ready the seller actually is to sell — today the
@@ -4939,10 +4943,9 @@ its email toast.
   Enter does nothing (no `<form>`); the send button's `:disabled` reads a state
   that does not exist, so it never disables. **Proto addition, invisible:** the
   pencil carries an `aria-label` (prod's button has none).
-- **Seller edits before review, `v1`:** an unverified seller who walks the
-  funnel again and re-submits the contact step with the same address keeps
-  their change, as prod does since the 2026-11-05 dump; a new address uses it
-  up and sends a new verification email.
+- **Seller edits before review** (prod since the 2026-12-07 build): the
+  contact step locks the email during an edit and the completion ignores it, so
+  an edit never uses the change up or sends a verification email.
 - **Send limit** (since the 2026-11-24 snapshot, `SendDraftVerificationEmail`):
   every verification email a draft gets, from the contact step, the resend,
   this change and the refused-link page, counts against three per draft and
@@ -5389,7 +5392,17 @@ seller-edits-before-review assessment):
   offers page go there, or to details.html (prod's lookup → equipment step)
   when nothing is saved.
 
-## Seller edits before review — `v1`
+## Seller edits before review — shipped
+
+**COMPLETED (2026-12-09).** Shipped in the 2026-12-07 build as designed; the
+proto renders it unasked and the registry entry is gone (see Completed
+initiatives for what production added). What is proto mechanism and stays:
+`?edit=review&return=` (prod: `?edit=1&from=offers|waiting`), `store.reviewEdit`,
+the bar's Advisor booking (now on every funnel step, success and offers, no
+arm), `?booked=`, and `store.pendingToast`. Not modelled: the "closed" toast,
+the "changes not saved" toast, and a server refusal of the completion on photos
+or asking price (the funnel's own checks stop both earlier). Below is the
+record, written while it was `v1`.
 
 Change 1 (2026-09-30, Jussi's shape): an in-review draft card on the offers
 page gets the existing "Muokkaa tietoja" button, **only while no advisor has
@@ -8245,6 +8258,8 @@ dashed blue notice under its subject: which of the three it is, the rule, the
 condition that sends it, links to the other two with theirs, and the findings
 entry. The only group today is `auction-ended-offers`; the no-offers email stays
 outside it, since offer count, not the asking price, picks it.
+
+**Re-checked against the 2026-12-07 build (2026-12-09).** No consumer email or template changed. One Klaviyo detail: a save made while the seller edits an ad before review sends no `TenderRequestDraftUpdated` event (`UpdateDraft` skips the notification), which the tool's row now says.
 
 **Re-checked against the 2026-12-03 snapshot (2026-12-07).** One new consumer email, the new address's confirmation (`VerifyNewEmail`), which replaced the tool's "Not in production" entry for it. No other consumer-seller email, template or Klaviyo event changed: the Klaviyo work in the snapshot is profile deletion when an account is erased (`DeleteKlaviyoProfile`, from `users:delete`) and skipping anonymised users, neither a seller-facing event. The dealer emails' asking price wording changed (`NegotiationAskingPriceFinal` says "vastatarjous", the new-leads email drops the price), and the B2B post-auction emails changed; both are outside this tool.
 

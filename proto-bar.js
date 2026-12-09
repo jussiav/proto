@@ -748,15 +748,14 @@
     var activeFields = hasFields ? cfg.fields.filter(function (f) { return params.has(f.key); }) : [];
 
     /* Review — AutoVex: whether an advisor has booked the ad for its review
-       call ("Seller edits before review" v1). World state the funnel, the
+       call, which ends the seller's edit before review. World state the funnel, the
        success page and the offers page all read (store.reviewBooked). On a
        funnel step the change takes effect at the seller's next Jatka, so the
        page is not reloaded there; success and offers reload to show or hide
        their edit button. */
     var BOOKING_PAGES = ['details.html', 'services.html', 'photos.html', 'price.html', 'contact.html', 'success.html', 'offers.html'];
     var BOOKING_RELOADS = ['success.html', 'offers.html'];
-    var hasBooking = BOOKING_PAGES.indexOf(file) !== -1 && window.protoVariant &&
-        window.protoVariant('seller-edits-before-review', 'control') === 'v1';
+    var hasBooking = BOOKING_PAGES.indexOf(file) !== -1;
     var readFunnelStore = function () { try { return JSON.parse(localStorage.getItem('autovex_funnel') || '{}'); } catch (e) { return {}; } };
     var booked = hasBooking && !!readFunnelStore().reviewBooked;
 

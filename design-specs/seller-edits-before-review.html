@@ -100,14 +100,14 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; after the ad is submitted</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Seller edits before review</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Once a seller submits their ad and it waits for a review call, they cannot change anything about their car. This initiative lets them edit it while it waits, before an advisor picks it up.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Once a seller submitted their ad and it waited for a review call, they could not change anything about their car. Since 7 December 2026 they can edit it while it waits, until an advisor books it.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
-        <span class="bg-info-100 text-info-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
+        <span class="bg-success-100 text-success-900 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Status: ready for technical assessment &middot; 2 changes &middot; 1 open question
+          Status: completed &middot; shipped December 2026
         </span>
-        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">October 2026</span>
+        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">Live since 7 December 2026</span>
       </div>
     </div>
     <svg class="av-arc av-arc-down" viewBox="0 0 407 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -119,9 +119,30 @@
 
     <section class="av-band av-band-grey">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">How to read this</h2>
-      <p class="font-dm text-base leading-7 text-slate-800 max-w-3xl mb-3"><b>The direction is agreed</b> (team meeting, October 2026). This page lists what production has to change, in two changes, plus the one question still open: what happens when the seller changes their contact details during an edit.</p>
-      <p class="font-dm text-base leading-7 text-slate-800 max-w-3xl">The prototype's default state has been matched to production for every edit flow first, so a future variant is compared against what sellers really get today.</p>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Summary</h2>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What shipped</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Both changes, as designed.</b> &ldquo;Muokkaa tietoja&rdquo; <span class="text-slate-500">(Edit details)</span> on the in-review draft card and on the waiting screen's car card opens the funnel at the equipment step; the last step saves, and the seller lands back where they started with &ldquo;Tarjouspyyntö päivitetty&rdquo; <span class="text-slate-500">(Listing updated)</span>.</li>
+            <li><b>A booking ends the edit</b> with &ldquo;Muokkaus ei ole enää mahdollista. Soitamme sinulle pian!&rdquo;, and a button pressed after a booking shows the same message in place and goes away.</li>
+            <li><b>Contact details are locked during an edit.</b> The contact step shows name, phone and email but they cannot be changed, the terms row is gone and the marketing box cannot be changed. That closes the one open question.</li>
+            <li><b>The photo minimum is firm during an edit.</b> No &ldquo;Lisään kuvat myöhemmin&rdquo; link, and &ldquo;Kuvia puuttuu&rdquo; has no way to continue without photos. The phone QR code is hidden while editing.</li>
+            <li><b>Every edit is recorded</b> with what changed, and an edit sends no &ldquo;draft updated&rdquo; event to Klaviyo.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What production added</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>A third message:</b> &ldquo;Muokkaus ei ole enää mahdollista.&rdquo; <span class="text-slate-500">(Editing is no longer possible.)</span> when the ad has left the edit window meanwhile, for example published or rejected.</li>
+            <li><b>A save that fails for another reason</b> shows production's &ldquo;changes not saved&rdquo; error toast, since a step shows only field errors.</li>
+            <li><b>A queued ad an advisor already accepted in review</b> is outside the edit window.</li>
+            <li><b>Finishing the edit runs the publish checks</b> except the contact fields: a missing asking price returns the seller to the price step, too few photos to the photos step with the error shown.</li>
+          </ul>
+          <p class="mt-3 mb-0">The prototype renders the shipped design by default. The design candidate is gone from the prototype bar; the git tag <code>seller-edits-before-review-arms</code> brings it back.</p>
+        </div>
+      </div>
+      <p class="font-dm text-sm text-slate-600 mt-5 max-w-3xl">The rest of this page is the record of the design as agreed in October 2026. &ldquo;Today&rdquo; there means before it shipped.</p>
       </div>
     </section>
 
@@ -139,14 +160,14 @@
 
     <section class="av-band av-band-grey" id="today">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">What sellers can edit today</h2>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">What sellers could edit before</h2>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto max-w-4xl">
         <table class="w-full font-dm text-sm text-left">
           <thead><tr class="border-b border-slate-200 text-slate-500"><th class="px-4 py-3 font-medium">Ad is</th><th class="px-4 py-3 font-medium">Can edit?</th><th class="px-4 py-3 font-medium">How</th></tr></thead>
           <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
             <tr><td class="px-4 py-3 font-medium">Still being filled in</td><td class="px-4 py-3">Yes</td><td class="px-4 py-3">The funnel steps</td></tr>
-            <tr><td class="px-4 py-3 font-medium">Waiting for review</td><td class="px-4 py-3"><b>No</b></td><td class="px-4 py-3">The offers page offers only a read-only details view</td></tr>
-            <tr><td class="px-4 py-3 font-medium">Waiting for email verification</td><td class="px-4 py-3"><b>No</b></td><td class="px-4 py-3">The ad does not appear on the offers page at all</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Waiting for review</td><td class="px-4 py-3"><b>No</b> <span class="text-success-800">(yes since 7 December 2026)</span></td><td class="px-4 py-3">The offers page offered only a read-only details view</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Waiting for email verification</td><td class="px-4 py-3"><b>No</b> <span class="text-success-800">(yes since 7 December 2026)</span></td><td class="px-4 py-3">The ad does not appear on the offers page at all</td></tr>
             <tr><td class="px-4 py-3 font-medium">Rejected, other reason</td><td class="px-4 py-3">Yes</td><td class="px-4 py-3">The advisor rejected the ad in the review call for any reason other than its photos. &ldquo;Päivitä tarjouspyyntöä&rdquo; <span class="text-slate-500">(Update your listing)</span> reopens the funnel at the equipment step; re-submitting sends it back to review</td></tr>
             <tr><td class="px-4 py-3 font-medium">Rejected, missing photos</td><td class="px-4 py-3">Yes</td><td class="px-4 py-3">Opens on the photos step; submitting publishes without another review</td></tr>
             <tr><td class="px-4 py-3 font-medium">In the auction</td><td class="px-4 py-3">Some fields</td><td class="px-4 py-3">&ldquo;Muokkaa tietoja&rdquo; <span class="text-slate-500">(Edit details)</span> modal on the offers page</td></tr>
@@ -186,7 +207,7 @@
           <thead>
             <tr class="border-b border-slate-200 text-slate-500">
               <th class="px-4 py-3 font-medium">#</th>
-              <th class="px-4 py-3 font-medium">What would change</th>
+              <th class="px-4 py-3 font-medium">What changed</th>
               <th class="px-4 py-3 font-medium">Where</th>
               <th class="px-4 py-3 font-medium">Scenario</th>
               <th class="px-4 py-3 font-medium">Status</th>
@@ -198,14 +219,14 @@
               <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c1">Edit the ad while it waits for review</a></td>
               <td class="px-4 py-3">Offers page draft card &middot; waiting screen (funnel success) car card &middot; funnel</td>
               <td class="px-4 py-3 text-slate-600">Ad in review and not yet booked, or waiting for email verification</td>
-              <td class="px-4 py-3"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Agreed</span></td>
+              <td class="px-4 py-3"><span class="bg-success-100 text-success-900 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Shipped</span></td>
             </tr>
             <tr>
               <td class="px-4 py-3 font-bold">2</td>
               <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c2">An advisor booking the ad ends the seller's edit</a></td>
               <td class="px-4 py-3">Funnel &middot; saving the ad</td>
               <td class="px-4 py-3 text-slate-600">Advisor books the ad while the seller is editing it</td>
-              <td class="px-4 py-3"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Agreed</span></td>
+              <td class="px-4 py-3"><span class="bg-success-100 text-success-900 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Shipped</span></td>
             </tr>
           </tbody>
         </table>
@@ -233,7 +254,7 @@
         </ul>
         <p class="mt-3 mb-0 text-slate-600">One new string: &ldquo;Tarjouspyyntö päivitetty&rdquo;. The button label and the toast's design are production's.</p>
       </div>
-      <p class="font-dm text-sm mt-4 max-w-3xl"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=draft-in-review&seller-edits-before-review=v1" target="_blank" rel="noopener">See it in the prototype</a> <span class="text-slate-500">- and the <a class="text-av-blue underline" href="../offers.html?scenario=draft-in-review&seller-edits-before-review=v1&booked=1" target="_blank" rel="noopener">booked state</a> (<code>booked=1</code> in any prototype URL, or <i>Events &rarr; Advisor books the ad</i> on the prototype bar)</span></p>
+      <p class="font-dm text-sm mt-4 max-w-3xl"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=draft-in-review&booked=0" target="_blank" rel="noopener">See it in the prototype</a> <span class="text-slate-500">- and the <a class="text-av-blue underline" href="../offers.html?scenario=draft-in-review&booked=1" target="_blank" rel="noopener">booked state</a> (<code>booked=1</code> in any prototype URL, or <i>Events &rarr; Advisor books the ad</i> on the prototype bar)</span></p>
       <div class="bg-white rounded-lg p-5 border border-slate-200 mt-5 max-w-3xl">
         <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Acceptance criteria</p>
         <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2">
@@ -267,7 +288,7 @@
       <div class="flex flex-wrap gap-2 font-dm text-xs mb-4">
         <span class="bg-slate-100 text-slate-700 rounded-full px-2.5 py-0.5">Where: the funnel, and saving the ad</span>
         <span class="bg-slate-100 text-slate-700 rounded-full px-2.5 py-0.5">Scenario: an advisor books the ad while the seller is editing it</span>
-        <span class="bg-info-100 text-info-800 font-bold rounded-full px-2.5 py-0.5">Agreed</span>
+        <span class="bg-success-100 text-success-900 font-bold rounded-full px-2.5 py-0.5">Shipped</span>
       </div>
       <div class="bg-white rounded-lg border border-slate-200 p-5 max-w-3xl font-dm text-sm leading-6 text-slate-800">
         <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">The rule</p>
@@ -278,9 +299,9 @@
           <li>From then on the edit button is not shown, as in change 1.</li>
           <li><b>A page opened before the booking still shows the button.</b> A seller can be looking at the offers page or the waiting screen (funnel success) with &ldquo;Muokkaa tietoja&rdquo; on it when an advisor books the ad. Pressing it then shows the same toast in place, and the button goes away, instead of opening the funnel.</li>
         </ul>
-        <p class="mt-3 mb-0 text-slate-600">The toast uses production's existing info-toast design. Its Finnish is a <b>draft</b>, pending approval.</p>
+        <p class="mt-3 mb-0 text-slate-600">The toast uses production's existing info-toast design, with this Finnish word for word.</p>
       </div>
-      <p class="font-dm text-sm mt-4 max-w-3xl"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=draft-in-review&seller-edits-before-review=v1" target="_blank" rel="noopener">Try it in the prototype</a> <span class="text-slate-500">- start the edit, then pick <i>Events &rarr; Advisor books the ad</i> on the prototype bar (the same control clears it again) and press Jatka.</span></p>
+      <p class="font-dm text-sm mt-4 max-w-3xl"><a class="text-av-blue underline font-medium" href="../offers.html?scenario=draft-in-review&booked=0" target="_blank" rel="noopener">Try it in the prototype</a> <span class="text-slate-500">- start the edit, then pick <i>Events &rarr; Advisor books the ad</i> on the prototype bar (the same control clears it again) and press Jatka.</span></p>
       <div class="bg-white rounded-lg border border-slate-200 p-5 mt-5 max-w-3xl font-dm text-sm leading-6 text-slate-800">
         <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Good to know</p>
         <ul class="list-disc pl-5 space-y-2">
@@ -313,9 +334,10 @@
 
     <section class="av-band av-band-grey" id="open">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open question</h2>
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Questions</h2>
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mb-3">Settled by production</h3>
       <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
-        <li><b>What happens when contact details change during an edit?</b> The last step lets the seller change their phone number and, if they are not logged in, their email address.
+        <li><b>What happens when contact details change during an edit?</b> They cannot (December 2026): the contact step shows name, phone and email locked, hides the terms and locks the marketing box, and finishing the edit ignores all of them. The background, from when the question was open: the last step would have let the seller change their phone number and, if they were not logged in, their email address.
           <ul class="list-[circle] pl-5 mt-1 space-y-1">
             <li><b>Phone number.</b> Advisors book by phone number: booking one ad books every in-review ad with the same number. For a logged-in seller, saving the last step also updates their <b>account</b>, not just this ad: the name, phone number and marketing choice they confirm there become the account&rsquo;s, so a phone number changed in an edit changes it for all their ads.</li>
             <li><b>Email: settled by production</b> (November 2026). A save whose email address is unchanged no longer counts as an email change or sends a new verification email, so walking the funnel again costs the seller nothing. A changed address still counts as a change and sends a verification email to it, and the waiting screen (funnel success) offers its own change-email action only up to a set number of changes.</li>
@@ -323,7 +345,7 @@
         </li>
       </ul>
 
-      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-8 mb-3">Settled</h3>
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-8 mb-3">Settled in design</h3>
       <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
         <li><b>Is the review decision re-run after an edit?</b> No (team meeting, October 2026). The team follows the data on edited ads to see whether a re-run is worth building, which is why every edit is recorded (change 1). Why the data needs that record:
           <ul class="list-[circle] pl-5 mt-1 space-y-1">

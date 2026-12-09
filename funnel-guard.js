@@ -32,8 +32,9 @@
  *   ?step=add-images  prod's param, verbatim
  *   ?edit=rejected    proto-only. Prod fires EDIT_DRAFT in-page; the proto
  *                     crosses a page boundary, so the event travels as a param.
- *   ?edit=review      "Seller edits before review" v1 only, with ?return= the
- *                     page to go back to. Sets store.reviewEdit.
+ *   ?edit=review      prod's seller edit before review (prod: ?edit=1&from=
+ *                     offers|waiting), with ?return= the page to go back to.
+ *                     Sets store.reviewEdit.
  *
  * The guard only runs in test mode (`?mode=test`, what user tests use), and is
  * skipped even there when the URL carries `?scenario=` (a tester forcing a
@@ -62,24 +63,21 @@
     return total >= 5;
   }
 
-  /* "Seller edits before review" v1: an in-review draft opened from the offers
-     page's edit button may walk the funnel. Honoured only while that arm is on,
-     so control keeps prod's redirect to the waiting screen. */
-  function reviewEditArm() {
-    return window.protoVariant && window.protoVariant('seller-edits-before-review', 'control') === 'v1';
-  }
+  /* Prod's seller edit before review: an ad in review, or queued until the
+     seller verifies their email, opened from "Muokkaa tietoja" walks the
+     funnel from the equipment step (START_SELLER_EDIT). */
   function activeReviewEdit(s) {
-    return reviewEditArm() && s.reviewEdit ? s.reviewEdit : null;
+    return s.reviewEdit || null;
   }
 
   function isSubmitted(s) {
     return !s.rejection && !activeReviewEdit(s) && !!s.successVisited && photosComplete(s);
   }
 
-  /* Ends the edit: the draft stays in review, and the seller goes back to the
-     view they started from, where a toast greets them. If an advisor booked the
-     ad meanwhile (`store.reviewBooked`), the save is refused instead and the
-     toast says why. That is the rule the team is deciding on; see the spec. */
+  /* Ends the edit (prod's sellerEditEnded): the draft keeps its status, and the
+     seller goes back to the view they started from, where a toast greets them.
+     If an advisor booked the ad meanwhile (`store.reviewBooked`), prod refuses
+     the next save with a 409 and the toast says why. */
   function finishReviewEdit(s) {
     var back = (s.reviewEdit && s.reviewEdit.returnTo) || 'offers.html';
     delete s.reviewEdit;

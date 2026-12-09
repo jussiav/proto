@@ -1165,47 +1165,22 @@ window.TRANSLATIONS = {
       askingError:       'Anna pyyntihinta numeroina, esim. 12 500.',
     },
 
-    /* ── Seller intent A/B (design-specs/seller-intent.html) ──
-       One question below the price estimate, for sellers inside the review
-       segment only. header, note, situationQuestion and situationOther are what
-       prod's live A/B test (VWO `104_combi`) ships; the answers below them are
-       the next round's, which replaces that test's three questions. EN is a
-       working translation; prod has no English for this. */
+    /* ── Intent question on the price step ──
+       prod's tenderform.price_info.user_intent, verbatim, shown to every
+       seller since the 2026-12-07 build. Option keys are prod's. */
     intent: {
-      /* Section header between the estimate field and the question. */
-      header:            'Jotta voimme palvella sinua parhaiten:',
-      /* The question is marked skippable by the note below the options, not by a
-         suffix on the label — the same info-icon line the estimate field above
-         already uses, so the two optional fields on this step say so the same way. */
-      note:              'Vastaaminen on vapaaehtoista eikä velvoita myymään.',
-
-      situationQuestion:      'Mikä kuvaa tilannettasi parhaiten?',
-      situationOther:         'Jokin muu',
-
-      /* Next round (v3, v4, v5). Copy from Jussi (2026-12-03). The four follow-ups
-         complete situationSelling's sentence, which is why they start lower-case. */
-      situationSelling:        'Olen myymässä autoani ja ... (valitse)',
-      situationBoughtNext:     'olen jo ostanut seuraavan autoni',
-      situationFoundNext:      'olen jo löytänyt seuraavan autoni, mutta en ole vielä ostanut sitä',
-      situationLookingNext:    'etsin vielä seuraavaa autoani',
-      situationNotBuyingNext:  'en aio ostaa autoa tilalle',
-      situationExploringOnly:  'Haluan vain tutustua palveluun',
-      /* v3: "Jokin muu" with a free-text field under it, so the label asks
-         for the text. v4 and v5 keep situationOther. */
-      situationOtherWhich:     'Jokin muu, mikä?',
-      /* v3 + v4: placeholder of the "Jokin muu" field. */
-      otherPlaceholder:        'Kerro lyhyesti',
-
-      /* v6: one level, no follow-ups. Copy from Timo (2026-12-03), including
-         the question's own word order. */
-      flatQuestion:            'Mikä kuvaa parhaiten tilannettasi?',
-      flatBoughtNext:          'Olen jo ostanut seuraavan autoni',
-      flatFoundNext:           'Olen löytänyt seuraavan autoni, mutten ole vielä ostanut sitä',
-      flatLookingNext:         'Etsin vielä seuraavaa autoani',
-      flatNotBuyingNext:       'Olen myymässä autoani hankkimatta toista',
-      flatCheckingValue:       'Haluan vain selvittää autoni arvon',
-      flatExploringService:    'Haluan tutustua AutoVexin palveluun',
-      flatOther:               'Muu syy',
+      title:        'Jotta voimme palvella sinua parhaiten:',
+      question:     'Mikä kuvaa tilannettasi parhaiten?',
+      optionalInfo: 'Vastaaminen on vapaaehtoista eikä velvoita myymään.',
+      options: {
+        already_bought_next_car:   'Olen jo hankkinut seuraavan autoni',
+        found_next_car_not_bought: 'Olen jo löytänyt seuraavan autoni, mutta en ole vielä hankkinut sitä',
+        looking_for_next_car:      'Etsin vielä seuraavaa autoani',
+        not_buying_another:        'Olen myymässä autoni hankkimatta toista tilalle',
+        only_checking_value:       'Haluan vain selvittää autoni arvon',
+        exploring_service:         'Haluan tutustua AutoVexin palveluun',
+        something_else:            'Jokin muu',
+      },
     },
 
     /* ── Contact page ── */
@@ -2255,31 +2230,20 @@ window.TRANSLATIONS = {
       askingError:        'Enter the asking price as numbers, e.g. 12,500.',
     },
 
-    /* Seller intent A/B — working translation; prod ships FI only. See the FI block. */
+    /* Intent question — working translation; prod has no English for it. */
     intent: {
-      header:            'So we can serve you best:',
-      note:              'Answering is optional and does not commit you to selling.',
-
-      situationQuestion:      'What best describes your situation?',
-      situationOther:         'Something else',
-
-      situationSelling:        'I\'m selling my car and ... (choose)',
-      situationBoughtNext:     'I\'ve already bought my next car',
-      situationFoundNext:      'I\'ve found my next car but haven\'t bought it yet',
-      situationLookingNext:    'I\'m still looking for my next car',
-      situationNotBuyingNext:  'I\'m not buying a car to replace it',
-      situationExploringOnly:  'I just want to get to know the service',
-      situationOtherWhich:     'Something else, what?',
-      otherPlaceholder:        'Tell us briefly',
-
-      flatQuestion:            'What best describes your situation?',
-      flatBoughtNext:          'I\'ve already bought my next car',
-      flatFoundNext:           'I\'ve found my next car but haven\'t bought it yet',
-      flatLookingNext:         'I\'m still looking for my next car',
-      flatNotBuyingNext:       'I\'m selling my car without getting another',
-      flatCheckingValue:       'I just want to find out what my car is worth',
-      flatExploringService:    'I want to get to know AutoVex\'s service',
-      flatOther:               'Other reason',
+      title:        'So we can serve you best:',
+      question:     'What best describes your situation?',
+      optionalInfo: 'Answering is optional and does not commit you to selling.',
+      options: {
+        already_bought_next_car:   'I\'ve already got my next car',
+        found_next_car_not_bought: 'I\'ve already found my next car but haven\'t got it yet',
+        looking_for_next_car:      'I\'m still looking for my next car',
+        not_buying_another:        'I\'m selling my car without getting another one',
+        only_checking_value:       'I just want to find out what my car is worth',
+        exploring_service:         'I want to get to know AutoVex\'s service',
+        something_else:            'Something else',
+      },
     },
 
     contact: {

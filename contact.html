@@ -320,7 +320,9 @@
         const tgt = setFieldError(puhelin, t('contact.phoneError'));
         if (!firstTarget) firstTarget = tgt;
       }
-      const loggedIn = !!getStore().loggedIn;
+      /* A seller edit cannot change these fields, so nothing here is checked. */
+      const editing = !!(window.FunnelGuard && FunnelGuard.reviewEdit());
+      const loggedIn = !!getStore().loggedIn || editing;
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sposti.value.trim());
       if (!loggedIn && !emailOk) {
         const tgt = setFieldError(sposti, sposti.value.trim() ? t('contact.emailInvalidError') : t('contact.emailEmptyError'));
@@ -455,9 +457,31 @@
       document.getElementById('contact-consents').style.display = 'none';
     }
 
+    /* prod's PersonalInfo.vue during a seller edit: name, phone and email stay
+       on screen but disabled, the terms row goes and the marketing box is
+       disabled. The save skips all of them (FIELDS_SELLER_CANNOT_EDIT); Jatka
+       only completes the edit. Prod's Input keeps !bg-white when disabled, so
+       name and email look unchanged, while PhoneNumberInput greys both parts. */
+    function applySellerEditLock() {
+      if (!(window.FunnelGuard && FunnelGuard.reviewEdit())) return;
+      ['koko-nimi', 'sahkoposti', 'puhelin', 'markkinointi'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.disabled = true; el.classList.add('cursor-default'); }
+      });
+      const phone = document.getElementById('puhelin');
+      phone.classList.remove('bg-white', 'border-gray-500');
+      phone.classList.add('bg-gray-100', 'border-gray-300');
+      const country = phone.previousElementSibling;
+      country.classList.remove('bg-white', 'border-gray-500', 'cursor-pointer');
+      country.classList.add('bg-gray-100', 'border-gray-300', 'cursor-default');
+      const terms = document.getElementById('kayttoehdot');
+      if (terms) terms.closest('label').style.display = 'none';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadContact();
       applyLoggedInProfile();
+      applySellerEditLock();
       initStepNav('contact');
       if (typeof renderVehicleCard === 'function') renderVehicleCard('av-vehicle-card', {});
       ['koko-nimi','sahkoposti','puhelin'].forEach(id => {

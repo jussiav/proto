@@ -390,8 +390,8 @@
       ]
     },
     {
-      "id": "Initiative: Seller intent (VWO 104_combi)",
-      "kind": "initiative",
+      "id": "Intent question on the price step (Seller intent, shipped)",
+      "kind": "page",
       "proto": [
         "price.html"
       ],
@@ -400,7 +400,10 @@
       ],
       "paths": [
         "resources/assets/js/tenderRequestDraftForm/steps/PriceInfo.vue",
-        "app/Enums/VwoExperiment.php"
+        "app/Enums/UserIntentSellingSituation.php",
+        "app/Enums/UserIntentVariant.php",
+        "app/Rules/UserIntentAnswer.php",
+        "app/Models/UserIntentTenderRequestDraft.php"
       ]
     },
     {
@@ -482,19 +485,29 @@
       ]
     },
     {
-      "id": "Initiative: Seller edits before review",
-      "kind": "initiative",
+      "id": "Seller edit before review (shipped)",
+      "kind": "page",
       "proto": [
         "offers.html",
         "success.html",
-        "funnel-guard.js"
+        "funnel-guard.js",
+        "contact.html",
+        "photos.html",
+        "mobile-upload-widget.js",
+        "proto-bar.js"
       ],
       "specs": [
         "design-specs/seller-edits-before-review.html"
       ],
       "paths": [
+        "resources/assets/js/tenderRequestDraftForm/sellerEdit.js",
+        "resources/assets/js/tenderRequestDraftForm/useSellerEditFlow.js",
+        "resources/assets/js/pages/offers/landing/sections/Drafts.vue",
+        "resources/assets/js/tenderRequestDraftForm/components/Preview.vue",
+        "app/Http/Requests/StoreSellerEditCompletionRequest.php",
+        "app/Http/Concerns/AuthorizesSellerEdit.php",
+        "app/Policies/TenderRequestDraftPolicy.php",
         "app/Actions/TenderRequestDraft/UpdateDraft.php",
-        "resources/assets/js/pages/offers/views/EditRequest.vue",
         "app/Filament/**/BookAction.php"
       ]
     },

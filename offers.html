@@ -247,20 +247,12 @@
     // review_comms_content variants — mirrors TenderRequestDraftResource::reviewCommsContent()
     // (tenderform.review.content.would_contact_* in vue-i18n-locales.generated.js)
     var REVIEW_COPY_VARIANT = _offersParams.get('copy') === 'default' ? null : _offersParams.get('copy');
-    /* World state, not a variant: an advisor has booked the draft for its review
-       call. Set from the Review section of the prototype bar's Events popover, which the
-       funnel and the success page share (store.reviewBooked). prod has no
-       seller-facing sign of it; it only matters to v1 below. */
+    /* World state: an advisor has booked the draft for its review call. Set
+       from the Review section of the prototype bar's Events popover, which the
+       funnel and the success page share (store.reviewBooked). prod shows no
+       sign of it beyond the edit button going (can_seller_edit is false). */
     var REVIEW_BOOKED = (function () {
       try { return !!(JSON.parse(localStorage.getItem('autovex_funnel') || '{}').reviewBooked); } catch (e) { return false; }
-    }());
-    /* "Seller edits before review" (design-specs/seller-edits-before-review.html).
-       v1 adds the draft card's "Muokkaa tietoja" to an in-review draft until an
-       advisor books it. */
-    var SEBR_V1 = (function () {
-      var arm = window.protoVariant('seller-edits-before-review', 'control');
-      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('seller-edits-before-review', null); return false; }
-      return arm === 'v1';
     }());
     /* "Similar cars" (design-specs/similar-cars.html): the A/B test's v5 is
        the table. Old links to the earlier iterations (v1-v4, v6) open v5. */
@@ -742,7 +734,9 @@
     }
 
     function draftPrimaryText(draft, cfg) {
-      if (draft.status === 'in_review' && SEBR_V1 && !draft.booked) return 'Muokkaa tietoja';
+      /* prod's Drafts.vue primaryCtaFor: an in-review draft gets "Muokkaa
+         tietoja" while can_seller_edit holds, i.e. until an advisor books it. */
+      if (draft.status === 'in_review' && !draft.booked) return 'Muokkaa tietoja';
       return cfg.primaryText;
     }
 
@@ -1754,14 +1748,6 @@
     window.protoPage = {
       scenarioExtraParams: ['copy'],
       initiatives: [
-        {
-          slug:    'seller-edits-before-review',
-          default: 'control',
-          variants: [
-            { id: 'control', label: 'Control — current design' },
-            { id: 'v1',      label: 'Variant 1 — edit while waiting for review' }
-          ]
-        },
         {
           slug:    'similar-cars',
           default: 'control',

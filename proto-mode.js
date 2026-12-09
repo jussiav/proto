@@ -72,7 +72,7 @@
   window.protoDev = mode === 'dev';
 
   /* ── Initiative arms ──────────────────────────────────────────────────────
-     protoVariant('seller-intent', 'control') → the arm this page should
+     protoVariant('similar-cars', 'control') → the arm this page should
      render. Same precedence as the mode above: an explicit param wins and is
      remembered, otherwise the remembered arm, otherwise the page's default.
 
@@ -111,12 +111,6 @@
       prodArm: 'control'
     },
     {
-      slug: 'seller-intent',
-      name: 'Seller intent A/B',
-      spec: 'design-specs/seller-intent.html',
-      prodArm: 'control'
-    },
-    {
       slug: 'asking-price-removal',
       name: 'Asking price removal',
       spec: 'design-specs/asking-price-removal.html',
@@ -134,14 +128,6 @@
       slug: 'informed-decision',
       name: 'Informed decision (fair offer)',
       spec: 'design-specs/informed-decision.html',
-      prodArm: 'control'
-    },
-    /* No page declares an arm yet: the spec holds the direction and the open
-       questions until the first change is shaped. */
-    {
-      slug: 'seller-edits-before-review',
-      name: 'Seller edits before review',
-      spec: 'design-specs/seller-edits-before-review.html',
       prodArm: 'control'
     },
     {
