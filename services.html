@@ -152,8 +152,8 @@
       function isComplete(step) {
         switch(step) {
           case 'details':  { const d=s.details||{}; /* rims only required when that season's tyres exist (duplicated across funnel pages) */ const kesaRimsOk=d.kesarenkaat==='Ei ole'||!!d.kesavanteet; const talviRimsOk=d.talvirenkaat==='Ei ole'||!!d.talvivanteet; return !!(d.merkki&&d.malli&&d.vuosimalli&&d.polttoaine&&d.vetotapa&&d.vaihteisto&&d.sijainti&&d.kesarenkaat&&kesaRimsOk&&d.talvirenkaat&&talviRimsOk&&d.avaimet); }
-          case 'services': { const sv=s.services||{}; const rg=Array.isArray(sv.radioGroups)?sv.radioGroups:[]; const lasi4ok=rg[3]==='Ehjä'?true:rg[4]!=null; const bookTypeOk=rg[0]==='Ei huoltokirjaa'?true:rg[1]!=null; const tiedotReq=sv.bookType==='digital'||sv.bookType==='both'; const tiedotOk=!tiedotReq||sv.tiedot==='no'||sv.tiedot==='unavailable'; return rg.length>=5&&rg[0]!=null&&bookTypeOk&&rg[2]!=null&&rg[3]!=null&&lasi4ok&&!!(sv.korjaukset&&sv.korjaukset.trim())&&tiedotOk; }
-          case 'photos':   { const ph=s.photos||{}; const total=Object.values(ph).reduce((n,a)=>n+(a?a.length:0),0); return total>=5&&!!(ph.ulkopuoli&&ph.ulkopuoli.length)&&!!(ph.sisatilat&&ph.sisatilat.length); }
+          case 'services': { const sv=s.services||{}; const rg=Array.isArray(sv.radioGroups)?sv.radioGroups:[]; const lasi4ok=rg[3]==='Ehjä'?true:rg[4]!=null; const tiedotReq=sv.bookType==='digital'||sv.bookType==='both'; const tiedotOk=!tiedotReq||sv.tiedot==='no'||sv.tiedot==='unavailable'; return rg.length>=5&&rg[0]!=null&&rg[2]!=null&&rg[3]!=null&&lasi4ok&&!!(sv.korjaukset&&sv.korjaukset.trim())&&tiedotOk; }
+          case 'photos':   { const ph=s.photos||{}; const total=Object.values(ph).reduce((n,a)=>n+(a?a.length:0),0); return total>=5; }
           case 'price':    return !!s.priceVisited;
           case 'contact':  { const c=s.contact||{}; return !!(c.kokoNimi&&c.puhelin&&(s.loggedIn||(c.sahkoposti&&c.kayttoehdot))); }
           default: return false;
@@ -220,12 +220,10 @@
       const sv = getStore().services || {};
       const rg = Array.isArray(sv.radioGroups) ? sv.radioGroups : [];
       const tuulilasiEhja = rg[3] === 'Ehjä';
-      // Book type (index 1) is hidden when the seller has no service book at all — not required then
-      const bookTypeHidden = document.getElementById('book-type-section')?.style.display === 'none';
       const missingIdx = [];
       for (let i = 0; i < 5; i++) {
         if (i === 4 && tuulilasiEhja) continue; // lasivakuutus not required when windshield intact
-        if (i === 1 && bookTypeHidden) continue; // service-book type question not shown
+        if (i === 1) continue; // book type is optional in prod (no required marker, nullable on the server)
         if (rg[i] == null) missingIdx.push(i);
       }
       const korjauksetEmpty = !(sv.korjaukset && sv.korjaukset.trim());
@@ -481,7 +479,7 @@
       // "Varmennettu huoltohistoria" flow, which only applies to digital/both book types.
       const historyGroup    = document.getElementById('history-group');
       const bookTypeSection = document.getElementById('book-type-section');
-      const NO_SERVICE_BOOK = 'Ei huoltokirjaa';
+      const NO_SERVICE_BOOK = 'Ei tiedossa';
 
       function updateBookTypeVisibility() {
         if (!historyGroup || !bookTypeSection) return;
@@ -743,16 +741,16 @@
                 <div class="radio-dot w-4 h-4 rounded-full border border-gray-500 bg-white flex-shrink-0 flex items-center justify-center">
                   <div class="radio-inner w-2 h-2 rounded-full bg-white hidden"></div>
                 </div>
-                <span class="font-barlow font-semibold text-base text-black" data-i18n="service.historyNone">Ei huoltokirjaa</span>
+                <span class="font-barlow font-semibold text-base text-black" data-i18n="service.historyNone">Ei tiedossa</span>
               </div>
             </div>
           </div>
 
-          <!-- Huoltokirjan tyyppi — hidden when Huoltohistoria = "Ei huoltokirjaa"
+          <!-- Huoltokirjan tyyppi — hidden when Huoltohistoria = "Ei tiedossa"
                (mirrors prod ServiceInfo.vue:33 v-if service_book !== no_service_book) -->
           <div id="book-type-section" class="flex flex-col gap-2">
             <div class="font-dm font-medium text-base leading-none text-slate-900 flex gap-1">
-              <span data-i18n="service.bookTypeLabel">Huoltokirjan tyyppi</span> <span class="text-red-500 font-medium">*</span>
+              <span data-i18n="service.bookTypeLabel">Huoltokirjan tyyppi</span>
             </div>
             <div id="book-type-group" class="flex flex-col gap-2 radio-group">
               <div role="radio" aria-checked="false" class="radio-btn flex w-full outline outline-1 outline-gray-500 outline-offset-0 aria-checked:outline-2 aria-checked:outline-blue aria-checked:outline-offset-[-1px] aria-checked:z-10 rounded-lg bg-white p-4 items-center gap-2 cursor-pointer" data-book-type="digital">

@@ -978,7 +978,7 @@ to a discarded one dates a comment badly:
 | `106_combi` counter-offer ceiling | **concluded, promoted** (2026-10-23 dump) | The proto renders it with a stand-in ceiling; see the `106_combi` note under Enhanced negotiations |
 | `103_combi` hide expected price | **concluded, split** | Promoted for the insights block, discarded for the negotiation modal — see Asking price removal below |
 | `100_combi` verified service history | **discarded** | Constant and component both deleted. Was paused by a hotfix in the 08-31 dump; that is resolved, no owner needed |
-| `93_combi` remove service book upload | **not progressing** — team's call, 2026-09-07 | Still registered with no consumer, so it writes assignments for nobody. Would have collided with Seller file upload; it will not |
+| `93_combi` remove service book upload | **status unclear** — recorded as not progressing (team's call, 2026-09-07), but Jussi did not know its status on 2026-12-08 | Registered 2026-05-08 (Justin) as a flag only; no screen ever read it, so it writes assignments for nobody. Its description says "from the decision page", probably meaning the photos step. Ask the developers whether a VWO campaign ever ran and whether to delete it. Opposite of the mandatory service book photos test, so it should go before that one starts |
 | `92_combi` label-less estimate field | **discarded** | Gone from the enum. Its behaviour is plain prod now, so `translations.js` and `price.html` describe the label-less field without naming the test |
 | `89_combi` delayed negotiation CTA | live, **to be revisited later** | Sends a nudge email to a seller with offers and no negotiation. Overlaps Enhanced negotiations; deliberately not reconciled yet |
 | `73_combi`, `91_combi` | registered, no consumer | Cleanup only |
@@ -2280,9 +2280,7 @@ step's own "Jatka", more attention than an optional section should draw. The
 hint and the size/count limits are one combined paragraph, not two, for the
 same reason: the section should read as a footnote next to the photo sections
 above it. The section sits INSIDE the photo-sections wrapper (not after it) so
-it gets the same `gap-10`/`md:gap-16` spacing as every other section — it used
-to be a sibling of that wrapper, which gave it only the outer column's
-`gap-6` and made it read as glued to the section above it.
+it is spaced like every photo section (24px since 2026-12-08, prod's `mb-6`).
 
 Each file row uses the paperclip icon prod already gives a draft's `open`
 status (`DRAFT_ICON_PAPERCLIP`, prod's `ph-bold-paperclip`) rather than a
@@ -3142,9 +3140,51 @@ Closing via ✕/Sulje returns focus to the trigger (proto addition, invisible).
 **The subtitle is prod's too** (2026-10-15): `images_step.description`, "Lisää
 vielä kuvat auton eri puolilta, sisätiloista, renkaista ja huoltokirjasta." The
 proto's own line ("Viisi selkeää, puhelimella otettua kuvaa riittää hyvin.") read
-better, but changing it is out of scope (Jussi). **Kept as a deliberate
-divergence:** the proto's skip-photos placement; prod's "Lisään kuvat
-myöhemmin" link row under the tips is not reproduced.
+better, but changing it is out of scope (Jussi). The skip placement that was
+kept here as a divergence went on 2026-12-08 (next section).
+
+### Photos step control = prod's `ImageSections.vue` (2026-12-08)
+
+Matched to prod (snapshot 2026-12-03) before the mandatory service book photos
+test, so the test's design starts from what production really shows (Jussi:
+control must be exactly prod). What changed in `photos.html`:
+
+- **Six equal sections, no grouping.** The invented "Valinnaiset lisäkuvat"
+  heading and the red `*` on Ulkopuoli and Sisätilat are gone; each section is
+  prod's `fieldset` + `legend` (`text-base font-medium`), 24px apart.
+- **Example images are prod's** (`resources/assets/img/tenderrequest`), in
+  `assets/edit-placeholders/` with the edit modal's: exterior 4, interior,
+  service book, tyres and damage 2 each, windscreen 1 plus an empty slot. The
+  service book's second image is a document for a digital book.
+- **Service book hint** "Lisää kuvat jokaisesta sivusta." only for a paper book
+  or both; damage hint at prod's `text-sm`; windscreen section titled
+  "Tuulilasin vauriot" (the old `Tuulilasi` key had overridden the markup).
+- **"Lisään kuvat myöhemmin"** is prod's neutral link above the sections, always
+  shown (it was a button under Jatka, hidden at 5 photos, and its key read
+  "Ohita kuvat").
+- **Jatka runs prod's `handleSubmit`:** none → skip modal; under 5 → "Kuvia
+  puuttuu" (can continue); over 50 → "Liian monta kuvaa"; then "Lisäsitkö…?"
+  (`ImageConfirmationModal`, four copy versions by which of exterior, interior,
+  service book and tyres is empty) — **only when the draft had no saved photos
+  when the step opened** (`HAD_IMAGES_ON_LOAD`, prod's `hasImages`), so a
+  returning seller never sees it. The proto used to block Jatka until exterior,
+  interior and 5 photos were in; prod has no section rule.
+- **One modal shell** (`#photo-modal`), prod's shared markup with the legacy
+  `Button`; copy `photos.skipModal*`, `notEnough*`, `tooMany*`, `confirm*`.
+  The old skip modal's copy ("Ilmoituksesi lähetetään ilman kuvia") was
+  invented and untrue.
+- **Photos count as complete at 5 in total**, prod's publish rule, in all nine
+  copies (the five steps' `isComplete`, `funnel-guard.js`, `proto-mock.js`,
+  `success.html`, `submit-loader.html`).
+- **The cream column holds prod's `QRCodeBox`** ("Lataa kuvat puhelimeltasi")
+  from 992px and is hidden below it, as prod's sidebar is on this step. The
+  proto's own email-link row is gone; a click on the QR still opens the
+  proto's phone frame (`mobile-upload-widget.js`).
+- **Services step:** the last Huoltohistoria answer is prod's "Ei tiedossa"
+  (was "Ei huoltokirjaa"), and Huoltokirjan tyyppi is optional, as in prod.
+
+Not reproduced: the legacy unified field for drafts whose photos have no
+section prefix, upload-in-progress disabling, and drag-to-reorder.
 
 ## OP routing — `v3` in three placements
 
@@ -5303,8 +5343,8 @@ seller-edits-before-review assessment):
   the rejection or sets `store.publishRefused`, which makes success.html render
   that screen instead of the rejected one — prod persists it with the form
   state, so a reload keeps it. Entering through either door clears the marker.
-  One divergence left: the proto's photos Jatka is blocked below the minimum
-  where prod offers "continue anyway"; the skip button covers the same path.
+  Since 2026-12-08 the photos step's Jatka offers prod's "continue anyway"
+  below the minimum too.
 - **The ad-preview sheet IS prod's `CarDetailsCard`** (rebuilt 2026-09-30,
   `vehicle-card.js`). Prod opens that read-only card from the funnel preview
   and the offers page; the proto had followed `PreviewModal.vue`, which nothing
@@ -5323,7 +5363,7 @@ seller-edits-before-review assessment):
   prod's Reveal shell, its `TextArea` / `Input` / `DatePicker` / `Chips` and
   the 10-slot `ImageUpload` (hero plus a 3-column grid: the `columns: 5` prop is
   capped at 3 for a consumer seller) with prod's own placeholder silhouettes in
-  `assets/edit-placeholders/`, copy verbatim. **Chip order is prod's quirk:**
+  `assets/edit-placeholders/` (the photos step uses the same folder), copy verbatim. **Chip order is prod's quirk:**
   numeric PHP keys re-ordered by JS, so the years run ascending with
   "… tai ennen" first and "En tiedä" after the months. It edits the funnel's own
   answers — `details.varustelu`, `services.korjaukset`, `services.radioGroups[2]`

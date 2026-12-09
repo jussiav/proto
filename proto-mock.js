@@ -260,7 +260,7 @@
   function photosComplete(s) {
     var ph = s.photos || {};
     var total = Object.keys(ph).reduce(function (n, k) { return n + (ph[k] ? ph[k].length : 0); }, 0);
-    return total >= 5 && !!(ph.ulkopuoli && ph.ulkopuoli.length) && !!(ph.sisatilat && ph.sisatilat.length);
+    return total >= 5;
   }
 
   /* The GT-X lookup's result, as the details step's first visit receives it.

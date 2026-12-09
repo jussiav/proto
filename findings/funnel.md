@@ -225,8 +225,8 @@ editing an ad before review (PR 2546).
 - **Found:** 2026-12-08, matching the proto's photos step to prod
 - **Evidence:** The modal opens only when the seller has at least five photos but left the exterior, interior, service book or tyre section empty. Its second button reuses `images_step.continue_without_images`, "Jatka ilman kuvia", though the seller is continuing with photos, only without that section's
 - **Last checked:** prod snapshot 2026-12-03, present
-- **Next step:** A label that names what is skipped, if this modal's copy is touched
-- **Touches:** Mandatory service book photos
+- **Next step:** A label that names what is skipped. A fix of its own, outside the mandatory service book photos test (2026-12-09)
+- **Touches:** Photos step modals
 
 ### FUN-29 · The funnel's entry page still promises every seller a price estimate
 - **Status:** Open · **Type:** Copy · **Severity:** Low

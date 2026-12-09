@@ -87,7 +87,6 @@
     [
       document.querySelector('a[aria-label="Takaisin etusivulle"]'),
       document.querySelector('nav[aria-label="Vaiheet"]'),
-      document.getElementById('skip-btn'),
       document.getElementById('right-col'),
       (function () {
         var a = document.querySelector('a[href="services.html"]');
@@ -469,131 +468,41 @@
       '&data=' + encodeURIComponent(getMobileUrl(false)) +
       '&bgcolor=FFFFFF&color=0B2A5C&margin=6';
 
+    /* Prod's QRCodeBox in the funnel sidebar (Sidebar.vue: C2B photos step,
+       from lg only, vertically centred). Prod's QR encodes a link to the
+       draft for the seller's phone; here a click opens the proto's phone
+       frame instead. Prod's `w-30` is not on its spacing scale, so the QR's
+       120px is an approximation. */
     var isFi = muwIsFi();
+    var title = isFi ? 'Lataa kuvat puhelimeltasi' : 'Upload photos from your phone';
+    var description = isFi
+      ? 'Skannaa QR-koodi ja jatka tarjouspyynnön täyttämistä puhelimellasi. Tietosi on tallennettu ja jatkat automaattisesti siitä mihin jäit.'
+      : 'Scan the QR code and continue filling in the request on your phone. Your details are saved and you continue automatically where you left off.';
     var banner = document.createElement('div');
     banner.id = 'muw-qr-banner';
-    // Vertically centre in the tan column (the "Erinomainen aika myydä" card that used to sit
-    // below was removed). Auto margins absorb the free space above and below equally.
+    banner.style.display = 'flex';
+    banner.style.alignItems = 'center';
+    banner.style.width = '100%';
     banner.style.marginTop = 'auto';
     banner.style.marginBottom = 'auto';
     banner.innerHTML =
-      '<div style="background:white;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;' +
-        'box-shadow:0px 2px 4px -2px rgba(0,0,0,0.1),0px 4px 6px -1px rgba(0,0,0,0.1);">' +
-
-        // QR code left, headline + subline right — mirrors "Erinomainen aika myydä" layout
-        '<div style="display:flex;gap:16px;align-items:center;">' +
-          '<button id="muw-qr-btn" title="' + (isFi ? 'Avaa mobiilimäkymä' : 'Open mobile view') + '" style="' +
-            'flex-shrink:0;cursor:pointer;border:1.5px solid #e2e8f0;border-radius:10px;' +
-            'overflow:hidden;background:none;padding:0;transition:border-color 0.15s,transform 0.1s;' +
-          '">' +
-            '<img src="' + qrSrc + '" width="100" height="100" alt="' + (isFi ? 'QR-koodi mobiilimäkymään' : 'QR code to mobile view') + '" style="display:block;"/>' +
+      '<div style="display:flex;flex-direction:row;gap:16px;width:100%;background:#fff;border-radius:12px;padding:16px;' +
+        'box-shadow:0 1px 3px 0 rgba(0,0,0,0.1),0 1px 2px -1px rgba(0,0,0,0.1);">' +
+        '<div style="display:flex;align-items:center;">' +
+          '<button id="muw-qr-btn" type="button" title="' + (isFi ? 'Avaa mobiilinäkymä' : 'Open mobile view') + '" ' +
+            'style="width:120px;flex-shrink:0;overflow:hidden;background:none;border:0;padding:0;cursor:pointer;">' +
+            '<img src="' + qrSrc + '" alt="QR Code" style="display:block;width:100%;"/>' +
           '</button>' +
-          '<div style="flex:1;">' +
-            '<p style="font-family:\'Barlow\',sans-serif;font-weight:700;font-size:24px;line-height:26px;color:#020617;margin:0 0 6px;">' + (isFi ? 'Kuvat toisella laitteella?' : 'Photos on another device?') + '</p>' +
-            '<p style="font-family:\'DM Sans\',sans-serif;font-size:14px;line-height:1.45;color:#020617;margin:0;">' + (isFi ? 'Skannaa koodi tai lähetä linkki kuvien lisäämiseksi toisella laitteella.' : 'Scan the code or send a link to add photos on another device.') + '</p>' +
-          '</div>' +
         '</div>' +
-
-        // Divider
-        '<div style="height:1px;background:#e2e8f0;"></div>' +
-
-        // Collapsed email row (matches SaveDraft collapsed pattern)
-        '<div id="muw-email-collapsed" style="display:flex;align-items:center;gap:6px;cursor:pointer;">' +
-          '<span style="font-family:\'DM Sans\',sans-serif;font-weight:500;font-size:15px;color:#334155;">' + (isFi ? 'Lähetä linkki sähköpostilla' : 'Send link by email') + '</span>' +
-          '<svg style="flex-shrink:0;" width="14" height="12" viewBox="0 0 11 9.19" fill="none">' +
-            '<path d="M10.75 5.06L6.81 9C6.68 9.12 6.52 9.19 6.34 9.19c-.17 0-.34-.07-.46-.19C5.75 8.87 5.69 8.71 5.69 8.53c0-.17.07-.34.19-.46L8.7 5.25H.66C.48 5.25.32 5.18.19 5.06.07 4.94 0 4.77 0 4.60c0-.17.07-.34.19-.47.12-.12.29-.19.47-.19h8.04L5.88 1.12C5.76.999 5.69.832 5.69.657 5.69.483 5.76.316 5.88.193 6.00.069 6.17 0 6.34 0c.17 0 .34.069.47.193l3.94 3.937c.06.061.11.134.14.214.03.08.05.165.05.252 0 .086-.02.172-.05.251-.03.08-.08.152-.14.213z" fill="#334155"/>' +
-          '</svg>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center;">' +
+          '<h2 class="text-3xl font-bold">' + title + '</h2>' +
+          '<p style="font-size:14px;line-height:1.375;font-weight:400;margin:0;">' + description + '</p>' +
         '</div>' +
-
-        // Expanded email form (hidden initially, matches SaveDraft expanded pattern)
-        '<div id="muw-email-expanded" style="display:none;flex-direction:column;gap:10px;">' +
-          '<p style="font-family:\'DM Sans\',sans-serif;font-size:14px;color:#020617;line-height:1.45;margin:0;">' + (isFi ? 'Anna sähköpostiosoite johon haluat linkin lähettää.' : 'Enter the email address you want the link sent to.') + '</p>' +
-          '<div style="display:flex;gap:8px;align-items:stretch;">' +
-            '<input type="email" id="muw-email-input" placeholder="' + (isFi ? 'Sähköpostiosoitteesi' : 'Your email address') + '" style="' +
-              'flex:1;min-width:0;height:56px;border:1.5px solid #94a3b8;border-radius:8px;padding:0 14px;' +
-              'font-family:\'DM Sans\',sans-serif;font-size:15px;color:#020617;outline:none;box-sizing:border-box;' +
-              'transition:border-color 0.15s;' +
-            '" />' +
-            '<button id="muw-email-send" style="' +
-              'flex-shrink:0;height:56px;padding:0 28px;background:white;color:#334155;border:1.5px solid #94a3b8;border-radius:8px;' +
-              'font-family:\'DM Sans\',sans-serif;font-size:15px;font-weight:600;cursor:pointer;' +
-              'display:flex;align-items:center;gap:7px;transition:background 0.15s,border-color 0.15s;white-space:nowrap;' +
-            '">' +
-              (isFi ? 'Lähetä' : 'Send') +
-              '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="#334155" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '</button>' +
-          '</div>' +
-          '<p id="muw-email-error" style="display:none;font-family:\'DM Sans\',sans-serif;font-size:12px;color:#ef4444;margin:0;">' + (isFi ? 'Tarkista sähköpostiosoite.' : 'Check the email address.') + '</p>' +
-        '</div>' +
-
-        // Sent confirmation (hidden initially)
-        '<div id="muw-email-sent" style="display:none;align-items:center;gap:8px;">' +
-          '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="#22c55e"/><path d="M5.5 9l2.5 2.5L12.5 6" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '<span id="muw-sent-label" style="font-family:\'DM Sans\',sans-serif;font-size:14px;color:#334155;">' + (isFi ? 'Linkki lähetetty' : 'Link sent') + '</span>' +
-        '</div>' +
-
       '</div>';
 
     rightCol.insertBefore(banner, rightCol.firstChild);
 
-    // QR click → open mobile frame
-    var qrBtn = document.getElementById('muw-qr-btn');
-    qrBtn.addEventListener('click', function () { muwOpenFrame(false); });
-    qrBtn.addEventListener('mouseover', function () {
-      this.style.borderColor = '#0B6DFF';
-      this.style.transform   = 'scale(1.02)';
-    });
-    qrBtn.addEventListener('mouseout', function () {
-      this.style.borderColor = '#e2e8f0';
-      this.style.transform   = '';
-    });
-
-    // Collapsed row click → reveal email form
-    document.getElementById('muw-email-collapsed').addEventListener('click', function () {
-      this.style.display = 'none';
-      var exp = document.getElementById('muw-email-expanded');
-      exp.style.display = 'flex';
-      setTimeout(function () {
-        var inp = document.getElementById('muw-email-input');
-        if (inp) inp.focus();
-      }, 50);
-    });
-
-    // Email input events
-    var inp = document.getElementById('muw-email-input');
-    inp.addEventListener('focus', function () { this.style.borderColor = '#0B6DFF'; });
-    inp.addEventListener('blur',  function () {
-      var err = document.getElementById('muw-email-error');
-      if (!err || err.style.display === 'none') this.style.borderColor = '#94a3b8';
-    });
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') muwSendEmailInline(); });
-
-    // Send button
-    var sendBtn = document.getElementById('muw-email-send');
-    sendBtn.addEventListener('click', muwSendEmailInline);
-    sendBtn.addEventListener('mouseover', function () { this.style.background = '#f3f4f6'; });
-    sendBtn.addEventListener('mouseout',  function () { this.style.background = 'white'; });
-  }
-
-  function muwSendEmailInline() {
-    var input = document.getElementById('muw-email-input');
-    var error = document.getElementById('muw-email-error');
-    var val   = input ? input.value.trim() : '';
-    if (!val || !val.includes('@') || !val.includes('.')) {
-      if (error) error.style.display = 'block';
-      if (input) { input.style.borderColor = '#ef4444'; input.focus(); }
-      return;
-    }
-    if (error) error.style.display = 'none';
-    // Transition to sent state
-    var exp  = document.getElementById('muw-email-expanded');
-    var sent = document.getElementById('muw-email-sent');
-    var lbl  = document.getElementById('muw-sent-label');
-    if (exp)  exp.style.display  = 'none';
-    if (sent) sent.style.display = 'flex';
-    if (lbl)  lbl.textContent    = (muwIsFi() ? 'Linkki lähetetty · ' : 'Link sent · ') + val;
-    // Open the mobile frame with email preview
-    setTimeout(function () { muwOpenFrame(true); }, 250);
+    document.getElementById('muw-qr-btn').addEventListener('click', function () { muwOpenFrame(false); });
   }
 
   // ── Phone frame overlay ──────────────────────────────────────────────────────

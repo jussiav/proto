@@ -49,14 +49,13 @@
   <script src="tw-tokens.js"></script>
   <style>
     .prog-ring { transition: stroke-dashoffset 0.12s linear; }
-    /* Field validation error */
-    @keyframes av-error-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-      60%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-    .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; }
-    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
+    /* Prod's legacy Button (elements/Button.vue) pads with its own spacing keys
+       pt-13px / pb-15px, which the CDN scale does not have. They win over the
+       button's py-2 in prod's stylesheet, so py-2 is left out here. */
+    .legacy-pad { padding-top: 13px; padding-bottom: 15px; }
+    /* Prod's funnel sidebar on this step holds only the QR box and is hidden
+       below lg (Sidebar.vue's shouldShowSidebarOnMobile is false here). */
+    @media (max-width: 991.98px) { #right-col { display: none; } }
     /* "Seller file upload": the documents section exists only in the v1 arm. The
        arm is stamped on <html> in <head>, so control never paints it. Written by
        hand because the Tailwind Play CDN only generates utilities present at
@@ -143,8 +142,8 @@
       function isComplete(step) {
         switch(step) {
           case 'details':  { const d=s.details||{}; /* rims only required when that season's tyres exist (duplicated across funnel pages) */ const kesaRimsOk=d.kesarenkaat==='Ei ole'||!!d.kesavanteet; const talviRimsOk=d.talvirenkaat==='Ei ole'||!!d.talvivanteet; return !!(d.merkki&&d.malli&&d.vuosimalli&&d.polttoaine&&d.vetotapa&&d.vaihteisto&&d.sijainti&&d.kesarenkaat&&kesaRimsOk&&d.talvirenkaat&&talviRimsOk&&d.avaimet); }
-          case 'services': { const sv=s.services||{}; const rg=Array.isArray(sv.radioGroups)?sv.radioGroups:[]; const lasi4ok=rg[3]==='Ehjä'?true:rg[4]!=null; const bookTypeOk=rg[0]==='Ei huoltokirjaa'?true:rg[1]!=null; return rg.length>=5&&rg[0]!=null&&bookTypeOk&&rg[2]!=null&&rg[3]!=null&&lasi4ok&&!!(sv.korjaukset&&sv.korjaukset.trim()); }
-          case 'photos':   { const ph=s.photos||{}; const total=Object.values(ph).reduce((n,a)=>n+(a?a.length:0),0); return total>=5&&!!(ph.ulkopuoli&&ph.ulkopuoli.length)&&!!(ph.sisatilat&&ph.sisatilat.length); }
+          case 'services': { const sv=s.services||{}; const rg=Array.isArray(sv.radioGroups)?sv.radioGroups:[]; const lasi4ok=rg[3]==='Ehjä'?true:rg[4]!=null; return rg.length>=5&&rg[0]!=null&&rg[2]!=null&&rg[3]!=null&&lasi4ok&&!!(sv.korjaukset&&sv.korjaukset.trim()); }
+          case 'photos':   { const ph=s.photos||{}; const total=Object.values(ph).reduce((n,a)=>n+(a?a.length:0),0); return total>=5; }
           case 'price':    return !!s.priceVisited;
           case 'contact':  { const c=s.contact||{}; return !!(c.kokoNimi&&c.puhelin&&(s.loggedIn||(c.sahkoposti&&c.kayttoehdot))); }
           default: return false;
@@ -202,31 +201,18 @@
     let totalUploaded = 0;
     const sectionCounts = {};
 
-    function updateCTA() {
-      // Photo-count progress bar removed — prod has no such indicator.
-      const skipBtn = document.getElementById('skip-btn');
-      if (skipBtn) skipBtn.style.display = photosReady() ? 'none' : '';
-    }
+    /* Prod's limits: AbstractDraftRules::MIN_IMAGES (publish needs 5 in all,
+       no per-section rule) and C2BDraftRules::MAX_IMAGES. */
+    const MIN_IMAGES = 5;
+    const MAX_IMAGES = 50;
+    /* ImageSections.vue asks "Lisäsitkö…?" only when the draft had no saved
+       photos when the step opened (`hasImages` reads the draft, not the live
+       list), so a seller who reloads or comes back never sees it. */
+    let HAD_IMAGES_ON_LOAD = false;
 
+    /* The mobile frame's completion sheet asks this (mobile-upload-widget.js). */
     function photosReady() {
-      const hasRequired = (sectionCounts['ulkopuoli'] || 0) > 0 && (sectionCounts['sisatilat'] || 0) > 0;
-      return totalUploaded >= 5 && hasRequired;
-    }
-
-    function scrollToMissingSection(sectionId) {
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      const container = el.querySelector('.section-container') || el;
-      container.style.outline = '2px solid #ef4444';
-      container.style.outlineOffset = '2px';
-      container.style.borderRadius = '8px';
-      container.classList.remove('av-error-pulse');
-      void container.offsetWidth;
-      container.classList.add('av-error-pulse');
-      container.addEventListener('animationend', () => container.classList.remove('av-error-pulse'), { once: true });
-      // Remove outline when user interacts with the section
-      el.addEventListener('click', () => { container.style.outline = ''; container.style.outlineOffset = ''; container.style.borderRadius = ''; }, { once: true });
+      return totalUploaded >= MIN_IMAGES;
     }
 
     function triggerSection(sectionEl) {
@@ -511,7 +497,6 @@
               if (stillEmpty.length === 0) addSlot.classList.remove('hidden');
               sectionCounts[sectionName] = (sectionCounts[sectionName] || 0) + 1;
               totalUploaded++;
-              updateCTA();
               savePhotoDataUrl(sectionName, e.target.result);
             };
             reader.readAsDataURL(fileOrBlob);
@@ -544,8 +529,7 @@
                 thumb.querySelector('.delete-btn').classList.remove('hidden');
                 sectionCounts[sectionName] = (sectionCounts[sectionName] || 0) + 1;
                 totalUploaded++;
-                updateCTA();
-                savePhotoDataUrl(sectionName, e.target.result);
+                  savePhotoDataUrl(sectionName, e.target.result);
               }, 350);
             };
             reader.readAsDataURL(fileOrBlob);
@@ -568,7 +552,6 @@
         totalUploaded += count;
         if (count > 0) renderSection(section, name);
       });
-      updateCTA();
     }
 
     function deletePhoto(btn) {
@@ -599,22 +582,67 @@
 
       sectionCounts[sectionName] = Math.max(0, (sectionCounts[sectionName] || 0) - 1);
       totalUploaded = Math.max(0, totalUploaded - 1);
-      updateCTA();
       renderSection(section, sectionName);
     }
 
+    /* Prod's four photo modals (ImageSkipModal, ImagesNotEnoughModal,
+       TooManyImagesModal, ImageConfirmationModal) share one shell and differ in
+       copy and buttons, so one static shell (#photo-modal) is filled per kind. */
+    const PHOTO_MODALS = {
+      skip:      { title: 'photos.skipModalTitle', p1: 'photos.skipModalP1', p2: 'photos.skipModalP2', primary: 'photos.skipModalUpload', secondary: 'plain', next: skipStep },
+      notEnough: { title: 'photos.notEnoughTitle', p1: 'photos.notEnoughP1', p2: 'photos.notEnoughP2', primary: 'photos.uploadNow',       secondary: 'plain', next: submitPhotos },
+      tooMany:   { title: 'photos.tooManyTitle',   p1: 'photos.tooManyP1',   p2: null,                 primary: 'photos.tooManyRemove',   secondary: null },
+    };
+
+    /* ImageConfirmationModal's copy, picked from which of the four sections
+       are empty; damage and windscreen never trigger it. */
+    function confirmationModal() {
+      const empty = n => !(sectionCounts[n] > 0);
+      let title = 'photos.confirmBothTitle', p1 = 'photos.confirmBothP1';
+      if (empty('ulkopuoli') || empty('sisatilat')) { title = 'photos.confirmTitle'; p1 = 'photos.confirmP1'; }
+      else if (empty('huoltokirja') && !empty('renkaat')) { title = 'photos.confirmServiceTitle'; p1 = 'photos.confirmServiceP1'; }
+      else if (!empty('huoltokirja') && empty('renkaat')) { title = 'photos.confirmTireTitle'; p1 = 'photos.confirmTireP1'; }
+      return { title, p1, p2: 'photos.confirmP2', primary: 'photos.uploadNow', secondary: 'outline', next: submitPhotos };
+    }
+
+    let photoModalNext = null;
+
+    function fillCopy(key) {
+      return String(t(key)).replace('{min}', MIN_IMAGES).replace('{max}', MAX_IMAGES);
+    }
+
+    function openPhotoModal(kind) {
+      const m = kind === 'confirm' ? confirmationModal() : PHOTO_MODALS[kind];
+      document.getElementById('photo-modal-title').textContent = fillCopy(m.title);
+      document.getElementById('photo-modal-p1').textContent = fillCopy(m.p1);
+      const p2 = document.getElementById('photo-modal-p2');
+      p2.textContent = m.p2 ? fillCopy(m.p2) : '';
+      p2.style.display = m.p2 ? '' : 'none';
+      document.getElementById('photo-modal-primary').textContent = fillCopy(m.primary);
+      document.getElementById('photo-modal-plain').style.display = m.secondary === 'plain' ? '' : 'none';
+      document.getElementById('photo-modal-outline').style.display = m.secondary === 'outline' ? '' : 'none';
+      photoModalNext = m.next || null;
+      document.getElementById('photo-modal').style.display = '';
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').style.display = 'none';
+      photoModalNext = null;
+    }
+
+    function photoModalContinue() {
+      const next = photoModalNext;
+      closePhotoModal();
+      if (next) next();
+    }
+
+    /* "Lisään kuvat myöhemmin" opens the skip modal whatever is uploaded. */
     function skipPhotos() {
-      document.getElementById('skip-photos-modal').style.display = 'flex';
-      document.body.style.overflow = 'hidden';
+      openPhotoModal('skip');
     }
 
-    function closeSkipModal() {
-      document.getElementById('skip-photos-modal').style.display = 'none';
-      document.body.style.overflow = '';
-    }
-
-    function confirmSkipPhotos() {
-      closeSkipModal();
+    /* SKIP_IMAGES */
+    function skipStep() {
       if (window.FunnelGuard && FunnelGuard.rejection() === 'missing-images') { submitMissingImages(); return; }
       if (window.DuplicateInfo && DuplicateInfo.blockOnSave()) return;
       window.location.href = 'price.html';
@@ -639,18 +667,18 @@
       window.location = 'success.html';
     }
 
+    /* Jatka: ImageSections.vue's handleSubmit, in its order. */
     function ctaNavigate() {
-      if (!photosReady()) {
-        if ((sectionCounts['ulkopuoli'] || 0) === 0) {
-          scrollToMissingSection('section-ulkopuoli');
-        } else if ((sectionCounts['sisatilat'] || 0) === 0) {
-          scrollToMissingSection('section-sisatilat');
-        } else {
-          // Have required sections but < 5 total — scroll to ulkopuoli to add more
-          scrollToMissingSection('section-ulkopuoli');
-        }
-        return;
-      }
+      if (totalUploaded === 0) { openPhotoModal('skip'); return; }
+      if (totalUploaded < MIN_IMAGES) { openPhotoModal('notEnough'); return; }
+      if (totalUploaded > MAX_IMAGES) { openPhotoModal('tooMany'); return; }
+      const firstFourFilled = ['ulkopuoli', 'sisatilat', 'huoltokirja', 'renkaat'].every(n => sectionCounts[n] > 0);
+      if (!HAD_IMAGES_ON_LOAD && !firstFourFilled) { openPhotoModal('confirm'); return; }
+      submitPhotos();
+    }
+
+    /* CONFIRM_IMAGES */
+    function submitPhotos() {
       if (window.FunnelGuard && FunnelGuard.rejection() === 'missing-images') { submitMissingImages(); return; }
       if (window.DuplicateInfo && DuplicateInfo.blockOnSave()) return;
       const from = new URLSearchParams(window.location.search).get('from');
@@ -679,7 +707,6 @@
         var add = section.querySelector('.add-slot');
         if (add) add.classList.add('hidden');
       });
-      updateCTA();
     }
 
     function _loadFilledScenario() {
@@ -971,6 +998,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', function() {
+      HAD_IMAGES_ON_LOAD = _PHOTO_SCENARIO === 'filled' ||
+        (_PHOTO_SCENARIO !== 'empty' && Object.values(getStore().photos || {}).some(a => a && a.length > 0));
+      setUpServiceSection();
       if (_PHOTO_SCENARIO === 'filled') {
         _clearPhotosNow();
         _loadFilledScenario();
@@ -1018,9 +1048,20 @@
       const sv = getStore().services || {};
       const rg = Array.isArray(sv.radioGroups) ? sv.radioGroups : [];
       if (rg[3] && rg[3] !== 'Ehjä') {
-        document.getElementById('tuulilasi-photo-section').style.display = 'flex';
+        document.getElementById('tuulilasi-photo-section').style.display = '';
       }
     });
+
+    /* The service section follows the book type answered on the services step:
+       the "every page" line for a paper book or both, and a document instead
+       of a book page as the second example for a digital book. */
+    function setUpServiceSection() {
+      const bookType = (getStore().services || {}).bookType;
+      const help = document.getElementById('service-help');
+      if (help) help.style.display = (bookType === 'paper' || bookType === 'both') ? '' : 'none';
+      const second = document.getElementById('service-placeholder-2');
+      if (second) second.src = bookType === 'digital' ? 'assets/edit-placeholders/document.png' : 'assets/edit-placeholders/service_book.png';
+    }
 
     // When the browser restores the page from bfcache (browser back button),
     // DOMContentLoaded doesn't fire again — re-render all sections from storage.
@@ -1085,7 +1126,7 @@
 
         <!-- Photo tips: prod's ContextHelp (ImageSections.vue) -->
         <div id="photo-tips" class="space-y-2" data-context-help>
-          <button type="button" data-ch-trigger aria-controls="photo-tips-panel" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 text-sm leading-tight relative bg-transparent border-none p-0 h-auto rounded-none shadow-none hover:underline text-blue-600">
+          <button type="button" data-ch-trigger aria-controls="photo-tips-panel" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 text-base leading-tight relative bg-transparent border-none p-0 h-auto rounded-none shadow-none hover:underline text-blue-600">
             <span class="inline-flex items-center justify-center"><svg class="fill-current inline-flex pr-1 transform -translate-x-1" width="1.2em" height="1.2em" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></svg><span data-i18n="photos.tipsTitle">Vinkkimme parhaisiin kuviin</span></span>
           </button>
           <dialog open id="photo-tips-panel" data-ch-panel hidden class="dialog-inline overflow-hidden p-0 m-0 border-0 bg-transparent w-full">
@@ -1109,96 +1150,96 @@
           </dialog>
         </div>
 
-        <!-- ── Required sections ── -->
-        <div class="w-full flex flex-col gap-10 md:gap-16">
+        <!-- "Lisään kuvat myöhemmin": prod's UiButton link + neutral, right-aligned
+             above the sections, always shown. -->
+        <div class="flex justify-between items-center">
+          <p class="mb-0 text-base"></p>
+          <button type="button" id="add-later-btn" onclick="skipPhotos()" data-testid="upload-image-later"
+            class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 text-base leading-tight relative bg-transparent border-none p-0 h-auto rounded-none shadow-none hover:underline text-slate-700">
+            <span data-i18n="photos.addLater">Lisään kuvat myöhemmin</span>
+          </button>
+        </div>
 
-        <!-- Ulkopuoli -->
-        <div id="section-ulkopuoli" class="w-full flex flex-col gap-2">
-          <div class="font-dm font-medium text-base text-slate-900 flex gap-1">
-            <span data-i18n="photos.exterior">Ulkopuoli</span> <span class="text-red-500 font-medium">*</span>
-          </div>
-          <div class="section-container w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
+        <!-- Prod's six sections (ImageSections.vue): all equal, no required or
+             optional grouping; the windscreen section only when the windscreen
+             is not intact. -->
+        <div id="photo-sections" class="w-full flex flex-col gap-6">
+
+        <fieldset id="section-ulkopuoli" class="w-full">
+          <legend class="text-base font-medium" data-i18n="photos.exterior">Ulkopuoli</legend>
+          <div class="section-container mt-2 w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
             <div class="photo-grid flex flex-wrap gap-4">
-              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/f31f1c0c-6c0a-47c0-8d94-61ba2b021a1d.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/42e9d6b8-61c9-4729-9154-3de054d86680.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/64075db4-9ebd-4c4a-b04a-a5a9b5b964f7.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/11db3357-b60f-4312-97a0-953e518025b1.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/left_new.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/right_new.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/front_new.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/back_new.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
               <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
             </div>
             <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
           </div>
-        </div>
+        </fieldset>
 
-        <!-- Sisätilat -->
-        <div id="section-sisatilat" class="w-full flex flex-col gap-2">
-          <div class="font-dm font-medium text-base text-slate-900 flex gap-1">
-            <span data-i18n="photos.interior">Sisätilat</span> <span class="text-red-500 font-medium">*</span>
-          </div>
-          <div class="section-container w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
+        <fieldset id="section-sisatilat" class="w-full">
+          <legend class="text-base font-medium" data-i18n="photos.interior">Sisätilat</legend>
+          <div class="section-container mt-2 w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
             <div class="photo-grid flex flex-wrap gap-4">
-              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/18f3969c-4149-4d1e-ac00-6eda86313a87.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/inside.jpg" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/seat.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
               <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
             </div>
             <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
           </div>
-        </div>
+        </fieldset>
 
-        <!-- ── Optional section ── -->
-        <div class="w-full flex flex-col gap-10 md:gap-16">
-          <div class="flex flex-col gap-1">
-            <h2 class="font-barlow font-bold text-slate-900 text-xl leading-[23px]" data-i18n="photos.optionalTitle">Valinnaiset lisäkuvat</h2>
-            <p class="font-dm text-base leading-5 text-black" data-i18n="photos.optionalBody">Näillä lisäät ostajan luottamusta ja voit parantaa tarjouksia.</p>
-          </div>
-
-          <!-- Huoltokirja -->
-          <div class="flex flex-col gap-2">
-            <div class="font-dm font-medium text-base text-slate-900" data-i18n="photos.serviceBook">Huoltokirja</div>
-            <div class="section-container w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
-              <div class="photo-grid flex flex-wrap gap-4">
-                <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/f09754df-5293-4176-ad94-b407336adfb8.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-                <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
-              </div>
-              <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
+        <fieldset id="section-huoltokirja" class="w-full">
+          <legend class="text-base font-medium" data-i18n="photos.serviceBook">Huoltokirja</legend>
+          <p id="service-help" class="mb-1 text-sm" style="display:none" data-i18n="photos.serviceHint">Lisää kuvat jokaisesta sivusta.</p>
+          <div class="section-container mt-2 w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
+            <div class="photo-grid flex flex-wrap gap-4">
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/service_book_cover.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img id="service-placeholder-2" class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/service_book.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
             </div>
+            <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
           </div>
+        </fieldset>
 
-          <!-- Renkaat -->
-          <div class="flex flex-col gap-2">
-            <div class="font-dm font-medium text-base text-slate-900" data-i18n="photos.tyres">Renkaat</div>
-            <div class="section-container w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
-              <div class="photo-grid flex flex-wrap gap-4">
-                <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/8454b159-fd20-48ea-b9ad-e56f903c727e.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-                <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
-              </div>
-              <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
+        <fieldset id="section-renkaat" class="w-full">
+          <legend class="text-base font-medium" data-i18n="photos.tyres">Renkaat</legend>
+          <div class="section-container mt-2 w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
+            <div class="photo-grid flex flex-wrap gap-4">
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/tire.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/tire_thread.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
             </div>
+            <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
           </div>
+        </fieldset>
 
-          <!-- Naarmut tai kolhut -->
-          <div class="flex flex-col gap-2">
-            <div class="font-dm font-medium text-base text-slate-900" data-i18n="photos.scratches">Naarmut tai kolhut</div>
-            <p class="font-dm text-xs text-slate-500 -mt-1" data-i18n="photos.scratchesHint">Lisää kuvat, jos autossa on vaurioita.</p>
-            <div class="section-container w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
-              <div class="photo-grid flex flex-wrap gap-4">
-                <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/47d03926-fe55-47b1-8e34-677c13e776d9.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-                <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
-              </div>
-              <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
+        <fieldset id="section-naarmut" class="w-full">
+          <legend class="text-base font-medium" data-i18n="photos.scratches">Naarmut tai kolhut</legend>
+          <p class="mb-2 text-sm" data-i18n="photos.scratchesHint">Lisää kuvat, jos autossa on vaurioita.</p>
+          <div class="section-container mt-2 w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
+            <div class="photo-grid flex flex-wrap gap-4">
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/dent.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/scratches.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
             </div>
+            <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
           </div>
+        </fieldset>
 
-          <!-- Tuulilasin vauriot (shown only when tuulilasi is not Ehjä) -->
-          <div id="tuulilasi-photo-section" class="flex flex-col gap-2" style="display:none;">
-            <div class="font-dm font-medium text-base text-slate-900" data-i18n="photos.windshield">Tuulilasin vauriot</div>
-            <div class="section-container w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
-              <div class="photo-grid flex flex-wrap gap-4">
-                <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/205e2397-44f2-41f8-bc68-7ea08bb6c108.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
-                <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
-              </div>
-              <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
+        <fieldset id="tuulilasi-photo-section" class="w-full" style="display:none">
+          <legend class="text-base font-medium mb-2" data-i18n="photos.windshield">Tuulilasin vauriot</legend>
+          <div class="section-container  w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
+            <div class="photo-grid flex flex-wrap gap-4">
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><img class="absolute inset-0 w-full h-full object-contain opacity-30 pointer-events-none mix-blend-multiply" src="assets/edit-placeholders/windshield.png" alt="" /><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="placeholder-slot flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="triggerSection(this.closest('.section-container'))"><div class="slot-hint"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div></div>
+              <div class="add-slot hidden flex-shrink-0 aspect-[2/1] bg-gray-100 border rounded overflow-hidden relative cursor-pointer shadow-md hover:shadow-lg transition hover:scale-102" style="width:calc(50% - 8px)" data-title-i18n="photos.addImage" onclick="event.stopPropagation(); triggerSection(this.closest('.section-container'))"><div class="absolute top-1.5 right-1.5 w-[17px] h-[17px]"><img src="assets/c18d5687-8e30-43c2-af03-e94b03d707b3.svg" class="w-full h-full" alt="" /></div></div>
             </div>
+            <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/x-adobe-dng" multiple class="section-input hidden" onchange="handleSectionUpload(this)" />
           </div>
-        </div>
+        </fieldset>
 
         <!-- ── "Seller file upload" v1: documents, not photos ──────────────────
              Hidden unless the arm is on (html[data-files-arm="v1"], stamped in
@@ -1207,10 +1248,7 @@
              document, and a rendered first page is not worth the space.
 
              Kept INSIDE the photo-sections wrapper (closes below, not above) so
-             it inherits the same gap-10/md:gap-16 spacing as every other
-             section here — it was a sibling of that wrapper before, which gave
-             it only the outer column's gap-6 and made it read as glued to
-             Tuulilasi above it. -->
+             it is spaced like every photo section. -->
         <div id="files-section" class="w-full flex flex-col gap-2">
           <div class="font-dm font-medium text-base text-slate-900" data-i18n="files.title">Muut dokumentit</div>
           <!-- Hint + limits combined into one paragraph (was two <p> elements) —
@@ -1245,10 +1283,6 @@
             <span data-i18n="btn.continue">Jatka</span>
             <img src="assets/9d85c0c9-f908-4a9d-8fc4-c9e24f312e91.svg" class="w-6 h-6" alt="" />
           </button>
-          <button id="skip-btn" onclick="skipPhotos()"
-            class="w-full h-14 bg-white font-dm font-medium text-base text-av-blue rounded-lg flex items-center justify-center cursor-pointer hover:bg-slate-50 transition-colors">
-            <span data-i18n="photos.skipBtn">Lisään kuvat myöhemmin</span>
-          </button>
           <div class="flex items-center justify-center">
             <a href="services.html" class="font-dm font-bold text-base leading-5 text-slate-700 hover:text-slate-900 transition-colors no-underline" data-i18n="btn.back">Takaisin</a>
           </div>
@@ -1268,34 +1302,41 @@
     </div>
   </div>
 
-<!-- Skip photos confirmation modal -->
-<div id="skip-photos-modal" style="display:none;" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-  <div onclick="closeSkipModal()" class="absolute inset-0 bg-black/50"></div>
-  <div class="relative w-full max-w-sm bg-white rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-    <div class="p-6 pb-0">
-      <p class="font-barlow font-bold text-slate-900 text-lg leading-snug mb-2.5" data-i18n="photos.skipTitle">Ohitetaanko kuvat?</p>
-      <p class="font-dm text-base leading-5 text-slate-600" data-i18n="photos.skipBody">Ilmoituksesi lähetetään ilman kuvia. Voit palata lisäämään kuvat myöhemmin – hyvät kuvat parantavat tarjouksia merkittävästi.</p>
-    </div>
-    <div class="flex gap-3 p-5">
-      <button onclick="closeSkipModal()"
-        class="flex-1 h-11 border border-slate-300 bg-white rounded-lg font-dm font-medium text-base text-slate-600 cursor-pointer hover:bg-slate-50 transition-colors"
-        data-i18n="btn.cancel">
-        Peruuta
-      </button>
-      <button onclick="confirmSkipPhotos()"
-        class="flex-1 h-11 bg-av-blue border-none rounded-lg font-dm font-medium text-base text-white cursor-pointer hover:bg-[#0A59EB] transition-colors"
-        data-i18n="photos.skipConfirm">
-        Jatka ilman kuvia
-      </button>
+<!-- Prod's photo-step modal shell, shared by ImageSkipModal, ImagesNotEnoughModal,
+     TooManyImagesModal and ImageConfirmationModal; openPhotoModal() fills it.
+     The title's leading is prod's leading-6 (36px on prod's scale). -->
+<div id="photo-modal" class="relative z-[999]" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title" style="display:none" onclick="closePhotoModal()">
+  <div class="fixed inset-0 bg-gray-900 bg-opacity-50 transition-opacity" aria-hidden="true"></div>
+  <div class="fixed inset-0 z-[999] w-screen overflow-y-auto">
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+      <div onclick="event.stopPropagation()" class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+        <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+          <div class="sm:flex sm:items-start">
+            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
+              <div class="flex justify-between items-center">
+                <h3 id="photo-modal-title" class="text-2xl font-semibold leading-[36px] text-gray-900"></h3>
+                <span class="cursor-pointer" onclick="closePhotoModal()"><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></span>
+              </div>
+              <div class="mt-4">
+                <p id="photo-modal-p1" class="text-sm text-gray-800"></p>
+                <p id="photo-modal-p2" class="mt-2 text-sm text-gray-800"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="w-full lg:w-3/5 mx-auto mb-4 px-4 py-3 sm:flex sm:flex-col sm:px-6 sm:justify-center">
+          <button type="button" id="photo-modal-primary" onclick="closePhotoModal()"
+            class="legacy-pad px-5 inline-block leading-none font-medium rounded-lg transition transform tracking-wider cursor-pointer bg-blue hover:bg-blue-600 text-white border-2 border-blue text-base w-full mb-2"></button>
+          <button type="button" id="photo-modal-plain" onclick="photoModalContinue()"
+            class="legacy-pad px-5 font-semibold rounded-lg cursor-pointer text-center w-full hover:bg-gray-200" data-i18n="photos.continueWithout">Jatka ilman kuvia</button>
+          <button type="button" id="photo-modal-outline" onclick="photoModalContinue()" data-testid="continue-to-price-estimation"
+            class="legacy-pad px-5 inline-block leading-none font-semibold rounded-lg transition transform tracking-wider cursor-pointer bg-transparent text-black border-2 border-black hover:bg-gray-300 hover:bg-opacity-50 text-center text-base w-full" data-i18n="photos.continueWithout">Jatka ilman kuvia</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<script>
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeSkipModal();
-  });
-</script>
 <script src="context-help.js"></script>
 <script src="mobile-upload-widget.js"></script>
 <script src="layout.js"></script>

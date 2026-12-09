@@ -59,7 +59,7 @@
   function photosComplete(s) {
     var ph = s.photos || {};
     var total = Object.keys(ph).reduce(function (n, k) { return n + (ph[k] ? ph[k].length : 0); }, 0);
-    return total >= 5 && !!(ph.ulkopuoli && ph.ulkopuoli.length) && !!(ph.sisatilat && ph.sisatilat.length);
+    return total >= 5;
   }
 
   /* "Seller edits before review" v1: an in-review draft opened from the offers
