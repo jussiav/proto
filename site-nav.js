@@ -26,7 +26,7 @@
  * `lg:contents` on desktop, so its children sit in the nav row.
  *
  * data-auth="required" marks a page prod serves only to a logged-in seller
- * (offers, decision, DAC7, profile): the account menu shows whatever
+ * (offers, decision, profile): the account menu shows whatever
  * store.loggedIn says, since those pages set or clear it for funnel reasons.
  *
  * window.siteNav.sync() re-reads the store and redraws the account menu;

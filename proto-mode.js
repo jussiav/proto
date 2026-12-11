@@ -214,6 +214,14 @@
       name: 'Mandatory service book photos',
       spec: 'design-specs/mandatory-service-book-photos.html',
       prodArm: 'control'
+    },
+    /* No spec page: v1 sends a seller who is not logged in from dac7.html to
+       the login page, which brings them back to the form. */
+    {
+      slug: 'dac7-login',
+      name: 'DAC7 login',
+      spec: null,
+      prodArm: 'control'
     }
   ];
 

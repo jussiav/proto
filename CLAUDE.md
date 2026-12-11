@@ -291,7 +291,7 @@ These rules apply to all new pages and components in this prototype, without exc
 
     **Scroll = headroom.** One nav, no second white nav. Pinned within the top 96px; scrolling down past that unpins it (`translateY(-100%)`), scrolling up pins it back. `transition: transform 200ms linear`. Ported from prod's `useHeadRoom.js` (headroom.js, offset 96) + `sass/headroom.scss`.
 
-    **Funnel pages have no nav** (details/price/services/photos/contact/success) — they omit both the mount and the script. Currently on the nav: `index.html`, `help.html`, `price-guess.html`, `santa.html`, `hinta-arvio.html` (marketing), `offers.html`, `decision.html`, `dac7.html`, `profile.html` (app pages, `data-auth="required"`), and `login.html`, `reset-password.html` (guest pages, no menu, logged out).
+    **Funnel pages have no nav** (details/price/services/photos/contact/success) — they omit both the mount and the script. Currently on the nav: `index.html`, `help.html`, `price-guess.html`, `santa.html`, `hinta-arvio.html` (marketing), `offers.html`, `decision.html`, `profile.html` (app pages, `data-auth="required"`), `dac7.html` (app page without the flag: prod opens it from the emailed link without a login), and `login.html`, `reset-password.html` (guest pages, no menu, logged out).
 
     **Menu items only on marketing pages.** In prod, `ONavigationBar`'s `menuItems` prop defaults to `[]`, and only two consumers pass anything: `Header.astro` (marketing, from Contentful) and `offers/landing` — there only for B2B sellers (`isB2BSeller ? menuItems : []`). Every consumer-facing app page (`offers/decision`, `PersonalInformationPage`, `auth`, `not-verified`, `complete-profile`) passes none, so `MMenu`'s `v-if="menuItems.length"` renders nothing. A proto page opts in with `<div id="site-nav" data-menu="marketing">` — currently only `index.html` and `help.html`. The CTA and "Kirjaudu" are NOT gated: prod's default `#actions` slot renders `MMenuCTA` + `MProfileMenu` on all of those pages.
 
@@ -948,6 +948,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Scope decided with the PM, copy is a draft** (2026-12-09): an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
+| DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
 
 **Completed initiatives:**
 
@@ -5131,7 +5132,7 @@ labels from `app.menu.*`:
   `ph:user-circle` at 24px (and `NavUserIcon.vue` on `layout.js` pages); prod's
   `MProfileMenu` draws `account-filled`, which is what it draws now.
 - **`data-auth="required"`** on the mount marks a page prod serves only to a
-  logged-in seller: offers, decision, DAC7, profile. There the menu shows
+  logged-in seller: offers, decision, profile. There the menu shows
   logged in whatever `store.loggedIn` says, because offers clears the flag for
   its draft-only scenarios for funnel reasons. `profile.html` sets it, like
   offers and decision.
@@ -5395,6 +5396,37 @@ Transcribed from the 2026-12-07 build:
 - **Already prod and untouched:** `profile.html`, `login.html`,
   `reset-password.html` (server responses transcribed earlier).
 
+## DAC7 login — `v1`
+
+Decided with the PM on 2026-12-10, for the developers to build; production
+still opens the DAC7 page from the reminder email's signed link (valid two
+weeks) without a login, and `control` does the same.
+
+- **`v1`:** `dac7.html` checks `store.loggedIn` in `<head>`, after
+  `proto-mock.js` (so Seed car's `?loggedin=` applies first). Not logged in →
+  `location.replace('login.html?intended=dac7.html<query>')`; login.html's
+  `intended` (prod's `url.intended`) returns the seller to the form with the
+  same query, `?scenario=returning` included. Logged in → the form as in
+  control, with the returning seller's full prefill and the masked SSN.
+- **Runs in dev mode too**, unlike the funnel lock: the arm exists to show the
+  login step. Seed car → Logged in → Yes skips it.
+- **Reached from:** the offers page's DAC7 notification (`?scenario=dac7`,
+  logged in, opens the form directly) and the email tool's DAC7 reminder
+  (`personal-info-request`, logged out, goes to login).
+- **Control's nav was corrected with it:** `dac7.html` lost
+  `data-auth="required"`, so a logged-out visitor sees "Kirjaudu", as a
+  signed-link visitor does in prod.
+- **What the developers build:** the page and the submit both require the
+  logged-in owner of the sale; the signed link no longer grants access on its
+  own; links already sent work after a login. "Muista minut" is ticked by
+  default on both login steps, so a seller in the browser where they accepted
+  their offer is usually still logged in.
+- **Not changed:** the reminder email's copy, and the login page (no DAC7
+  context, as in prod).
+- **On promotion:** delete the head check's arm branch so the check always
+  runs, the page's `initiatives` declaration and the registry entry, and move
+  the row to Completed initiatives.
+
 ## Login state — `loggedIn`
 
 One flag, `store.loggedIn`, means "email verified" AND "logged in", because in
@@ -5406,9 +5438,12 @@ The nav's first name is gated on it (`site-nav.js`, and `index.html`'s own
 `syncNavLoginLabel`) — a filled-in contact step is not a session.
 
 Logging in on `login.html` sets it, as that address (see **Login, login code
-and password reset**). `offers`,
-`decision` and `dac7` are logged-in-only contexts and set the flag themselves as
-part of their scenario setup.
+and password reset**). `offers` and
+`decision` are logged-in-only contexts and set the flag themselves as part of
+their scenario setup. `dac7` is not: prod opens it from the emailed link
+without a login, so it reads the flag and its nav says "Kirjaudu" when it is
+unset. DAC7 login `v1` sends that visitor to the login page instead (see
+**DAC7 login**).
 
 The URL param `?emailVerified=1` and the `emailVerified` postMessage keep their
 names: those are the email link's contract, not the stored state.

@@ -50,6 +50,20 @@
   <script src="i18n.js"></script>
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
+  <script>
+    /* After proto-mock.js, so a ?loggedin= exception is applied before the
+       check. login.html's ?intended= (prod's url.intended) returns the seller
+       here with the same query. */
+    (function () {
+      var arm = window.protoVariant('dac7-login', 'control');
+      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('dac7-login', null); return; }
+      if (arm !== 'v1') return;
+      var s;
+      try { s = JSON.parse(localStorage.getItem('autovex_funnel') || '{}') || {}; } catch (e) { s = {}; }
+      if (s.loggedIn) return;
+      location.replace('login.html?intended=' + encodeURIComponent('dac7.html' + location.search));
+    }());
+  </script>
   <script src="toastr.js"></script>
   <script src="field-errors.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
@@ -57,7 +71,7 @@
 <body class="font-body bg-blue-50 min-h-screen">
 
   <!-- Fixed white nav -->
-  <div id="site-nav" data-auth="required"></div>
+  <div id="site-nav"></div>
   <script src="site-nav.js"></script>
 
   <main class="px-5 sm:px-8 py-14">
@@ -329,7 +343,17 @@
   <script>
     // Scenario panel
     /* Scenario panel moved to the shared proto bar (proto-bar.js). */
-    window.protoPage = { scenarios: [{ id: 'returning', label: 'Returning user' }] };
+    window.protoPage = {
+      scenarios: [{ id: 'returning', label: 'Returning user' }],
+      initiatives: [ {
+        slug:    'dac7-login',
+        default: 'control',
+        variants: [
+          { id: 'control', label: 'Control — production behaviour' },
+          { id: 'v1',      label: 'Variant 1 — login required' }
+        ]
+      } ]
+    };
   </script>
 
   <script src="proto-bar.js"></script>
