@@ -557,6 +557,15 @@
      by proto-mode.js, which loads first. A row that needs a car is skipped when
      there is none (a participant who has not started yet). */
   var urlParams = new URLSearchParams(window.location.search);
+  /* In dev mode a link carrying an exception reproduces it on a fresh
+     browser too, as the bar's row does: the car is seeded first. A test
+     participant who has not started keeps an empty prototype. */
+  if (window.protoMode !== 'test' && !readFunnel().hero && EXCEPTIONS.some(function (ex) {
+    return ex.needsCar && urlParams.has(ex.param);
+  })) {
+    BUILDERS['draft-complete']();
+    applySeedDefaults();
+  }
   var es = null;
   EXCEPTIONS.forEach(function (ex) {
     if (!urlParams.has(ex.param)) return;

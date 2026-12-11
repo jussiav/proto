@@ -69,10 +69,14 @@
   }
 
   /* A publish attempt: refused drafts carry the toast to the publish step's
-     refusal screen, which shows it once. */
+     refusal screen, which shows it once. `publishBlocked` keeps the draft
+     open until the next attempt succeeds: adding the missing photo does not
+     publish it, the seller re-submits through price and contact, as prod's
+     funnel routes them (funnel-guard.js reads it). */
   function attemptPublish(s) {
-    if (publishable(s)) { delete s.publishToast; return true; }
+    if (publishable(s)) { delete s.publishToast; delete s.publishBlocked; return true; }
     s.publishToast = message(missing(s));
+    s.publishBlocked = true;
     return false;
   }
 

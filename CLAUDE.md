@@ -945,7 +945,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Seller protection | **Running as a VWO A/B test** (checked 2026-12-11): it started as control + `v1` + `v3`; `v1` is now switched off, so control (50 %) runs against `v3` (50 %). VWO names them Variation 1 and 2; that they are `v1` and `v3` is an **assumption, not verified** (from the build brief's order). **`v2` left the prototype on 2026-12-11**, never tested (its code, spec section and live preview stay). `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
-| Mandatory service book photos | **Scope decided with the PM, copy is a draft** (2026-12-09): an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
+| Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 | DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
 
 **Completed initiatives:**
@@ -4611,7 +4611,7 @@ see it accept offers more often? Two parts, and the spec says so first:
   counting on the offers page, how the gap to bidders reads on the decision
   page, the early-auction zero, no-offers.
 
-## Mandatory service book photos — `v1` + `v2` (scope decided)
+## Mandatory service book photos — `v1` + `v2` (flow agreed)
 
 Started 2026-12-08 (Jussi): require service book photos before a consumer ad
 is published, and measure what it costs in funnel completion. Decided
@@ -4679,6 +4679,21 @@ All new copy is Claude's draft; Jussi checks it in the proto.
   consent) are left to the developers, not design work.
 - **Not built:** prod's bundled photos field (only drafts whose every photo an
   advisor added; that path is left as prod).
+- **Flow agreed with the PM** (Jussi and Timo, 2026-12-11), and the spec
+  opens with it as eight plain steps (0 to 7), then the screens, then
+  **Who does what** (developers D1–D6, PM P1–P4, design J1–J4): goals and
+  design deliverables, never an implementation plan. The hypothesis (Jussi's):
+  every variant ad under the rule reaches the advisor with service book
+  photos, so fewer are rejected for ad quality; the spec's metric
+  suggestions lead with ad-quality rejections per reviewed ad.
+- **The way back from the refusal is prod's** (fixed 2026-12-11): photos,
+  then price and contact (both filled in), then publish, as prod's
+  `providingImages` always goes on to the price step. The proto had sent
+  `photos.html?from=success` straight back to `success.html` since the
+  initial prototype, a proto-only shortcut in control too. A refused publish
+  now sets `store.publishBlocked` (`PhotoRules.attemptPublish`, cleared by
+  the next successful attempt), which `funnel-guard.js`'s test-mode lock
+  reads, so adding the missing photo does not count as submitted.
 
 ## Refused link page — shipped, prod's `OVerificationLinkRefused`
 
@@ -5855,7 +5870,10 @@ each, in funnel order:
 | AutoVex exclusive | `exclusive` | — / yes / no | `contact.autovexVisibility`; yes or no switches `autovex-exclusive` v2 on, — switches it off |
 | Logged in | `loggedin` | no / yes | `store.loggedIn` |
 
-**Rules that make it work:** a row on an empty prototype seeds the car first;
+**Rules that make it work:** a row on an empty prototype seeds the car first,
+and so does a link carrying an exception param in dev mode (since 2026-12-11,
+so a spec page's link works on a fresh browser; test mode keeps an empty
+prototype empty);
 a change reloads with the row's param in the URL, so the address bar reproduces
 the state for a shared link; the params are applied at load in TEST mode too
 (after the auto-seed and `?booked=`), which is how a moderator link forces an
@@ -8581,6 +8599,16 @@ seller-facing nav, and replaced by a short notice in `?mode=test`.
 ## Design Spec Pages (`design-specs/`)
 
 Public dev-facing spec pages on GH Pages (e.g. `design-specs/delivery-distance.html`) document design changes: previous issues, live demo, states, behavior rules, data contract, copy. They are delivered to devs and discussed with the team.
+
+**Design aligns the goal and the flow; the team decides how to build it**
+(Jussi, 2026-12-11, for every initiative). A spec page opens with the goal
+and the agreed flow in plain language, a reader who is not a developer can
+follow; then the design deliverables (screens, copy, states, acceptance
+criteria); then **who does what**: tasks for the developers, the PM and
+design, each a goal with what "done" means. It is clear on the UI and the
+flow and never dictates architecture or where data lives; state constraints
+as goals ("the block holds on every device") rather than as solutions.
+`mandatory-service-book-photos.html` is the worked example.
 
 **Rule 13 and the `shared-component-change` skill apply before a spec page
 proposes anything shared.** If a change touches a component, token or pattern

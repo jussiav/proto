@@ -77,7 +77,7 @@
   }
 
   function isSubmitted(s) {
-    return !s.rejection && !activeReviewEdit(s) && !!s.successVisited && publishable(s);
+    return !s.rejection && !activeReviewEdit(s) && !s.publishBlocked && !!s.successVisited && publishable(s);
   }
 
   /* Ends the edit (prod's sellerEditEnded): the draft keeps its status, and the
