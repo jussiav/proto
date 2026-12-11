@@ -42,7 +42,7 @@ page, localStorage, an open modal, a half-typed counter-offer — survives betwe
 calls because the browser was never owned by the calling process.
 
 ```
-node ut.cjs start p1 9301 desktop "http://localhost:8080/index.html?mode=test&informed-decision=v1"
+node ut.cjs start p1 9301 desktop "http://localhost:8080/index.html?mode=test&informed-decision=v6"
 node ut.cjs text  p1 3500            # visible innerText, capped
 node ut.cjs run   p1 step7.js        # arbitrary Playwright against the live page
 node ut.cjs shot  p1 <dir> 07_x.png  # screenshot to disk

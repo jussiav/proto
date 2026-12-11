@@ -52,7 +52,7 @@ read as product bugs. These are preconditions, not steps to remember:
    actually in it.
 
 5. **First URL carries the mode and the arm**, e.g.
-   `index.html?mode=test&informed-decision=v1`. Both stick in localStorage, so
+   `index.html?mode=test&informed-decision=v6`. Both stick in localStorage, so
    later URLs need only the scenario params. `?mode=test` hides the prototype's
    own dev bar - a participant must never see proto tooling.
 

@@ -257,11 +257,6 @@
     {
       id: 'auction-ended-low-offers',
       tags: ['type:auction-ended-low-offers', 'market:c2b', 'role:seller'],
-      initiative: {
-        slug: 'asking-price-removal',
-        spec: 'design-specs/asking-price-removal.html',
-        why: 'The choice between this email and its two siblings reads the asking price, which no screen after the price step shows the consumer seller any more. No copy change is proposed yet; the open question is findings EML-06.'
-      },
       rendered: true,
       group: 'Auction ended',
       state: 'Auction ended, best offer well below the asking price',
@@ -286,11 +281,6 @@
     {
       id: 'auction-ended-good-offers',
       tags: ['type:auction-ended-good-offers', 'market:c2b', 'role:seller'],
-      initiative: {
-        slug: 'asking-price-removal',
-        spec: 'design-specs/asking-price-removal.html',
-        why: 'The choice between this email and its two siblings reads the asking price, which no screen after the price step shows the consumer seller any more. No copy change is proposed yet; the open question is findings EML-06.'
-      },
       rendered: true,
       group: 'Auction ended',
       state: 'Auction ended, best offer just under the asking price',
@@ -318,11 +308,6 @@
     {
       id: 'auction-ended-great-offers',
       tags: ['type:auction-ended-great-offers', 'market:c2b', 'role:seller'],
-      initiative: {
-        slug: 'asking-price-removal',
-        spec: 'design-specs/asking-price-removal.html',
-        why: 'The choice between this email and its two siblings reads the asking price, which no screen after the price step shows the consumer seller any more. No copy change is proposed yet; the open question is findings EML-06.'
-      },
       rendered: true,
       group: 'Auction ended',
       state: 'Auction ended, best offer at or above the asking price',

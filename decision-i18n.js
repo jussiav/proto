@@ -21,8 +21,6 @@
  */
 window.DECISION_I18N = {
   patterns: [
-    { re: /^(\d+) autoliikettä perehtyi autoosi ja kilpaili siitä\. Kilpailu nosti hinnan ([\d\s\u00a0]+) euroon\. Pidämme sitä hyvänä markkinahintana ja suosittelemme hyväksymään tarjouksen\.$/,
-      en: '$1 dealerships studied your car and competed over it. The competition raised the price to €$2. We consider it a good market price and recommend accepting the offer.' },
     { re: /^(\d+)\+ kauppaa AutoVexissä$/,            en: '$1+ deals on AutoVex' },
     { re: /^(\d+) pv sitten$/,                        en: '$1 d ago' },
     { re: /^Toimita liikkeeseen \((\d+) km\)$/,       en: 'Deliver to the dealership ($1 km)' },
@@ -61,18 +59,12 @@ window.DECISION_I18N = {
     'Saamasi tarjous on summa, jonka autoliike on valmis maksamaan autostasi. Nettiauton pyyntihinta ei ole sama kuin myyjälle maksettu summa.':
       'Your offer is the amount the dealership is ready to pay for your car. A Nettiauto asking price is not the same as the amount paid to the seller.',
 
-    'Tarjous vai pyyntihinta?':            'An offer or an asking price?',
-    'Nettiauton hinta vs. tarjouksesi':    'A Nettiauto price vs. your offer',
-    'Mietitkö vielä?':                    'Still weighing it up?',
     'Tarvitsetko apua?':                  'Need help?',
     'Usein kysytyt kysymykset':           'Frequently asked questions',
     'Muuta kysyttävää?':                  'Anything else?',
 
     /* The auction result */
-    'Suosittelemme hyväksymään':           'We recommend accepting',
-    'Paras hinta autostasi on nyt selvillä!': 'The best price for your car is now known!',
     'Autoliikkeitä':                       'Dealerships',
-    'Korotuksia':                          'Raises',
     'Tarjouksia yhteensä':                 'Offers in total',
     'Tarjoajat':                           'Bidders',
     'Tarjousta':                           'Offers',
@@ -80,21 +72,10 @@ window.DECISION_I18N = {
     'Nähneet ostajat':                     'Buyers who saw it',
     'Odotettu hinta':                      'Expected price',
 
-    /* The resale chain. The lead FORKED on 2026-09-28 — v1 opens on the claim,
-       v2 still opens on the correction — so both keys have to exist or the arm
-       that is not listed silently renders Finnish. */
-    'Muistathan kun vertaat hintoja, että AutoVex-tarjoukset ja Nettiauton hinnat tarkoittavat eri asioita. Autoliikkeen pyyntihinta ei kerro, mitä auton edelliselle omistajalle on maksettu.':
-      'When you compare prices, remember that AutoVex offers and Nettiauto prices mean different things. A dealership’s asking price does not tell you what the car’s previous owner was paid.',
-    'Autoliikkeen pyyntihinta ei kerro, mitä auton edelliselle omistajalle on maksettu tai välttämättä mihin hintaan auto myydään.':
-      'A dealership’s asking price does not tell you what the car’s previous owner was paid, nor necessarily what the car will sell for.',
-    /* The warm-up screen — prod's copy plus v3's own */
+    /* The warm-up screen */
     'Hyvä tarjouskilpailu takana!':        'A good auction behind you!',
     'Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.':
       'Your car went through the whole auction and reached a network of hundreds of dealerships.',
-    'Pidä mielessä, kun vertaat hintoja':    'Keep this in mind when you compare prices',
-    'Nettiauton hinnat eivät vertaudu tarjoukseesi. Tarjouksesi on summa, jonka saat autostasi nyt.':
-      'Nettiauto prices are not comparable to your offer. Your offer is the amount you get for your car now.',
-    'Ymmärrän, jatka':                     'Understood, continue',
     /* AutoVex exclusive v2: a yes-seller's warm-up and hero */
     'Kiitos sitoutumisestasi!':
       'Thanks for your commitment!',
@@ -119,60 +100,12 @@ window.DECISION_I18N = {
     'Jäljellä oleva autolaina':            'A remaining car loan',
     'Asiointi autoliikkeen kanssa':        'Dealing with the dealership',
     'Ota yhteyttä asiantuntijaamme':       'Contact our experts',
-    'Muistathan, että Nettiauton hintaa ei kannata verrata saamaasi tarjoukseen. Pyyntihinta ei ole sama asia kuin saamasi tarjous.':
-      'Remember that a Nettiauto price is not worth comparing to the offer you received. An asking price is not the same thing as the offer you received.',
     'Tarjouskilpailu on päättynyt':         'The auction has ended',
     'Katso tulokset':                      'See the results',
 
-    /* v3 — the Nettiauto bar */
-    'Jos vertaat hintoja, muista, että Nettiauton hinnat ja saamasi AutoVex-tarjous tarkoittavat eri asioita. Nettiauton hinta ei kerro, mitä liike maksaa autostasi.':
-      'If you are comparing prices, remember that Nettiauto prices and the AutoVex offer you received mean different things. A Nettiauto price does not tell you what a dealership pays for your car.',
-    'Nettiauton hinta:':                   'A Nettiauto price:',
-
-    /* v4 — the side-by-side comparison. Its lead is a THIRD fork of the same
-       sentence pair, so it needs its own key: the dictionary is keyed on
-       rendered text, and replacing one arm's key silently drops another arm's
-       translation with nothing erroring. The amount is not keyed — it is
-       `fmtCurrency`'s Finnish formatting in both languages, as every other
-       amount on this page is. */
-    'Jos vertaat hintoja, muista, että Nettiauton hinnat ja saamasi AutoVex-tarjous tarkoittavat eri asioita. Tarjouksesi on kilpailutettu hinta, jonka autoliike on valmis maksamaan autostasi nyt. Nettiauton hinta on pyyntihinta, joka sisältää kaikki auton kulut ja katteen.':
-      'If you are comparing prices, remember that Nettiauto prices and the AutoVex offer you received mean different things. Your offer is a competitively bid price that a dealership is willing to pay for your car now. A Nettiauto price is an asking price that includes every cost the car carries, plus the margin.',
-    'AutoVex-tarjouksesi:':                'Your AutoVex offer:',
-    'Kulut ja kate':                       'Costs and margin',
-    '*Jälleenmyyntiin sisältyvät autosta riippuen kulut, vastuu, riski, kate ja tinkimisvara.':
-      '*Depending on the car, resale involves costs, liability, risk, margin and haggling room.',
-
     'Sisäänosto':                          'Purchase price',
     'Saamasi tarjous':                     'The offer you received',
-    'Sinulle maksettava summa':            'The amount paid to you',
     'Tarjouksesi':                         'Your offer',
-    'Jälleenmyynti':                       'Resale',
-    'Kulut, vastuu, riski ja kate':        'Costs, liability, risk and margin',
-    /* v3 dropped `vastuu`; v1 and v2 keep it, so both keys have to exist. */
-    'Kulut, riski ja kate':                'Costs, risk and margin',
-    'Autoliikkeen pyyntihinta':            'The dealership’s asking price',
-    '*Jälleenmyyntiin liittyy autosta riippuen valmistelua, kuluja ja myyjän vastuuta.':
-      '*Reselling involves preparation, costs and seller liability, depending on the car.',
-
-    /* The triage */
-    'Kerro mikä mietityttää, niin vastaamme siihen.': 'Tell us what is on your mind and we will answer it.',
-    'Hinta tuntuu matalalta':               'The price feels low',
-    'Näin Nettiautossa korkeampia hintoja': 'I saw higher prices on Nettiauto',
-    'Minulla on toinen tarjous':            'I have another offer',
-    'En tiedä kannattaako myydä nyt':       'I am not sure whether to sell now',
-    'Korkein tarjous on onnistuneen tarjouskilpailun tulos. Autoliikkeet perehtyivät autoosi ja korottivat tarjouksiaan, joten hinta on se, mitä autostasi ollaan nyt valmiita maksamaan.':
-      'The highest offer is the result of a successful auction. Dealerships studied your car and raised their offers, so the price is what buyers are willing to pay for it right now.',
-    'Jos et ole täysin tyytyväinen saamaasi tarjoukseen, voit tehdä vastatarjouksen korkeimmalle tarjoajalle. Nykyinen tarjous pysyy voimassa neuvottelun ajan.':
-      'If you are not entirely happy with the offer you received, you can make a counter offer to the highest bidder. The current offer stays valid for as long as the negotiation runs.',
-    'Olet jo tehnyt vastatarjouksen. Näet neuvottelun tilanteen tarjouksen kohdalta.':
-      'You have already made a counter offer. You can see where the negotiation stands on the offer itself.',
-    'Vertaa tarjouksia samoilla ehdoilla. Onko toinen tarjous sidottu uuden auton ostoon, kuka hoitaa paperityöt ja vastuun, ja milloin rahat ovat tilillä.':
-      'Compare the offers on the same terms. Is the other offer tied to buying another car, who handles the paperwork and the liability, and when does the money reach your account.',
-    'Jos toinen tarjous on näillä ehdoilla parempi, suosittelemme neuvottelemaan korkeimman AutoVex-tarjouksen tehneen liikkeen kanssa samoista ehdoista.':
-      'If the other offer is better on those terms, we recommend negotiating the same terms with the dealership that made the highest AutoVex offer.',
-    'Tarjous on voimassa vain rajoitetun ajan.': 'The offer is valid for a limited time only.',
-    'Voit julkaista ilmoituksen myöhemmin uudelleen, mutta tarjoukset muodostuvat silloisen markkinatilanteen mukaan. Autoliikkeet myös tarjoavat harvemmin autosta, jonka ne ovat jo nähneet aiemmassa tarjouskilpailussa.':
-      'You can publish the listing again later, but the offers will reflect the market at that time. Dealerships are also less likely to bid on a car they have already seen in an earlier auction.',
 
     /* The offer cards */
     'Korkein tarjous':                     'Highest offer',

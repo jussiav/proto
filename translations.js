@@ -747,12 +747,6 @@ window.TRANSLATIONS = {
       photoErrPrimaryMinAndService: 'Autosi tiedot on tallennettu, mutta voimme aloittaa tarjouskilpailun vasta kun olet lisännyt vähintään 5 kuvaa, mukaan lukien huoltokirjan. Selkeät, puhelimella otetut kuvat riittävät hyvin.',
       photoErrSecondary:    'Kuvat auttavat autoliikkeitä arvioimaan auton paremmin, jotta ne voivat tehdä sinulle kilpailukykyisiä tarjouksia.',
       photoErrSubmit:       'Lisää kuvat',
-      /* Enhanced success page, v1 — a DRAFT proposal, no prod equivalent. Kept as
-         the initiative's arm rather than deleted; see
-         design-specs/enhanced-success-page.html */
-      headlineMissingPhotos:'Ilmoituksesi on vastaanotettu – kuvat vielä puuttuvat',
-      subtextMissingPhotos: 'Lisää vielä kuvat autostasi – tarvitaan vähintään 5 kuvaa, erityisesti ulkopuolelta ja sisätiloista.',
-      addPhotosBtn:         'Lisää puuttuvat kuvat',
       nextStepsTitle:       'Mitä tapahtuu seuraavaksi?',
       emailToastTitle:      'Sinulla on 1 uusi sähköposti',
       emailToastNow:        'nyt',
@@ -766,12 +760,6 @@ window.TRANSLATIONS = {
       emailCardSend:        'Lähetä vahvistusviesti',
       emailCardCancel:      'Peruuta',
       emailCardInvalid:     'Sähköposti ei kelpaa',
-      missingStep1Title:    'Lisää kuvat',
-      missingStep1Body:     'Lisää vielä kuvat, jotta voimme käsitellä ilmoituksesi.',
-      missingStep2Title:    'Vahvista sähköpostisi',
-      missingStep2Body:     'Tarkista sähköpostisi ja vahvista osoitteesi jatkaaksesi tarjouskilpailuun.',
-      missingStep3Title:    'Ilmoituksesi tarkistetaan',
-      missingStep3Body:     'Tiimimme käy läpi ilmoituksesi. Soitamme sinulle, jotta saadaan kaikki kuntoon.',
       backToHome:           'Takaisin etusivulle',
     },
 
@@ -1888,9 +1876,6 @@ window.TRANSLATIONS = {
       photoErrPrimaryMinAndService: 'Your car details are saved, but we can only start the bidding once you have added at least 5 photos, including the service book. Clear photos taken with a phone are perfectly fine.',
       photoErrSecondary:    'Photos help dealerships assess the car better, so they can make you competitive offers.',
       photoErrSubmit:       'Add photos',
-      headlineMissingPhotos:'Listing received – photos still missing',
-      subtextMissingPhotos: 'Add photos of your car – at least 5 are needed, especially exterior and interior shots.',
-      addPhotosBtn:         'Add missing photos',
       nextStepsTitle:       'What happens next?',
       emailToastTitle:      'You have 1 new email',
       emailToastNow:        'now',
@@ -1904,12 +1889,6 @@ window.TRANSLATIONS = {
       emailCardSend:        'Send confirmation email',
       emailCardCancel:      'Cancel',
       emailCardInvalid:     'Email is not valid',
-      missingStep1Title:    'Add photos',
-      missingStep1Body:     'Add the remaining photos so we can process your listing.',
-      missingStep2Title:    'Confirm your email',
-      missingStep2Body:     'Check your email and confirm your address to continue to the auction.',
-      missingStep3Title:    'Ad review',
-      missingStep3Body:     'Our team reviews your listing. We\'ll call you to make sure everything is in order.',
       backToHome:           'Back to home',
     },
 

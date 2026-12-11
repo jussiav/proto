@@ -76,9 +76,9 @@
         <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">A seller should be able to accept an offer without hesitating. Sellers who call AutoVex at this point already get help from customer service and sales advisors, but the page never says so. This initiative names that help &ldquo;AutoVex-turva&rdquo; and shows it on the decision page. Variants 1 and 3 go into a front-end A/B test; variant 2 is kept for later.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
-        <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
+        <span class="bg-info-100 text-info-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Status: for team review &middot; copy is a draft &middot; build brief ready
+          Status: running as a VWO A/B test &middot; one variation switched off
         </span>
         <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">November 2026</span>
       </div>
@@ -113,10 +113,10 @@
             <li><b>A name for help that already exists.</b> Nothing new is built behind it: &ldquo;AutoVex-turva&rdquo; is the help customer service and sales advisors already give sellers who call. Its phone number is in the &ldquo;Tarvitsetko apua?&rdquo; (need help?) banner further down the same page.</li>
             <li><b>Variant 1 (<a class="text-av-blue underline" href="#v1">section 2</a>):</b> a card under the offers, with an AutoVex-turva logo panel beside a short statement of support.</li>
             <li><b>Variant 3 (<a class="text-av-blue underline" href="#v3">section 3</a>):</b> the same card; its body names what the help covers.</li>
-            <li><b>In the production test: variants 1 and 3.</b> Variant 2 (<a class="text-av-blue underline" href="#v2">section 4</a>), an &ldquo;AutoVex-turvattu&rdquo; row in every offer card that opens a modal, is kept for a later test.</li>
+            <li><b>In the production test: variants 1 and 3.</b> It started with both. On 2026-12-11 VWO showed Variation 1 switched off and Variation 2 running against control; we assume these are variants 1 and 3, from the build brief&rsquo;s order, but have not verified it in VWO. Variant 2 (<a class="text-av-blue underline" href="#v2">section 4</a>), an &ldquo;AutoVex-turvattu&rdquo; row in every offer card that opens a modal, was not tested and is no longer in the prototype.</li>
             <li><b>Shown only while an offer can be accepted.</b> Gone once the seller accepts or rejects.</li>
           </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=v1" target="_blank" rel="noopener">Variant 1 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=v3" target="_blank" rel="noopener">variant 3</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=v2" target="_blank" rel="noopener">variant 2</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=control" target="_blank" rel="noopener">production</a></p>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=v1" target="_blank" rel="noopener">Variant 1 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=v3" target="_blank" rel="noopener">variant 3</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;seller-protection=control" target="_blank" rel="noopener">production</a></p>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Why</p>
@@ -176,7 +176,7 @@
     <section class="av-band av-band-grey" id="v2">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">4 &mdash; Variant 2: AutoVex-turvattu row in each offer card (not in this test)</h2>
-      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-4"><b>Not in the production test.</b> Kept for a later test. Its build code is at the end of this section, outside the build brief.</p>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-4"><b>Not in the production test.</b> Removed from the prototype on 2026-12-11, since only tested variants stay there. The preview below runs its build code, which is at the end of this section, outside the build brief.</p>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What the seller sees</p>
@@ -191,7 +191,7 @@
         </div>
       </div>
       <details class="mt-5">
-        <summary class="font-dm text-sm font-medium text-av-blue cursor-pointer">Variant 2 build code, for a later test</summary>
+        <summary class="font-dm text-sm font-medium text-av-blue cursor-pointer">Variant 2 build code, not tested</summary>
         <p class="font-dm text-sm text-slate-800 my-3 max-w-3xl">Not part of the current build. It adds its own CSS and builds its own modal (production's modal shell copied: overlay, 512px panel, &times; in the corner). It inserts its row directly after each acceptable card's distance row. The contact link scrolls to the <code>&lt;section&gt;</code> holding the <code>&lt;h5&gt;</code> &ldquo;Tarvitsetko apua?&rdquo; and is left out while that banner is hidden (a counter offer waiting for the dealership). It sends the VWO custom events <code>sellerProtectionOpened</code> and <code>sellerProtectionContactClicked</code>. Same file in the repository: <code>vwo/seller-protection-v2.js</code>.</p>
         <p id="sync-v2" class="hidden font-dm text-sm font-bold text-red-700 mb-3">This code differs from vwo/seller-protection-v2.js. Regenerate it before handing over.</p>
         <pre class="av-code" id="code-v2" data-src="vwo/seller-protection-v2.js">/* Seller protection, variant 2: VWO front-end test snippet for the consumer
@@ -415,7 +415,7 @@
       <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
         <li><b>One VWO front-end test, three arms.</b> Control: the page as it is. Variant 1: the <a class="text-av-blue underline" href="#build-v1">variant 1 snippet</a>. Variant 3: the <a class="text-av-blue underline" href="#build-v3">variant 3 snippet</a>. Each snippet is the variant's whole JavaScript (its CSS, markup and behaviour) and stands alone. Name the VWO variations &ldquo;Variant 1&rdquo; and &ldquo;Variant 3&rdquo; so results map to this page.</li>
         <li><b>Variants 1 and 3 differ only in the card&rsquo;s body copy</b> (<a class="text-av-blue underline" href="#build-copy">B3</a>). Position, layout, sizes and colours are the same; the two snippets differ only in the body and the element id (<code>av-sp-v1</code>, <code>av-sp-v3</code>).</li>
-        <li><b>There is no variant 2 in this test.</b> Variant 2 in part 1 is kept for a later test.</li>
+        <li><b>There is no variant 2 in this test.</b> Variant 2 in part 1 was not tested.</li>
         <li><b>No backend, Vue or stylesheet changes</b> in the codebase. Nothing is stored.</li>
         <li><b>One page:</b> the consumer seller's decision page. Finnish only, like the page.</li>
         <li><b>Audience:</b> every visitor of that page. The snippets act only on consumer offer cards, so a B2B seller on the same URL sees nothing.</li>

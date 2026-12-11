@@ -934,17 +934,15 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Initiative | Stage | Slug / param | Page default | Prod arm | Pages | Spec |
 |---|---|---|---|---|---|---|
 | Seller file upload | Live | `seller-file-upload` | `control` | `control` | `photos.html` | `design-specs/seller-file-upload.html` |
-| Asking price removal | Live | `asking-price-removal` | `control` | `control` | `decision.html` | `design-specs/asking-price-removal.html` |
-| Enhanced success page | Live | `enhanced-success-page` | `control` | `control` | `success.html` | `design-specs/enhanced-success-page.html` |
-| Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
-| Huutokaupat routing | **Decided: `v6`** (2026-10-12) — to ship as a VWO A/B test, ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
+| Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. Not started: the VWO campaign is a draft (checked 2026-12-11). **`v1`–`v5` left the prototype on 2026-12-11** (Jussi: only tested arms stay) and live on only in the spec's "Not part of the next step" band: `v5`, the `Tarjouskilpailun tulos` block alone, is **assumed, not verified**, to be the VWO test that ran from 5 to 24 November 2026 ("Educational graph replacement") and is paused; `v1`–`v4`, the earlier Nettiauto / triage / warm-up designs, were never tested. Restorable from the git tag `proto-bar-before-cleanup` | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
+| Huutokaupat routing | **Decided: `v6`** (2026-10-12), **running as a VWO A/B test** (checked 2026-12-11), ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
 | Similar cars | **Paused** (Timo, 2026-12-11): the production A/B test that ran from the 2026-12-09 build is stopped, no result read, no arm promoted. Why it stopped stays out of this repo (Jussi). With the test off, production shows no list, as `control` does. The test was server-side, 50/50 per seller, the group saved on the draft and carried to the account at verification: control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy as approved. `v5` now transcribes production's build (2026-12-10). Earlier: built by the developers from the 2026-11-27 decision. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
 | AutoVex exclusive | **Ready to build** (2026-12-07): `v2`, copy approved, no open questions — required yes/no on the contact step + thanks on the decision page's warm-up and hero; ships together with the buyer side (its own ticket; tag only while the auction runs, shared data contract on both specs, 2026-12-11); `v1`/`v3` concluded no-go and removed | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
 | Informed ad creation | **Draft** (2026-10-15) — `v1` "what the ad needs" panel under the details step's subtitle, in prod's `ContextHelp` (the photo tips' component); copy is Claude's draft, Jussi iterates | `informed-ad-creation` | `control` | `control` | `details.html` | `design-specs/informed-ad-creation.html` |
-| OP routing | **`v4` in a Wingify (VWO) A/B test against control** (Jussi, 2026-12-08). **`v5` (2026-12-08) is an update to that running test on 1.1.2027**: `v4`'s banner with OP's 2027 copy; owner for the switch not named, button link and parameters to confirm with OP. Earlier (2026-11-17): two designs, two placements, one VWO test across both pages. `v3` AutoVex's dashed coupon block (OP accepted the design) and `v4` OP's own banner "Muista vakuuttaa uusi autosi" built as HTML (which copy to use, OP's approval and the OP Chevin web-font licence are open). Both on the success page (verified, in review or published) and on the decision page after an offer is accepted or the offers rejected, linking OP's per-placement `cmpid` URLs. Emails removed: Marketing handles them. `v1`/`v2` retired 2026-11-12 | `op-routing` | `control` | `control` | `success.html`, `decision.html` | `design-specs/op-routing.html` |
+| OP routing | **`v4` in a Wingify (VWO) A/B test against control** (Jussi, 2026-12-08). **`v5` (2026-12-08) is an update to that running test on 1.1.2027**: `v4`'s banner with OP's 2027 copy; owner for the switch not named, button link and parameters to confirm with OP. Earlier (2026-11-17): two designs, two placements, one VWO test across both pages. `v3` AutoVex's dashed coupon block (OP accepted the design) and `v4` OP's own banner "Muista vakuuttaa uusi autosi" built as HTML (which copy to use, OP's approval and the OP Chevin web-font licence are open). Both on the success page (verified, in review or published) and on the decision page after an offer is accepted or the offers rejected, linking OP's per-placement `cmpid` URLs. Emails removed: Marketing handles them. `v1`/`v2` retired 2026-11-12; **`v3` left the prototype on 2026-12-11**, since the test runs `v4` alone against control (its code and spec section stay as the record) | `op-routing` | `control` | `control` | `success.html`, `decision.html` | `design-specs/op-routing.html` |
 | Price guess | **Ideation** (2026-10-20) — not meant for the funnel. `v1` adds a front-page section linking to `price-guess.html`, a slot-machine "hinta-arvaus" that lands on a deliberately cheap number, then "Haluatko tietää autosi oikean arvon?" into the funnel with the car already found. `v2` (2026-10-21) is the same design as **Arviokone**, an estimate machine, after the team found "guess" offered no value to someone looking for an estimate. `v3` (2026-10-21) is a Christmas campaign on its own page, **Kirje Joulupukille**: the wish is a letter, Santa replies with the estimate; copy is Claude's draft. `v4` (rebuilt 2026-10-23) replaces prod's `/hinta-arvio` on its own page, `hinta-arvio.html`: a **car value tracker** modelled on Motorway's, value + history after an email-link login, then an estimated auction result into the funnel; copy is Claude's draft. `v5` (2026-11-18) is the same page as an email sign-up, from Marketing's review of `v4`: no tracker, the estimate shown after the email step (marketing consent there) and in a mocked welcome email; copy is Claude's draft. `v6` (2026-11-19) is `v5` after Legal's ruling that marketing consent cannot be a condition of the service: the funnel's contact step (name, phone, email, terms, optional consent), a verification link, then the estimate on the logged-in pages' blue and as a transactional email; only consenters join Klaviyo; copy is Claude's draft, built on the free, authentic **AutoVex-arvio** | `price-guess` | `control` | `control` | `index.html`, `price-guess.html`, `santa.html`, `hinta-arvio.html` | `design-specs/price-guess.html` (v6; v1–v5 collapsed) |
 | Hero theme | **Ideation** (2026-10-22) — seasonal decoration on the front page hero, all of it inside the hero section. `v1` **Syksy**: ruska leaves falling (birch, aspen, Norway maple), a birch on the left (from 992px) and a rowan branch with berries top right (from 1200px); narrower heroes get drooping birch twigs and a rowan sprig in the top corners instead. Fly agarics, chanterelles, lingonberries and fallen leaves in the bottom corners at every width. No copy | `hero-theme` | `control` | `control` | `index.html` (drawn by `hero-theme.js`) | none |
-| Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
+| Seller protection | **Running as a VWO A/B test** (checked 2026-12-11): it started as control + `v1` + `v3`; `v1` is now switched off, so control (50 %) runs against `v3` (50 %). VWO names them Variation 1 and 2; that they are `v1` and `v3` is an **assumption, not verified** (from the build brief's order). **`v2` left the prototype on 2026-12-11**, never tested (its code, spec section and live preview stay). `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v3.js`) | `design-specs/seller-protection.html` |
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Scope decided with the PM, copy is a draft** (2026-12-09): an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
@@ -961,9 +959,18 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Seller edits before review | **Shipped, 2026-12-07** (live branch deploy, same snapshot): both changes as designed, the toasts word for word. Production settled the open question by locking the contact step during an edit (name, phone, email shown disabled, terms hidden, marketing disabled; the completion ignores them) and added: a third toast "Muokkaus ei ole enää mahdollista." when the ad left the edit window, a "changes not saved" error toast, a hard photo minimum during an edit (no "Lisään kuvat myöhemmin", no skip in "Kuvia puuttuu"), no QR box while editing, and no `TenderRequestDraftUpdated` Klaviyo event for an edit's saves. The proto renders it unasked (offers, success, funnel); registry entry gone, restorable from the git tag `seller-edits-before-review-arms` | `design-specs/seller-edits-before-review.html` |
 | Klaviyo consent | **All three changes shipped, December 2026**: the email change (2 and 3) in the 2026-12-03 build, the marketing emails setting (1) in the 2026-12-09 build, copy word for word. Production built the setting with its own switch atom (`ASwitch`, 36 × 20, blue on, slate-500 off, slate-300 while saving), not the dealers' car-pickup switch the design drew; the complete-profile page keeps its checkbox and saves it to Klaviyo with its own save. `profile.html` renders it unasked; arm and registry entry gone. Still open: Klaviyo is not told about an email change | `design-specs/klaviyo-consent.html` |
 | Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked design only: the email change shipped in the 2026-12-03 snapshot without it, and its refused link opens the generic 403 error page | `design-specs/refused-link.html` |
+| Asking price removal | **The removal shipped, September 2026** (`103_combi`'s insights arm): the consumer decision page shows two figures and no dashed asking-price line, which `control` already rendered. Its remaining ask, one shared figures row on both pages, became **Dealer impressions part 1**. Left the prototype on 2026-12-11 (Jussi); restorable from the git tag `proto-bar-before-cleanup`. The three auction-ended emails no longer link it; their asking-price rule stays findings EML-06 | `design-specs/asking-price-removal.html` |
+| Enhanced success page | **Not pursued.** Its `v1` (a receipt, then what is missing, in place of the publish step's refusal) was never taken forward, and nothing builds on it: Mandatory service book photos changes production's refusal screen, not this arm. Left the prototype on 2026-12-11 with its four draft strings; restorable from the git tag `proto-bar-before-cleanup` | `design-specs/enhanced-success-page.html` |
 
-**No initiative is in a production A/B test right now.** Similar cars was the
-last, from the 2026-12-09 build until Timo stopped it on 2026-12-11 (see
+**Running in production, read from Wingify on 2026-12-11** (read only; no
+result figures here): Seller protection (control against one variation, the
+other switched off; assumed `v3` and `v1`), OP routing (`v4` against control), Huutokaupat routing (`v6`), the decision
+page survey (campaign #124, a placement, not a test) and production's own
+Delivery vs Pickup test (`120_combi`, no proto arm). Drafts, not started:
+Informed decision `v6`, Informed ad creation and Dealer impressions. Paused:
+a decision-page test from 5–24 November 2026, assumed (not verified) to be
+Informed decision `v5`. The Seller protection mapping is assumed the same way. Similar cars was a server-side
+test from the 2026-12-09 build until Timo stopped it on 2026-12-11 (see
 **Similar cars** below), and the first not run through VWO: a server-side flag
 (`SimilarCarsAnchor`) split sellers 50/50, saved the group on the draft (or the
 account) and carried it to the account when the email was verified. Seller
@@ -1793,7 +1800,8 @@ later initiatives, since inside the modal it would steer them away from an actio
 they have already chosen; the seller's own estimate or asking price; a seller
 confirmation when the dealership accepts; and the two-round structure itself.
 
-**Asking price removal** takes the asking price off the decision page's insights
+**Asking price removal is completed** (see Completed initiatives); the notes
+below are its record. **Asking price removal** took the asking price off the decision page's insights
 block, and unifies that block with the offers page while it is there. Change 1
 replaces the three-column `dl` (`Tarjousta` / `Autoliikettä` / `Odotettu hinta`)
 with the two-column stats grid `Timer.vue` already draws for a live auction —
@@ -2182,7 +2190,8 @@ nothing else in the CMS entry moved. A sixth answer differed by 6 characters
 its step numbers where the proto uses an `<ol>`, so the rendered reading is the
 same.
 
-**Enhanced success page** exists because the proto had been showing an invented
+**Enhanced success page was not pursued** and left the prototype on 2026-12-11;
+the notes below are its record. **Enhanced success page** existed because the proto had been showing an invented
 screen unconditionally, found 2026-09-07 when the team compared the proto against
 a preview environment. **Skipping photos and submitting does NOT reach a success
 page in prod.** `Publish.vue`'s `hasImageErrors` branch refuses to publish and
@@ -2410,6 +2419,18 @@ the language. **All FI/EN copy for this initiative is a draft pending approval**
 has none, since the feature does not exist there.
 
 ### Initiative lifecycle
+
+**The bar carries only arms that are or were in a test** (Jussi, 2026-12-11).
+A test that is running keeps control and its tested variants on the bar; an
+arm that was never tested comes off it, and a completed or dropped initiative
+comes off entirely. Spec pages and VWO snippet files stay, so the spec's live
+previews and build code still run; only the bar entry, the page code that drew
+the arm and its links go. Initiatives that are still ideas, with no test yet
+(Price guess, Hero theme, Seller file upload and the like), keep their arms.
+Read Wingify (read only) to know what runs. The cleanup on that day removed
+Asking price removal, Enhanced success page, Informed decision `v1`–`v5`, OP
+routing `v3` and Seller protection `v2`; the git tag `proto-bar-before-cleanup`
+has every one of them switchable.
 
 1. **Live** — spec page status chip says *ready to build* / *in test*; the arms
    are switchable from the initiative's bar row.
@@ -3260,7 +3281,10 @@ control must be exactly prod). What changed in `photos.html`:
 Not reproduced: the legacy unified field for drafts whose photos have no
 section prefix, upload-in-progress disabling, and drag-to-reorder.
 
-## OP routing — `v3` in three placements
+## OP routing — `v4` running, `v5` from 1.1.2027
+
+**2026-12-11:** `v3` left the prototype (not in the test). `vwo/op-routing-v3.js`
+stays, because the spec's B4 and its live previews run it.
 
 Started 2026-10-16. A pilot: suggest OP car insurance for the seller's next
 car while they wait, one button out to OP. Any business case
@@ -4200,7 +4224,10 @@ agaric, chanterelle, lingonberry, no palm trees.
   leaves move for more than 5 s alongside other content, so production needs a
   pause control or a time limit; reduced motion alone does not satisfy it.
 
-## Seller protection — `v1` vs `v3` (VWO test), `v2` for later
+## Seller protection — control vs `v3` running (VWO test), `v1` switched off
+
+**2026-12-11:** `v2` left the prototype (never tested). `vwo/seller-protection-v2.js`
+stays for the spec's preview and its collapsed code block.
 
 Started 2026-11-04. Take the hesitation out of accepting an offer. Sellers who
 call AutoVex at this point already get help from customer service and sales
@@ -4538,8 +4565,8 @@ see it accept offers more often? Two parts, and the spec says so first:
   decision `dl` with prod's own classes, no padding or slate colours), `v2` =
   the test's control (aligned row, two figures, both pages), `v1` = the test's
   variant (aligned + `Nähneet ostajat`). `DI_ARM` / `DI_V1` / `DI_ALIGNED` in both
-  pages; decision.html's `statsGrid` includes `DI_ALIGNED`. Informed
-  decision's result row also gets the cell in `v1`, as `Nähneet ostajat`.
+  pages; decision.html's `statsGrid` is `DI_ALIGNED` alone since the
+  2026-12-11 cleanup.
 - **AuctionStats gained** `layout` (`aligned` default, `today`). At most three
   cells; stacking 2 below 220, 3 below 320, the row's own width.
 - **`Hintavaraus` takes prod's `cash` icon** (Jussi's pick, 2026-12-01; used on
@@ -5951,6 +5978,13 @@ ahead of its own expiry check. Unreachable today — every negotiation scenario
 uses an `ACTIVE()` window — but it is a real divergence if that changes.
 
 ## Informed decision — the fair-offer treatment
+
+**Record only since 2026-12-11.** `v1`–`v5` and everything below that draws them
+(the result block, the price belief, the triage, the Nettiauto blocks, the
+warm-up forks, the `fair_offer` flag and the bar's Fair offer field) are gone
+from `decision.html`. Only `v6`, the VWO snippet, is on the bar. The sections
+below explain the designs the spec's collapsed band still shows; restore any of
+it from the git tag `proto-bar-before-cleanup`.
 
 **Two blocks on the decision page, shown to a seller whose offer already clears
 the team's fair-offer bar**, in `v1` only. Narrowed to that audience on

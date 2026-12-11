@@ -52,11 +52,11 @@
   <script src="proto-mode.js"></script>
   <!-- OP routing: the arm runs its VWO test snippet itself
        (design-specs/op-routing.html#build), so the prototype shows exactly
-       what the test injects. A retired v1/v2 is forgotten. -->
+       what the test injects. Any other arm (v1-v3, retired) is forgotten. -->
   <script>
     (function () {
       var arm = window.protoVariant('op-routing', 'control');
-      if (arm === 'v3' || arm === 'v4' || arm === 'v5') document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
+      if (arm === 'v4' || arm === 'v5') document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
       else if (arm !== 'control') window.protoVariantSet('op-routing', null);
       if (arm === 'v4' || arm === 'v5') document.write('<link rel="stylesheet" href="op-chevin.css">');
     }());
@@ -297,23 +297,6 @@
       return ((s.contact || {}).sahkoposti || '').trim().toLowerCase().indexOf('dac') === 0;
     }
 
-    /* ── "Enhanced success page" initiative ───────────────────────────────────
-       Skipping photos and submitting does NOT reach a success page in prod: the
-       publish step refuses to publish and renders its own image-error branch, so
-       `control` is that screen and the draft stays `open`. `v1` is the enhanced
-       design this prototype had been showing unconditionally — it acknowledges
-       the submission, then states what is missing and what remains. */
-    var ESP_ARMS = ['control', 'v1'];
-    var ESP_ARM = (function () {
-      var arm = window.protoVariant ? window.protoVariant('enhanced-success-page', 'control') : 'control';
-      if (ESP_ARMS.indexOf(arm) === -1) {
-        if (window.protoVariantSet) window.protoVariantSet('enhanced-success-page', null);
-        return 'control';
-      }
-      return arm;
-    }());
-    var ESP_V1 = ESP_ARM === 'v1';
-
     /* The publish step's photo rule, per arm (photo-rules.js). */
     function photosComplete(s) {
       return window.PhotoRules.publishable(s);
@@ -330,10 +313,6 @@
        real prod copy chosen by when the seller submitted), not design variants,
        so they belong on the Scenario axis, carried by the extra `copy` param. */
     window.protoPage = {
-      /* The arm is only reachable on the photos-missing path, which is a store
-         state rather than a ?scenario= option — so it is declared unconditionally
-         and the switcher does nothing on the other states. That is honest: the
-         initiative proposes one screen, and the bar says which arm is pinned. */
       initiatives: [
         {
           slug:    'mandatory-service-book-photos',
@@ -345,21 +324,12 @@
           ]
         },
         {
-          slug:    'enhanced-success-page',
-          default: 'control',
-          variants: [
-            { id: 'control', label: 'Control — production behaviour' },
-            { id: 'v1',      label: 'Variant 1 — receipt, then what is missing (draft)' }
-          ]
-        },
-        {
           slug:    'op-routing',
           default: 'control',
           variants: [
             { id: 'control', label: 'Control — no insurance suggestion' },
-            { id: 'v3',      label: 'Variant 3 — OP coupon block (draft)' },
-            { id: 'v4',      label: 'Variant 4 — OP’s own banner (OP’s copy)' },
-            { id: 'v5',      label: 'Variant 5 — OP’s banner, copy from 1.1.2027' }
+            { id: 'v4',      label: 'Variant 4 — running in the A/B test: OP’s own banner' },
+            { id: 'v5',      label: 'Variant 5 — replaces variant 4 in the test on 1.1.2027: OP’s 2027 copy' }
           ]
         }
       ],
@@ -560,7 +530,7 @@
         // Review.vue: <Notification icon="ph-fill-warning-octagon" theme="danger"> + primary button (addMissingImages)
         actionCard: { icon: 'warning', color: 'red', title: 'Lataa kuvat jatkaaksesi', body: 'Ilmoituksesi tarvitsee lisää kuvia ennen julkaisua. Autoliikkeet tarvitsevat selkeitä kuvia tehdäkseen parhaat tarjouksensa. 🚗 📸', cta: 'Lisää kuvat', href: 'photos.html?step=add-images' },
         // Prod's rejected_info_missing.png — already in this prototype byte-identical
-        // as success-photos-missing.png (same image, used by the organic photos-missing state).
+        // as success-photos-missing.png.
         illustration: 'assets/success-photos-missing.png',
         hotjar: true,
       },
@@ -753,60 +723,34 @@
         if (vehicleCard) vehicleCard.style.display = '';
         if (offersBtn) offersBtn.style.display = 'none';
 
-        if (!ESP_V1) {
-          /* Control = prod. The shared headline, illustration and email card go —
-             prod's publish step draws none of them.
+        /* Prod's publish step. The shared headline, illustration and email card go —
+           prod's publish step draws none of them.
 
-             The CREAM COLUMN STAYS, and so does the car card in it: prod's
-             `canPreviewDraft` includes `publishingDraft`, so `shouldShowPreview`
-             is true and the card renders. Only the next-steps list goes, because
-             `shouldShowWhatHappensNext` excludes this state — nothing has been
-             published, so there is no "next" to describe yet. The column is the
-             card alone.
+           The CREAM COLUMN STAYS, and so does the car card in it: prod's
+           `canPreviewDraft` includes `publishingDraft`, so `shouldShowPreview`
+           is true and the card renders. Only the next-steps list goes, because
+           `shouldShowWhatHappensNext` excludes this state — nothing has been
+           published, so there is no "next" to describe yet. The column is the
+           card alone.
 
-             `data-success-sidebar="empty"` then drops that card-only column on a
-             narrow screen, which is prod's own `shouldShowSidebarOnMobile: false`
-             — and prod compensates by rendering the card inside the left column
-             instead (`<Preview class="mt-8 lg:hidden">`). The proto keeps the
-             single card in the sidebar rather than mounting a second one. */
-          headlineSection.style.display = 'none';
-          illustrationWrap.style.display = 'none';
-          emailCard.style.display = 'none';
-          document.getElementById('success-next-steps-title').style.display = 'none';
-          document.getElementById('success-steps').style.display = 'none';
-          document.documentElement.setAttribute('data-success-sidebar', 'empty');
-          var pe = document.getElementById('success-photo-error');
-          pe.classList.remove('hidden');
-          pe.classList.add('flex');
-          document.getElementById('success-photo-error-title').textContent     = t('success.photoErrTitle');
-          document.getElementById('success-photo-error-primary').textContent   = photoErrPrimary(s);
-          document.getElementById('success-photo-error-secondary').textContent = t('success.photoErrSecondary');
-          document.querySelector('#success-photo-error-btn span').textContent  = t('success.photoErrSubmit');
-          return;
-        }
-
-        leftCol.insertBefore(illustrationWrap, headlineSection); // illustration above headline
-        document.getElementById('success-illustration').src = 'assets/success-photos-missing.png';
-        document.getElementById('success-headline').textContent = t('success.headlineMissingPhotos');
-        document.getElementById('success-subtext').textContent  = t('success.subtextMissingPhotos');
-        document.getElementById('success-badge').style.display  = 'none';
+           `data-success-sidebar="empty"` then drops that card-only column on a
+           narrow screen, which is prod's own `shouldShowSidebarOnMobile: false`
+           — and prod compensates by rendering the card inside the left column
+           instead (`<Preview class="mt-8 lg:hidden">`). The proto keeps the
+           single card in the sidebar rather than mounting a second one. */
+        headlineSection.style.display = 'none';
+        illustrationWrap.style.display = 'none';
         emailCard.style.display = 'none';
-        document.getElementById('success-step4-row').style.display = 'none';
-        document.getElementById('success-step5-row').style.display = 'none';
-        document.getElementById('step1-title').textContent = t('success.missingStep1Title');
-        document.getElementById('step1-body').textContent  = t('success.missingStep1Body');
-        document.getElementById('step2-title').textContent = t('success.missingStep2Title');
-        document.getElementById('step2-body').textContent  = t('success.missingStep2Body');
-        document.getElementById('step3-title').textContent = t('success.missingStep3Title');
-        document.getElementById('step3-body').textContent  = t('success.missingStep3Body');
-        if (!existing) {
-          const btn = document.createElement('a');
-          btn.id = 'success-photos-btn';
-          btn.href = 'photos.html?from=success';
-          btn.style.cssText = 'display:flex;align-items:center;justify-content:center;background:#0B6DFF;border-radius:.5rem;height:3.5rem;padding:0 2rem;text-decoration:none;align-self:stretch;margin-top:.5rem;box-shadow:inset 0px 1px 2px 1px rgba(255,255,255,0.2);';
-          btn.innerHTML = '<span style="font-family:\'DM Sans\',sans-serif;font-weight:500;font-size:1rem;color:white;">' + t('success.addPhotosBtn') + '</span>';
-          document.getElementById('success-subtext').insertAdjacentElement('afterend', btn);
-        }
+        document.getElementById('success-next-steps-title').style.display = 'none';
+        document.getElementById('success-steps').style.display = 'none';
+        document.documentElement.setAttribute('data-success-sidebar', 'empty');
+        var pe = document.getElementById('success-photo-error');
+        pe.classList.remove('hidden');
+        pe.classList.add('flex');
+        document.getElementById('success-photo-error-title').textContent     = t('success.photoErrTitle');
+        document.getElementById('success-photo-error-primary').textContent   = photoErrPrimary(s);
+        document.getElementById('success-photo-error-secondary').textContent = t('success.photoErrSecondary');
+        document.querySelector('#success-photo-error-btn span').textContent  = t('success.photoErrSubmit');
 
       } else if (loggedIn) {
         /* ── EMAIL VERIFIED ── 'in-review-verified' for a reviewable car,

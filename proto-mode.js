@@ -110,20 +110,8 @@
       spec: 'design-specs/seller-file-upload.html',
       prodArm: 'control'
     },
-    {
-      slug: 'asking-price-removal',
-      name: 'Asking price removal',
-      spec: 'design-specs/asking-price-removal.html',
-      prodArm: 'control'
-    },
-    {
-      slug: 'enhanced-success-page',
-      name: 'Enhanced success page',
-      spec: 'design-specs/enhanced-success-page.html',
-      prodArm: 'control'
-    },
-    /* Change 1 (the result block) is ready for dev as arm v5; v1-v4 carry
-       out-of-scope price-comparison designs kept for reference. */
+    /* Only v6, the next VWO test, is on the bar; v1-v5 are record only
+       (the spec's collapsed band, git tag proto-bar-before-cleanup). */
     {
       slug: 'informed-decision',
       name: 'Informed decision (fair offer)',

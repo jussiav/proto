@@ -52,14 +52,15 @@
   <script>
     (function () {
       var arm = window.protoVariant('seller-protection', 'control');
-      if (arm === 'v1' || arm === 'v2' || arm === 'v3') document.write('<script src="vwo/seller-protection-' + arm + '.js"><\/script>');
+      if (arm === 'v1' || arm === 'v3') document.write('<script src="vwo/seller-protection-' + arm + '.js"><\/script>');
+      else if (arm !== 'control') window.protoVariantSet('seller-protection', null);
     }());
   </script>
-  <!-- OP routing: the same, for its variants 3, 4 and 5 (design-specs/op-routing.html#build). -->
+  <!-- OP routing: the same, for its variants 4 and 5 (design-specs/op-routing.html#build). -->
   <script>
     (function () {
       var arm = window.protoVariant('op-routing', 'control');
-      if (arm === 'v3' || arm === 'v4' || arm === 'v5') document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
+      if (arm === 'v4' || arm === 'v5') document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
       else if (arm !== 'control') window.protoVariantSet('op-routing', null);
       if (arm === 'v4' || arm === 'v5') document.write('<link rel="stylesheet" href="op-chevin.css">');
     }());
@@ -134,274 +135,6 @@
        them: on the first open the rule arrived after the render, so the list was
        briefly uncapped and the scroll-to-bottom had nothing to scroll. */
     .neg-thread { max-height: 325px; overflow-y: auto; }
-
-    /* Triage (Informed decision v2). Hand-written for the usual reason: the
-       element is injected by JS, so Play CDN utilities land a tick after the
-       first paint. */
-    .triage-item + .triage-item { margin-top: .5rem; }
-    .triage-btn { width: 100%; display: flex; align-items: center; justify-content: space-between;
-      gap: .75rem; text-align: left; padding: .875rem 1rem; border: 1px solid #E2E8F0;
-      border-radius: .5rem; background: #fff; font-size: 1rem; line-height: 1.5rem;
-      color: #1E293B; cursor: pointer; }
-    .triage-btn:hover { background: #F8FAFC; }
-    .triage-item.is-open .triage-btn { border-color: #93C5FD; background: #F8FAFC;
-      border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-    .triage-caret { flex: 0 0 auto; transition: transform 150ms linear; color: #64748B; }
-    .triage-item.is-open .triage-caret { transform: rotate(180deg); }
-    .triage-panel { display: none; padding: 1rem; border: 1px solid #93C5FD; border-top: 0;
-      border-bottom-left-radius: .5rem; border-bottom-right-radius: .5rem; background: #F8FAFC;
-      font-size: 1rem; line-height: 1.5rem; color: #334155; }
-    .triage-item.is-open .triage-panel { display: block; }
-    .triage-panel p { margin: 0 0 .75rem; }
-    .triage-panel p:last-child { margin-bottom: 0; }
-    .triage-cta { display: inline-flex; align-items: center; justify-content: center;
-      height: 3.5rem; padding: 0 2rem; border-radius: .5rem; font-size: 1rem; font-weight: 500;
-      background: #DBEAFE; color: #1E40AF; }
-    .triage-cta:hover { background: #BFDBFE; }
-
-    /* Informed decision's price-belief bar. ONE bar, not two segments: the
-       seller's own figure FADES into the dealership's costs instead of meeting
-       them at an edge, so there is no boundary to measure off the screen and no
-       total to divide back out. The stops are deliberately far apart — the fade
-       is wider than either flat end — because a narrow one reads as a soft line
-       and puts the boundary back.
-
-       Hand-written rather than an arbitrary utility: the whole block is injected
-       by JS and the Play CDN generates those a tick AFTER the render, which
-       would paint the bar transparent on first paint. Same rule as `.modal-help`
-       and `.neg-thread` above.
-
-       The far end is slate-300, one step darker than the flat segment it
-       replaces. Two pale tints of near-equal lightness fading into each other
-       came out as a wash — the costs end stopped reading as a different
-       material at all, which costs the block its point. Still no hue, still
-       muted; just dark enough to arrive somewhere. */
-    /* Price-belief equation. Three terms — the seller's own offer, the
-       dealership's costs, the advertised price — read left to right as an
-       addition the reader completes themselves.
-
-       ONLY THE FIRST TERM IS FILLED, because it is the only one we hold. The
-       offer is ours to state; the costs and the resale price are not. The costs
-       chip is DASHED and says so in its own sub-label: a dashed box reads as a
-       blank to be filled rather than a quantity, so the row cannot be read as a
-       claim about proportions and there is nothing to subtract.
-
-       THE SELLER'S TERM WEARS THE RECOMMENDATION TAG'S GREEN (2026-09-14) —
-       the same `green-50` fill, `green-500` border and `green-700` icon the
-       `Suosittelemme hyväksymään` tag carries two blocks up. It was blue, on
-       the reasoning that green is the accepting direction and this block is not
-       the recommendation. Jussi's call reverses that, and it holds: the green
-       term IS the money the seller gets by accepting, so here green points at
-       the same act the tag recommends rather than competing with it.
-
-       Both texts in this chip are green-900, matching that tag (2026-09-15) —
-       each chip borrows one whole existing palette rather than mixing a
-       container from one system with text from another.
-
-       Hand-written rather than utilities: the block is injected by JS and the
-       Play CDN generates those a tick AFTER the render, which would paint the
-       chips borderless on first paint. Same rule as `.modal-help` and
-       `.neg-thread` above. */
-    /* TYPE SCALE: these two blocks are on the SITE's body scale, not the
-       decision page's old 14px (2026-09-14). Prod styles the `p` ELEMENT
-       `text-base leading-snug sm:text-lg`, so bare body copy anywhere in the
-       product is 16px — and the proto's funnel steps, whose paragraphs carry no
-       size class, render at 16px too. The decision page looked like an
-       exception only because these blocks set `text-sm` explicitly; prod's own
-       `C2BDecision.vue` has exactly two `text-sm` uses and both are a deliberate
-       override on the support banner, not a page convention.
-
-       So: body copy `text-base` (16), small descriptions `text-sm` (14).
-       `AuctionStats` keeps its own `text-xs xs:text-sm` — that is a transcribed
-       prod component and its scale is not ours to change. */
-    .belief-chip {
-      border: 1px solid #E2E8F0;                              /* slate-200 */
-      border-radius: .5rem;
-      padding: 11px;                                          /* border-box: 10 + the 1px border */
-    }
-    .belief-chip--own     { background: #F0FDF4; border-color: #22C55E; }   /* the verdict tag's green-50 / green-500 */
-    .belief-chip--unknown { border-style: dashed; border-color: #CBD5E1; }  /* slate-300 */
-
-    /* The row is `items-stretch` so the three terms match the tallest; the
-       operators must not stretch with them or they sit at the top of a chip's
-       height. Hand-written rather than a `self-center` utility for the usual
-       reason — the block is injected by JS and the Play CDN generates utilities
-       a tick after the render, which would drop the operators on first paint. */
-    .belief-op { align-self: center; }
-
-    /* The footnote is small print ABOUT the row above it, so it needs to read
-       as detached from the row rather than as its next line. Hand-written for
-       the reason above: `mt-7` appears nowhere else on the page, so the Play
-       CDN would generate it a tick after this JS-built block renders. The
-       utility stays on the element as the record of the intended value. */
-    /* DOUBLED, like `.belief-eq` below and for a sharper reason: in v2 this
-       block renders inside a triage panel, and `.triage-panel p` (one class
-       plus an element) out-specifies a single class and zeroes the top margin.
-       Doubling wins without `!important` and without reaching into the panel's
-       own paragraph rhythm. */
-    /* 16px, matching the `mb-4` the lead puts above the row, so the block is
-       symmetric top and bottom. It was 28px: that was set on 2026-09-24 when
-       the footnote read as the row's next line at 16px, and the fix at the
-       time overshot. Doubled for the reason below — v2's own `.resale-note`
-       carries the same value under `.resale-chain`. */
-    .belief-note.belief-note { margin-top: 1rem; }
-
-    /* v3's two terms are ADJACENT, not spaced. The row reads as one bar made
-       of two parts, which is exactly what the line above it promises —
-       `Nettiauton hinta sisältää:` — where v1's spaced, arrowed row reads as a
-       sequence. Same chips, different grammar.
-
-       The green part GROWS and the dashed part is FIXED, so the split is the
-       same at every width (472 / 166 at a 680px card, matching Figma). It is schematic: no figure appears in either part,
-       so nothing states what share of the price the seller's offer is.
-       **Putting a figure in the green part would turn the proportion into a
-       claim** — that is the line this composition must not cross.
-
-       Hand-written because the block is injected by JS and the Play CDN
-       generates utilities a tick late; no Tailwind class sits on the row, so
-       nothing competes with these rules. */
-    .na-bar { display: flex; align-items: stretch; gap: 1rem; }
-    .na-bar > .belief-chip { min-width: 0; }
-    .na-bar > .belief-chip:first-child { flex: 1 1 auto; }
-    .na-bar > .belief-chip:last-child  { flex: 0 0 166px; }
-
-    @media (max-width: 619.98px) {
-      .na-bar { flex-direction: column; gap: .5rem; }
-      .na-bar > .belief-chip:last-child { flex: 0 0 auto; }
-    }
-
-    /* v4 puts the two prices SIDE BY SIDE and stops composing one out of the
-       other. v1 and v3 both build a single row the reader has to resolve —
-       offer → resale → asking price, or asking price = offer + resale. Here the
-       AutoVex column states ONE number and the Nettiauto column states the two
-       parts a listing price is made of, so the reader compares columns instead
-       of solving a row. Built from Jussi's Figma frame `7275:227`.
-
-       THE COLUMNS ARE BOTTOM-ALIGNED, AND THAT IS THE ARGUMENT. Figma drives it
-       with SPACE_BETWEEN on the shorter left column against a taller right one,
-       so the green chip lands level with `Sisäänosto`: the seller's offer sits
-       where the dealership's purchase price sits, and `Jälleenmyynti` is what
-       the listing adds on top of it. Nothing says that in words — the alignment
-       is the whole claim, which is why `align-items: stretch` plus
-       `justify-content: space-between` is load-bearing rather than cosmetic.
-       It also keeps holding as either column's text reflows.
-
-       IT STAYS TWO COLUMNS AT EVERY WIDTH, on Jussi's instruction: a comparison
-       that stacks stops being a comparison. What gives instead is each grey
-       chip's own row — label and sub sit inline while they fit and wrap
-       underneath when they do not. `flex-wrap` needs no breakpoint and degrades
-       the same way at 375px as at 700px. Worth knowing that the wrap is live
-       just below desktop, not only on a phone: at a 680px card
-       `Edelliselle omistajalle maksettu summa` clears its chip by about a pixel.
-
-       Hand-written for the usual reason — the block is injected by JS and the
-       Play CDN generates utilities a tick late. */
-    .na-cmp-row { display: flex; align-items: flex-end; gap: 1rem; }
-    .na-cmp-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
-
-    /* THE TWO GREY CHIPS SHARE ONE BORDER, and Figma says so with a gap of
-       MINUS ONE — their 1px edges land on the same line instead of drawing two.
-       That is what makes the pair read as one composed box, which is the whole
-       point of `Kulut ja kate` sitting on `Sisäänosto`: the listing price is
-       the two of them together, and a gap would make them two separate facts.
-       CSS has no negative gap, so the second chip pulls itself up by its own
-       border width. */
-    .na-cmp-stack { display: flex; flex-direction: column; }
-    .na-cmp-stack > .belief-chip + .belief-chip { margin-top: -1px; }
-
-    /* `beliefChip` hardcodes `flex-1`, which in a COLUMN means "grow
-       vertically" — it would stretch the green chip and swallow the gap above
-       it. Two classes beat that one. */
-    .na-cmp-col > .belief-chip { flex: 0 0 auto; }
-
-    /* The grey chips keep `belief-chip--unknown`'s dash and override both its
-       colours: slate-400 border, slate-50 fill.
-
-       **THE FILL PUTS SLATE-500 BACK ON A TINT, AND THAT IS THE PAGE'S KNOWN
-       CONTRAST LIMIT.** Measured 4.55:1 here — passing AA by 0.05, the exact
-       number v2's chips hit on the same slate-50 before they were moved to
-       white. It passes only because BOTH chips are label-only now: the 12px
-       sub-labels that forced white in v2 are gone. **Reinstating a sub-label in
-       these chips means reinstating that problem**, and slate-500 would have to
-       darken first. The border goes to slate-400 for the same reason it did in
-       v2: white-on-tint is a 1.05 step, so the edge has to carry the shape.
-
-       DOUBLED so none of this depends on source order against
-       `.belief-chip--unknown`. Column, not row, matching the frame — a
-       sub-label would stack under its label rather than sit beside it. */
-    .na-cmp-chip.na-cmp-chip {
-      border-color: #94A3B8;                                 /* slate-400 */
-      background: #F8FAFC;                                   /* slate-50  */
-      display: flex; flex-direction: column; gap: .5rem;
-    }
-
-    /* v2's chain sits inside a triage panel, whose own `.triage-panel p` sets a
-       12px rhythm — so the lead sat 12px above the row while the footnote sat
-       28px below it, and the block read lopsided. Both are 16px here, which is
-       the `mb-4` the markup already asks for, so the chain reads the same
-       inside a panel as it would standing alone.
-
-       Specificity: `.resale-chain p` ties with `.triage-panel p` at one class
-       plus one element, so SOURCE ORDER decides and this block sits below it.
-       Keep it there. `.belief-note` above is the v1 twin of these two and now
-       carries the same 16px. */
-    .resale-chain > p { margin: 0 0 1rem; }
-    .resale-chain .resale-note { margin: 1rem 0 0; }
-
-    /* THE TWO UNFILLED CHIPS WERE TRANSPARENT, so inside a triage panel they
-       showed its slate-50 and read as part of the background. White lifts them
-       off it, the same card-on-tint idiom the decision page already uses.
-
-       **WHITE IS THE ONLY FILL AVAILABLE HERE, AND THAT IS A CONTRAST LIMIT,
-       NOT A PREFERENCE.** `Kulut, vastuu, riski ja kate` is slate-500 at 12px:
-       4.76:1 on white, and every tint tried on this page has taken it under or
-       to the edge of AA (3.86 on slate-200, 4.32 on gray-100). It measured
-       **4.55 on the panel's slate-50** before this — passing by 0.05. Do not
-       give these chips a tinted fill.
-
-       White against slate-50 is only a 1.05 step, so the EDGE is what separates
-       a chip from the panel and both borders go to slate-400 (2.45 against the
-       panel, against 1.42 for the slate-300 they replace). **Both, at the same
-       weight** — the inherited slate-300/slate-200 pair made the dashed term
-       darker than the solid one, which conflates "unknown" with "louder". At
-       one weight the DASH PATTERN is the only difference, so it is the only
-       thing carrying the meaning. */
-    .resale-paper                { background: #FFFFFF; }
-    .resale-chain .resale-paper  { border-color: #94A3B8; }   /* slate-400 */
-
-    /* Below prod's `sm` three 200px terms cannot sit in a 287px column, so the
-       equation stacks and the operators become row separators.
-
-       THE SELECTOR IS DOUBLED ON PURPOSE. `.belief-eq` and Tailwind's own
-       `items-stretch` / `gap-3` are both one class, so specificity ties and
-       SOURCE ORDER decides — and the Play CDN appends its generated utilities
-       to the head at runtime, i.e. after this block. A single class loses. */
-    @media (max-width: 619.98px) {
-      .belief-eq.belief-eq { flex-direction: column; align-items: stretch; gap: .5rem; }
-      .belief-op { transform: rotate(90deg); }
-    }
-
-    /* The recommendation tag has to read as something APPLIED to the block
-       rather than as its first line — it is shown only to a seller whose offer
-       clears the bar, so its placement should say "this one is yours" rather
-       than sit in the reading order everyone gets.
-
-       From prod's `sm` it is pulled to the far right of the headline's line:
-       DOM order is tag-then-headline, and `row-reverse` flips that visually, so
-       the headline reclaims the top-left and the tag hangs off the opposite
-       corner. Below `sm` the column is too narrow to hold both, so it stacks
-       with the tag on top.
-
-       Hand-written for the usual two reasons: the block is injected by JS, so
-       Play CDN utilities would land a tick late, and `.verdict-topline` would
-       otherwise tie with Tailwind's own one-class utilities and lose on source
-       order. */
-    .verdict-topline { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
-    .verdict-topline > .verdict-tag { flex: 0 0 auto; }
-    @media (min-width: 620px) {
-      .verdict-topline { flex-direction: row-reverse; align-items: flex-start; gap: .75rem; }
-      .verdict-topline > h3 { flex: 1 1 auto; min-width: 0; }
-    }
 
     /* Reject survey. TextArea.vue's `leading-2` is 21px on prod's own scale
        (the proto deliberately does not port that scale, so it is transcribed as
@@ -499,16 +232,6 @@
               Katso tulokset
             </button>
 
-            <!-- The funnel's own info line, reused rather than redrawn: the same
-                 16px blue-600 glyph, `items-start gap-2`, `mt-0.5` on the icon
-                 and `font-dm text-sm text-slate-700` that price.html puts under
-                 the estimate field and the seller-intent question. Left-aligned
-                 inside a centred column, as the frame draws it. Shown only by an
-                 arm that names a `note`; hidden for every other arm and state. -->
-            <div id="warmup-note" class="hidden mt-4 items-start gap-2 text-left">
-              <svg width="16" height="16" viewBox="0 0 30 31" fill="#0B6DFF" class="flex-shrink-0 mt-0.5" aria-hidden="true"><path d="M15 3.14648C12.5895 3.14648 10.2332 3.86127 8.22899 5.20045C6.22477 6.53963 4.66267 8.44306 3.74022 10.67C2.81778 12.897 2.57643 15.3475 3.04668 17.7116C3.51694 20.0758 4.67769 22.2474 6.38214 23.9518C8.08659 25.6563 10.2582 26.817 12.6223 27.2873C14.9865 27.7576 17.437 27.5162 19.664 26.5938C21.8909 25.6713 23.7944 24.1092 25.1335 22.105C26.4727 20.1008 27.1875 17.7444 27.1875 15.334C27.1841 12.1027 25.899 9.00475 23.6141 6.71989C21.3292 4.43503 18.2313 3.1499 15 3.14648ZM14.5313 8.77148C14.8094 8.77148 15.0813 8.85396 15.3125 9.00848C15.5438 9.163 15.724 9.38263 15.8305 9.63959C15.9369 9.89654 15.9647 10.1793 15.9105 10.4521C15.8562 10.7249 15.7223 10.9754 15.5256 11.1721C15.329 11.3688 15.0784 11.5027 14.8056 11.557C14.5328 11.6112 14.2501 11.5834 13.9931 11.4769C13.7361 11.3705 13.5165 11.1903 13.362 10.959C13.2075 10.7277 13.125 10.4559 13.125 10.1777C13.125 9.80477 13.2732 9.44709 13.5369 9.18337C13.8006 8.91964 14.1583 8.77148 14.5313 8.77148ZM15.9375 21.8965C15.4402 21.8965 14.9633 21.6989 14.6117 21.3473C14.26 20.9957 14.0625 20.5188 14.0625 20.0215V15.334C13.8139 15.334 13.5754 15.2352 13.3996 15.0594C13.2238 14.8836 13.125 14.6451 13.125 14.3965C13.125 14.1478 13.2238 13.9094 13.3996 13.7336C13.5754 13.5578 13.8139 13.459 14.0625 13.459C14.5598 13.459 15.0367 13.6565 15.3883 14.0082C15.74 14.3598 15.9375 14.8367 15.9375 15.334V20.0215C16.1861 20.0215 16.4246 20.1203 16.6004 20.2961C16.7762 20.4719 16.875 20.7103 16.875 20.959C16.875 21.2076 16.7762 21.4461 16.6004 21.6219C16.4246 21.7977 16.1861 21.8965 15.9375 21.8965Z"/></svg>
-              <p id="warmup-note-text" class="font-dm text-sm text-slate-700"></p>
-            </div>
           </div>
 
         </div>
@@ -558,67 +281,6 @@
         <div id="similar-cars"></div>
       </section>
 
-      <!-- Section 3b: the price belief — Informed decision, v1 only.
-           The one objection this initiative still answers: "I saw similar cars
-           selling for thousands more." It explains what a dealership's
-           advertised price is BUILT FROM, and deliberately carries no euro
-           figures — the seller needs the construction, not the arithmetic.
-           Same fair-offer gate as the block above it, and it sits below that
-           block because the result comes before the objection. -->
-      <section id="section-belief" class="hidden">
-        <h2 class="font-display font-bold flex space-x-2.5 mb-5 items-center text-xl">
-          <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" class="text-blue-500 flex-shrink-0" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 48a12 12 0 1 1-12 12 12 12 0 0 1 12-12Zm8 112h-16a8 8 0 0 1 0-16h4v-40h-4a8 8 0 0 1 0-16h8a8 8 0 0 1 8 8v48h4a8 8 0 0 1 0 16Z"/></svg>
-          <span class="text-blue-900 leading-[24px]">Tarjous vai pyyntihinta?</span>
-        </h2>
-        <div class="w-full p-5 bg-white rounded-xl">
-          <div id="belief-content"></div>
-        </div>
-      </section>
-
-      <!-- Section 3b-alt: the Nettiauto bar — Informed decision, v3 only.
-           Same argument and same gate as 3b, composed as a PART/WHOLE instead
-           of a sequence: `Nettiauton hinta sisältää:` and then the two things
-           it is made of. Built from Jussi's Figma frame 7275:227. -->
-      <section id="section-nettiauto" class="hidden">
-        <h2 class="font-display font-bold flex space-x-2.5 mb-5 items-center text-xl">
-          <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" class="text-blue-500 flex-shrink-0" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 48a12 12 0 1 1-12 12 12 12 0 0 1 12-12Zm8 112h-16a8 8 0 0 1 0-16h4v-40h-4a8 8 0 0 1 0-16h8a8 8 0 0 1 8 8v48h4a8 8 0 0 1 0 16Z"/></svg>
-          <span class="text-blue-900 leading-[24px]">Nettiauton hinta vs. tarjouksesi</span>
-        </h2>
-        <div class="w-full p-5 bg-white rounded-xl">
-          <div id="nettiauto-content"></div>
-        </div>
-      </section>
-
-      <!-- Section 3b-alt2: the side-by-side comparison — Informed decision,
-           v4 only. Same heading and same gate as 3b-alt; its own section
-           rather than a branch inside it, because a shell with two possible
-           contents is how two arms quietly converge. Figma `7275:227`. -->
-      <section id="section-nettiauto-compare" class="hidden">
-        <h2 class="font-display font-bold flex space-x-2.5 mb-5 items-center text-xl">
-          <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" class="text-blue-500 flex-shrink-0" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 48a12 12 0 1 1-12 12 12 12 0 0 1 12-12Zm8 112h-16a8 8 0 0 1 0-16h4v-40h-4a8 8 0 0 1 0-16h8a8 8 0 0 1 8 8v48h4a8 8 0 0 1 0 16Z"/></svg>
-          <span class="text-blue-900 leading-[24px]">Nettiauton hinta vs. tarjouksesi</span>
-        </h2>
-        <div class="w-full p-5 bg-white rounded-xl">
-          <div id="nettiauto-compare-content"></div>
-        </div>
-      </section>
-
-      <!-- Section 3c: the triage element — Informed decision, v2 only.
-           Same fair-offer gate as 3a/3b. It sits between the offers and the
-           reject banner because that is the path a hesitating seller walks:
-           nothing argues at the accept button, and the doubt is answered
-           before the door out. Nothing is expanded on load, so a seller who
-           has no doubt reads four short labels and moves on. -->
-      <section id="section-triage" class="hidden">
-        <h2 class="font-display font-bold flex space-x-2.5 mb-5 items-center text-xl">
-          <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" class="text-blue-500 flex-shrink-0" aria-hidden="true"><path d="M140 180a12 12 0 1 1-12-12 12 12 0 0 1 12 12ZM128 72c-22.06 0-40 16.15-40 36v4a8 8 0 0 0 16 0v-4c0-11 10.77-20 24-20s24 9 24 20-10.77 20-24 20a8 8 0 0 0-8 8v8a8 8 0 0 0 16 0v-.72c18.24-3.35 32-17.9 32-35.28 0-19.85-17.94-36-40-36Zm104 56A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104Zm-16 0a88 88 0 1 0-88 88 88.1 88.1 0 0 0 88-88Z"/></svg>
-          <span class="text-blue-900 leading-[24px]">Mietitkö vielä?</span>
-        </h2>
-        <div class="w-full p-5 bg-white rounded-xl">
-          <div id="triage-content"></div>
-        </div>
-      </section>
-
       <!-- Section 4: Bottom BannerHelperCard (decline all / helper) -->
       <section id="section-banner-bottom" class="hidden">
         <div id="banner-bottom-content"></div>
@@ -654,67 +316,13 @@
     var REACTION = (window.PROTO_AUCTION && window.PROTO_AUCTION.reactionSeconds) || 86400;
     var _params  = new URLSearchParams(window.location.search);
 
-    /* ── "Asking price removal" arm ───────────────────────────────────────────
-       Change 1: the insights row becomes the two-column stats grid the offers
-       page already uses, so both pages describe the same numbers with the same
-       words and the same frame — the asking price leaves with the third column.
-       Change 2: the chart drops the dashed asking-price line and its label.
-       Spec: design-specs/asking-price-removal.html */
-    var APR_ARMS = ['control', 'v1'];
-    var APR_ARM = (function () {
-      var arm = window.protoVariant('asking-price-removal', 'control');
-      if (APR_ARMS.indexOf(arm) === -1) { window.protoVariantSet('asking-price-removal', null); return 'control'; }
-      return arm;
-    }());
-    var APR_V1 = APR_ARM === 'v1';
-
-    /* ── "Informed decision" arm — the fair-offer treatment ───────────────────
-       TWO blocks, for a seller whose offer already clears the team's fair-offer
-       bar: the rebuilt auction-details block (is this a good offer) and the
-       price belief ("but I saw similar cars selling for thousands more"). One
-       gate serves both — `idShow` in `renderMain`.
-
-       The arm was three blocks wider and the team cut it back to these two on
-       2026-09-11. Whatever a revision proposes next, the rule that survived
-       every pass is: NO FIGURES. The goal is to educate, never to prove a
-       number we would then have to defend.
-
-       The result block's copy is approved by Marketing (2026-10-08); the
-       price-comparison and triage copy is placeholder and out of scope.
-       Spec: design-specs/informed-decision.html */
-    var ID_ARMS = ['control', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
-    var ID_ARM = (function () {
-      var arm = window.protoVariant('informed-decision', 'control');
-      if (ID_ARMS.indexOf(arm) === -1) { window.protoVariantSet('informed-decision', null); return 'control'; }
-      return arm;
-    }());
-    var ID_V1 = ID_ARM === 'v1';
-    /* v2 keeps v1's auction-result block and REPLACES the price-belief section
-       with a triage element: the seller says what they are weighing up, and only
-       then gets the answer to that. The Nettiauto argument becomes one branch of
-       it rather than a section every seller reads, and the counter-offer moves
-       in there too - an offer card carrying accept alone is the point. */
-    var ID_V2 = ID_ARM === 'v2';
-    /* v3 is v1's argument recomposed: the chain becomes a PART/WHOLE bar and
-       the third term goes, because `Nettiauton hinta sisältää:` makes the whole
-       explicit in words instead of arriving at it through arrows. Built from
-       Jussi's Figma frame; it shares v1's gate, its card and its chips. */
-    var ID_V3 = ID_ARM === 'v3';
-    /* v4 stops composing one price out of the other and sets the two SIDE BY
-       SIDE: the AutoVex column states what the seller is paid, the Nettiauto
-       column states the two parts a listing price is made of, and the columns
-       are bottom-aligned so the offer sits level with `Sisäänosto`. It is the
-       only arm whose block reads the seller's own amount. `tinkimisvara`
-       survives in the footnote. See `.na-cmp-row` and `buildNettiautoCompare`. */
-    var ID_V4 = ID_ARM === 'v4';
-    /* v5 is the scope that is ready for development: the result block alone,
-       with every other part of the page as production renders it — no price
-       comparison, no triage and prod's warm-up screen. It is the link an Asana
-       ticket carries. */
-    var ID_V5 = ID_ARM === 'v5';
-    var ID_ANY = ID_V1 || ID_V2 || ID_V3 || ID_V4 || ID_V5;
-    /* v6 is drawn by its VWO snippet, loaded in <head>, on top of a production
-       page; it stays out of ID_ANY so the result block and fair-offer gate stay off. */
+    /* "Informed decision" (design-specs/informed-decision.html). Variant 6 is
+       the next VWO test and is drawn by its snippet, loaded in <head>; this
+       page draws nothing of its own for it. An arm from the earlier work
+       (v1-v5) is forgotten, so an old link opens production. */
+    if (['control', 'v6'].indexOf(window.protoVariant('informed-decision', 'control')) === -1) {
+      window.protoVariantSet('informed-decision', null);
+    }
 
     /* "Similar cars" (design-specs/similar-cars.html): the A/B test's v5 is
        the offers page's table, here for this decision's car alone. Old links
@@ -728,7 +336,7 @@
     /* "Seller protection" (design-specs/seller-protection.html). */
     var SP_ARM = (function () {
       var arm = window.protoVariant('seller-protection', 'control');
-      if (['control', 'v1', 'v2', 'v3'].indexOf(arm) === -1) { window.protoVariantSet('seller-protection', null); return 'control'; }
+      if (['control', 'v1', 'v3'].indexOf(arm) === -1) { window.protoVariantSet('seller-protection', null); return 'control'; }
       return arm;
     }());
     /* "Decision page survey" (design-specs/decision-page-survey.html). */
@@ -823,13 +431,6 @@
     var OV_ASKING  = _params.get('asking')  ? parseInt(_params.get('asking'),  10) : null;
     var OV_HIGHEST = _params.get('highest') ? parseInt(_params.get('highest'), 10) : null;
     var OV_SECOND  = _params.has('second')  ? (_params.get('second') !== '' ? parseInt(_params.get('second'), 10) : null) : undefined;
-    /* FAIR OFFER — a plain boolean, never a threshold.
-       The team's definition of a fair offer is a separate discussion and this
-       repository is public, so nothing here computes one: the scenarios carry
-       the flag and `?fair=0` flips it. Production already identifies a fair
-       offer on the front end, so the real page reads its own flag too and this
-       is the contract rather than a simplification. */
-    var OV_FAIR = _params.get('fair') === '0' ? false : null;
     /* AUTOVEX EXCLUSIVE (design-specs/autovex-exclusive.html). In v2 the contact
        step asked a required yes/no; a seller who answered yes is thanked on the
        warm-up card, and the offers-waiting hero's body is replaced. Any other
@@ -1028,10 +629,8 @@
        refuses a reply below the standing amount and `CloseNegotiation`
        preserves it — the clamp mirrors that rather than trusting the seed.
 
-       ONE definition, because three places read it and they must agree: the
-       card's big figure, the accept handler that commits the sale, and the
-       price-belief bar. The card and the accept handler each had their own copy
-       of this calculation; the bar would have been the third. */
+       ONE definition, because the card's big figure and the accept handler
+       that commits the sale must agree. */
     function standingAmount(offer) {
       if (!offer) return 0;
       var neg = NEGOTIATIONS[offer.id];
@@ -1247,10 +846,6 @@
       registration_number: _funnelCar.plate, asking_price: _funnelAskingPrice, price_estimation: _funnelAskingPrice,
       published_at: _now() - 8 * 86400,
       auction_ends_at: _now() - REACTION - 7200,
-      /* Every seeded auction is a fair offer unless `?fair=0` says otherwise —
-         the states this arm speaks to are the common case, and the exception is
-         what needs switching to. */
-      fair_offer: true,
     };
 
     var DEALERS = {
@@ -1439,7 +1034,6 @@
           d.request.second_highest_offer = d.offers[1].amount;
         }
       }
-      if (OV_FAIR === false) d.request.fair_offer = false;
 
       // Apply price overrides from URL params
       if (OV_ASKING  !== null && OV_ASKING  !== undefined) {
@@ -1678,62 +1272,6 @@
        only use excellent_auction.png and not_great_auction.png. */
     var WARMUP_AUCTION_ENDED = { heading: 'Hyvä tarjouskilpailu takana!', message: 'Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.', image: 'excellent_auction.png' };
 
-    /* v3 KEEPS THE WARM-UP AND RE-AIMS IT (2026-09-28, Jussi). Prod's card is a
-       beat before the reveal that celebrates the auction; v3's uses that beat
-       to plant the Nettiauto distinction BEFORE the number lands, so the seller
-       reads the offer already holding the right frame instead of forming a
-       reaction and meeting the correction afterwards. That is the whole reason
-       to spend a screen on it.
-
-       PRICE TIERS ONLY. `no_offers` and `offers_expired` fall through to prod's
-       own cards: a comparison against dealership asking prices means nothing to
-       a seller who has no offer to compare.
-
-       Placeholder copy, mine — the header and body are what Jussi asked for a
-       starting point on. The badge, the image and the CTA are prod's and are
-       deliberately untouched. */
-    var WARMUP_V3_TIERS = {
-      heading: 'Pidä mielessä, kun vertaat hintoja',
-      message: 'Nettiauton hinnat eivät vertaudu tarjoukseesi. Tarjouksesi on summa, jonka saat autostasi nyt.',
-      image: 'excellent_auction.png',
-      /* THE CTA CHANGES TOO, WHICH THE FIRST DRAFT DID NOT. `Katso tulokset`
-         opens a reveal; `Ymmärrän, jatka` asks the seller to acknowledge the
-         point before the number appears. That turns the screen from a beat
-         into a small gate — worth knowing, since it is the one thing here that
-         changes what the seller DOES rather than what they read. */
-      cta: 'Ymmärrän, jatka'
-    };
-    var WARMUP_COPY_V3 = {
-      excellent_auction:    WARMUP_V3_TIERS,
-      matches_expectations: WARMUP_V3_TIERS,
-      good_auction:         WARMUP_V3_TIERS,
-      not_great_auction:    WARMUP_V3_TIERS
-    };
-
-    /* v4 TAKES THE OPPOSITE APPROACH TO v3, and that is the point of it.
-       v3 REPLACES prod's celebration with the Nettiauto correction, so the
-       seller reads the point instead of the congratulation. v4 leaves prod's
-       card exactly as it is — badge, illustration, heading, body, `Katso
-       tulokset` — and APPENDS one info line under the CTA. Lower blast radius:
-       nothing prod says is taken away, and the screen is still the beat it
-       always was rather than a small gate.
-
-       It therefore names only a `note`. Everything else falls through to
-       `WARMUP_AUCTION_ENDED`, so prod's copy cannot drift out of step with it,
-       and the CTA keeps the markup's own label through the `wc.cta` fallback.
-
-       Same four price tiers as v3, for the same reason: a comparison against
-       dealership asking prices means nothing to a seller with no offer. */
-    var WARMUP_V4_NOTE = {
-      note: 'Muistathan, että Nettiauton hintaa ei kannata verrata saamaasi tarjoukseen. Pyyntihinta ei ole sama asia kuin saamasi tarjous.'
-    };
-    var WARMUP_COPY_V4 = {
-      excellent_auction:    WARMUP_V4_NOTE,
-      matches_expectations: WARMUP_V4_NOTE,
-      good_auction:         WARMUP_V4_NOTE,
-      not_great_auction:    WARMUP_V4_NOTE
-    };
-
     var WARMUP_COPY = {
       excellent_auction:    WARMUP_AUCTION_ENDED,
       matches_expectations: WARMUP_AUCTION_ENDED,
@@ -1938,13 +1476,6 @@
         '</div>';
       }
 
-      /* v2 moves initiating a counter-offer into the triage, so the card can
-         carry accept alone. The button survives when a negotiation already
-         exists - there it is how the seller opens the thread and reads the
-         dealership's reply, which is not an invitation to negotiate. */
-      var negIsReply = status === 'negotiation' || status === 'negotiation_stopped';
-      if (ID_V2 && !negIsReply) showNeg = false;
-
       // Negotiate button
       if (showNeg) {
         html += '<div class="relative">' +
@@ -2111,565 +1642,8 @@
       '</div>';
     }
 
-    /* ── The price belief — Informed decision, v1 only ────────────────────
-       "Mutta näin vastaavia autoja myytävän tuhansia kalliimmalla." The single
-       largest reason a seller rejects, and almost always the same mistake: the
-       number they saw is a dealership's ADVERTISED price, which is not what any
-       seller was paid for that car.
-
-       IT IS AN EQUATION, AND IT HAS TO READ IN ONE LOOK. Two named prices are
-       the heroes — what the seller was paid, and what the dealership asks — and
-       between them sit four chips for the things a seller forgot were in the
-       second number. The bars do the arguing: the lower one is shorter by
-       exactly the room the chips take up. **No sentence should be needed to
-       explain it, and none is present.** An earlier version stated the point in
-       two paragraphs above and below a list of rows; it read as a FAQ, and the
-       prose was doing work the picture should do.
-
-       IT IS BUILT UPWARDS, which is the whole design. The seller's price comes
-       FIRST and the rest is added to reach the advertised figure. A diagram
-       that subtracts from the sticker price says "they took this from you"; one
-       that adds to the seller's price says "they added this to yours" — same
-       facts, accurate causal direction, none of the resentment.
-
-       NO FIGURES — no euros, no percentages, no example car. The bar widths are
-       a schematic with no axis and nothing to read a number off. The seller
-       needs the construction, not the arithmetic; numbers would invite the two
-       reactions the block exists to avoid, arguing with our sums and resenting
-       a margin.
-
-       NO ALTERNATIVE ROUTE IS NAMED. Not a private sale, not a trade-in, not
-       another dealership. The block answers why that number was bigger and
-       stops — naming a route we would rather the seller did not take would undo
-       the point of the whole arm. The three-tier display the category uses
-       (KBB's Trade-In / Private Party / Typical Listing) was considered and
-       rejected on exactly this ground.
-
-       Copy is placeholder pending the team's own wording. */
-    /* THE BAR NOW CARRIES THE SELLER'S OWN OFFER, and that is a deliberate
-       reversal worth understanding before anyone edits it.
-
-       It used to show a generic resold car with the green labelled
-       `Edellisen omistajan osuus` — somebody else's car, no figure anywhere, and
-       a caption telling the seller to compare their offer to it. Safe, and one
-       inference short: the seller had to place themselves in the diagram.
-
-       Their own offer in the green removes that step entirely. THE COST is that
-       a real figure on a segment of known width implies the total — 11 500 € at
-       79% implies roughly 14 500 € — so the block now quietly says what the
-       seller's car might be advertised for, even though no total is printed.
-       Known and accepted for relatability; recorded so nobody meets it as a
-       surprise. If it ever has to go back, the previous-owner label and the
-       comparison caption are the shape to return to.
-
-       ONE figure only. The remainder is labelled `Kulut` and nothing else — a
-       euro amount there would turn "what a dealership adds" into "what they
-       take off your price", which is the reaction the whole block is built to
-       avoid. */
-    /* AuctionStats gives every figure an icon, `fill-current text-blue-400` at
-       18px with a `gap-1.5`. This is the same kind of row, so the seller's
-       figure gets one too. `ph-fill-coins` is prod's own, the icon AuctionStats
-       uses for its B2B reserve-price cell — path data verbatim from
-       `iconRegistry.js`, which took it from prod's `resources/assets/icons/`.
-       Phosphor FILL, like the rest of that set: a stroke-only outline renders
-       as a solid blob against `fill="currentColor"`. */
-    var ICO_COINS = '<svg class="fill-current text-green-700 flex-shrink-0" width="18" height="18" viewBox="0 0 256 256" role="img" aria-hidden="true" fill="currentColor"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM56,146.87C36.41,141.4,24,132.39,24,124V109.93c8.16,5.78,19.09,10.44,32,13.57Zm80-23.37c12.91-3.13,23.84-7.79,32-13.57V124c0,8.39-12.41,17.4-32,22.87Zm-16,71.37C100.41,189.4,88,180.39,88,172v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41Zm0-44.62A163,163,0,0,1,96,152a163,163,0,0,1-24-1.75V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54Zm64,48a165.45,165.45,0,0,1-48,0V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54ZM232,172c0,8.39-12.41,17.4-32,22.87V171.5c12.91-3.13,23.84-7.79,32-13.57Z"/></svg>';
-
-    /* The chip and the arrow are MARKUP PRIMITIVES, shared by the two chains
-       below on purpose: they carry the geometry (`.belief-chip`, `.belief-op`)
-       and nothing about what a term means. v1's chain and v2's chain own their
-       own CONTENT and are free to diverge — which is the point of keeping the
-       arms separate — while still reading as one visual grammar. If v2 ever
-       needs a different chip SHAPE it gets its own primitive rather than a
-       flag on this one. */
-    function beliefChip(cls, label, sub, coins) {
-      var own      = cls.indexOf('belief-chip--own') > -1;
-      var labelCls = own ? 'text-green-900' : 'text-slate-800';
-      var subCls   = own ? 'text-green-900' : 'text-slate-500';
-      return '<div class="belief-chip ' + cls + ' flex-1 min-w-0">'
-        +      '<span class="flex items-center gap-1.5">'
-        +        (coins ? ICO_COINS : '')
-        +        '<span class="font-dm text-base font-bold ' + labelCls + '">' + label + '</span>'
-        +      '</span>'
-        +      (sub ? '<p class="font-dm text-xs ' + subCls + '">' + sub + '</p>' : '')
-        +    '</div>';
-    }
-    var BELIEF_ARROW = '<span class="belief-op font-dm text-base font-bold text-slate-800 flex-shrink-0" aria-hidden="true">&rarr;</span>';
-    /* v3's operator. Same class as the arrow, so it centres on the row and
-       becomes a row separator when the bar stacks; a rotated plus is a plus. */
-    var BELIEF_PLUS = '<span class="belief-op font-dm text-base font-bold text-slate-800 flex-shrink-0" aria-hidden="true">+</span>';
-
-    var BELIEF_FOOTNOTE = '<p class="belief-note font-dm text-xs text-slate-600 mt-7">*Jälleenmyyntiin liittyy autosta riippuen valmistelua, kuluja ja myyjän vastuuta.</p>';
-
-    /* ── Triage — Informed decision v2 ────────────────────────────────────
-       The seller names what they are weighing up, and only that branch answers.
-       It is the reject survey's own taxonomy, asked BEFORE the decision instead
-       of after it: same concerns, so the answers can be written once, and the
-       survey stays untouched as the measurement of whether asking earlier
-       changed anything.
-
-       Three design constraints, each from the simulated runs:
-       - nothing is expanded on load, so a seller without a doubt is not handed
-         one - the labels are the whole exposure;
-       - every branch answers honestly, including the one that ends in "then
-         take the other offer". A block that only ever argues one way reads as
-         objection handling, which is what the sceptical persona named;
-       - the counter-offer lives here rather than on the card, so the offer
-         carries accept alone and negotiating is a considered choice rather than
-         the second button on the page.
-
-       ALL COPY IS PLACEHOLDER, like the rest of this initiative. */
-    /* NOTHING IN HERE READS SELLER DATA except the offer's id, which only
-       routes the counter-offer button. No amount, no counts, no dates — every
-       branch says the same thing to every seller.
-
-       That is a design decision, not an omission. The result block above
-       already prints this auction's figures, so repeating them here taught
-       nothing and cost a second place they could go stale. It also means the
-       block does not depend on the fair-offer gate to stay true: it is kept
-       behind that gate today, but only two phrases would have to change if it
-       were widened — see the `low` branch. */
-    function buildTriage(offer) {
-      /* negStatus returns 0 for a counter-offer still awaiting a reply, so this
-         tests against null rather than truthiness - `!!0` would re-invite a
-         negotiation that is already running. */
-      var hasNeg = negStatus(NEGOTIATIONS[offer.id]) !== null;
-
-      /* The invitation is only honest while there is no negotiation running.
-         Once one exists the card already carries `Näytä vastaus`, so both
-         branches that would offer a counter-offer point at it instead of
-         opening a second entry to the same modal. */
-      var NEG_RUNNING = '<p>Olet jo tehnyt vastatarjouksen. Näet neuvottelun tilanteen tarjouksen kohdalta.</p>';
-      var NEG_BTN = '<p><button class="triage-cta" data-action="negotiate-offer" data-offer-id="' + offer.id + '">Tee vastatarjous</button></p>';
-
-      var items = [
-        /* THE TWO PHRASES THAT TIE THIS BLOCK TO THE FAIR-OFFER GATE are
-           `onnistuneen` and `suosittelemme hyväksymään`. Everything else in
-           the triage is true of any auction; these two are a claim about THIS
-           result, so widening the audience means rewording this sentence and
-           nothing else. Recorded here rather than in the gate, because that is
-           where someone widening it will be reading.
-
-           The counts are deliberately absent: the result block prints them
-           directly above, and a seller who opened this branch has scrolled
-           past that row. What they are missing is not the figures but what
-           the figures MEAN. */
-        { id: 'low',
-          q: 'Hinta tuntuu matalalta',
-          a: '<p>Korkein tarjous on onnistuneen tarjouskilpailun tulos. Autoliikkeet perehtyivät autoosi ja korottivat tarjouksiaan, joten hinta on se, mitä autostasi ollaan nyt valmiita maksamaan.</p>' +
-             (hasNeg
-               ? NEG_RUNNING
-               : '<p>Jos et ole täysin tyytyväinen saamaasi tarjoukseen, voit tehdä vastatarjouksen korkeimmalle tarjoajalle. Nykyinen tarjous pysyy voimassa neuvottelun ajan.</p>' + NEG_BTN) },
-        { id: 'elsewhere',
-          q: 'Näin Nettiautossa korkeampia hintoja',
-          a: buildResaleChain() },
-        /* This branch ends in a counter-offer rather than in "take the other
-           one". The earlier version told the seller to leave, which is honest
-           and gives them nothing to do here; naming the SAME TERMS as the thing
-           to negotiate over keeps the comparison fair and leaves an action. */
-        { id: 'other-offer',
-          q: 'Minulla on toinen tarjous',
-          a: '<p>Vertaa tarjouksia samoilla ehdoilla. Onko toinen tarjous sidottu uuden auton ostoon, kuka hoitaa paperityöt ja vastuun, ja milloin rahat ovat tilillä.</p>' +
-             '<p>Jos toinen tarjous on näillä ehdoilla parempi, suosittelemme neuvottelemaan korkeimman AutoVex-tarjouksen tehneen liikkeen kanssa samoista ehdoista.</p>' +
-             (hasNeg ? NEG_RUNNING : NEG_BTN) },
-        { id: 'timing',
-          q: 'En tiedä kannattaako myydä nyt',
-          a: '<p>Tarjous on voimassa vain rajoitetun ajan.</p>' +
-             '<p>Voit julkaista ilmoituksen myöhemmin uudelleen, mutta tarjoukset muodostuvat silloisen markkinatilanteen mukaan. Autoliikkeet myös tarjoavat harvemmin autosta, jonka ne ovat jo nähneet aiemmassa tarjouskilpailussa.</p>' }
-      ];
-      var html = '<p class="text-base text-slate-700 mb-4">Kerro mikä mietityttää, niin vastaamme siihen.</p>';
-      items.forEach(function (it) {
-        html += '<div class="triage-item" data-triage="' + it.id + '">' +
-          '<button type="button" class="triage-btn" data-action="triage-toggle" aria-expanded="false">' +
-            '<span>' + it.q + '</span>' +
-            '<svg class="triage-caret" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80A8 8 0 0 1 53.66 90.34L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z"/></svg>' +
-          '</button>' +
-          '<div class="triage-panel">' + it.a + '</div>' +
-        '</div>';
-      });
-      return html;
-    }
-
-    function buildBelief() {
-      /* THIS REPLACED THE `Näin vertaat tarjoustasi` EQUATION (2026-09-18), and
-         it came out of the ideation set rather than from another pass at the
-         original. Same three terms and the same palette, but the operators are
-         ARROWS and the middle term names a PHASE rather than a quantity — an
-         equation asks to be solved, a sequence does not, and you cannot
-         subtract `Jälleenmyynti` the way you can subtract `Kulut`.
-
-         THE LEAD LINE IS THE WHOLE CORRECTION and it is the strongest sentence
-         this initiative has produced. It stops arguing about the size of the
-         gap and says the advertised number is SILENT about the seller's side:
-         the reader completes the parallel themselves — that car had a previous
-         owner who was paid something invisible, and they are that person now.
-         Nothing in it defends anyone, so there is nothing for a seller who
-         already "knows how they trick us" to bounce off.
-
-         IT SAYS `Autoliikkeen`, NOT `Myynti-ilmoituksen`, AND THAT IS NOT A
-         PREFERENCE. `ilmoitus` is the SELLER's word everywhere else in this
-         product — `Lähetä ilmoitus` on the funnel's submit, `Ilmoituksesi
-         tarkistetaan` on the success screen, `Pyyntihintasi` on the preview
-         sheet. A seller who published an ad twenty minutes ago reads
-         "myynti-ilmoituksen pyyntihinta" as THEIRS. It is the same trap that
-         killed `Auto-ilmoituksien pyyntihinnat…` an iteration earlier; naming
-         the dealership is what closes it, and the third term follows the lead
-         to `Liikkeen pyyntihinta` so the collision is gone from both places.
-
-         The middle term stays DASHED for the reason it always was: a dashed box
-         reads as a blank to be filled rather than as a quantity, so no
-         proportion is claimed and there is nothing to run backwards. Giving it
-         a figure breaks the block.
-
-         `vastuu` IS THE LOAD-BEARING WORD NOW (2026-09-18, Jussi's addition).
-         It means the dealership's responsibility for the car AFTER it sells it
-         on. The block does not assert this as fact and must not start to: the
-         reasoning it invites is that a dealership which carries that liability
-         has reason to put the car right first, so whatever a repair or a set of
-         tyres cost is already inside the advertised price. **That is why the
-         footnote no longer lists costs.** A list states as fact what is really
-         an assumption about one car; `vastuu` carries the same idea as an
-         assumption, which is the honest form of it.
-
-         So the footnote describes what reselling INVOLVES rather than what it
-         COSTS, hedged with `autosta riippuen`. Do not turn it back into a list
-         — the old six-item version existed to outrun what a reader could list
-         themselves, and that mechanism is deliberately retired here.
-
-         THE THIRD TERM IS `Autoliikkeen pyyntihinta` NOW (2026-09-28), so the
-         `ilmoitus` collision documented below is gone from this arm too: that
-         word is the SELLER's everywhere else in the product, and this label is
-         the last place it was still naming the dealership's listing.
-
-         THE FIRST TERM NO LONGER CARRIES THE AMOUNT, which is why this takes
-         no arguments. It read `standingAmount(offer)` and now says
-         `Saamasi tarjous` — so nothing in this block goes stale against the
-         offer card, and nothing here depends on a negotiation. Putting the
-         figure back means restoring the parameter and its call site together;
-         `fmtCurrency` is still available. */
-      var html = '<p class="font-dm text-base text-slate-700 mb-4">Muistathan kun vertaat hintoja, että AutoVex-tarjoukset ja Nettiauton hinnat tarkoittavat eri asioita. Autoliikkeen pyyntihinta ei kerro, mitä auton edelliselle omistajalle on maksettu.</p>';
-
-      html += '<div class="belief-eq flex items-stretch gap-3">'
-        +      beliefChip('belief-chip--own', 'Saamasi tarjous', 'Sinulle maksettava summa', true)
-        +      BELIEF_ARROW
-        +      beliefChip('belief-chip--unknown', 'Jälleenmyynti', 'Kulut, vastuu, riski ja kate', false)
-        +      BELIEF_ARROW
-        +      beliefChip('', 'Autoliikkeen pyyntihinta', '', false)
-        +    '</div>';
-
-      html += BELIEF_FOOTNOTE;
-
-      return html;
-    }
-
-    /* ── The Nettiauto bar — Informed decision v3 only ──────────────
-       Jussi's Figma frame `7275:227`, transcribed. It is v1's argument in a
-       different grammar: v1 walks a SEQUENCE from the seller's offer to the
-       advertised price, v3 states the WHOLE first and shows the two parts it
-       is made of.
-
-       THAT IS WHY THE THIRD TERM IS GONE. `Nettiauton hinta sisältää:` names
-       the advertised price in words, so a chip for it would be the same thing
-       twice — once as a label and once as a box.
-
-       **The lead's dash was corrected to a comma.** Finnish puts a comma after
-       a fronted `jos`-clause; the Figma frame still has the en dash. Copy is
-       otherwise verbatim from that frame. */
-    function buildNettiauto() {
-      var html = '<p class="font-dm text-base text-slate-700">Jos vertaat hintoja, muista, että Nettiauton hinnat ja saamasi AutoVex-tarjous tarkoittavat eri asioita. Nettiauton hinta ei kerro, mitä liike maksaa autostasi.</p>';
-      html += '<p class="font-dm text-base font-bold text-slate-800 mt-4">Nettiauton hinta:</p>';
-
-      html += '<div class="na-bar mt-4">'
-        +      beliefChip('belief-chip--own', 'Sisäänosto', 'Sinulle maksettava summa', true)
-        +      BELIEF_PLUS
-        +      beliefChip('belief-chip--unknown', 'Jälleenmyynti', 'Kulut, riski ja kate', false)
-        +    '</div>';
-
-      html += BELIEF_FOOTNOTE;
-      return html;
-    }
-
-    /* ── The side-by-side comparison — Informed decision v4 only ────────
-       Jussi's Figma frame `7275:227`, which he edited IN PLACE over the v3
-       frame for the second time — so that id now holds v4.
-
-       IT STOPS COMPOSING AND STARTS COMPARING. v1 walks offer → resale →
-       asking price; v3 states the asking price and shows its two parts. Both
-       are ONE row the reader has to resolve. This is two columns: what AutoVex
-       pays, and what a Nettiauto listing is made of. The reader puts them side
-       by side rather than doing arithmetic, which is the objection every
-       version of this block has been designed around.
-
-       THE BOTTOM ALIGNMENT IS THE CLAIM, and nothing states it in words. The
-       green chip lands level with `Sisäänosto`, so the seller's offer sits
-       where the dealership's purchase price sits and `Jälleenmyynti` is what
-       the listing adds on top. See `.na-cmp-row`.
-
-       `Edelliselle omistajalle maksettu summa` IS THE PREVIOUS-OWNER FRAMING,
-       BACK — and here it earns its place where it did not in v1. The right
-       column describes some other car on Nettiauto, so its purchase price
-       really was paid to a previous owner; the left column is this seller's
-       own. The parallel is drawn by the two columns rather than left as an
-       inference, which is what the framing always needed and never had.
-
-       IT READS THE SELLER'S OWN OFFER. `standingAmount(offer)` — the same
-       definition the card and the accept handler use, so a negotiation moves
-       this figure with them. **That makes v4 the only live arm with a figure
-       in this block, and the only one that can go stale against the offer
-       card.** It is a fact we hold rather than an example we made up, which is
-       what separates it from the arithmetic the other versions refuse.
-
-       THE GREY PAIR IS ONE BOX, NOT TWO. `Kulut ja kate` sits directly on
-       `Sisäänosto` with their borders merged (see `.na-cmp-stack`), so the two
-       read as the listing price's two parts rather than as two separate facts.
-       Both are label-only — every sub-label came out over three passes, which
-       is what lets the pair take a tinted fill at all (see `.na-cmp-chip`).
-
-       Two things kept from the page rather than the frame, both one-liners if
-       they are deliberate: the two grey labels' `#64758B` is one digit off
-       slate-500 `#64748B`, so both use the token; and the green chip's amount
-       stays `text-green-900` (8.70:1) where the frame now says green-800
-       (6.81:1) — that colour lives in the SHARED `beliefChip`, so changing it
-       would move v1, v2 and v3 with it. */
-    function naCmpChip(label, sub) {
-      return '<div class="belief-chip belief-chip--unknown na-cmp-chip">'
-        +      '<span class="font-dm text-base font-bold text-slate-500">' + label + '</span>'
-        +      (sub ? '<span class="font-dm text-xs text-slate-500">' + sub + '</span>' : '')
-        +    '</div>';
-    }
-
-    function buildNettiautoCompare(offer) {
-      var html = '<p class="font-dm text-base text-slate-700">Jos vertaat hintoja, muista, että Nettiauton hinnat ja saamasi AutoVex-tarjous tarkoittavat eri asioita. Tarjouksesi on kilpailutettu hinta, jonka autoliike on valmis maksamaan autostasi nyt. Nettiauton hinta on pyyntihinta, joka sisältää kaikki auton kulut ja katteen.</p>';
-
-      html += '<div class="na-cmp-row mt-4">'
-        +      '<div class="na-cmp-col na-cmp-col--offer">'
-        +        '<p class="font-dm text-base font-bold text-slate-950">AutoVex-tarjouksesi:</p>'
-        +        beliefChip('belief-chip--own', fmtCurrency(standingAmount(offer)), 'Sinulle maksettava summa', true)
-        +      '</div>'
-        +      '<div class="na-cmp-col na-cmp-col--listing">'
-        +        '<p class="font-dm text-base font-bold text-slate-600">Nettiauton hinta:</p>'
-        +        '<div class="na-cmp-stack">'
-        +          naCmpChip('Kulut ja kate', '')
-        +          naCmpChip('Sisäänosto', '')
-        +        '</div>'
-        +      '</div>'
-        +    '</div>';
-
-      html += '<p class="belief-note font-dm text-xs text-slate-600 mt-4">*Jälleenmyyntiin sisältyvät autosta riippuen kulut, vastuu, riski, kate ja tinkimisvara.</p>';
-      return html;
-    }
-
-    /* ── The resale chain — Informed decision v2 only ─────────────────────
-       v1's `buildBelief` and this are DELIBERATELY SEPARATE FUNCTIONS, not one
-       with a flag. The two arms are alternatives the team will choose between,
-       so their content has to be free to move independently; a shared body
-       with a `static` switch is how they quietly converge again.
-
-       WHAT MAKES THIS ONE DIFFERENT: it carries NO SELLER DATA. v1 opens the
-       chain on the seller's own figure, which is relatable and ties the block
-       to one auction. This one opens on `Sisäänosto` — what a dealership pays
-       the previous owner, in the general case — so the whole block is a
-       statement about how resale works rather than about this car.
-
-       Three consequences, all of them the point:
-       - it says the same thing to every seller, so it survives being shown
-         outside the fair-offer audience if that is ever widened;
-       - nothing in it can go stale against the offer card or a negotiation;
-       - the seller has to place themselves in the chain, which is the one
-         inference v1 removed on purpose. That is the trade, and it is the
-         reason both arms exist.
-
-       `Autoliikkeen pyyntihinta` closes the chain, so the term the lead argues
-       about and the term the chain arrives at are the same words. **v1 says
-       this too since 2026-09-28**, so the third term is no longer one of the
-       differences between the arms — see the table in CLAUDE.md for what is
-       left of them. */
-    function buildResaleChain() {
-      var html = '<p class="font-dm text-base text-slate-700 mb-4">Autoliikkeen pyyntihinta ei kerro, mitä auton edelliselle omistajalle on maksettu tai välttämättä mihin hintaan auto myydään.</p>';
-
-      /* `Saamasi tarjous`, not `Edelliselle omistajalle` (2026-09-24, Jussi).
-         The chain is a general model of how a dealership prices a car, and the
-         old sub-label described the OTHER car in the lead line — leaving the
-         seller to work out that they stand in the same place. This one says it:
-         the near end of the chain is their offer, the far end is the number
-         they saw advertised. **It names no figure**, so the block stays static
-         and the sentence stays true at any price.
-
-         The green and the coins stay for the same reason they always did: it is
-         the money step and the term the seller has to identify with, and three
-         grey boxes would leave the sequence with no start. */
-      html += '<div class="belief-eq flex items-stretch gap-3">'
-        +      beliefChip('belief-chip--own', 'Sisäänosto', 'Saamasi tarjous', true)
-        +      BELIEF_ARROW
-        +      beliefChip('belief-chip--unknown resale-paper', 'Jälleenmyynti', 'Kulut, vastuu, riski ja kate', false)
-        +      BELIEF_ARROW
-        +      beliefChip('resale-paper', 'Autoliikkeen pyyntihinta', '', false)
-        +    '</div>';
-
-      /* Its OWN footnote, not `BELIEF_FOOTNOTE`, so the two arms' strings and
-         spacing can move apart — they happen to agree at 16px today. See
-         `.resale-chain`
-         in the stylesheet. Forking a 12-word string is the cost of the two arms
-         being free to move apart. */
-      html += '<p class="resale-note font-dm text-xs text-slate-600">*Jälleenmyyntiin liittyy autosta riippuen valmistelua, kuluja ja myyjän vastuuta.</p>';
-      return '<div class="resale-chain">' + html + '</div>';
-    }
-
-    /* ── Informed decision, v1: the auction result, read back as an argument ──
-       The stats row says 25 and 25. It never says what those two numbers are
-       FOR, and the seller's real question at this point is "is this a good
-       offer?" — which two bare figures and a bid-progression chart answer only
-       for a reader who already knows how a C2B auction works. The chart is the
-       clearest case: it draws the bids RISING, which looks like evidence and
-       is really just the shape every ascending auction makes.
-
-       So in this arm the chart and the date row come out, and what replaces
-       them is the warm-up screen's own shape — illustration, badge, headline,
-       one short paragraph — reading those figures back as the argument they
-       are. It closes on what the seller GAINED rather than on another fact:
-       "Nyt tiedät, mitä autostasi ollaan valmiita maksamaan" is the auction's
-       value stated as knowledge, which is the thing sellers who carry the
-       result to a local dealership have already worked out for themselves.
-       Deliberately NOT a comparison against what one dealership would have
-       offered — we hold no such figure, and a seller told "we beat a single
-       dealer by X" is being invited to go and check, which costs the decision
-       time the arm exists to shorten.
-
-       The mechanic is the whole point, and Jussi's wording makes it TWO
-       claims rather than one: the dealerships are professionals who looked at
-       the listing, and they bid against each other. So the top bid is an expert
-       field's competitive result rather than one buyer's opinion. Then AutoVex
-       says so in its own voice and recommends accepting, which is the sentence
-       the seller is looking for and the one nothing on this page says today.
-
-       An earlier draft argued from blind independent valuation instead ("each
-       dealership priced the car itself and did not see the other offers").
-       Replaced deliberately: it is a mechanic a seller has to be taught before
-       it means anything, where "professionals looked at your ad and competed
-       for it" lands on first reading. Worth knowing if anyone wonders why the
-       blindness of the bidding is not mentioned — it is true, it just does not
-       carry the argument for a reader who has never run an auction.
-
-       The illustration is the warm-up's own `excellent_auction.png`. A seller
-       who came through the warm-up therefore meets it twice, two screens
-       apart — deliberate, because this section is the explanation that screen's
-       "Hyvä tarjouskilpailu takana!" never gave.
-
-       TWO GATES, and in both the fallback is today's design with nothing
-       removed — the chart and the date row, exactly as control draws them.
-
-       `buyers >= 4`, because below that the argument is simply false. A thin
-       auction is its own state and needs its own version of this block; that
-       version is not designed, and showing this one there would be the worst
-       available answer to "is this a good offer?". No open-decision scenario
-       reaches it — every one of them seeds 25 bidders and the bar's price
-       fields do not touch `buyers` — so it is a guard rather than a second
-       state to review.
-
-       And the same open-decision list the other two sections of this arm use.
-       The insights block itself is NOT gated on it in prod, so the verdict
-       would otherwise appear on an accepted and a rejected auction too. After a
-       rejection, "we consider that a competitive price" is the service telling
-       a seller who has just walked away that they were wrong; there is no
-       decision left for it to help with, and it costs trust to make the point.
-
-       The section keeps prod's own `Tarjouskilpailun tiedot`. The block is now
-       an argument rather than a record, so that title undersells it; left as an
-       open question on the spec page rather than changed in passing.
-
-       All Finnish here is mine and unapproved, same as the rest of this
-       initiative. */
-    var VERDICT_MIN_BIDDERS = 4;
-
-    /* Reads the two COUNTS and no euro amount — the copy points at the offer
-       card rather than quoting a price, so nothing here can go stale against
-       the number beside it, and it works unchanged on a final offer. */
-    function buildAuctionVerdict(buyers, offerCount, auctionAmount, statsHtml) {
-      /* ORDER: verdict, then the explanation, then the figures — the figures
-         used to lead and now close. Reading it that way, the block answers
-         "is this a good offer?" in its first line and spends the rest earning
-         it, rather than opening on two numbers whose relevance the seller has
-         to take on trust until they reach the sentence at the bottom. The
-         figures are evidence, and evidence reads better after the claim.
-
-         No rules anywhere in here. Each block carries its own frame or none,
-         and 20px of space is what separates them. */
-      var h = '';
-
-      /* The recommendation, reduced from a painted block to a tag and moved to
-         sit directly above the headline. It keeps the verdict green — green
-         means one thing on this page, the accepting direction — and it is still
-         the only place where AutoVex states a view rather than reporting one.
-         It names no euro figure and reads no amount, so it cannot go stale
-         against the card above and works unchanged on a final offer.
-
-         The tag shape is the warm-up badge's own (`px-2 py-1 text-xs rounded
-         border`), so the page has one idiom for a tag rather than two. */
-      var TAG_RECOMMEND =
-        '<span class="verdict-tag inline-flex items-center px-2 py-1 text-xs rounded border '
-        + 'bg-green-50 border-green-500 font-dm font-bold text-green-900">'
-        + 'Suosittelemme hyväksymään</span>';
-
-      /* THE SEAL IS AutoVex'S MARK ON THE PROCESS, AND ITS COLOUR SAYS SO.
-         This page already assigns blue to what AutoVex does — the section
-         icons, AuctionStats' own figures — and GREEN to the accepting
-         direction. A green seal here would be the recommendation stated twice
-         in colour, forty pixels under the green verdict block, which is the
-         exact fault that merged the old lime badge and blue strip into that one
-         block in the first place. Blue also carries the point the copy makes:
-         AutoVex ran the auction, the dealership made the offer, and accepting
-         it is the green act.
-
-         It replaces `excellent_auction.png` at a fraction of the size — the
-         illustration is being phased out product-wide, and at 48px the block
-         stops being an illustration beside a paragraph and becomes one line
-         with a stamp on it. The asset stays in the repo: `control`'s warm-up
-         screen still draws it.
-
-         Amber was the other candidate and is unavailable: on this page amber
-         means "something new arrived" (the negotiation's reply state). */
-      var ICO_SEAL = '<svg width="48" height="48" viewBox="0 0 256 256" fill="currentColor" class="text-blue-600 flex-shrink-0" aria-hidden="true"><path d="M228.75 100.05c-3.52-3.67-7.15-7.46-8.34-10.33-1.06-2.56-1.14-7.83-1.21-12.47-.15-10-.34-22.44-9.18-31.27s-21.27-9-31.27-9.18c-4.64-.07-9.91-.15-12.47-1.21-2.87-1.19-6.66-4.82-10.33-8.34C148.87 20.46 140.05 12 128 12s-20.87 8.46-27.95 15.25c-3.67 3.52-7.46 7.15-10.33 8.34-2.56 1.06-7.83 1.14-12.47 1.21-10 .2-22.44.34-31.25 9.2s-9 21.25-9.2 31.25c-.07 4.64-.15 9.91-1.21 12.47-1.19 2.87-4.82 6.66-8.34 10.33C20.46 107.13 12 116 12 128s8.46 20.87 15.25 28c3.52 3.67 7.15 7.46 8.34 10.33 1.06 2.56 1.14 7.83 1.21 12.47.15 10 .34 22.44 9.18 31.27s21.27 9 31.27 9.18c4.64.07 9.91.15 12.47 1.21 2.87 1.19 6.66 4.82 10.33 8.34C107.13 235.54 116 244 128 244s20.87-8.46 27.95-15.25c3.67-3.52 7.46-7.15 10.33-8.34 2.56-1.06 7.83-1.14 12.47-1.21 10-.15 22.44-.34 31.27-9.18s9-21.27 9.18-31.27c.07-4.64.15-9.91 1.21-12.47 1.19-2.87 4.82-6.66 8.34-10.33 6.79-7.08 15.25-15.9 15.25-27.95s-8.46-20.87-15.25-27.95m-52.26-4.53a12 12 0 0 1 0 17l-56 56a12 12 0 0 1-17 0l-24-24a12 12 0 1 1 17-17L112 143l47.51-47.52a12 12 0 0 1 16.98.04Z"/></svg>';
-
-      /* One row at every width now. The illustration needed the phone layout to
-         centre it above the text; a 48px stamp does not, so the block reads the
-         same way on both and loses the stacked variant entirely. */
-      h += '<div class="flex items-start gap-4">'
-        +    ICO_SEAL
-        +    '<div class="flex-1 min-w-0">'
-        +      '<div class="verdict-topline">'
-        +        TAG_RECOMMEND
-        /* `text-lg` is a CDN-default size, so it pairs its own 28px leading and
-           the h3 element rule reaches neither the size nor the leading;
-           `leading-snug` pulls it to 24.75px, matching prod's own bare-h5
-           treatment on the support banner. One step below the section's `h2` so
-           the two do not compete. */
-        +      '<h3 class="font-display text-xl font-bold leading-snug">Paras hinta autostasi on nyt selvillä!</h3>'
-        +      '</div>'
-        /* Who competed, what the competition did to the price, and AutoVex's
-           view of it.
-
-           The price is the AUCTION result, the highest offer's `amount`, not
-           `standingAmount`: a dealer's raise in a negotiation is not something
-           the competition did (prod reads `auction_amount` for the same reason).
-           On a final offer the proto's `amount` is the raised figure.
-
-           `perehtyi autoosi`, never `arvioi`: sellers do not know a person
-           looked at all, and `arvio` is the product's own word for the machine
-           estimate. */
-        +      '<p class="font-dm text-base text-slate-700 mt-2">' + buyers + ' autoliikettä perehtyi autoosi ja kilpaili siitä. Kilpailu nosti hinnan ' + auctionAmount.toLocaleString('fi-FI') + ' euroon. Pidämme sitä hyvänä markkinahintana ja suosittelemme hyväksymään tarjouksen.</p>'
-        +    '</div>'
-        +  '</div>';
-
-      /* The figures close the block. `statsHtml` is whatever the stats row
-         resolved to above — this function never builds it, so the two arms that
-         draw that row keep one definition of it. */
-      h += '<div class="mt-5">' + statsHtml + '</div>';
-
-      return h;
-    }
-
     // AuctionInsights — mirrors AuctionInsights.vue structure (dl + chart area + dates)
-    function buildInsights(req, offers, idShow) {
+    function buildInsights(req, offers) {
       var _counts    = auctionCounts(req);
       var offerCount = _counts.offers || offers.length;
       var buyers     = _counts.bidders || 0;
@@ -2685,72 +1659,16 @@
       var bidsLabel   = offerCount === 1 ? 'Tarjous'   : 'Tarjousta';
       var buyersLabel = buyers === 1     ? 'Autoliike' : 'Autoliikettä';
 
-      /* Change 1, and it is all that is left of this initiative on this row.
-         The REMOVAL shipped: prod's VWO test concluded, its consumer arm was
-         promoted, and `AuctionInsights.vue` now hides the third column behind a
-         `showAskingPrice` prop that the consumer decision page does not pass.
-         So control below is prod as it stands today — the same `dl`, two cells,
-         no asking price.
-
-         v1 is the remaining ask: the two-column stats grid the offers page
-         already shows a seller whose auction is running — same markup, labels,
-         icons and frame — so the two pages stop carrying two designs and two
-         vocabularies for the same two numbers. Visible differences beyond the
-         frame: the grid puts the label ABOVE the value where the `dl` uses
-         `order-1` to put it below, and it carries an icon beside each figure.
-
-         B2B still passes the third column (`show-asking-price` plus the
-         `reserve_price` label, "Hintavaraus"), which is why AuctionStats takes
-         an optional third cell. No prototype surface passes one.
-
-         Timer.vue's labels have no singular form, so the plural handling above
-         is control's alone. The icons are the same inline paths offers.html
-         uses (prod's `ph-bold-chart-bar` and `ph-bold-users-three`). */
+      /* Prod's consumer row: `AuctionInsights.vue` shows the third column
+         (the asking price) only behind `showAskingPrice`, which the consumer
+         decision page does not pass, so it is two cells. B2B passes it with
+         the `reserve_price` label, "Hintavaraus"; no prototype surface does. */
       var html;
-      /* Informed decision v1 takes the same grid. The two initiatives are
-         mutually exclusive on the bar (one arm at a time), so this is not a
-         combination — it is this arm asking for the row the other one proposes,
-         because the block below it argues from those two figures and a row that
-         looks like a spec sheet is the wrong frame for that. */
-      /* Dealer impressions v1 takes the grid too: its third cell follows the
-         row the offers page already draws, so both pages show one design. */
-      var statsGrid = APR_V1 || idShow || DI_ALIGNED;
+      /* Dealer impressions' aligned arms take the grid: the same AuctionStats
+         component the offers page mounts, so both pages show one design. */
+      var statsGrid = DI_ALIGNED;
       if (statsGrid) {
-        /* The AuctionStats Vue component — the same one the offers page mounts,
-           so the two pages cannot drift. It reads its figures from the data
-           attributes and mounts itself when this markup lands in the DOM. */
-        var verdictRow = idShow && buyers >= VERDICT_MIN_BIDDERS;
-
-        if (verdictRow) {
-          /* THE RESULT ROW, and it is a different row from the one above it in
-             the file even though it is the same component. Asking price removal
-             shows an auction IN PROGRESS — prod's own bids and bidders, in that
-             order. This one reports an auction's RESULT, so it leads with the
-             DEALERSHIPS and follows with the offers they made, mirroring the
-             sentence above it clause for clause. Row and copy teach one shape
-             rather than two.
-
-             `Korotuksia` (raises), not prod's `Tarjouksia yhteensä`: every bid
-             in an ascending auction raises the price, and the sentence above
-             says the competition raised it.
-
-             The ROW carries no euro figure; the sentence above names the price. A third `Korkein tarjous` cell was built
-             and dropped — the amount is already the largest thing on the offer
-             card directly above, so the cell restated it in a smaller font, and
-             it duplicated the belief block's own chip further down the page.
-             The copy answers the "where are the rest" question instead, which
-             is what that cell was really for.
-
-             `data-cells` rather than label-override props on a shared
-             component — see the prop's own note in AuctionStats.vue. */
-          var resultCells = [
-            { label: 'Autoliikkeitä',     value: buyers,     icon: 'ph-bold-users-three' },
-            { label: 'Korotuksia',        value: offerCount, icon: 'ph-bold-chart-bar' }
-          ];
-          if (DI_V1) resultCells.push({ label: 'Nähneet ostajat', value: viewers, icon: 'eye' });
-          html = '<div data-auction-stats data-cells="'
-            + JSON.stringify(resultCells).replace(/"/g, '&quot;') + '"></div>';
-        } else if (DI_V1) {
+        if (DI_V1) {
           var gridCells = [
             { label: 'Tarjouksia yhteensä', value: offerCount, icon: 'ph-bold-chart-bar' },
             { label: 'Tarjoajat',           value: buyers,     icon: 'ph-bold-users-three' },
@@ -2766,12 +1684,6 @@
         html += '<div class="flex-auto flex flex-col"><dt class="order-1 text-xs">' + bidsLabel + '</dt><dd class="font-bold">' + offerCount + '</dd></div>';
         html += '<div class="flex-auto flex flex-col"><dt class="order-1 text-xs">' + buyersLabel + '</dt><dd class="font-bold">' + buyers + '</dd></div>';
         html += '</dl>';
-      }
-
-      /* Informed decision v1 stops here: the chart and the date row are what
-         this arm replaces. Everything below is control's, untouched. */
-      if (idShow && buyers >= VERDICT_MIN_BIDDERS) {
-        return buildAuctionVerdict(buyers, offerCount, offers[0] ? offers[0].amount : 0, html);
       }
 
       // Chart — uses req.insights_data (pre-generated bid progression, mirrors offers.astro formula)
@@ -2806,15 +1718,9 @@
         var highLabelY = Math.max(highY - 6, TOP_PAD - 2);
         var LW = 74, LH = 18, LR = 3;
 
-        /* Change 2 is DONE in prod and is not an arm any more. prod used to
-           draw the asking price as a second chart dataset — a dashed line the
-           width of the chart with its value in a box at the left edge — and the
-           promoted arm dropped the whole dataset, which took the box with it.
-           Neither arm draws it here. The bids line, its fill, the end-value
-           label and the date row are untouched, as they were in prod. */
-        /* The stats block above carries its own frame in v1, so the chart's top
-           rule would sit a few pixels under it as a second line. Control keeps
-           prod's `border-y`, where the row above has no frame of its own. */
+        /* AuctionStats carries its own frame, so under it the chart's top rule
+           would read as a second line; prod's `dl` has none and keeps
+           `border-y`. */
         html += '<div class="my-3 py-3 ' + (statsGrid ? 'border-b' : 'border-y') + ' border-slate-200 overflow-visible">' +
           '<svg viewBox="0 0 ' + W + ' ' + TOTAL_H + '" class="w-full" style="height:auto;display:block">' +
             // Fill area under bid line
@@ -2890,20 +1796,7 @@
          `offers_seen_at: null` and prod would show it there.
 
          The outcome decides the CONTENT, not whether the card appears. */
-      /* NO WARM-UP IN THE IDEATION ARM. Prod's warm-up is a full screen that
-         stands between the seller and their offers: an illustration, "Hyvä
-         tarjouskilpailu takana!", one line about the auction reaching hundreds
-         of dealerships, and a button to see the results. That is now what the
-         rebuilt auction-details block says ON the decision page — same
-         illustration, same claim, and the figures behind it — so keeping both
-         makes the seller read the same thing twice, once behind a click, and
-         the second time is the one with the evidence attached.
-
-         `control` keeps it, because it is prod. */
-      /* v1 and v3 SHOW IT AGAIN (2026-09-28). Only v2 still removes it — its
-         triage asks the seller to name a doubt, and a screen that pre-empts one
-         gets in the way of that. */
-      var showWarmup = !req.offers_seen_at && !ID_V2;
+      var showWarmup = !req.offers_seen_at;
 
       var warmupEl = document.getElementById('state-warmup');
       var mainEl   = document.getElementById('state-main');
@@ -2916,22 +1809,10 @@
            seller already saw the offers) and unreachable here (every scenario
            with `offers_seen_at: null` resolves to a status that has content), so
            this keeps a guard rather than reproducing a blank card. */
-        /* v3 and v4 fork here. v3 REPLACES prod's copy; v4 keeps every word of
-           it and only adds a note, so its entry carries `note` alone and the
-           spread below fills the rest from prod. Reading v4 out of
-           `WARMUP_COPY_V3` would have given it v3's heading and CTA. */
-        var armWc = (ID_V3 && WARMUP_COPY_V3[pas]) || (ID_V4 && WARMUP_COPY_V4[pas]) || null;
         var base  = WARMUP_COPY[pas] || WARMUP_AUCTION_ENDED;
-        var wc    = { heading: base.heading, message: base.message, image: base.image, cta: base.cta, note: null };
-        if (armWc) {
-          if (armWc.heading) wc.heading = armWc.heading;
-          if (armWc.message) wc.message = armWc.message;
-          if (armWc.image)   wc.image   = armWc.image;
-          if (armWc.cta)     wc.cta     = armWc.cta;
-          if (armWc.note)    wc.note    = armWc.note;
-        }
+        var wc    = { heading: base.heading, message: base.message, image: base.image };
         /* Only prod's offers-waiting card (the four price tiers share it). */
-        if (AE_YES && !armWc && base === WARMUP_AUCTION_ENDED) {
+        if (AE_YES && base === WARMUP_AUCTION_ENDED) {
           wc.heading = AE_WARMUP.heading;
           wc.message = AE_WARMUP.message;
         }
@@ -2939,14 +1820,6 @@
         document.getElementById('warmup-heading').textContent = wc.heading;
         document.getElementById('warmup-message').textContent = wc.message;
         document.getElementById('warmup-img').src = 'assets/' + wc.image;
-        /* prod's label is in the markup, so an arm that names no `cta` keeps it
-           and nothing else on the page has to know this is arm-dependent. */
-        document.getElementById('warmup-cta').textContent = wc.cta || 'Katso tulokset';
-
-        var noteEl = document.getElementById('warmup-note');
-        document.getElementById('warmup-note-text').textContent = wc.note || '';
-        noteEl.classList.toggle('hidden', !wc.note);
-        noteEl.classList.toggle('flex', !!wc.note);
         warmupEl.classList.remove('hidden');
         warmupEl.classList.add('flex');
       } else {
@@ -3128,89 +2001,17 @@
         bannerBotSec.classList.remove('hidden');
       }
 
-      /* Informed decision — v1 only, and only where a decision is still open.
-         The four price tiers, a final offer and a closed negotiation all leave
-         the seller something to decide; no offers, expired offers, an accepted
-         offer and a rejected one do not, so arguing the case there would be
-         either useless or tactless. A live negotiation resolves to a price tier
-         in `pas`, so those states are covered by the same list. */
-      /* ── The Informed decision gate, and BOTH blocks share it ──────────────
-         One predicate, read once, so the two sections can never appear apart
-         and widening the audience later is a one-line change here rather than
-         an edit per section.
-
-         Three clauses:
-
-         - the arm is on;
-         - the seller still has a decision open — the four price tiers, a final
-           offer or a closed negotiation. Not no offers, expired offers, an
-           accepted offer or a rejected one, where the argument is useless or
-           tactless;
-         - and the offer clears the team's FAIR-OFFER bar.
-
-         The fair-offer clause is the tertial's focus, not a design argument:
-         this arm speaks to sellers whose offer is already good, and both of its
-         claims are only true for them. **The threshold is deliberately NOT in
-         this repository** — it is a separate discussion and this one is public,
-         so the scenarios carry a plain `fair_offer` boolean and nothing here
-         computes it. Production already identifies a fair offer on the front
-         end, so the real page reads its own flag rather than a number.
-
-         A seller outside the gate gets PRODUCTION'S BLOCK, untouched — the
-         chart and the date row — never a stripped-down version. That is also
-         where a thin auction lands (see `VERDICT_MIN_BIDDERS`), so the two
-         exclusions share one fallback. */
+      /* The states that leave the seller something to decide: the four price
+         tiers, a final offer and the negotiation states. Similar cars shows
+         only in these. */
       var DECISION_OPEN = ['excellent_auction', 'matches_expectations', 'good_auction',
         'not_great_auction', 'final_offer', 'negotiation_stopped',
         'negotiation_counter_offer_sent', 'negotiation_dealer_replied'];
-      var idShow = ID_ANY && DECISION_OPEN.indexOf(pas) !== -1 && offers.length > 0
-        && req.fair_offer === true;
-
-      var beliefSec = document.getElementById('section-belief');
-      if (idShow && ID_V1) {
-        document.getElementById('belief-content').innerHTML =
-          buildBelief();
-        beliefSec.classList.remove('hidden');
-      } else {
-        beliefSec.classList.add('hidden');
-      }
-
-      /* v3: the same argument as a part/whole bar. */
-      var naSec = document.getElementById('section-nettiauto');
-      if (idShow && ID_V3) {
-        document.getElementById('nettiauto-content').innerHTML = buildNettiauto();
-        naSec.classList.remove('hidden');
-      } else {
-        naSec.classList.add('hidden');
-      }
-
-      /* v4: the two prices side by side rather than one composed of the other. */
-      var naCmpSec = document.getElementById('section-nettiauto-compare');
-      if (idShow && ID_V4) {
-        document.getElementById('nettiauto-compare-content').innerHTML = buildNettiautoCompare(offers[0]);
-        naCmpSec.classList.remove('hidden');
-      } else {
-        naCmpSec.classList.add('hidden');
-      }
-
-      /* v2: the same argument, demoted to one branch of the triage. */
-      var triageSec = document.getElementById('section-triage');
-      if (idShow && ID_V2) {
-        document.getElementById('triage-content').innerHTML = buildTriage(offers[0]);
-        triageSec.classList.remove('hidden');
-      } else {
-        triageSec.classList.add('hidden');
-      }
 
       // Insights
       var insightsSec = document.getElementById('section-insights');
       if (req.insights_data && req.insights_data.length > 0) {
-        document.getElementById('insights-content').innerHTML = buildInsights(req, offers, idShow);
-        /* Prod's title (`auction.auction_insights`) stays wherever prod's block
-           renders; "tulos" belongs to the result block that replaces it, which
-           is buildInsights' own `verdictRow` condition. */
-        var resultBlock = idShow && (auctionCounts(req).bidders || 0) >= VERDICT_MIN_BIDDERS;
-        document.getElementById('insights-title').textContent = resultBlock ? 'Tarjouskilpailun tulos' : 'Tarjouskilpailun tiedot';
+        document.getElementById('insights-content').innerHTML = buildInsights(req, offers);
         insightsSec.classList.remove('hidden');
       } else {
         insightsSec.classList.add('hidden');
@@ -3966,19 +2767,6 @@
       });
     }
 
-    /* Triage accordion. One panel at a time, nothing open on load. */
-    document.addEventListener('click', function(e) {
-      var t = e.target.closest('[data-action="triage-toggle"]');
-      if (!t) return;
-      var item = t.closest('.triage-item');
-      var wasOpen = item.classList.contains('is-open');
-      [].forEach.call(document.querySelectorAll('.triage-item'), function (el) {
-        el.classList.remove('is-open');
-        el.querySelector('.triage-btn').setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) { item.classList.add('is-open'); t.setAttribute('aria-expanded', 'true'); }
-    });
-
     // ── Event delegation for offer card & banner buttons ──
     document.addEventListener('click', function(e) {
       if (document.getElementById('offer-modal') && !document.getElementById('offer-modal').classList.contains('hidden')) return;
@@ -4199,24 +2987,11 @@
       scenarios: SCENARIO_GROUPS,
       initiatives: [
         {
-          slug:    'asking-price-removal',
-          default: 'control',
-          variants: [
-            { id: 'control', label: 'Control — current design' },
-            { id: 'v1',      label: 'Variant 1 — shared stats row, no asking price' }
-          ]
-        },
-        {
           slug:    'informed-decision',
           default: 'control',
           variants: [
             { id: 'control', label: 'Control — production decision page' },
-            { id: 'v6',      label: 'Variant 6 — Nettiauto comparison (next: VWO A/B test)' },
-            { id: 'v1',      label: 'Earlier work · v1 — fair-offer treatment' },
-            { id: 'v2',      label: 'Earlier work · v2 — triage: seller names the doubt' },
-            { id: 'v3',      label: 'Earlier work · v3 — Nettiauto bar, the price as its parts' },
-            { id: 'v4',      label: 'Earlier work · v4 — side by side: your offer vs. a listing price' },
-            { id: 'v5',      label: 'Earlier work · v5 — auction result block only' }
+            { id: 'v6',      label: 'Variant 6 — Nettiauto comparison (next VWO A/B test, not started)' }
           ]
         },
         {
@@ -4232,7 +3007,7 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control — no similar cars block' },
-            { id: 'v5',      label: 'Variant 5 — A/B test: table, 3 + "Näytä aiemmat" up to 20' }
+            { id: 'v5',      label: 'Variant 5 — A/B test paused: table, 3 + "Näytä aiemmat" up to 20' }
           ]
         },
         {
@@ -4240,9 +3015,8 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control — no AutoVex-turva block' },
-            { id: 'v1',      label: 'Variant 1 — AutoVex-turva card under the offers' },
-            { id: 'v2',      label: 'Variant 2 — AutoVex-turvattu row in each offer card, opens a modal' },
-            { id: 'v3',      label: 'Variant 3 — variant 1’s card, body names what we help with' }
+            { id: 'v3',      label: 'Variant 3 — assumed running in the A/B test: card, body names what we help with' },
+            { id: 'v1',      label: 'Variant 1 — assumed switched off in the A/B test: AutoVex-turva card' }
           ]
         },
         {
@@ -4250,9 +3024,8 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control — no insurance suggestion' },
-            { id: 'v3',      label: 'Variant 3 — OP coupon block, after accepting or rejecting (draft)' },
-            { id: 'v4',      label: 'Variant 4 — OP’s own banner, after accepting or rejecting (OP’s copy)' },
-            { id: 'v5',      label: 'Variant 5 — OP’s banner, copy from 1.1.2027, after accepting or rejecting' }
+            { id: 'v4',      label: 'Variant 4 — running in the A/B test: OP’s own banner, after accepting or rejecting' },
+            { id: 'v5',      label: 'Variant 5 — replaces variant 4 in the test on 1.1.2027: OP’s 2027 copy' }
           ]
         },
         {
@@ -4315,10 +3088,6 @@
            Distinct from `2nd highest €` on purpose — that one hides a card,
            this one changes how many dealerships bid. */
         { key: 'buyers',  label: 'Dealerships', placeholder: 'bidders', width: '110px' },
-        /* Not a price, but it belongs with them: it is the one other fact about
-           the auction result that changes what the page renders. `0` turns the
-           fair offer off; anything else leaves the scenario's own value. */
-        { key: 'fair',    label: 'Fair offer',    placeholder: '0 = not fair', width: '110px' },
         { key: 'ceiling', label: 'Counter-offer ceiling €', placeholder: 'mock', width: '110px' }
       ].concat(DI_V1 ? [
         /* Dealer impressions: dealer users who saw the car card. */

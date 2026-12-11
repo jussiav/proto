@@ -34,7 +34,7 @@ different study.
 
 ```bash
 cd Claude-Figma/usertest
-node ut.cjs start p1 9301 desktop "http://localhost:8080/index.html?mode=test&informed-decision=v1"
+node ut.cjs start p1 9301 desktop "http://localhost:8080/index.html?mode=test&informed-decision=v6"
 node ut.cjs seed  p1 draft-complete --no-price     # partial runs only
 ```
 
