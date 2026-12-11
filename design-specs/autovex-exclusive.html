@@ -86,7 +86,7 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; contact step</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">AutoVex exclusive</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Would sellers hold off selling or listing their car elsewhere until the AutoVex auction ends, in exchange for free extra visibility? A required yes-or-no question on the contact step, and a thank-you on the decision page for those who said yes.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Would sellers hold off selling or listing their car elsewhere until the AutoVex auction ends, in exchange for free extra visibility? A required yes-or-no question on the contact step, and a thank-you on the decision page for those who said yes. The visibility is a &ldquo;Vain AutoVexissä&rdquo; tag buyers see while the auction runs, and it ships at the same time.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-info-100 text-info-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
@@ -113,6 +113,7 @@
             <li><b>Contact step (<a class="text-av-blue underline" href="#c1">section 1</a>):</b> every seller answers a required question, &ldquo;Haluatko autollesi ilmaista lisänäkyvyyttä?&rdquo; (do you want free extra visibility for your car?). Yes means not selling the car, through any channel, or listing it for sale elsewhere, from submitting the ad until the AutoVex auction ends, about 5 business days. Asking dealerships for offers is not ruled out.</li>
             <li><b>Decision page (<a class="text-av-blue underline" href="#c2">section 2</a>):</b> sellers who said yes are thanked for keeping the car on sale only in AutoVex, inside the warm-up card's and the hero's own copy. No reminder, no new element.</li>
             <li><b>Nothing checks the answer.</b> It is recorded per ad, and nothing checks whether the seller kept to it.</li>
+            <li><b>Buyer side, shipping at the same time (<a class="text-av-blue underline" href="#contract">shared data contract</a>):</b> buyers see a &ldquo;Vain AutoVexissä&rdquo; (only on AutoVex) tag on a yes-seller's car while its auction runs. The tag is all of the extra visibility the seller is promised, and the thanks in section 2 relies on it. Its design is a separate hand-over from the Business squad's prototype, on its own ticket.</li>
             <li><b>The test</b> is control against this variant.</li>
           </ul>
           <p class="mt-4"><a class="text-av-blue underline font-medium" href="../contact.html?autovex-exclusive=v2" target="_blank" rel="noopener">Contact step</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;autovex-exclusive=v2&amp;exclusive=yes" target="_blank" rel="noopener">warm-up</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;autovex-exclusive=v2&amp;exclusive=yes" target="_blank" rel="noopener">decision page</a></p>
@@ -155,6 +156,13 @@
               <td class="px-4 py-3">Decision page</td>
               <td class="px-4 py-3 text-slate-600">Seller answered yes, offers waiting</td>
               <td class="px-4 py-3"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Chosen &middot; copy approved</span></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold">3</td>
+              <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#contract">&ldquo;Vain AutoVexissä&rdquo; tag for buyers</a></td>
+              <td class="px-4 py-3">Dealer platform: car card and ad</td>
+              <td class="px-4 py-3 text-slate-600">Seller answered yes, auction running</td>
+              <td class="px-4 py-3"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Separate hand-over &middot; ships together</span></td>
             </tr>
           </tbody>
         </table>
@@ -232,7 +240,7 @@
           <li>The yes option is always first and the no option second, for every seller.</li>
           <li>Submitting without a choice shows &ldquo;Valinta vaaditaan.&rdquo; on the options and scrolls to them; picking one clears it.</li>
           <li>Returning to the contact step shows the seller's last choice, and it can be changed.</li>
-          <li>The choice is recorded per ad with the arm.</li>
+          <li>The choice is saved with the ad and kept when the ad is published, with the arm. It reaches the buyer side as the exclusivity flag (<a class="text-av-blue underline" href="#contract">shared data contract</a>).</li>
           <li>Nothing else on the seller's side changes based on the choice, apart from the thanks on the warm-up and the hero (section 2).</li>
         </ul>
       </div>
@@ -275,6 +283,56 @@
           <li>Rejections are recorded with the seller's answer, so the &ldquo;I already sold the car&rdquo; rate can be compared between yes and no.</li>
         </ul>
         <p class="mt-4 text-xs text-slate-500"><b>Why:</b> the commitment exists to stop the car being sold before the seller decides on the offers; thanking at the decision moment closes that loop without pressure.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="contract">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Shared data contract with the buyer side</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-5">The seller's side and the buyer's side ship at the same time, and meet only here. The buyer design spec carries the same contract. The field name is a proposal; how the answer is stored is the developers' choice.</p>
+      <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto max-w-4xl">
+        <table class="w-full font-dm text-sm text-left">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="px-4 py-3 font-medium">#</th>
+              <th class="px-4 py-3 font-medium">What</th>
+              <th class="px-4 py-3 font-medium">Rule</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+            <tr>
+              <td class="px-4 py-3 font-bold">1</td>
+              <td class="px-4 py-3 font-medium whitespace-nowrap">The seller's answer</td>
+              <td class="px-4 py-3">The contact step's required question in the variant: <b>yes</b> (&ldquo;Kyllä, haluan ilmaista lisänäkyvyyttä&rdquo;) or <b>no</b> (&ldquo;En halua ilmaista lisänäkyvyyttä&rdquo;). Saved with the ad and kept when the ad is published. Empty for a seller who was not asked (control, or an ad from before the test).</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold">2</td>
+              <td class="px-4 py-3 font-medium whitespace-nowrap">The flag on the car</td>
+              <td class="px-4 py-3"><code>is_exclusive</code> on the buyer's car list item and ad: true only when the answer is yes and the car is a consumer car. Empty counts as no.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold">3</td>
+              <td class="px-4 py-3 font-medium whitespace-nowrap">The tag</td>
+              <td class="px-4 py-3">&ldquo;Vain AutoVexissä&rdquo; on the buyer's car card and on the ad's photo while the auction runs, in whichever tab lists the car. The promise and the tag end together, when the auction ends.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold">4</td>
+              <td class="px-4 py-3 font-medium whitespace-nowrap">The seller's thanks</td>
+              <td class="px-4 py-3">The warm-up and the hero (<a class="text-av-blue underline" href="#c2">section 2</a>) read the same saved answer: yes gets the thanks, no or empty gets production's copy.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold">5</td>
+              <td class="px-4 py-3 font-medium whitespace-nowrap">The test arm</td>
+              <td class="px-4 py-3">The buyer side does not read it. A seller in control was never asked, so their car never carries the flag.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-bold">6</td>
+              <td class="px-4 py-3 font-medium whitespace-nowrap">Reading the results</td>
+              <td class="px-4 py-3">The answer stays with the ad after the auction, so offer rejections can be compared between yes and no.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
       </div>
     </section>
