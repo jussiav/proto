@@ -4680,9 +4680,14 @@ All new copy is Claude's draft; Jussi checks it in the proto.
 - **Not built:** prod's bundled photos field (only drafts whose every photo an
   advisor added; that path is left as prod).
 - **Flow agreed with the PM** (Jussi and Timo, 2026-12-11), and the spec
-  opens with it as eight plain steps (0 to 7), then the screens, then
-  **Who does what** (developers D1–D6, PM P1–P4, design J1–J4): goals and
-  design deliverables, never an implementation plan. The hypothesis (Jussi's):
+  opens with it as eight plain steps (0 to 7), then **the paths compared
+  with production today** (one table: production, control, variant per
+  seller situation), the screens, **What to build, in order** (stage 1 the
+  minimum for everyone, stage 2 the rule behind the test group, stage 3 the
+  test; items D1–D6, P1–P4, J1–J4 tagged by owner) and **Analytics: notes
+  to consider** (who to compare, three numbers, what to record per draft;
+  prod already records that the refusal screen was shown, not why): goals
+  and design deliverables, never an implementation plan. The hypothesis (Jussi's):
   every variant ad under the rule reaches the advisor with service book
   photos, so fewer are rejected for ad quality; the spec's metric
   suggestions lead with ad-quality rejections per reviewed ad.

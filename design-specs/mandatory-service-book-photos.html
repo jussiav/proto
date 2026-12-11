@@ -107,11 +107,12 @@
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Summary</h2>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What to build, in two parts</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">In short</p>
           <ul class="list-disc pl-5 space-y-1">
             <li><b><a class="text-av-blue underline" href="#part1">Part 1</a>, for every seller, first:</b> the photos step and &ldquo;Ohita kuvien lisäys?&rdquo; say that at least 5 photos are needed. Today a consumer seller hears about the minimum only in the &ldquo;Kuvia puuttuu&rdquo; popup. Ships before the test, so the test measures the service book rule alone.</li>
             <li><b><a class="text-av-blue underline" href="#part2">Part 2</a>, the A/B test:</b> in the variant, a seller whose service book is on paper, or both paper and digital, cannot publish until at least 1 photo is in the Huoltokirja section. The photos step says so, and a refused seller gets today's &ldquo;Lisää vielä kuvat autostasi&rdquo; screen, worded for what is missing.</li>
             <li><b>Consumer sellers only.</b> Business sellers are not in the test.</li>
+            <li><b>Built in three stages:</b> <a class="text-av-blue underline" href="#stage1">the minimum first</a>, <a class="text-av-blue underline" href="#stage2">the rule behind the test group</a>, then <a class="text-av-blue underline" href="#stage3">the test</a>. The rule needs developer work; VWO alone cannot refuse a publish.</li>
           </ul>
           <p class="mt-4"><a class="text-av-blue underline font-medium" href="../photos.html?mandatory-service-book-photos=v1" target="_blank" rel="noopener">Change 1 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../photos.html?mandatory-service-book-photos=v2" target="_blank" rel="noopener">change 2</a> &middot; <a class="text-av-blue underline font-medium" href="../photos.html?mandatory-service-book-photos=control" target="_blank" rel="noopener">production</a></p>
         </div>
@@ -135,7 +136,7 @@
     <section class="av-band av-band-grey" id="flow">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The flow</h2>
-      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">What a seller in the test goes through, step by step. Agreed with the PM in December 2026. Only the marked steps change; the rest is production as it is. The screens are specified further down, and <a class="text-av-blue underline" href="#tasks">who does what</a> closes the page.</p>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">What a seller in the test goes through, step by step. Agreed with the PM in December 2026. Only the marked steps change; the rest is production as it is. <a class="text-av-blue underline" href="#paths">The paths</a> compare it with production today, the screens are specified further down, and <a class="text-av-blue underline" href="#tasks">what to build, in order</a> closes the page.</p>
       <ol class="max-w-3xl space-y-3 font-dm text-sm leading-6 text-slate-800">
         <li class="bg-white rounded-lg border border-slate-200 p-4 flex gap-4">
           <span class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center">0</span>
@@ -191,6 +192,69 @@
             <li><b>An ad the advisor rejects for its photos:</b> its re-publish keeps production's rule.</li>
           </ul>
         </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="paths">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The paths, compared with production today</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-5">Every situation a consumer seller can be in, and what happens today and in each test group. <b>Control</b> is production with the 5-photo minimum stated (stage 1). <b>Variant</b> adds the service book rule. Bold is what differs from today.</p>
+      <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+        <table class="w-full font-dm text-sm text-left" style="min-width:760px">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="px-4 py-3 font-medium w-1/4">The seller</th>
+              <th class="px-4 py-3 font-medium">Production today</th>
+              <th class="px-4 py-3 font-medium">Control</th>
+              <th class="px-4 py-3 font-medium">Variant</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+            <tr>
+              <td class="px-4 py-3"><b>Paper book</b>, adds a service book photo and 5 photos in all</td>
+              <td class="px-4 py-3">Publishes.</td>
+              <td class="px-4 py-3">Publishes. <b>Saw the minimum on the photos step.</b></td>
+              <td class="px-4 py-3">Publishes. <b>Saw the minimum, and &ldquo;Muista myös nämä!&rdquo; on the Huoltokirja section.</b></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><b>Paper book</b>, 5 photos or more, none in Huoltokirja</td>
+              <td class="px-4 py-3">Publishes. If the advisor rejects it for ad quality, the seller is emailed a link to add photos; many never come back.</td>
+              <td class="px-4 py-3">As today. <b>Saw the minimum.</b></td>
+              <td class="px-4 py-3"><b>Refused at publish:</b> &ldquo;Lisää vielä kuvat autostasi&rdquo; names the service book. &ldquo;Lisää kuvat&rdquo;, one photo in Huoltokirja, price and contact again, then it publishes.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Fewer than 5 photos</td>
+              <td class="px-4 py-3">Refused at publish, &ldquo;at least 5 photos&rdquo;; back through photos, price and contact.</td>
+              <td class="px-4 py-3">As today. <b>Saw the minimum beforehand.</b></td>
+              <td class="px-4 py-3">As today. <b>With a paper book and an empty Huoltokirja, the refusal and the toast name both.</b></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><b>Digital book</b>, &ldquo;En tiedä&rdquo;, or no service history</td>
+              <td class="px-4 py-3">Publishes on the minimum.</td>
+              <td class="px-4 py-3">As today. <b>Saw the minimum.</b></td>
+              <td class="px-4 py-3">As control: the rule does not apply.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><b>Edits the ad before review</b> (paper book), Huoltokirja left empty</td>
+              <td class="px-4 py-3">The edit saves.</td>
+              <td class="px-4 py-3">As today.</td>
+              <td class="px-4 py-3"><b>The photos step's save is refused</b>, with the error above the sections and the Huoltokirja section marked.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">The advisor rejected the ad for ad quality; the seller adds photos from the email link</td>
+              <td class="px-4 py-3">Only the minimum is checked; the ad publishes without a second review.</td>
+              <td class="px-4 py-3">As today.</td>
+              <td class="px-4 py-3">As today: <b>the service book rule does not apply here.</b></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">Continues on <b>another device or browser</b> (QR code, email link, &ldquo;Muokkaa tietoja&rdquo;)</td>
+              <td class="px-4 py-3">The draft carries on.</td>
+              <td class="px-4 py-3">Same group on every device.</td>
+              <td class="px-4 py-3">Same group on every device: <b>the reminder and the block follow the draft.</b></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
       </div>
     </section>
@@ -528,78 +592,88 @@
       </div>
     </section>
 
-    <section class="av-band av-band-test" id="metrics">
+    <section class="av-band av-band-grey" id="tasks">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Measuring the result</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Suggestions &middot; the PM decides</span></div>
-      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-5">Which metric decides the test, and what result would make the rule permanent, is the PM's call. These are suggestions from design.</p>
-      <div class="grid lg:grid-cols-2 gap-5 items-start">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Who to compare</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Sellers the rule applies to, in both groups:</b> service book on paper, or both paper and digital.</li>
-            <li><b>Decide that by the first book type answer.</b> A refused seller can go back and pick another type to get past the rule; counting the final answer would hide exactly the sellers the rule lost.</li>
-            <li><b>Record the group and the first book type answer per draft.</b> Leave saves made during an edit (they carry the seller-edit flag) out of the funnel numbers.</li>
-          </ul>
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Three numbers</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>The hypothesis: ad-quality rejections</b> per ad that reached an advisor's review call. Only reviewed ads can be rejected, so ads published without review are left out of this one.</li>
-            <li><b>The cost: submitted ads</b> per started draft.</li>
-            <li><b>The net: drafts that reach the auction within 14 days</b> of being started. It counts both sides of the trade.</li>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">What to build, in order</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">Three stages. Each item is a goal, not an implementation plan: how it is built and where its data lives is the developers' call. An item is done when its acceptance criteria above are met.</p>
+      <div class="space-y-5 max-w-5xl">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="stage1">
+          <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Stage 1 &middot; build first</p>
+          <p class="mb-4"><b>The 5-photo minimum for every consumer seller.</b> Its own small ticket, live before the test starts: it is the test's control.</p>
+          <ul class="space-y-3">
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-slate-800 text-white font-medium rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Developers</span></span><div><b>D1 &middot; State the minimum</b> on the photos step and in &ldquo;Ohita kuvien lisäys?&rdquo;. <a class="text-av-blue underline" href="#c1">Change 1</a></div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-slate-800 text-white font-medium rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Developers</span></span><div><b>D6 &middot; Remove the old experiment</b> &ldquo;remove service book upload&rdquo;, registered in production but never run, so it cannot overlap with this test.</div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-warning-100 text-warning-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Design</span></span><div><b>J1 &middot; Final copy</b> checked in the prototype. Open: &ldquo;myynti-ilmoitustasi&rdquo; in &ldquo;Ohita kuvien lisäys?&rdquo;.</div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-warning-100 text-warning-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Design</span></span><div><b>J3 &middot; Design QA</b> in the ticket&rsquo;s preview environment, against this page.</div></li>
           </ul>
         </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Guardrails</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Submit rate:</b> agree the largest acceptable drop before the test starts.</li>
-            <li><b>Book type answers per group</b>, and answers changed after a refusal. A rise in digital or &ldquo;En tiedä&rdquo; in the variant means sellers are getting around the rule.</li>
+        <div class="bg-white rounded-lg border border-blue-300 p-5 font-dm text-sm leading-6 text-slate-800" id="stage2">
+          <p class="text-xs font-bold uppercase tracking-widest text-av-blue mb-1">Stage 2 &middot; build for the test</p>
+          <p class="mb-4"><b>The service book rule, behind the test group.</b> Nobody meets it until the test starts. This is the developer work VWO cannot do: VWO runs in the browser, only where statistics cookies are accepted, and cannot refuse a publish.</p>
+          <ul class="space-y-3">
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-slate-800 text-white font-medium rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Developers</span></span><div><b>D2 &middot; Test groups</b> Every new consumer draft gets a group that stays with it on every device and browser; a draft without one is control. <a class="text-av-blue underline" href="#devices">The test group stays with the draft</a></div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-slate-800 text-white font-medium rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Developers</span></span><div><b>D3 &middot; The block</b> Refuse publishing, and an edit&rsquo;s photos save, for a variant draft under the rule with no photo in the Huoltokirja section, with the messages in 2.1. A rejected ad&rsquo;s re-publish stays as it is. <a class="text-av-blue underline" href="#c2-rule">2.1</a></div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-slate-800 text-white font-medium rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Developers</span></span><div><b>D4 &middot; The screens</b> The photos step, &ldquo;Ohita kuvien lisäys?&rdquo;, the refusal and the way back, always in step with the block for each seller. <a class="text-av-blue underline" href="#c2-step">2.2</a>&ndash;<a class="text-av-blue underline" href="#c2-back">2.4</a></div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-slate-800 text-white font-medium rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Developers</span></span><div><b>D5 &middot; The data</b> that the result is read from. <a class="text-av-blue underline" href="#metrics">Analytics notes</a></div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-warning-100 text-warning-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Design</span></span><div><b>J3 &middot; Design QA</b> in the preview environment: both groups and every path in <a class="text-av-blue underline" href="#paths">the table above</a>.</div></li>
           </ul>
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Also worth following</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li>The share of submitted ads with a service book photo.</li>
-            <li>Refused sellers who later publish.</li>
-            <li>Time from starting the draft to the auction.</li>
-            <li>Offers per ad, the highest offer and the acceptance rate.</li>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="stage3">
+          <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Stage 3 &middot; the test</p>
+          <p class="mb-4"><b>Run it, read it, decide.</b></p>
+          <ul class="space-y-3">
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">PM</span></span><div><b>P1 &middot; Plan the work</b> with the developers: stage 1 first, then stage 2.</div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">PM</span></span><div><b>P2 &middot; Decide, before the start, how the result is read:</b> which number decides, the largest acceptable drop in submitted ads, the split and how long it runs. <a class="text-av-blue underline" href="#metrics">Analytics notes</a></div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">PM</span></span><div><b>P3 &middot; Tell customer service and the advisors</b> before the start: some sellers will ask why their ad was not published.</div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">PM</span></span><div><b>P4 &middot; Start, watch the guardrails, stop and read,</b> then decide what ships.</div></li>
+            <li class="flex gap-3"><span class="w-24 flex-shrink-0 pt-0.5"><span class="bg-warning-100 text-warning-800 font-bold rounded-full px-2 py-0.5 text-xs whitespace-nowrap">Design</span></span><div><b>J4 &middot; Afterwards:</b> the prototype and this page updated to what ships.</div></li>
           </ul>
         </div>
       </div>
       </div>
     </section>
 
-
-    <section class="av-band av-band-grey" id="tasks">
+    <section class="av-band av-band-grey" id="metrics">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Who does what</h2>
-      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">Goals and the design to build to, not an implementation plan. How it is built and where its data lives is the developers' call. Each task is done when its acceptance criteria above are met.</p>
-      <div class="grid lg:grid-cols-3 gap-5 items-start">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Analytics: notes to consider</h2>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Suggestions &middot; the PM decides</span></div>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-5">For whoever sets up the measurement. Which number decides, and what result makes the rule permanent, is the PM's call. What to record is for the developers to confirm against what production already stores.</p>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-bold uppercase tracking-widest text-av-blue mb-3">Developers</p>
-          <ol class="space-y-3">
-            <li><b>D1 &middot; State the 5-photo minimum.</b> Part 1, its own ticket, shipped before the test. <a class="text-av-blue underline" href="#c1">Change 1</a></li>
-            <li><b>D2 &middot; Put sellers in the test.</b> Every new consumer draft gets a test group that stays with the draft on every device and browser, and a draft without one is control. <a class="text-av-blue underline" href="#devices">The test group stays with the draft</a></li>
-            <li><b>D3 &middot; The rule.</b> Refuse publishing, and an edit's photos save, for a variant draft under the rule with no photo in the Huoltokirja section, with the messages in 2.1. A rejected ad's re-publish stays as it is. <a class="text-av-blue underline" href="#c2-rule">2.1</a></li>
-            <li><b>D4 &middot; The screens.</b> The photos step, &ldquo;Ohita kuvien lisäys?&rdquo;, the refusal and the way back, as specified, and in step with the rule for each seller. <a class="text-av-blue underline" href="#c2-step">2.2</a>&ndash;<a class="text-av-blue underline" href="#c2-back">2.4</a></li>
-            <li><b>D5 &middot; The data for the result.</b> Per draft: the test group, the first service book type answered, each refusal and what was missing, whether and when it was published and reached the auction, and the advisor's call outcome. Enough to read the <a class="text-av-blue underline" href="#metrics">three numbers</a>.</li>
-            <li><b>D6 &middot; Before the test starts:</b> remove the old &ldquo;remove service book upload&rdquo; experiment, which is registered in production but has never run, so the two cannot overlap.</li>
-          </ol>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Who to compare</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Sellers the rule applies to, in both groups:</b> service book on paper, or both paper and digital.</li>
+            <li><b>By the first book type answer.</b> A refused seller can go back and pick another type to get past the rule; the final answer would hide exactly the sellers the rule lost.</li>
+            <li><b>Leave edits out</b> of the funnel numbers: saves made while editing an ad before review.</li>
+          </ul>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Three numbers</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>The hypothesis: ad-quality rejections</b> per ad that reached an advisor's review call. Only reviewed ads can be rejected, so ads published without review are left out of this one.</li>
+            <li><b>The cost: submitted ads</b> per started draft.</li>
+            <li><b>The net: drafts that reach the auction within 14 days</b> of being started.</li>
+          </ul>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Guardrails</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Submit rate:</b> agree the largest acceptable drop before the start.</li>
+            <li><b>Book type answers per group</b>, and answers changed after a refusal. More digital or &ldquo;En tiedä&rdquo; in the variant means sellers are getting around the rule.</li>
+          </ul>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-bold uppercase tracking-widest text-av-blue mb-3">PM</p>
-          <ol class="space-y-3">
-            <li><b>P1 &middot; Plan the work</b> with the developers: D1 first, then D2&ndash;D6. The test itself needs developer work, not VWO alone.</li>
-            <li><b>P2 &middot; Decide how the result is read:</b> which number decides, the largest acceptable drop in submitted ads, the split and how long it runs. Design's suggestions are under <a class="text-av-blue underline" href="#metrics">measuring the result</a>.</li>
-            <li><b>P3 &middot; Tell customer service and the advisors</b> before the test starts: some sellers will ask why their ad was not published.</li>
-            <li><b>P4 &middot; Start, stop and read the test</b>, and decide what ships.</li>
-          </ol>
-        </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-bold uppercase tracking-widest text-av-blue mb-3">Design</p>
-          <ol class="space-y-3">
-            <li><b>J1 &middot; Final copy,</b> checked in the prototype. Open: &ldquo;myynti-ilmoitustasi&rdquo; in &ldquo;Ohita kuvien lisäys?&rdquo;.</li>
-            <li><b>J2 &middot; This page and the prototype</b> kept in step, and questions answered during the build.</li>
-            <li><b>J3 &middot; Design QA</b> of each ticket in its preview environment, against this page.</li>
-            <li><b>J4 &middot; After the result:</b> the prototype and this page updated to what ships.</li>
-          </ol>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What has to be recorded per draft</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>The test group.</li>
+            <li>The <b>first</b> service book type answer. The draft keeps only the latest answer today.</li>
+            <li>Each refused publish, and what was missing: the minimum, the service book or both. Production already records that the refusal screen was shown (a funnel event and a page view), but not why.</li>
+            <li>When the ad was published and when it reached the auction.</li>
+            <li>The advisor's review call outcome, including the ad-quality rejection. The call tags exist today.</li>
+          </ul>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Also worth considering</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Review routing:</b> the review algorithm reads photo counts. If it decides which ads get a review call while the test runs, the variant may shift who is reviewed. Compare the reviewed share per group before reading rejections.</li>
+            <li><b>How long to run:</b> only sellers with a paper book count, so the duration depends on how many pick paper or both. Worth checking before the start.</li>
+            <li><b>&ldquo;Lisäsitkö kuvat huoltokirjasta?&rdquo;:</b> its two buttons are not tracked. Tracking them would show how many sellers skip the service book in each group.</li>
+            <li>Refused sellers who later publish, the time from draft to auction, offers per ad, the highest offer and acceptance.</li>
+          </ul>
         </div>
       </div>
       </div>
@@ -609,9 +683,9 @@
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
       <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
-        <li><b>What decides the test?</b> The PM's call; design's suggestions are under <a class="text-av-blue underline" href="#metrics">measuring the result</a>.</li>
+        <li><b>What decides the test?</b> The PM's call; design's suggestions are under <a class="text-av-blue underline" href="#metrics">analytics notes</a>.</li>
         <li><b>The copy is a draft.</b> In particular &ldquo;myynti-ilmoitustasi&rdquo; in &ldquo;Ohita kuvien lisäys?&rdquo;, where production says &ldquo;tarjouspyyntöäsi&rdquo;.</li>
-        <li><b>The developers' effort.</b> The test needs developer work (D2&ndash;D6); the PM plans it with the team.</li>
+        <li><b>The developers' effort.</b> Stage 2 is developer work; the PM plans it with the team.</li>
       </ul>
       <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-8 mb-3">Settled</h3>
       <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
