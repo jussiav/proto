@@ -938,7 +938,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Enhanced success page | Live | `enhanced-success-page` | `control` | `control` | `success.html` | `design-specs/enhanced-success-page.html` |
 | Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
 | Huutokaupat routing | **Decided: `v6`** (2026-10-12) — to ship as a VWO A/B test, ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
-| Similar cars | **Running as a production A/B test since the 2026-12-09 build** (server-side, 50/50 per seller, the group saved on the draft and carried to the account at verification): control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy as approved. `v5` now transcribes production's build (2026-12-10). Earlier: built by the developers from the 2026-11-27 decision. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
+| Similar cars | **Paused** (Timo, 2026-12-11): the production A/B test that ran from the 2026-12-09 build is stopped, no result read, no arm promoted. Why it stopped stays out of this repo (Jussi). With the test off, production shows no list, as `control` does. The test was server-side, 50/50 per seller, the group saved on the draft and carried to the account at verification: control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy as approved. `v5` now transcribes production's build (2026-12-10). Earlier: built by the developers from the 2026-11-27 decision. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
 | AutoVex exclusive | **Ready to build** (2026-12-07): `v2`, copy approved, no open questions — required yes/no on the contact step + thanks on the decision page's warm-up and hero; ships together with the buyer side (its own ticket; tag only while the auction runs, shared data contract on both specs, 2026-12-11); `v1`/`v3` concluded no-go and removed | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
 | Informed ad creation | **Draft** (2026-10-15) — `v1` "what the ad needs" panel under the details step's subtitle, in prod's `ContextHelp` (the photo tips' component); copy is Claude's draft, Jussi iterates | `informed-ad-creation` | `control` | `control` | `details.html` | `design-specs/informed-ad-creation.html` |
 | OP routing | **`v4` in a Wingify (VWO) A/B test against control** (Jussi, 2026-12-08). **`v5` (2026-12-08) is an update to that running test on 1.1.2027**: `v4`'s banner with OP's 2027 copy; owner for the switch not named, button link and parameters to confirm with OP. Earlier (2026-11-17): two designs, two placements, one VWO test across both pages. `v3` AutoVex's dashed coupon block (OP accepted the design) and `v4` OP's own banner "Muista vakuuttaa uusi autosi" built as HTML (which copy to use, OP's approval and the OP Chevin web-font licence are open). Both on the success page (verified, in review or published) and on the decision page after an offer is accepted or the offers rejected, linking OP's per-placement `cmpid` URLs. Emails removed: Marketing handles them. `v1`/`v2` retired 2026-11-12 | `op-routing` | `control` | `control` | `success.html`, `decision.html` | `design-specs/op-routing.html` |
@@ -962,11 +962,12 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Klaviyo consent | **All three changes shipped, December 2026**: the email change (2 and 3) in the 2026-12-03 build, the marketing emails setting (1) in the 2026-12-09 build, copy word for word. Production built the setting with its own switch atom (`ASwitch`, 36 × 20, blue on, slate-500 off, slate-300 while saving), not the dealers' car-pickup switch the design drew; the complete-profile page keeps its checkbox and saves it to Klaviyo with its own save. `profile.html` renders it unasked; arm and registry entry gone. Still open: Klaviyo is not told about an email change | `design-specs/klaviyo-consent.html` |
 | Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked design only: the email change shipped in the 2026-12-03 snapshot without it, and its refused link opens the generic 403 error page | `design-specs/refused-link.html` |
 
-**Similar cars is in a production A/B test** since the 2026-12-09 build, the
-first one not run through VWO: a server-side flag (`SimilarCarsAnchor`) splits
-sellers 50/50, saves the group on the draft (or the account) and carries it to
-the account when the email is verified. Seller intent (VWO `104_combi`) was the
-one before: its test was removed and `v6` shipped to every seller in the
+**No initiative is in a production A/B test right now.** Similar cars was the
+last, from the 2026-12-09 build until Timo stopped it on 2026-12-11 (see
+**Similar cars** below), and the first not run through VWO: a server-side flag
+(`SimilarCarsAnchor`) split sellers 50/50, saved the group on the draft (or the
+account) and carried it to the account when the email was verified. Seller
+intent (VWO `104_combi`) was the one before: its test was removed and `v6` shipped to every seller in the
 2026-12-07 build. (Delivery distance, VWO `105_combi`, was decided in October
 2026.) While an initiative is in a production test its `prodArm` and page
 default stay `control`: that is what the proto renders unasked, which is what a
@@ -2422,6 +2423,12 @@ has none, since the feature does not exist there.
    production's control*, not *what a given seller sees*. Say which when it
    matters. Do not delete anything at this stage; a losing arm is still needed to
    read the result against.
+
+   **A test can be paused before any decision** (Similar cars, 2026-12-11).
+   Nothing is deleted, `control` stays the default (it is what production shows
+   while the test is off), and the initiative's row, section and spec say it
+   is paused and when. Why a test stopped goes in private notes unless Jussi
+   says it may be public.
 3. **Promoted** — the winning arm becomes the only code. Delete the losing arms,
    the page's `initiatives` declaration AND the registry entry (the option group
    disappears, the param stops being read), plus any copy nothing renders any
@@ -2635,12 +2642,20 @@ renamed `◻︎ Superseded — … (not in proto)` on 2026-10-12.
   proto: 6px border, `px-3 py-1.5`, `text-sm`). Not fixed, flagged to Jussi.
   The `v6` notification uses `buildRegBadge`, which matches prod.
 
-## Similar cars — `v5`, the A/B test
+## Similar cars — `v5`, test paused
 
 Shows the seller the highest offers dealerships made on AutoVex for cars like
 theirs, to anchor expectations to real offers. Started 2026-10-08.
 
-- **Live as a production A/B test since the 2026-12-09 build**, and `v5`
+- **Paused, 2026-12-11** (Timo, PM). The production A/B test is stopped; no
+  result was read and no arm promoted. **Why it stopped and what is expected
+  to change stay out of this repo** (Jussi); they are in private notes.
+  - **The proto is unchanged:** `control` and `v5` stay switchable, and
+    `control` (no list) is what production shows while the test is off. The
+    spec page's status says paused. The mock lists are invented and say
+    nothing about the real matching. Do not put the matching rules or any
+    coverage figure in this repo.
+- **Was live as a production A/B test from the 2026-12-09 build**, and `v5`
   transcribes production's build since 2026-12-10 (`OSimilarCarsTable`,
   `OSimilarCarsLoader`, the offers and decision pages' sections). Where the
   build differs from the design that was handed over, the proto follows the
