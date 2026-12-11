@@ -52,13 +52,6 @@
     input:focus { outline: none; }
     .price-input-wrapper:focus-within { border-color: #0B6DFF; box-shadow: 0 0 0 2px rgba(11,109,255,0.15); }
     /* Field validation error */
-    @keyframes av-error-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-      60%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-    .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; }
-    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
     /* The intent options are built by JS, so their outline utilities would
        arrive a tick after the Play CDN scans; written by hand. Chip.vue: 1px
        grey outline, 2px blue inset by 1px when selected. */
@@ -89,6 +82,8 @@
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
   <script src="duplicate-info.js"></script>
+  <script src="field-errors.js"></script>
+  <script src="photo-rules.js"></script>
   <script src="funnel-guard.js"></script>
 </head>
 <body class="font-dm bg-white min-h-screen">
@@ -160,9 +155,6 @@
               <input id="price-expectation" type="text" inputmode="numeric" placeholder="Oma arvio (vapaaehtoinen)"
                 class="flex-1 border-none outline-none bg-transparent font-dm text-base text-slate-900 placeholder:text-slate-300" />
               <span class="font-dm text-xl text-slate-400 flex-shrink-0">€</span>
-            </div>
-            <div id="price-expectation-error" class="items-center gap-1.5" style="display:none;">
-              <p id="price-error-msg" class="av-error-msg">Anna hinta numeroina, esim. 12 500.</p>
             </div>
           </div>
           <div class="flex items-start gap-2">
@@ -297,51 +289,35 @@
       });
     }
 
-    function scrollAndPulse(el) {
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.remove('av-error-pulse');
-      void el.offsetWidth;
-      el.classList.add('av-error-pulse');
-      el.addEventListener('animationend', () => el.classList.remove('av-error-pulse'), { once: true });
-    }
-
-    // Strip anything that isn't a digit, space, comma or period.
+    /* NumberInput.vue: anything but digits is dropped as the seller types and
+       the number is shown with thousands spaces, so a non-numeric price cannot
+       be entered at all. */
     function filterPriceInput(input) {
       const before = input.value;
-      const filtered = before.replace(/[^\d\s,.]/g, '');
-      if (filtered !== before) {
-        const pos = Math.max(0, (input.selectionStart || 0) - (before.length - filtered.length));
-        input.value = filtered;
+      const digits = before.replace(/\D/g, '');
+      const formatted = digits ? Number(digits).toLocaleString('fi-FI') : '';
+      if (formatted !== before) {
+        const fromEnd = before.length - (input.selectionStart || 0);
+        input.value = formatted;
+        const pos = Math.max(0, formatted.length - fromEnd);
         input.setSelectionRange(pos, pos);
       }
     }
 
-    // Returns the numeric value or null (empty) or false (non-numeric content).
     function parsePriceValue(inputId) {
       const raw = document.getElementById(inputId).value.trim();
       if (!raw) return null;
-      const cleaned = raw.replace(/\s/g, '').replace(',', '.').replace('€', '');
-      const n = parseFloat(cleaned);
-      if (isNaN(n) || n <= 0) return false;
-      return n;
+      const digits = raw.replace(/\D/g, '');
+      return digits ? Number(digits) : null;
     }
 
-    function showPriceError(errId, msgId, message) {
-      const err = document.getElementById(errId);
-      if (msgId) document.getElementById(msgId).textContent = message;
-      if (err) {
-        err.style.display = 'flex';
-        const wrapper = document.getElementById(errId.replace('-error', ''))?.parentNode;
-        if (wrapper) { wrapper.style.outline = '2px solid #ef4444'; wrapper.style.outlineOffset = '-2px'; }
-      }
-    }
-
-    function clearPriceError(errId, inputId) {
-      const err = document.getElementById(errId);
-      if (err) err.style.display = 'none';
-      const wrapper = document.getElementById(inputId)?.parentNode;
-      if (wrapper) { wrapper.style.outline = ''; wrapper.style.outlineOffset = ''; }
+    /* The asking price is required only when the ad is published (prod's
+       publish validation), and its error comes back on this step:
+       "Kerro vielä pyyntihintasi: Pakollinen tieto". */
+    function showAskingPriceError() {
+      const input = document.getElementById('price-expectation');
+      FieldErrors.field(input.parentNode, t('price.askingPublishError'), { input: input });
+      FieldErrors.scrollToFirst();
     }
 
     /* ── Will this seller be review-called? ───────────────────────────────
@@ -428,20 +404,8 @@
       s.priceVisited = true;
 
       const val = parsePriceValue('price-expectation');
-      if (val === false) {
-        showPriceError('price-expectation-error', 'price-error-msg', t('price.targetError'));
-        scrollAndPulse(document.getElementById('price-expectation')?.parentNode);
-        setStore(s); return;
-      }
       var reviewable = isReviewable(s);
-      if (!reviewable && val === null) {
-        /* Asking price is required — prod validates asking_price for
-           can_review === false, where the estimate is optional. */
-        showPriceError('price-expectation-error', 'price-error-msg', t('price.askingError'));
-        scrollAndPulse(document.getElementById('price-expectation')?.parentNode);
-        setStore(s); return;
-      }
-      clearPriceError('price-expectation-error', 'price-expectation');
+      delete s.askingPriceRefused;
 
       if (val !== null) {
         s.priceExpectation = val.toString();
@@ -573,14 +537,13 @@
       // Real-time numeric filtering and error clearing
       document.getElementById('price-expectation').addEventListener('input', function() {
         filterPriceInput(this);
-        clearPriceError('price-expectation-error', 'price-expectation');
       });
 
       /* Reached from the photos step because publishing failed on asking_price
          (publishFailedOnAskingPrice): prod lands here with the field empty and
          the server's error already in context. */
-      if (s.rejection === 'missing-images' && !s.askingPrice) {
-        showPriceError('price-expectation-error', 'price-error-msg', t('price.askingError'));
+      if ((s.rejection === 'missing-images' || s.askingPriceRefused) && !s.askingPrice) {
+        showAskingPriceError();
       } else if (s.priceExpectation) {
         document.getElementById('price-expectation').value =
           Number(s.priceExpectation).toLocaleString('fi-FI');

@@ -51,27 +51,21 @@
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
   <script src="toastr.js"></script>
-  <script>
-    /* Klaviyo consent arm, stamped before first paint so control never
-       flashes v1's section and v1 never flashes the old checkbox. */
-    document.documentElement.dataset.kcArm = window.protoVariant('klaviyo-consent', 'control');
-  </script>
   <style>
     /* custom.scss */
     .required:after { content: ' *'; color: #ef4444; }
     .phone-flag { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 15px; font-size: 16px; line-height: 1; }
-    html[data-kc-arm="v1"] #marketing-control,
-    html:not([data-kc-arm="v1"]) .kc-v1 { display: none !important; }
-    /* The switch inside prod's SwitchRow, exactly: track bg-blue-600 on,
-       bg-slate-400 off, bg-slate-300 + cursor-not-allowed + opacity-90 when
-       disabled; knob translate-x-1 / translate-x-5. Hand-written because the
-       state changes after first paint. */
+    /* Prod's ASwitch: track bg-blue on, bg-slate-500 off, bg-slate-300 and
+       cursor-not-allowed while saving; the knob moves 16px. The label row's
+       cursor follows the saving state. Hand-written because the state
+       changes after first paint. */
     .kc-row { cursor: pointer; }
-    .kc-track { background: #94A3B8; cursor: pointer; }
+    .kc-row.is-saving { cursor: not-allowed; }
+    .kc-track { background: #64748B; cursor: pointer; }
     .kc-track[aria-checked="true"] { background: #0B6DFF; }
-    .kc-track:disabled { background: #CBD5E1; cursor: not-allowed; opacity: .9; }
-    .kc-track .kc-knob { transform: translateX(4px); }
-    .kc-track[aria-checked="true"] .kc-knob { transform: translateX(20px); }
+    .kc-track:disabled { background: #CBD5E1; cursor: not-allowed; }
+    .kc-track .kc-knob { transform: translateX(0); }
+    .kc-track[aria-checked="true"] .kc-knob { transform: translateX(16px); }
     /* Proto-only stand-in for the seller's inbox, as on hinta-arvio.html. */
     #kc-toast { position: fixed; bottom: 24px; right: 24px; z-index: 8000; width: 320px; max-width: calc(100vw - 32px); background: rgba(255,255,255,.97); border-radius: 16px; box-shadow: 0 16px 56px rgba(0,0,0,.20), 0 4px 16px rgba(0,0,0,.10), 0 0 0 1.5px rgba(11,109,255,.12); padding: 14px 14px 14px 16px; display: none; flex-direction: column; gap: 6px; font-family: 'DM Sans', sans-serif; }
     #kc-toast.is-on { display: flex; }
@@ -150,10 +144,6 @@
         <input id="user-terms" type="checkbox" class="flex-shrink-0 flex-grow-0" data-testid="terms-conditions-checkbox" />
         <span class="inline-block ml-2 text-base leading-[21px]" data-i18n-html="profile.terms">Hyväksyn <a href="#" class="text-blue underline">käyttöehdot</a> ja vakuutan, että autostani antamat tiedot ovat oikeat enkä ole jättänyt kertomatta autosta tietoja, jotka vaikuttavat sen kauppahintaan.</span>
       </label>
-      <label id="marketing-control" class="flex font-medium font-body mt-4">
-        <input id="user-marketing" type="checkbox" class="flex-shrink-0 flex-grow-0" data-testid="marketing-permission-checkbox" />
-        <span class="inline-block ml-2 text-base leading-[21px]" data-i18n-html="profile.marketing">Haluan mielenkiintoista sisältöä ja auton myymiseen liittyviä vinkkejä AutoVexiltä sähköpostitse.</span>
-      </label>
 
       <button id="update-user" type="button" data-testid="update-user-button"
         class="my-6 mx-auto inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] px-8 h-14 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100">
@@ -162,29 +152,21 @@
 
       <hr class="my-6 border-gray-100">
 
-      <!-- Klaviyo consent v1: consent lives in Klaviyo only, so it leaves the
-           details form and saves on its own, the moment it is switched; a
-           checkbox would ask for a save button. The heading follows
-           UpdatePassword's section. The switch is the one inside prod's
-           SwitchRow (the dealer negotiation form's car-pickup switch), markup
-           and classes as they are, without SwitchRow's outlined row: prod has
-           no switch component of its own, and its standalone ToggleSwitch is a
-           different design. Label and switch sit side by side; gap-4 and
-           shrink-0 keep the long label from squeezing the switch. -->
-      <section id="kc-section" class="kc-v1" aria-labelledby="kc-title">
+      <!-- MarketingEmails.vue (consumer sellers): consent lives in Klaviyo
+           only, so it sits in its own section and saves the moment it is
+           switched. The switch is prod's ASwitch atom. -->
+      <section id="kc-section" data-testid="marketing-emails" aria-labelledby="kc-title">
         <h2 id="kc-title" class="text-2xl font-bold text-center my-6" data-i18n="profile.consentTitle">Markkinointiviestit</h2>
-        <div id="kc-field" class="kc-row flex items-center justify-between gap-4 select-none" style="display:none">
-          <div class="flex items-center gap-2 text-black">
-            <span id="kc-label" class="text-base font-medium" data-i18n-html="profile.marketing">Haluan mielenkiintoista sisältöä ja auton myymiseen liittyviä vinkkejä AutoVexiltä sähköpostitse.</span>
-          </div>
-          <button id="kc-switch" type="button" role="switch" aria-checked="false" aria-labelledby="kc-label" data-testid="marketing-permission-switch"
-            class="kc-track relative inline-flex shrink-0 h-6 w-12 items-center rounded-full transition focus:outline-none focus:ring-2 focus:ring-blue-200">
-            <span class="kc-knob inline-block h-5 w-6 transform rounded-full bg-white shadow transition"></span>
+        <div id="kc-field" class="kc-row flex items-center justify-between gap-4 text-base font-medium text-black select-none" style="display:none">
+          <span id="kc-label" data-i18n-html="profile.marketing">Haluan mielenkiintoista sisältöä ja auton myymiseen liittyviä vinkkejä AutoVexiltä sähköpostitse.</span>
+          <button id="kc-switch" type="button" role="switch" aria-checked="false" aria-labelledby="kc-label" data-testid="marketing-emails-switch"
+            class="kc-track relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+            <span class="kc-knob absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded-full bg-white transition-transform" aria-hidden="true"></span>
           </button>
         </div>
-        <p id="kc-status" class="text-sm text-slate-700" aria-live="polite"></p>
+        <p id="kc-status" class="text-sm text-slate-700" data-testid="marketing-emails-status" aria-live="polite"></p>
+        <hr class="my-6 border-gray-100">
       </section>
-      <hr class="kc-v1 my-6 border-gray-100">
 
       <!-- UpdatePassword.vue -->
       <h2 id="pw-title" class="text-2xl font-bold text-center my-6"></h2>
@@ -252,15 +234,14 @@
     var user = {
       name: contact.kokoNimi || '',
       telephone: contact.puhelin || '',
-      email: contact.sahkoposti || '',
-      marketing_permission: !!contact.markkinointi
+      email: contact.sahkoposti || ''
     };
     var hasPassword = !!account.hasPassword;
     var hasAcceptedLatestTerms = !account.termsPending;
 
     /* ── UserDetails ── */
     var nameIn = el('user-name'), emailIn = el('user-email');
-    var termsCb = el('user-terms'), marketingCb = el('user-marketing');
+    var termsCb = el('user-terms');
 
     /* The inputs are v-model'd straight onto the store's user object, so the
        header line, the nav's first name and the password form's hidden
@@ -281,16 +262,13 @@
 
     termsCb.checked = hasAcceptedLatestTerms;
     termsCb.disabled = hasAcceptedLatestTerms;
-    marketingCb.checked = user.marketing_permission;
-    marketingCb.addEventListener('change', function () { user.marketing_permission = marketingCb.checked; });
 
-    /* ── Klaviyo consent v1 ──
+    /* ── MarketingEmails ──
        Klaviyo is the only store of marketing consent, so the page reads the
        person's subscription from Klaviyo when it opens and saves a change
        straight to Klaviyo's subscribe / unsubscribe. Klaviyo's three states
        collapse to one switch: on only when subscribed. Single opt-in is
        assumed; double opt-in would add a "waiting for confirmation" state. */
-    var KC_V1 = document.documentElement.dataset.kcArm === 'v1';
     var KC_MS = 700;
     var kcSwitch = el('kc-switch'), kcRow = el('kc-field');
     function setSwitch(on) {
@@ -313,7 +291,6 @@
     }
     var kcState = 'loading';
     function renderConsent() {
-      if (!KC_V1) return;
       el('kc-field').style.display = kcState === 'ready' ? 'flex' : 'none';
       var status = el('kc-status');
       status.textContent = kcState === 'loading' ? t('profile.consentLoading')
@@ -337,8 +314,10 @@
       var wanted = kcSwitch.getAttribute('aria-checked') !== 'true';
       setSwitch(wanted);
       kcSwitch.disabled = true;
+      kcRow.classList.add('is-saving');
       setTimeout(function () {
         kcSwitch.disabled = false;
+        kcRow.classList.remove('is-saving');
         if (klaviyo().unavailable) {
           setSwitch(!wanted);
           window.protoToastr(t('profile.consentSaveFailed'), 'error');
@@ -404,7 +383,7 @@
     el('kc-toast-open').addEventListener('click', confirmEmail);
     renderPending();
     document.addEventListener('av:langchange', function () { renderConsent(); renderPending(); });
-    if (KC_V1) readConsent();
+    readConsent();
     /* The confirmation email's button, from the email tool. With no address
        waiting, prod's link is used, replaced or expired and answers with the
        generic 403 error page, which the proto does not draw: nothing happens. */
@@ -592,7 +571,8 @@
          pending and mails it a link (VerifyNewEmail, 60 minutes). The answer
          then carries a message, so this save toasts. User::updated copies the
          name and phone onto the seller's ads now and the email once it is
-         confirmed. Klaviyo consent v1 also stops sending marketing_permission. */
+         confirmed. Marketing consent is not part of this save: it lives in
+         Klaviyo and saves on its own. */
       var current = savedContact.sahkoposti || '';
       var pending = body.email.toLowerCase() !== current.toLowerCase() ? body.email : null;
       var s = getStore();
@@ -603,7 +583,6 @@
         s.contact.sahkoposti = body.email;
         if ('draftEmail' in s) s.draftEmail = body.email;
       }
-      if (!KC_V1) s.contact.markkinointi = !!body.marketing_permission;
       setStore(s);
       if (pending) { account.pendingEmail = pending; saveAccount(); }
       return { status: 200, pending: pending, current: current };
@@ -645,8 +624,7 @@
         name: user.name,
         telephone: user.telephone,
         email: user.email,
-        terms_conditions: termsCb.checked,
-        marketing_permission: user.marketing_permission
+        terms_conditions: termsCb.checked
       });
       if (res.status === 422) { window.protoToastr(summarize(flatten(res.errors)), 'error'); return; }
       if (res.pending) {
@@ -735,18 +713,10 @@
       fields: [
         { key: 'taken', label: 'Emails already in use', placeholder: 'toinen@example.com', width: '220px' }
       ],
-      initiatives: [ {
-        slug: 'klaviyo-consent',
-        default: 'control',
-        variants: [
-          { id: 'control', label: 'Control — consent saved in AutoVex' },
-          { id: 'v1',      label: 'v1 — consent read from and saved to Klaviyo' }
-        ]
-      } ],
-      /* What happens in Klaviyo (v1 only) and in the seller's inbox. A change
-         made in Klaviyo shows when the page next reads it, so each action
-         reads it again. */
-      actionSections: (KC_V1 ? [
+      /* What happens in Klaviyo and in the seller's inbox. A change made in
+         Klaviyo shows when the page next reads it, so each action reads it
+         again. */
+      actionSections: ([
         { label: 'Klaviyo — marketing consent', actions: [
           { label: 'Subscribed', title: 'The person is subscribed in Klaviyo', run: function () { setKlaviyo({ status: 'subscribed' }); readConsent(); } },
           { label: 'Unsubscribed from an email', title: 'The person used the unsubscribe link in a Klaviyo email', run: function () { setKlaviyo({ status: 'unsubscribed' }); readConsent(); } },
@@ -754,7 +724,7 @@
           { label: 'Klaviyo not responding', title: 'Reading and saving the setting fail', run: function () { setKlaviyo({ unavailable: true }); readConsent(); } },
           { label: 'Klaviyo responds again', title: 'Reading and saving work again', run: function () { setKlaviyo({ unavailable: false }); readConsent(); } }
         ] }
-      ] : []).concat([
+      ]).concat([
         { label: 'Email change', actions: [
           { label: 'Open the confirmation link', title: 'Works while a new address is waiting for confirmation. An address listed under Accounts — other users is dropped instead, as prod does when another account took it meanwhile', run: confirmEmail },
           { label: 'Clear the change limit', title: 'Forgets the email-change requests counted against the limit (3 a minute, 10 a day)', run: function () { account.emailChangeHits = []; saveAccount(); } }

@@ -236,7 +236,7 @@ window.DECISION_I18N = {
     'Sulje':                               'Close',
     'Hylkää tarjous':                      'Reject the offer',
     'Hylkää tarjouskilpailu':              'Reject the auction',
-    'Hyväksy tarjous, niin autoliike ottaa sinuun yhteyttä.': 'Accept the offer and the dealership will contact you.',
+    'Kun hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.': 'When you accept the offer, the dealership will contact you. Together you agree on the handover of the car, the schedule, the purchase agreement and the payment.',
     'Autoliike ottaa sinuun yhteyttä kaupan viimeistelyä varten.': 'The dealership will contact you to finalise the sale.',
 
     /* The reject survey */

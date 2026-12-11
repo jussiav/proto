@@ -142,6 +142,7 @@
   <script src="i18n.js"></script>
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
+  <script src="field-errors.js"></script>
   <script>
     /* This page is the price-guess initiative's v4, v5 and v6, each
        replacing prod's /hinta-arvio. The other arms have pages of their own.
@@ -200,13 +201,21 @@
 
     /* The front page hero's fields */
     .eu-stars { width: 20px; height: 20px; }
-    @keyframes av-error-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-      60%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-    .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; border-radius: 8px; }
-    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
+    /* Field errors as production draws them. The car form is the front
+       page hero's (LandingPageForm): the plate pill a red-500 border, the
+       mileage field a red-500 border and red-500/10 fill, red-300 messages.
+       The forms below are the funnel's fields: text fields a red-500 border
+       and red-500/10 fill (.vt-invalid), the phone field, checkboxes and
+       groups the message only; messages red-500 at 14px/16px, 6px under the
+       field (the column's 8px gap minus 2px), the phone's 20px high and 4px
+       under. */
+    .hero-invalid-plate { outline: 1px solid #ef4444; outline-offset: -1px; }
+    .hero-invalid-km { border-color: #ef4444 !important; background-color: rgba(239,68,68,0.1) !important; }
+    .hero-error { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1rem; color: #fca5a5; margin: 0.125rem 0 0; }
+    .vt-invalid { border-color: #ef4444 !important; background-color: rgba(239,68,68,0.1) !important; }
+    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1rem; color: #ef4444; margin: -0.125rem 0 0; }
+    .flex.gap-1 > .av-error-msg { margin-top: 0.125rem; }
+    #vt-phone-error, #vt6-phone-error { line-height: 1.25rem; margin-top: -0.25rem; }
 
     /* The funnel's text input and the contact step's checkbox */
     .vt-field:focus { border-color: #0B6DFF; box-shadow: 0 0 0 2px rgba(11,109,255,0.15); outline: none; }
@@ -495,7 +504,7 @@
                      class="flex-1 bg-transparent border-none outline-none font-barlow font-bold text-slate-500 text-base text-center px-3 uppercase focus:text-av-dark" />
               <div class="w-9 flex-shrink-0" aria-hidden="true"></div>
             </div>
-            <p id="ha-plate-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.plateError">Tarkista rekisterinumero – esim. ABC-123</p>
+            <p id="ha-plate-error" class="hidden hero-error" data-i18n="hero.plateError">Tarkista rekisterinumero – esim. ABC-123</p>
           </div>
 
           <!-- KM input -->
@@ -509,8 +518,8 @@
                      class="flex-1 border-none outline-none bg-transparent font-barlow font-bold text-slate-500 text-base text-center focus:text-av-dark" />
               <span class="font-dm font-medium text-base text-gray-700 flex-shrink-0">km</span>
             </div>
-            <p id="ha-mileage-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.mileageError">Syötä ajokilometrit</p>
-            <p id="ha-mileage-max-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.mileageMaxError"></p>
+            <p id="ha-mileage-error" class="hidden hero-error" data-i18n="err.mandatoryInformation">Pakollinen tieto</p>
+            <p id="ha-mileage-max-error" class="hidden hero-error" data-i18n="hero.mileageMaxError"></p>
           </div>
 
             <button type="submit" class="flex items-center justify-center gap-2 w-full h-14 bg-av-turquoise text-black font-dm text-base rounded-lg shadow-2xl hover:bg-[#00E4D1] transition-colors">
@@ -771,7 +780,7 @@
               </div>
             </nav>
           <!-- Email -->
-          <form id="vt-email-form" data-phase-show="email" class="flex-col gap-6" novalidate>
+          <form id="vt-email-form" data-phase-show="email" class="flex-col gap-6">
             <!-- The funnel's details step opens the same way: "Löysimme autosi
                  tiedot!", a line under it, then the illustration -->
             <div class="flex flex-col gap-4">
@@ -813,7 +822,7 @@
                PersonalInfo.vue): name, phone, email, the terms and the
                optional marketing consent. Submitting creates the account and
                sends the verification link; the link leads to the estimate. -->
-          <form id="vt6-contact-form" data-phase-show="contact" class="flex-col gap-6" novalidate>
+          <form id="vt6-contact-form" data-phase-show="contact" class="flex-col gap-6">
             <div class="flex flex-col gap-4">
               <h2 class="m-0 font-barlow font-bold text-slate-900 text-3xl leading-[36px] lg:text-5xl lg:leading-[48px]" data-i18n="details.title">Löysimme autosi tiedot!</h2>
               <p class="m-0 font-dm text-base leading-5 text-black" data-i18n="estimateAccount.contactSub">Täytä yhteystietosi, niin näet autosi hinta-arvion.</p>
@@ -1664,39 +1673,34 @@
         var diff = this.value.length - prevLen;
         this.setSelectionRange(Math.max(0, pos + diff), Math.max(0, pos + diff));
       });
-      function fieldError(fieldId, wrapperId, input, errId, valid) {
-        var field = el(fieldId), wrapper = el(wrapperId), errEl = el(errId);
-        ['ha-mileage-error', 'ha-mileage-max-error'].forEach(function (id) { if (id !== errId && fieldId === 'ha-mileage-field') el(id).classList.add('hidden'); });
-        errEl.classList.remove('hidden');
-        wrapper.style.outline = '2px solid rgba(239,68,68,0.85)';
-        wrapper.style.outlineOffset = '-2px';
-        field.classList.remove('av-error-pulse'); void field.offsetWidth; field.classList.add('av-error-pulse');
-        field.addEventListener('animationend', function () { field.classList.remove('av-error-pulse'); }, { once: true });
-        input.focus();
-        function clearIfValid() {
-          if (!valid()) return;
-          errEl.classList.add('hidden');
-          wrapper.style.outline = ''; wrapper.style.outlineOffset = '';
-          input.removeEventListener('input', clearIfValid);
-        }
-        input.addEventListener('input', clearIfValid);
+      /* Production posts both fields and shows every error at once; they
+         stay until the next submit. */
+      function heroError(errId, key, wrapperId, cls) {
+        var p = el(errId);
+        if (key) { p.setAttribute('data-i18n', key); p.textContent = t(key); }
+        p.classList.remove('hidden');
+        el(wrapperId).classList.add(cls);
       }
       el('ha-car-form').addEventListener('submit', function (e) {
         e.preventDefault();
+        ['ha-plate-error', 'ha-mileage-error', 'ha-mileage-max-error'].forEach(function (id) { el(id).classList.add('hidden'); });
+        el('ha-plate-wrapper').classList.remove('hero-invalid-plate');
+        el('ha-mileage-wrapper').classList.remove('hero-invalid-km');
         var plate = normalizePlate(inPlate.value.trim());
         var km = digits(inKm.value);
+        var bad = false;
         if (!PLATE_RE.test(plate)) {
-          fieldError('ha-plate-field', 'ha-plate-wrapper', inPlate, 'ha-plate-error', function () { return PLATE_RE.test(normalizePlate(inPlate.value.trim())); });
-          return;
+          heroError('ha-plate-error', plate ? 'hero.plateError' : 'err.mandatoryInformation', 'ha-plate-wrapper', 'hero-invalid-plate');
+          bad = true;
         }
         if (!km) {
-          fieldError('ha-mileage-field', 'ha-mileage-wrapper', inKm, 'ha-mileage-error', function () { return digits(inKm.value).length > 0; });
-          return;
+          heroError('ha-mileage-error', null, 'ha-mileage-wrapper', 'hero-invalid-km');
+          bad = true;
+        } else if (Number(km) >= MAX_MILEAGE) {
+          heroError('ha-mileage-max-error', null, 'ha-mileage-wrapper', 'hero-invalid-km');
+          bad = true;
         }
-        if (Number(km) >= MAX_MILEAGE) {
-          fieldError('ha-mileage-field', 'ha-mileage-wrapper', inKm, 'ha-mileage-max-error', function () { var d = digits(inKm.value); return d.length > 0 && Number(d) < MAX_MILEAGE; });
-          return;
-        }
+        if (bad) return;
         inPlate.value = plate;
         if (plate !== vt.plate || km !== vt.km) { vt.months = 0; vt.period = 24; }
         /* v5 promises an estimate only for a car the lookup found, so it
@@ -1734,19 +1738,33 @@
       /* ── 2. Email, and the login link ────────────────────────────────── */
       var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       var inEmail = el('vt-email');
-      inEmail.addEventListener('input', function () { el('vt-email-error').classList.add('hidden'); inEmail.removeAttribute('aria-invalid'); });
+      /* The funnel's fields: errors clear when the seller leaves a filled
+         field, or ticks a box; the page scrolls to the topmost one. */
+      function fieldErr(input, errId, msg, noBox) {
+        var p = el(errId); p.textContent = msg; p.classList.remove('hidden');
+        input.setAttribute('aria-invalid', 'true');
+        if (!noBox) input.classList.add('vt-invalid');
+      }
+      function clearOnBlur(input, errId) {
+        input.addEventListener('blur', function () {
+          if (!input.value.trim()) return;
+          el(errId).classList.add('hidden'); input.removeAttribute('aria-invalid'); input.classList.remove('vt-invalid');
+        });
+      }
+      function clearOnChange(input, errId) {
+        input.addEventListener('change', function () { el(errId).classList.add('hidden'); input.removeAttribute('aria-invalid'); });
+      }
+      clearOnBlur(inEmail, 'vt-email-error');
       el('vt-email-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var v = inEmail.value.trim();
-        var err = !v ? t('contact.emailEmptyError') : !EMAIL_RE.test(v) ? t('contact.emailInvalidError') : null;
-        if (err) { var p = el('vt-email-error'); p.textContent = err; p.classList.remove('hidden'); inEmail.setAttribute('aria-invalid', 'true'); inEmail.focus(); }
+        var err = !v;
+        if (err) fieldErr(inEmail, 'vt-email-error', t('err.mandatoryInformation'));
         if (V5 && !CONSENT_OPTIONAL && !inConsent5.checked) {
-          var c = el('vt5-consent-error'); c.textContent = T5('consentError'); c.classList.remove('hidden');
-          inConsent5.setAttribute('aria-invalid', 'true');
-          if (!err) inConsent5.focus();
-          return;
+          fieldErr(inConsent5, 'vt5-consent-error', T5('consentError'), true);
+          err = true;
         }
-        if (err) return;
+        if (err) { FieldErrors.scrollToFirst(); return; }
         vt.email = v; save();
         if (V5) {
           vt.consent = inConsent5.checked; vt.estimatedAt = new Date().toISOString(); save();
@@ -1819,19 +1837,16 @@
         if (!inPostal.value) inPostal.value = (s.details && s.details.sijainti) || '';
         inConsent.checked = !!c.markkinointi;
       }
-      function fieldErr(input, errId, msg) { var p = el(errId); p.textContent = msg; p.classList.remove('hidden'); input.setAttribute('aria-invalid', 'true'); }
-      [[inName, 'vt-name-error'], [inPhone, 'vt-phone-error'], [inPostal, 'vt-postal-error']].forEach(function (pair) {
-        pair[0].addEventListener('input', function () { el(pair[1]).classList.add('hidden'); pair[0].removeAttribute('aria-invalid'); });
-      });
+      [[inName, 'vt-name-error'], [inPhone, 'vt-phone-error'], [inPostal, 'vt-postal-error']].forEach(function (pair) { clearOnBlur(pair[0], pair[1]); });
       el('vt-details-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = inName.value.trim(), phone = inPhone.value.replace(/[\s-]/g, ''), postal = inPostal.value.trim(), bad = null;
-        if (!name) { fieldErr(inName, 'vt-name-error', t('contact.nameError')); bad = bad || inName; }
-        if (!phone) { fieldErr(inPhone, 'vt-phone-error', t('contact.phoneError')); bad = bad || inPhone; }
-        else if (!/^(\+358|0)\d{6,12}$/.test(phone)) { fieldErr(inPhone, 'vt-phone-error', T('phoneInvalid')); bad = bad || inPhone; }
+        if (!name) { fieldErr(inName, 'vt-name-error', t('err.mandatoryInformation')); bad = bad || inName; }
+        if (!phone) { fieldErr(inPhone, 'vt-phone-error', t('err.mandatoryInformation'), true); bad = bad || inPhone; }
+        else if (!/^(\+358|0)\d{6,12}$/.test(phone)) { fieldErr(inPhone, 'vt-phone-error', T('phoneInvalid'), true); bad = bad || inPhone; }
         if (!postal) { fieldErr(inPostal, 'vt-postal-error', t('err.mandatoryInformation')); bad = bad || inPostal; }
         else if (!/^\d{5}$/.test(postal)) { fieldErr(inPostal, 'vt-postal-error', T('postalError')); bad = bad || inPostal; }
-        if (bad) { bad.focus(); return; }
+        if (bad) { FieldErrors.scrollToFirst(); return; }
         var s = funnel();
         s.contact = Object.assign({}, s.contact || {}, { sahkoposti: vt.email, puhelin: inPhone.value.trim(), markkinointi: inConsent.checked });
         s.contact.kokoNimi = name;
@@ -1852,20 +1867,20 @@
         in6Terms.checked = !!c.terms;
         in6Consent.checked = !!vt.consent;
       }
-      [[in6Name, 'vt6-name-error'], [in6Phone, 'vt6-phone-error'], [in6Email, 'vt6-email-error']].forEach(function (pair) {
-        pair[0].addEventListener('input', function () { el(pair[1]).classList.add('hidden'); pair[0].removeAttribute('aria-invalid'); });
-      });
-      in6Terms.addEventListener('change', function () { el('vt6-terms-error').classList.add('hidden'); in6Terms.removeAttribute('aria-invalid'); });
-      /* contact.html's rules and messages: every field required, the email
-         well formed, the terms accepted; the marketing box optional. */
+      [[in6Name, 'vt6-name-error'], [in6Phone, 'vt6-phone-error'], [in6Email, 'vt6-email-error']].forEach(function (pair) { clearOnBlur(pair[0], pair[1]); });
+      clearOnChange(in6Terms, 'vt6-terms-error');
+      clearOnChange(inConsent5, 'vt5-consent-error');
+      /* contact.html's rules and messages: every field required, the terms
+         accepted, the marketing box optional; a malformed email is the
+         browser's own check, as the field is type="email". */
       el('vt6-contact-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = in6Name.value.trim(), phone = in6Phone.value.trim(), email = in6Email.value.trim(), bad = null;
-        if (!name) { fieldErr(in6Name, 'vt6-name-error', t('contact.nameError')); bad = bad || in6Name; }
-        if (!phone) { fieldErr(in6Phone, 'vt6-phone-error', t('contact.phoneError')); bad = bad || in6Phone; }
-        if (!email || !EMAIL_RE.test(email)) { fieldErr(in6Email, 'vt6-email-error', t(email ? 'contact.emailInvalidError' : 'contact.emailEmptyError')); bad = bad || in6Email; }
-        if (!in6Terms.checked) { fieldErr(in6Terms, 'vt6-terms-error', t('contact.termsError')); bad = bad || in6Terms; }
-        if (bad) { bad.focus(); return; }
+        if (!name) { fieldErr(in6Name, 'vt6-name-error', t('err.mandatoryInformation')); bad = bad || in6Name; }
+        if (!phone) { fieldErr(in6Phone, 'vt6-phone-error', t('err.mandatoryInformation'), true); bad = bad || in6Phone; }
+        if (!email) { fieldErr(in6Email, 'vt6-email-error', t('err.mandatoryInformation')); bad = bad || in6Email; }
+        if (!in6Terms.checked) { fieldErr(in6Terms, 'vt6-terms-error', t('contact.termsError'), true); bad = bad || in6Terms; }
+        if (bad) { FieldErrors.scrollToFirst(); return; }
         vt.contact = { name: name, phone: phone, terms: true };
         vt.email = email;
         vt.consent = in6Consent.checked;

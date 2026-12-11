@@ -90,23 +90,22 @@
     .slr-phone { box-sizing: border-box; width: 100%; height: 540px; background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); display: flex; flex-direction: column; overflow: hidden; }
     .slr-logo { padding: 16px; }
     .slr-logo img { display: block; }
-    .slr-body { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 24px 56px; text-align: center; }
-    .slr-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
-    .slr-spin { position: relative; display: inline-block; width: 1em; height: 1em; font-size: 48px; color: #0B6DFF; }
-    .slr-spin > span { box-sizing: border-box; position: absolute; display: block; width: .875em; height: .875em; margin: .125em; border-radius: 50%; border: .125em solid transparent; border-top-color: currentColor; animation: slr-ring 1.2s cubic-bezier(.5, 0, .5, 1) infinite; }
-    .slr-spin > span:nth-child(1) { animation-delay: -.45s; }
-    .slr-spin > span:nth-child(2) { animation-delay: -.3s; }
-    .slr-spin > span:nth-child(3) { animation-delay: -.15s; }
-    @keyframes slr-ring { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .slr-spin > span { animation: none; } }
-    .slr-check { width: 56px; height: 56px; color: #16A34A; }
-    .slr-title { font-family: Barlow, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 26px; color: #0F172A; }
+    /* Production's OSimilarCarsLoader in OFullscreenLoading: the icon in a
+       16px-padded 128px-high box, the title and line 16px apart, the card
+       40px under them. */
+    .slr-body { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 0 0 40px; text-align: center; }
+    .slr-msg { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 16px; }
+    .slr-icon { padding: 16px; }
+    .slr-icon > div { min-height: 128px; display: flex; align-items: center; justify-content: center; }
+    .slr-anim { min-height: 128px; max-height: 160px; display: block; }
+    .slr-check { width: 80px; height: 80px; color: #16A34A; fill: currentColor; }
+    .slr-title { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 1.125rem; line-height: 1.75rem; color: #000; }
     .slr-line { margin: 0; font-size: 1rem; line-height: 1.5rem; color: #64748B; }
-    .slr-line.is-gone { visibility: hidden; }
-    .slr-card { box-sizing: border-box; width: 100%; padding: 16px 20px; border-radius: 12px; background: #F1F5F9; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .slr-lead { margin: 0; font-size: .875rem; line-height: 1.25rem; color: #475569; text-wrap: balance; }
-    .slr-lead svg { display: inline; vertical-align: -3px; margin-right: 6px; }
-    .slr-amount { margin: 0; font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; color: #0F172A; white-space: nowrap; }
+    .slr-cardwrap { width: 100%; padding: 0 16px; box-sizing: border-box; }
+    .slr-card { box-sizing: border-box; width: 100%; padding: 20px 24px; border-radius: 16px; background: #F1F5F9; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .slr-lead { margin: 0; font-size: 1rem; line-height: 1.5rem; color: #475569; }
+    .slr-lead svg { display: inline; vertical-align: -0.125em; margin-right: 8px; color: #0B6DFF; }
+    .slr-amount { margin: 0; font-size: 1.5rem; line-height: 2rem; font-weight: 700; color: #0F172A; white-space: nowrap; }
     .slr-cap { margin-top: 10px; font-family: "DM Sans", sans-serif; font-size: .875rem; line-height: 1.25rem; color: #334155; }
     .slr-next { box-sizing: border-box; width: 375px; max-width: 100%; height: 540px; border: 2px dashed #CBD5E1; border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: "DM Sans", sans-serif; font-size: .875rem; line-height: 1.25rem; color: #475569; }
     @media (max-width: 767px) { .slr-next { height: auto; padding: 20px; } }
@@ -137,10 +136,10 @@
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Decided for an A/B test · copy approved
+          Running as an A/B test in production · awaiting results
         </span>
         <span class="bg-white text-blue-800 font-medium rounded-full px-3 py-1 shadow-lg">Prototype: <code>?similar-cars=v5</code></span>
-        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">November 2026</span>
+        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">Live since 9 December 2026</span>
       </div>
     </div>
     <svg class="av-arc av-arc-down" viewBox="0 0 407 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -215,14 +214,13 @@
       <div class="bg-white rounded-lg p-5 border border-slate-200 max-w-3xl mb-5">
         <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">What it shows</p>
         <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5">
-          <li><b>Each list opens with the seller's car</b>: make and model in bold, then the model-year range of the list, e.g. "Volkswagen Amarok · vuosimallit 2018–2020". No intro sentence: the section heading already says these are similar cars.</li>
+          <li><b>Each list opens with the seller's car</b>: its registration plate badge, then make and model in bold and the model-year range of the list in grey, e.g. "Volkswagen Amarok · vuosimallit 2018–2020". No intro sentence: the section heading already says these are similar cars.</li>
           <li><b>The 3 newest cars, and no "Näytä aiemmat".</b> The longer list is the decision page's.</li>
           <li>Columns: specification · model year · mileage · highest offer. The offer is right-aligned and bold.</li>
-          <li><b>Make and model are not repeated in the rows</b> when every car is the same model. When models differ, the first column becomes "Auto" and each row leads with make and model in bold.</li>
-          <li><b>Recency bands</b>: each band opens with its label, left-aligned. Rows carry no rules of their own; a thin grey rule sits only above each band label, the first one being the column headings' own. A band with no cars is left out.</li>
+          <li><b>Recency bands</b>: each band opens with its label, left-aligned. Rows carry no rules of their own; a thin grey rule separates the bands, and the column headings have one under them. A band with no cars is left out.</li>
           <li><b>Band label</b>: calendar icon and text, 12px medium, dark grey (slate-600), the same for every band. No fill, border, underline or blue, so it never reads as a link or a button.</li>
-          <li><b>On a phone</b> (block narrower than 520px) year and mileage fold into a grey line under the specification, leaving two columns. No sideways scrolling.</li>
-          <li><b>A seller with several cars</b> gets one list per car, in the order the page lists the cars (drafts in review first, then published cars). Two cars of the same make and model share one list, under the first. No registration plate on the list: it belongs to the seller's own car, and next to "similar cars" it would read as if the list were about that exact car.</li>
+          <li><b>On a phone</b> (screen narrower than 620px) year and mileage fold into a grey line under the specification, leaving two columns. No sideways scrolling.</li>
+          <li><b>A seller with several cars</b> gets one list per car, published cars first, then ads in review, each headed by its plate. Two cars of the same make and model get a list each.</li>
         </ul>
       </div>
       <div class="bg-white rounded-lg border border-slate-200 overflow-x-auto max-w-3xl mb-5">
@@ -238,20 +236,11 @@
           </tbody>
         </table>
       </div>
-      <div class="grid xl:grid-cols-[minmax(0,1fr)_391px] gap-5 items-start">
-        <div>
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">A draft in review and a car at auction</p>
-          <div class="demo-stage"><div id="demo-offers-multi"></div></div>
-        </div>
-        <div>
-          <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Mixed models, phone width</p>
-          <div class="demo-stage"><div class="demo-narrow" id="demo-offers-mixed"></div></div>
-        </div>
-      </div>
+      <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">A car at auction and a draft in review</p>
+      <div class="demo-stage max-w-[768px]"><div id="demo-offers-multi"></div></div>
       <p class="font-dm text-sm text-slate-700 mt-4">Open in the prototype:
         <a class="text-av-blue underline font-medium" href="../offers.html?scenario=new-offers&similar-cars=v5">offers waiting</a> ·
-        <a class="text-av-blue underline font-medium" href="../offers.html?scenario=multi-car-live&similar-cars=v5">several cars</a> ·
-        <a class="text-av-blue underline font-medium" href="../offers.html?scenario=new-offers&similar-cars=v5&similar=mixed">mixed models</a>
+        <a class="text-av-blue underline font-medium" href="../offers.html?scenario=multi-car-live&similar-cars=v5">several cars</a>
       </p>
       </div>
     </section>
@@ -286,8 +275,7 @@
       <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Same model only: press "Näytä aiemmat" to open more</p>
       <div class="demo-stage max-w-[768px]"><div id="demo-decision"></div></div>
       <p class="font-dm text-sm text-slate-700 mt-4">Open in the prototype:
-        <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&similar-cars=v5">offers waiting for a decision</a> ·
-        <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&similar-cars=v5&similar=mixed">mixed models, 20 cars</a>
+        <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&similar-cars=v5">offers waiting for a decision</a>
       </p>
       </div>
     </section>
@@ -312,31 +300,34 @@
           <div class="slr-phone">
             <div class="slr-logo"><img src="../assets/logo-fi.svg" width="108" height="22" alt="AutoVex" /></div>
             <div class="slr-body">
-              <span class="slr-icon" aria-hidden="true"><span class="slr-spin"><span></span><span></span><span></span><span></span></span></span>
-              <div class="slr-title" data-copy="submitLoader.title"></div>
-              <p class="slr-line" data-copy="loadingScreen.description"></p>
-              <div class="slr-card">
-                <p class="slr-lead"><svg class="text-blue-500" width="16" height="16" viewBox="0 0 19 18" fill="currentColor" aria-hidden="true"><path d="M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z"/></svg><span data-copy="submitLoader.teaserLead"></span></p>
-                <p class="slr-amount" data-average></p>
+              <div class="slr-msg">
+                <div class="slr-icon" aria-hidden="true"><div><img class="slr-anim" src="../assets/car_loading.svg" alt="" /></div></div>
+                <div class="slr-title" data-copy="submitLoader.title"></div>
+                <p class="slr-line" data-copy="loadingScreen.description"></p>
               </div>
+              <div class="slr-cardwrap"><div class="slr-card">
+                <p class="slr-lead"><svg width="16" height="16" viewBox="0 0 19 18" fill="currentColor" aria-hidden="true"><path d="M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z"/></svg><span data-copy="submitLoader.teaserLead"></span></p>
+                <p class="slr-amount" data-average></p>
+              </div></div>
             </div>
           </div>
-          <figcaption class="slr-cap"><b>1 · Receiving, 10 seconds.</b> Production's loading spinner.</figcaption>
+          <figcaption class="slr-cap"><b>1 · Receiving, 10 seconds.</b> Production's car animation, as on the screen after the front page's form.</figcaption>
         </figure>
         <figure class="slr-fig">
           <div class="slr-phone">
             <div class="slr-logo"><img src="../assets/logo-fi.svg" width="108" height="22" alt="AutoVex" /></div>
             <div class="slr-body">
-              <span class="slr-icon" aria-hidden="true"><svg class="slr-check" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="96"/><polyline points="88 136 112 160 168 104"/></svg></span>
-              <div class="slr-title" data-copy="submitLoader.done"></div>
-              <p class="slr-line is-gone" data-copy="loadingScreen.description"></p>
-              <div class="slr-card">
-                <p class="slr-lead"><svg class="text-blue-500" width="16" height="16" viewBox="0 0 19 18" fill="currentColor" aria-hidden="true"><path d="M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z"/></svg><span data-copy="submitLoader.teaserLead"></span></p>
-                <p class="slr-amount" data-average></p>
+              <div class="slr-msg">
+                <div class="slr-icon" aria-hidden="true"><div><svg class="slr-check" viewBox="0 0 256 256" aria-hidden="true"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg></div></div>
+                <div class="slr-title" data-copy="submitLoader.done"></div>
               </div>
+              <div class="slr-cardwrap"><div class="slr-card">
+                <p class="slr-lead"><svg width="16" height="16" viewBox="0 0 19 18" fill="currentColor" aria-hidden="true"><path d="M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z"/></svg><span data-copy="submitLoader.teaserLead"></span></p>
+                <p class="slr-amount" data-average></p>
+              </div></div>
             </div>
           </div>
-          <figcaption class="slr-cap"><b>2 · Received, 1.5 seconds.</b> The check draws itself in the success green; nothing else moves.</figcaption>
+          <figcaption class="slr-cap"><b>2 · Received, 1.5 seconds.</b> The check-circle in the success green; the loading line goes.</figcaption>
         </figure>
         <div class="slr-fig">
           <div class="slr-next">The success page opens by itself, in place of this screen, so the browser's back button from the success page never returns here.</div>
@@ -346,11 +337,11 @@
       <div class="bg-white rounded-lg p-5 border border-slate-200 max-w-3xl">
         <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">What it shows</p>
         <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5">
-          <li><b>From the top</b>: the logo, a status icon in its own row, the heading, the loading line, and the card. The heading takes the success page's own heading style (Barlow bold, 24px), so the next screen continues it.</li>
-          <li><b>While receiving</b>: production's loading spinner (48px), "Ilmoitusta vastaanotetaan" and "Muutama sekunti jäljellä".</li>
+          <li><b>From the top</b>: the logo, the icon, the heading, the loading line, and the card. It is production's full-screen loading screen, the one after the front page's registration and mileage form, with the card added under the message.</li>
+          <li><b>While receiving</b>: production's car animation, "Ilmoitusta vastaanotetaan" and "Muutama sekunti jäljellä".</li>
           <li><b>The card</b>: the chart icon and "Vastaavista autoista on tarjottu AutoVexissä keskimäärin", then one figure in bold. The sentence says the figure is an average over other cars, so it does not read as an offer or a valuation for the seller's own car. Nothing else on the card: no range, no time period, no note.</li>
           <li><b>The figure</b> is the average of the highest offers of the cars the decision page would list for this car (the newest 20 at most), rounded to the nearest 100 €.</li>
-          <li><b>After 10 seconds</b>: the spinner turns into a green check-circle (56px) that draws itself, the heading becomes "Ilmoitus vastaanotettu" and the loading line goes, its space kept so the card does not move. 1.5 seconds later the success page opens by itself.</li>
+          <li><b>After 10 seconds</b>: the animation turns into the check-circle (80px) in the success green, the heading becomes "Ilmoitus vastaanotettu" and the loading line goes. 1.5 seconds later the success page opens by itself.</li>
           <li><b>The AutoVex logo links to the front page.</b> Like the move to the success page, it replaces this screen, so back from the front page goes to the contact step, never into the loader.</li>
         </ul>
       </div>
@@ -398,18 +389,18 @@
           <li><b>Only with at least 3 similar cars.</b> With fewer, or when the list takes more than 2 seconds, there is no loader: the seller goes straight to the success page, as in the control group.</li>
           <li><b>Only when the ad was really submitted.</b> If publishing is refused for missing photos, the seller goes straight to the success page's refusal. An edit saved from the offers page returns there as before.</li>
           <li><b>It replaces itself in the browser history</b>, both when it moves on and when the logo is pressed, so the back button never lands on it.</li>
-          <li><b>Screen readers</b> hear both states through a status message ("Ilmoitusta vastaanotetaan. Muutama sekunti jäljellä", then "Ilmoitus vastaanotettu"). Focus is not moved.</li>
-          <li><b>With reduced motion</b> the spinner and the check do not animate; the timing stays.</li>
+          <li><b>Screen readers</b> hear both states through a status message ("Ilmoitusta vastaanotetaan Muutama sekunti jäljellä", then "Ilmoitus vastaanotettu"). Focus is not moved.</li>
+          <li><b>With reduced motion</b> an hourglass icon replaces the car animation; the timing stays.</li>
         </ul>
       </div>
 
       <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">Built from what exists</h3>
       <div class="bg-white rounded-lg p-5 border border-slate-200 max-w-3xl mb-8">
         <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5">
-          <li><b>Table frame</b>: the offers page's own white auction card, no border; row and band rules from the one existing consumer-side table.</li>
+          <li><b>Table frame</b>: a white card, no border. On the offers page one card holds every list; on the decision page it holds the one list.</li>
           <li><b>"Näytä aiemmat"</b>: the standard secondary button.</li>
           <li><b>Recency band label</b>: caption text with production's calendar icon.</li>
-          <li><b>Submit loader</b>: production's full-screen loading screen (the one after the front page's registration and mileage form), its spinner, the success page's heading style, and the check-circle icon in the success green.</li>
+          <li><b>Submit loader</b>: production's full-screen loading screen (the one after the front page's registration and mileage form), its car animation, and the check-circle icon in the success green.</li>
           <li>"Mallitarkennus", "Vuosimalli", "Ajokilometrit", "Korkein tarjous" and "Muutama sekunti jäljellä" are production copy. The rest is new copy, approved for the test.</li>
         </ul>
       </div>
@@ -529,18 +520,18 @@
     }
     window.t = function (key) { return pick(FI, key); };
   </script>
+  <script src="../vehicle-card.js"></script>
   <script src="../similar-cars.js"></script>
   <script>
     const SEED = { make: 'Volkswagen', model: 'Amarok' };
     const OTHER = { make: 'Toyota', model: 'Corolla' };
 
     /* The test's demos run with the counts each page uses. */
-    SimilarCars.render(document.getElementById('demo-offers-multi'), { variant: 'table', initial: 3, max: 3, groups: [
-      { car: SEED,  cars: SimilarCars.mock(SEED, 'same') },
-      { car: OTHER, cars: SimilarCars.mock(OTHER, 'same') }
+    SimilarCars.render(document.getElementById('demo-offers-multi'), { variant: 'table', surface: 'offers', initial: 3, max: 3, groups: [
+      { car: SEED,  plate: 'LRX-345', cars: SimilarCars.mock(SEED, 'same') },
+      { car: OTHER, plate: 'XYZ-789', cars: SimilarCars.mock(OTHER, 'same') }
     ] });
-    SimilarCars.render(document.getElementById('demo-offers-mixed'), { variant: 'table', initial: 3, max: 3, car: SEED, cars: SimilarCars.mock(SEED, 'mixed') });
-    SimilarCars.render(document.getElementById('demo-decision'), { variant: 'table', initial: 3, max: 20, car: SEED, cars: SimilarCars.mock(SEED, 'same') });
+    SimilarCars.render(document.getElementById('demo-decision'), { variant: 'table', surface: 'decision', initial: 3, max: 20, car: SEED, cars: SimilarCars.mock(SEED, 'same') });
 
     /* The loader replica: its copy from translations.js, its figure from the
        same mock list and rule the prototype uses. */
@@ -577,7 +568,7 @@
     }
     document.getElementById('copy-table').innerHTML = copyRows([
       ['title', 'Section heading, offers and decision page', 'approved'],
-      ['years', 'Model-year range beside the seller\'s car', 'approved'], ['colCar', 'First column, mixed models', 'approved'],
+      ['years', 'Model-year range beside the seller\'s car', 'approved'],
       ['colSpec', 'First column, one model', 'prod'], ['colYear', 'Column', 'prod'], ['colKm', 'Column', 'prod'],
       ['highestOffer', 'Column', 'prod'], ['loadEarlier', 'Button, decision page', 'approved'],
       ['recent7', 'Recency band, up to 7 days', 'approved'], ['recent30', 'Recency band, 8–30 days', 'approved'], ['older', 'Recency band, over 30 days', 'approved'],

@@ -45,6 +45,7 @@
   <script src="i18n.js"></script>
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
+  <script src="photo-rules.js"></script>
   <script>
     /* "Similar cars" (design-specs/similar-cars.html), the A/B test's v5: a
        short screen between the contact step and the success page with the
@@ -61,17 +62,13 @@
     }());
     var SL_DATA = (function () {
       var v = new URLSearchParams(window.location.search).get('similar');
-      return ['same', 'mixed', 'few', 'none'].indexOf(v) !== -1 ? v : 'same';
+      return ['same', 'few', 'none'].indexOf(v) !== -1 ? v : 'same';
     }());
     var SL_STORE = (function () { try { return JSON.parse(localStorage.getItem('autovex_funnel') || '{}'); } catch (e) { return {}; } }());
-    /* funnel-guard.js photosComplete, not loaded here because it records the
-       funnel position of whatever page loads it. */
-    function slPhotosComplete(s) {
-      var ph = s.photos || {};
-      var total = Object.keys(ph).reduce(function (n, k) { return n + (ph[k] ? ph[k].length : 0); }, 0);
-      return total >= 5;
-    }
-    if (SL_ARM === 'control' || !slPhotosComplete(SL_STORE)) window.location.replace('success.html');
+    /* The publish step's photo rule (photo-rules.js); funnel-guard.js is not
+       loaded here because it records the funnel position of whatever page
+       loads it. */
+    if (SL_ARM === 'control' || !window.PhotoRules.publishable(SL_STORE)) window.location.replace('success.html');
   </script>
   <script src="similar-cars.js"></script>
   <script>
@@ -89,41 +86,17 @@
     if (SL_CARS.length < window.SimilarCars.MIN_RESULTS) window.location.replace('success.html');
   </script>
   <style>
-    /* The heading is the screen. A status row above it holds prod's ASpinner
-       (four ring segments on lds-ring, hand-written here) while receiving,
-       then a drawn check-circle (ph-check-circle-bold's geometry in the
-       success intent's green-600). The row keeps one size, so the swap moves
-       nothing. The heading takes the success page's own h1 style, so the next
-       screen continues it. */
-    body { display: flex; flex-direction: column; }
-    main { flex: 1 1 auto; display: flex; flex-direction: column; padding-bottom: 32px; }
-    .sl-head { margin-top: auto; margin-bottom: auto; padding-top: 24px; padding-bottom: 48px; }
-    .sl-title-row { font-family: Barlow, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 26px; color: #0F172A; }
-    .sl-status-icon { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; }
-    .sl-spinner { position: relative; display: inline-block; width: 1em; height: 1em; font-size: 48px; color: #0B6DFF; }
-    .sl-spinner > span { box-sizing: border-box; position: absolute; display: block; width: .875em; height: .875em; margin: .125em; border-radius: 50%; border: .125em solid transparent; border-top-color: currentColor; animation: sl-lds-ring 1.2s cubic-bezier(.5, 0, .5, 1) infinite; }
-    .sl-spinner > span:nth-child(1) { animation-delay: -.45s; }
-    .sl-spinner > span:nth-child(2) { animation-delay: -.3s; }
-    .sl-spinner > span:nth-child(3) { animation-delay: -.15s; }
-    @keyframes sl-lds-ring { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .sl-check { display: none; width: 56px; height: 56px; color: #16A34A; }
-    html[data-sl-done] .sl-spinner { display: none; }
-    html[data-sl-done] .sl-check { display: block; }
-    .sl-check circle { stroke-dasharray: 604; stroke-dashoffset: 604; animation: sl-draw .45s ease-out forwards; }
-    .sl-check polyline { stroke-dasharray: 120; stroke-dashoffset: 120; animation: sl-draw .3s ease-out .35s forwards; }
-    @keyframes sl-draw { to { stroke-dashoffset: 0; } }
-    /* The loading line keeps its space once it goes, so the card does not move. */
-    #sl-desc[aria-hidden="true"] { visibility: hidden; }
-
-    #sl-teaser { width: 100%; max-width: 448px; margin-top: 16px; }
-    .sl-teaser-card { box-sizing: border-box; width: 100%; padding: 16px 20px; border-radius: 12px; background: #F1F5F9; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-    .sl-teaser-lead { margin: 0; font-size: .875rem; line-height: 1.25rem; color: #475569; text-wrap: balance; }
-    .sl-teaser-lead svg { display: inline; vertical-align: -3px; margin-right: 6px; }
-    .sl-teaser-figure { margin: 0; font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; color: #0F172A; white-space: nowrap; }
-    @media (prefers-reduced-motion: reduce) {
-      .sl-spinner > span { animation: none; }
-      .sl-check circle, .sl-check polyline { animation: none; stroke-dashoffset: 0; }
-    }
+    /* Prod's OSimilarCarsLoader inside OFullscreenLoading and
+       MAnimatedLoadingMessage, the vehicle-info screen's shell. Receiving:
+       the car animation (an hourglass with reduced motion), title and
+       "Muutama sekunti jäljellä"; received: the check-circle in the success
+       green and the title alone. State swaps are hand-written so they hold
+       on first paint. */
+    html[data-sl-done] .sl-receiving, html[data-sl-done] #sl-desc { display: none; }
+    html .sl-received { display: none; }
+    html[data-sl-done] .sl-received { display: block; }
+    @media (prefers-reduced-motion: reduce) { html .sl-anim { display: none; } }
+    @media (prefers-reduced-motion: no-preference) { html .sl-hourglass { display: none; } }
   </style>
 </head>
 <body class="font-dm bg-white min-h-screen">
@@ -131,36 +104,40 @@
   <!-- Prod's OFullscreenLoading shell, as on the details step's vehicle-info
        screen. The logo links to the front page (Jussi's call; prod's
        ABrandLogo here is a plain image). -->
-  <div class="p-4">
-    <a id="sl-home" href="index.html" aria-label="Takaisin etusivulle" data-i18n-aria="success.backToHome" class="inline-block">
-      <img src="assets/logo-fi.svg" width="108" height="22" alt="AutoVex" class="inline-block pointer-events-none" />
-    </a>
-  </div>
-
-  <main>
-    <div id="sl-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-
-    <section class="sl-head flex flex-col items-center gap-y-4 px-6">
-      <span class="sl-status-icon" aria-hidden="true">
-        <span class="sl-spinner"><span></span><span></span><span></span><span></span></span>
-        <svg class="sl-check" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="96" transform="rotate(-90 128 128)"/><polyline points="88 136 112 160 168 104"/></svg>
-      </span>
-      <div class="sl-title-row text-center" role="heading" aria-level="1">
-        <span id="sl-title" data-i18n="submitLoader.title">Ilmoitusta vastaanotetaan</span>
+  <div class="fixed inset-0 flex flex-col items-center z-50 bg-white">
+    <div class="p-4">
+      <a id="sl-home" href="index.html" aria-label="Takaisin etusivulle" data-i18n-aria="success.backToHome" class="inline-block">
+        <img src="assets/logo-fi.svg" width="108" height="22" alt="AutoVex" class="inline-block pointer-events-none" />
+      </a>
+    </div>
+    <div class="flex-1 w-full flex flex-col items-center justify-center gap-10">
+      <div id="sl-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="flex flex-col items-center gap-y-4">
+        <div class="p-4">
+          <div class="flex items-center justify-center min-h-32">
+            <span class="sl-receiving">
+              <img class="sl-anim pointer-events-none min-h-32 max-h-40" src="assets/car_loading.svg" aria-hidden="true" role="presentation" alt="" />
+              <!-- ph-hourglass-high-bold, intent primary, 5rem -->
+              <svg class="sl-hourglass fill-current inline-block text-blue" style="width:5rem;height:5rem" viewBox="0 0 256 256" aria-hidden="true"><path d="M184 20H72a20 20 0 0 0-20 20v36a20.1 20.1 0 0 0 8 16l48 36l-48 36a20.1 20.1 0 0 0-8 16v36a20 20 0 0 0 20 20h112a20 20 0 0 0 20-20v-35.64a20.13 20.13 0 0 0-7.94-16L147.9 128l48.16-36.4a20.13 20.13 0 0 0 7.94-16V40a20 20 0 0 0-20-20m-4 24v16H76V44Zm-52 69L89.33 84h77Zm52 99H76v-30l52-39l52 39.33Z"/></svg>
+            </span>
+            <!-- ph-check-circle-bold, intent success (green-600), 5rem -->
+            <svg class="sl-received fill-current text-green-600" style="width:5rem;height:5rem" viewBox="0 0 256 256" aria-hidden="true"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>
+          </div>
+        </div>
+        <div id="sl-title" role="heading" aria-level="2" class="text-lg md:text-xl font-medium text-center" data-i18n="submitLoader.title">Ilmoitusta vastaanotetaan</div>
+        <p id="sl-desc" class="m-0 text-base md:text-lg text-slate-500 text-center" data-i18n="loadingScreen.description">Muutama sekunti jäljellä</p>
       </div>
-      <p id="sl-desc" class="m-0 text-base md:text-lg text-slate-500 text-center" data-i18n="loadingScreen.description">Muutama sekunti jäljellä</p>
-      <div id="sl-teaser">
-        <div class="sl-teaser-card">
-          <p class="sl-teaser-lead">
-            <!-- ph-bold-chart-bar -->
-            <svg class="text-blue-500 flex-shrink-0" width="16" height="16" viewBox="0 0 19 18" fill="currentColor" aria-hidden="true"><path d="M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z"/></svg>
-            <span data-i18n="submitLoader.teaserLead">Vastaavista autoista on tarjottu AutoVexissä keskimäärin</span>
+      <div class="w-full max-w-md px-4">
+        <div class="flex flex-col items-center gap-2 px-6 py-5 rounded-2xl bg-slate-100 text-center">
+          <p class="m-0 text-base text-slate-600">
+            <!-- ph-bold-chart-bar, intent primary -->
+            <svg class="fill-current inline-block text-blue mr-2" style="width:1em;height:1em;vertical-align:-0.125em" viewBox="0 0 19 18" aria-hidden="true"><path d="M16.416 14.0625H16.1348V3.09375C16.1348 2.86997 16.0459 2.65536 15.8876 2.49713C15.7294 2.33889 15.5148 2.25 15.291 2.25H11.3535C11.1297 2.25 10.9151 2.33889 10.7569 2.49713C10.5987 2.65536 10.5098 2.86997 10.5098 3.09375V5.625H7.41602C7.19224 5.625 6.97763 5.71389 6.81939 5.87213C6.66116 6.03036 6.57227 6.24497 6.57227 6.46875V9H4.04102C3.81724 9 3.60263 9.08889 3.44439 9.24713C3.28616 9.40536 3.19727 9.61997 3.19727 9.84375V14.0625H2.91602C2.69224 14.0625 2.47763 14.1514 2.31939 14.3096C2.16116 14.4679 2.07227 14.6825 2.07227 14.9062C2.07227 15.13 2.16116 15.3446 2.31939 15.5029C2.47763 15.6611 2.69224 15.75 2.91602 15.75H16.416C16.6398 15.75 16.8544 15.6611 17.0126 15.5029C17.1709 15.3446 17.2598 15.13 17.2598 14.9062C17.2598 14.6825 17.1709 14.4679 17.0126 14.3096C16.8544 14.1514 16.6398 14.0625 16.416 14.0625ZM12.1973 3.9375H14.4473V14.0625H12.1973V3.9375ZM8.25977 7.3125H10.5098V14.0625H8.25977V7.3125ZM4.88477 10.6875H6.57227V14.0625H4.88477V10.6875Z"/></svg><span data-i18n="submitLoader.teaserLead">Vastaavista autoista on tarjottu AutoVexissä keskimäärin</span>
           </p>
-          <p id="sl-teaser-figure" class="sl-teaser-figure"></p>
+          <p id="sl-teaser-figure" class="m-0 text-2xl font-bold text-slate-900"></p>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script>
     /* Prod's draft has finished saving long before this; the wait is the
@@ -184,7 +161,7 @@
       var done = document.documentElement.hasAttribute('data-sl-done');
       document.getElementById('sl-status').textContent = done
         ? t('submitLoader.done')
-        : t('submitLoader.title') + '. ' + t('loadingScreen.description');
+        : t('submitLoader.title') + ' ' + t('loadingScreen.description');
     }
 
     function slDone() {
@@ -193,7 +170,6 @@
       title.setAttribute('data-i18n', 'submitLoader.done');
       title.textContent = t('submitLoader.done');
       document.title = t('submitLoader.done') + ' – AutoVex';
-      document.getElementById('sl-desc').setAttribute('aria-hidden', 'true');
       slStatus();
       setTimeout(function () { window.location.replace('success.html'); }, SL_LEAVE_MS);
     }
@@ -227,7 +203,6 @@
         label: 'Market data — similar cars',
         actions: [
           { label: 'Same model only',          key: 'same' },
-          { label: 'Mixed models in the list', key: 'mixed' },
           { label: 'Only 3 cars (minimum shown)', key: 'few' },
           { label: '2 cars — no loader, straight to success', key: 'none' }
         ].map(function (a) {

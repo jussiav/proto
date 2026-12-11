@@ -67,14 +67,13 @@
     .mock-toast { display: flex; gap: 10px; align-items: flex-start; width: 300px; max-width: 100%; padding: 15px 15px 15px 15px; border-radius: 3px; color: #fff; font-family: "DM Sans", sans-serif; font-size: 14px; line-height: 1.35; box-shadow: 0 0 12px #999; }
     .mock-toast--success { background: #51A351; }
     .mock-toast--error   { background: #BD362F; }
-    /* The dealer negotiation form's car-pickup switch, exactly, without its
-       outlined row: on, off and saving. */
     .mock-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .mock-switch { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; width: 48px; height: 24px; border-radius: 9999px; background: #94A3B8; }
-    .mock-switch::after { content: ""; display: inline-block; width: 24px; height: 20px; border-radius: 9999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); transform: translateX(4px); }
+    /* Production's ASwitch, as shipped. */
+    .mock-switch { position: relative; display: inline-flex; flex-shrink: 0; width: 36px; height: 20px; border-radius: 9999px; background: #64748B; }
+    .mock-switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 9999px; background: #fff; }
     .mock-switch-row.is-on .mock-switch { background: #0B6DFF; }
-    .mock-switch-row.is-on .mock-switch::after { transform: translateX(20px); }
-    .mock-switch-row.is-saving .mock-switch { background: #CBD5E1; opacity: .9; }
+    .mock-switch-row.is-on .mock-switch::after { transform: translateX(16px); }
+    .mock-switch-row.is-saving .mock-switch { background: #CBD5E1; }
     .mock-input { font-family: "DM Sans", sans-serif; font-size: 16px; line-height: 1.625; display: block; width: 100%; border: 1px solid #94A3B8; border-radius: 8px; padding: 14px 16px; background: #fff; color: #000; }
   </style>
 </head>
@@ -87,12 +86,12 @@
       <div class="flex flex-col gap-4">
         <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; profile page</p>
         <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Klaviyo consent</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Klaviyo becomes the only store of email marketing consent, and a new email address on the profile page takes effect only once the seller confirms it. This page is design's proposal for what the seller sees in both, with every status message and copy string in one place. It was sent to the team on 11 November 2026, and the copy is final. <b class="text-white">The email change (changes 2 and 3) shipped in December 2026</b>, word for word; the marketing emails setting (change 1) is still to build.</p>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Klaviyo becomes the only store of email marketing consent, and a new email address on the profile page takes effect only once the seller confirms it. This page is design's proposal for what the seller sees in both, with every status message and copy string in one place. It was sent to the team on 11 November 2026, and the copy is final. <b class="text-white">All three changes have shipped</b>: the email change (changes 2 and 3) in the 3 December build and the marketing emails setting (change 1) in the 9 December build, the copy word for word. The page is now the record.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-info-100 text-info-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Status: changes 2 and 3 shipped, December 2026 &middot; change 1 ready to build once the team agrees &middot; copy approved
+          Completed &middot; all three changes shipped, December 2026
         </span>
         <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">November 2026</span>
       </div>
@@ -115,7 +114,7 @@
             <li><b>New email address (<a class="text-av-blue underline" href="#c2">section 2</a>), shipped:</b> &ldquo;Päivitä&rdquo; no longer changes the address at once. A link goes to the new address, the field keeps the address in use, and a red line under it says which address is waiting.</li>
             <li><b>Confirmation email (<a class="text-av-blue underline" href="#c3">section 3</a>), shipped:</b> the developers' wording, with one change to the body. Approved.</li>
           </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../profile.html?klaviyo-consent=v1" target="_blank" rel="noopener">See it in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../profile.html?klaviyo-consent=control" target="_blank" rel="noopener">see production today</a> <span class="text-slate-500">(which has the email change since December 2026)</span></p>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../profile.html" target="_blank" rel="noopener">See it in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../profile.html?klaviyo-consent=control" target="_blank" rel="noopener">see production today</a> <span class="text-slate-500">(which has the email change since December 2026)</span></p>
         </div>
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What stays as it is</p>
@@ -151,7 +150,7 @@
               <td class="px-4 py-3"><a class="text-av-blue underline font-medium" href="#c1">Marketing emails setting in its own section, from and to Klaviyo</a></td>
               <td class="px-4 py-3">Profile page</td>
               <td class="px-4 py-3 text-slate-600">Logged-in seller opens the page</td>
-              <td class="px-4 py-3"><span class="bg-info-100 text-info-800 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Ready to build &middot; copy approved</span></td>
+              <td class="px-4 py-3"><span class="bg-success-100 text-success-900 font-bold rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">Shipped &middot; December 2026</span></td>
             </tr>
             <tr>
               <td class="px-4 py-3 font-bold">2</td>
@@ -176,22 +175,20 @@
     <section class="av-band av-band-grey" id="c1">
       <div class="av-container">
       <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">1 &mdash; Marketing emails setting</h2>
-      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-info-100 text-info-800 font-bold rounded-full px-3 py-1">Ready to build &middot; copy approved</span><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Profile page</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Logged-in seller opens the page</span></div>
+      <div class="flex flex-wrap gap-2 mb-4 font-dm text-xs"><span class="bg-success-100 text-success-900 font-bold rounded-full px-3 py-1">Shipped &middot; December 2026</span><span class="bg-slate-800 text-white font-medium rounded-full px-3 py-1">Profile page</span><span class="border border-slate-300 text-slate-600 rounded-full px-3 py-1">Logged-in seller opens the page</span></div>
 
       <div class="grid lg:grid-cols-2 gap-5 items-start">
         <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What changes</p>
           <ul class="list-disc pl-5 space-y-1">
             <li><b>Its own section</b>, &ldquo;Markkinointiviestit&rdquo; (marketing emails), between the contact details and the password section. Same heading style and dividers as the password section; the label is today's checkbox label.</li>
-            <li><b>A switch, not a checkbox.</b> A switch takes effect at once, while a checkbox reads as something a save button confirms, and this section has none. It is the switch dealers already use in the negotiation form (for car pickup), exactly as it looks there, without the outlined row around it and without that row's icon. When this was designed the product had no switch component of its own to reuse; since December 2026 it has one, used in the dealers' saved searches (<a class="text-av-blue underline" href="#open">open question 8</a>). Clicking the label or the switch switches it, and Enter or Space on the switch.</li>
-            <li><b>The switch's own colours:</b> AutoVex Blue (#0B6DFF) when on, slate-400 (#94A3B8) when off, slate-300 (#CBD5E1) while it saves, a white knob. The label is black, with nothing drawn around the label and the switch.</li>
-            <li><b>Two small additions</b>, needed for a label this long: a 16px gap between the label and the switch, and a switch that never shrinks. Without them the label squeezes the switch from 48px to 38px. The dealer's short label never shows this.</li>
+            <li><b>A switch, not a checkbox.</b> A switch takes effect at once, while a checkbox reads as something a save button confirms, and this section has none. <span class="text-slate-500">As shipped:</span> production built it with its own switch atom (36 &times; 20px, AutoVex Blue on, slate-500 off, slate-300 while it saves, a white knob), not the dealers' car-pickup switch this page first drew. The label and the switch sit 16px apart, and the switch never shrinks.</li>
             <li><b>Saved on its own, at once.</b> Switching saves straight to Klaviyo; &ldquo;Päivitä&rdquo; no longer carries the setting. The switch moves immediately and shows its disabled look while it saves, so it can't be switched again; a failed save moves it back.</li>
             <li><b>Shows what Klaviyo says.</b> The page asks Klaviyo when it opens. The switch is on only when the seller is subscribed; unsubscribed and never subscribed both show it off.</li>
             <li><b>If Klaviyo doesn't answer,</b> the switch is hidden and one line says the setting couldn't be fetched. A switch shown off would wrongly tell the seller they are not subscribed.</li>
             <li><b>Single opt-in is assumed.</b> With double opt-in, switching on only sends a confirmation email, and the section would need a &ldquo;waiting for confirmation&rdquo; state (open question 3).</li>
           </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../profile.html?klaviyo-consent=v1#kc-section" target="_blank" rel="noopener">See it in the prototype</a></p>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../profile.html#kc-section" target="_blank" rel="noopener">See it in the prototype</a></p>
         </div>
 
         <div class="rounded-lg p-5 border border-slate-200 bg-white">
@@ -235,8 +232,8 @@
           <li>If Klaviyo doesn't answer, the switch stays hidden and the unavailable line shows instead.</li>
           <li>Switching on subscribes and switching off unsubscribes the seller in Klaviyo, at once, with no save button. Clicking anywhere on the row, or Enter or Space on it, switches it.</li>
           <li>The switch can't be switched again while it saves. A successful save shows &ldquo;Asetus tallennettu.&rdquo;; a failed one moves the switch back and shows the failed message.</li>
-          <li>The switch keeps its full 48 &times; 24px size next to the long label, at every width.</li>
-          <li>The switch looks exactly like the dealer's car-pickup switch, with no outline or background around the label and the switch.</li>
+          <li>The switch keeps its full 36 &times; 20px size next to the long label, at every width.</li>
+          <li>The switch is production's own switch atom, with no outline or background around the label and the switch.</li>
           <li>&ldquo;Päivitä&rdquo; saves the contact details without the marketing setting.</li>
           <li>An unsubscribe made from a Klaviyo email shows as off the next time the page opens.</li>
         </ul>
@@ -364,9 +361,9 @@
         <li><b>Single or double opt-in.</b> With double opt-in, switching on only sends a confirmation email, and section 1 needs a &ldquo;waiting for confirmation&rdquo; state.</li>
         <li><b>The link.</b> <span class="text-slate-500">Answered by production, December 2026:</span> it is valid for 60 minutes, an expired, used or replaced link opens the generic error page, and the old address gets no notice. Whether that error page is good enough is a later design question.</li>
         <li><b>Transactional emails.</b> To confirm: unsubscribing from marketing doesn't stop transactional emails, such as new offers and negotiation updates.</li>
-        <li><b>The complete-profile page</b> has the same marketing checkbox. Does it change the same way, and who reaches that page today? It has a save button, so the checkbox could stay there.</li>
+        <li><b>The complete-profile page</b> has the same marketing checkbox. <span class="text-slate-500">Answered by production, December 2026:</span> the checkbox stays, reads the setting from Klaviyo when the page opens, and saves a change to Klaviyo with the page's own save.</li>
         <li><b>Klaviyo after an email change.</b> The shipped email change does not tell Klaviyo. Later events carry the new address, so the consent given under the old one may not follow it. Section 1 reads the setting from Klaviyo, so this decides what the switch shows after a change.</li>
-        <li><b>Which switch.</b> Production now has a general switch component (in the dealers' saved searches): 36 &times; 20px, AutoVex Blue on, slate-500 off, with a switch role and keyboard use built in. Should this setting use it instead of the car-pickup switch drawn here? It would mean a smaller switch and a darker off colour than section 1 describes.</li>
+        <li><b>Which switch.</b> <span class="text-slate-500">Answered by production, December 2026:</span> its own switch atom, the 36 &times; 20px one with AutoVex Blue on and slate-500 off.</li>
       </ol>
       </div>
     </section>

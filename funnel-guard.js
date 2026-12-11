@@ -70,8 +70,14 @@
     return s.reviewEdit || null;
   }
 
+  /* A first publish refused for its photos leaves the draft open, so its rule
+     is the publish step's own (photo-rules.js), service book included. */
+  function publishable(s) {
+    return window.PhotoRules ? window.PhotoRules.publishable(s) : photosComplete(s);
+  }
+
   function isSubmitted(s) {
-    return !s.rejection && !activeReviewEdit(s) && !!s.successVisited && photosComplete(s);
+    return !s.rejection && !activeReviewEdit(s) && !!s.successVisited && publishable(s);
   }
 
   /* Ends the edit (prod's sellerEditEnded): the draft keeps its status, and the
@@ -98,7 +104,8 @@
      screen. prod persists that screen with the form state, so a reload shows it
      again; `publishRefused` stands in for that. */
   function recordPublishAttempt(s) {
-    if (photosComplete(s)) {
+    var ok = window.PhotoRules ? window.PhotoRules.attemptPublish(s) : photosComplete(s);
+    if (ok) {
       delete s.rejection;
       delete s.publishRefused;
     } else {
@@ -110,6 +117,7 @@
   window.FunnelGuard = {
     rejection: function (s) { return (s || getStore()).rejection || null; },
     photosComplete: photosComplete,
+    publishable: publishable,
     isSubmitted: isSubmitted,
     recordPublishAttempt: recordPublishAttempt,
     reviewEdit: function (s) { return activeReviewEdit(s || getStore()); },

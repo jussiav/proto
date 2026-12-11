@@ -132,14 +132,14 @@
       .stats-map-section { background-image: none !important; }
     }
 
-    /* Field validation error */
-    @keyframes av-error-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-      60%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-    .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; border-radius: 8px; }
-    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
+    /* The hero form's errors as production's LandingPageForm draws them
+       (MFieldInput): the plate pill gets a red-500 border, the mileage field a
+       red-500 border and red-500/10 fill, and the message is red-300 on the
+       blue hero at 14px/16px, 6px under the field (the field's own 4px gap
+       plus 2px). */
+    .hero-invalid-plate { outline: 1px solid #ef4444; outline-offset: -1px; }
+    .hero-invalid-km { border-color: #ef4444 !important; background-color: rgba(239,68,68,0.1) !important; }
+    .hero-error { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1rem; color: #fca5a5; margin: 0.125rem 0 0; }
     .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
     .faq-body > div { overflow: hidden; }
     .faq-item.open .faq-body { grid-template-rows: 1fr; }
@@ -407,8 +407,8 @@
                      class="flex-1 bg-transparent border-none outline-none font-barlow font-bold text-slate-500 text-base text-center px-3 uppercase focus:text-av-dark" />
               <div class="w-9 flex-shrink-0" aria-hidden="true"></div>
             </div>
-            <p id="plate-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.plateError">Tarkista rekisterinumero – esim. ABC-123</p>
-            <p id="plate-duplicate-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.plateDuplicateError">Auton lisääminen ei onnistunut. Tarkistathan ettei autostasi ole jo tehty tarjouspyyntöä.</p>
+            <p id="plate-error" class="hidden hero-error" data-i18n="hero.plateError">Tarkista rekisterinumero – esim. ABC-123</p>
+            <p id="plate-duplicate-error" class="hidden hero-error" data-i18n="hero.plateDuplicateError">Auton lisääminen ei onnistunut. Tarkistathan ettei autostasi ole jo tehty tarjouspyyntöä.</p>
           </div>
 
           <!-- KM input -->
@@ -422,8 +422,8 @@
                      class="flex-1 border-none outline-none bg-transparent font-barlow font-bold text-slate-500 text-base text-center focus:text-av-dark" />
               <span class="font-dm font-medium text-base text-gray-700 flex-shrink-0">km</span>
             </div>
-            <p id="mileage-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.mileageError">Syötä ajokilometrit</p>
-            <p id="mileage-max-error" class="hidden av-error-msg px-1" style="margin-top:0" data-i18n="hero.mileageMaxError">Valitettavasti kauttamme voi myydä vain alle 280 000 km ajettuja autoja</p>
+            <p id="mileage-error" class="hidden hero-error" data-i18n="err.mandatoryInformation">Pakollinen tieto</p>
+            <p id="mileage-max-error" class="hidden hero-error" data-i18n="hero.mileageMaxError">Valitettavasti kauttamme voi myydä vain alle 280 000 km ajettuja autoja</p>
           </div>
 
           <!-- Submit -->
@@ -1721,24 +1721,16 @@
       });
       if (HK_ON && location.hash === '#huutokaupat') openHuutokaupat();
 
+      /* The one error production shows while the seller types: the mileage
+         limit, as soon as the value reaches it. */
       function syncMileageMaxError() {
         const wrapper = document.getElementById('mileage-wrapper');
         const emptyEl = document.getElementById('mileage-error');
         const maxEl   = document.getElementById('mileage-max-error');
         const tooHigh = mileageTooHigh();
-
         maxEl.classList.toggle('hidden', !tooHigh);
-
-        if (tooHigh) {
-          // The two mileage messages never show together.
-          emptyEl.classList.add('hidden');
-          wrapper.style.outline = '2px solid rgba(239,68,68,0.85)';
-          wrapper.style.outlineOffset = '-2px';
-        } else if (emptyEl.classList.contains('hidden')) {
-          // Only drop the outline if the empty-field error isn't owning it.
-          wrapper.style.outline = '';
-          wrapper.style.outlineOffset = '';
-        }
+        if (tooHigh) emptyEl.classList.add('hidden');
+        wrapper.classList.toggle('hero-invalid-km', tooHigh || !emptyEl.classList.contains('hidden'));
       }
 
       // KM auto-formatter: digits only, space every 3 from the right
@@ -1753,51 +1745,18 @@
         syncMileageMaxError();
       });
 
-      function scrollAndPulse(el) {
-        if (!el) return;
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.remove('av-error-pulse');
-        void el.offsetWidth;
-        el.classList.add('av-error-pulse');
-        el.addEventListener('animationend', () => el.classList.remove('av-error-pulse'), { once: true });
+      /* Errors from submitting: they stay until the next submit, as
+         production's form keeps the server's errors until it posts again. */
+      function showHeroError(elId, key) {
+        const el = document.getElementById(elId);
+        el.setAttribute('data-i18n', key);
+        el.textContent = t(key);
+        el.classList.remove('hidden');
       }
-
-      function heroFieldError(fieldId, wrapperId, inputId, isPlateField) {
-        const field   = document.getElementById(fieldId);
-        const wrapper = document.getElementById(wrapperId);
-        const input   = document.getElementById(inputId);
-        const errEl   = document.getElementById(fieldId.replace('-field', '-error'));
-
-        // Show inline error text
-        if (errEl) errEl.classList.remove('hidden');
-
-        // Red outline on inner wrapper (outline is not clipped by overflow-hidden)
-        wrapper.style.outline = '2px solid rgba(239,68,68,0.85)';
-        wrapper.style.outlineOffset = '-2px';
-
-        // Pulse on outer field div (no overflow-hidden — box-shadow renders reliably)
-        field.classList.remove('av-error-pulse');
-        void field.offsetWidth;
-        field.classList.add('av-error-pulse');
-        field.addEventListener('animationend', () => field.classList.remove('av-error-pulse'), { once: true });
-
-        // Scroll to field
-        field.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        // Live-clear: remove error state the moment the value becomes valid
-        function clearIfValid() {
-          const val   = input.value.trim();
-          const valid = isPlateField
-            ? /^[A-Za-z]{3}-[0-9]{3}$/.test(val)
-            : input.value.replace(/\D/g, '').length > 0 && !mileageTooHigh();
-          if (valid) {
-            if (errEl) errEl.classList.add('hidden');
-            wrapper.style.outline = '';
-            wrapper.style.outlineOffset = '';
-            input.removeEventListener('input', clearIfValid);
-          }
-        }
-        input.addEventListener('input', clearIfValid);
+      function clearHeroErrors() {
+        ['plate-error', 'plate-duplicate-error', 'mileage-error'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById('plate-wrapper').classList.remove('hero-invalid-plate');
+        syncMileageMaxError();
       }
 
       var finnishCarPlateRegex = /^(?:[A-ZÅÄÖ]{2,3}-[1-9][0-9]{0,2}|ÅL[N]?-[1-9][0-9]{0,4}|CD-[0-9]{4}|C-[0-9]{5})$/;
@@ -1833,46 +1792,32 @@
       function showPlateDuplicateError() {
         document.getElementById('plate-error').classList.add('hidden');
         document.getElementById('plate-duplicate-error').classList.remove('hidden');
-        const wrapper = document.getElementById('plate-wrapper');
-        wrapper.style.outline = '2px solid rgba(239,68,68,0.85)';
-        wrapper.style.outlineOffset = '-2px';
-        scrollAndPulse(document.getElementById('plate-field'));
-      }
-      function clearPlateDuplicateError() {
-        const el = document.getElementById('plate-duplicate-error');
-        if (el.classList.contains('hidden')) return;
-        el.classList.add('hidden');
-        const wrapper = document.getElementById('plate-wrapper');
-        wrapper.style.outline = '';
-        wrapper.style.outlineOffset = '';
+        document.getElementById('plate-wrapper').classList.add('hero-invalid-plate');
       }
 
       document.getElementById('hero-form').addEventListener('submit', function(e) {
         e.preventDefault();
-        clearPlateDuplicateError();
+        clearHeroErrors();
         var plate   = normalizePlate(document.getElementById('plate').value.trim());
         const kmRaw = document.getElementById('mileage').value.replace(/\D/g, '').trim();
 
         const plateValid = finnishCarPlateRegex.test(plate);
         const kmValid    = kmRaw.length > 0 && Number(kmRaw) <= MAX_MILEAGE;
 
-        if (!plateValid) {
-          heroFieldError('plate-field', 'plate-wrapper', 'plate', true);
-          return;
-        }
-        if (HK_ON && mileageOverMax()) {
+        /* Production posts both fields and shows every error the server
+           returns at once: an empty field "Pakollinen tieto", a malformed
+           plate its own line, a mileage over the limit the limit line. */
+        if (plateValid && kmRaw.length > 0 && HK_ON && mileageOverMax()) {
           openHuutokaupat();
           return;
         }
-        if (!kmValid) {
-          if (kmRaw.length > 0) {
-            syncMileageMaxError();
-            scrollAndPulse(document.getElementById('mileage-field'));
-            return;
-          }
-          heroFieldError('mileage-field', 'mileage-wrapper', 'mileage', false);
-          return;
+        if (!plateValid) {
+          showHeroError('plate-error', plate ? 'hero.plateError' : 'err.mandatoryInformation');
+          document.getElementById('plate-wrapper').classList.add('hero-invalid-plate');
         }
+        if (!kmRaw.length) document.getElementById('mileage-error').classList.remove('hidden');
+        syncMileageMaxError();
+        if (!plateValid || !kmValid) return;
 
         if (window.PROTO_MOCK && window.PROTO_MOCK.plateHeld && window.PROTO_MOCK.plateHeld()) {
           showPlateDuplicateError();

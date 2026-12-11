@@ -50,6 +50,8 @@
   <script src="i18n.js"></script>
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
+  <script src="toastr.js"></script>
+  <script src="field-errors.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 </head>
 <body class="font-body bg-blue-50 min-h-screen">
@@ -87,7 +89,6 @@
                 class="flex-1 h-full border-none outline-none bg-transparent text-base text-slate-900 placeholder-slate-300" />
               <button id="hetu-edit-btn" type="button" class="hidden flex-shrink-0 text-sm font-medium text-blue-600 hover:text-blue-800 bg-transparent border-0 p-0 cursor-pointer">Muokkaa</button>
             </div>
-            <p id="err-hetu" class="hidden text-sm text-red-500" data-i18n="dac7.fieldRequired">Täytä tämä kenttä</p>
           </div>
 
           <!-- Katuosoite -->
@@ -99,7 +100,6 @@
             <input id="field-street" type="text" required autocomplete="off" data-lpignore="true" data-1p-ignore
               placeholder="Pursimiehenkatu 29" data-i18n-placeholder="dac7.streetPlaceholder"
               class="h-14 px-4 border border-slate-400 rounded-lg text-base text-slate-900 placeholder-slate-300 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
-            <p id="err-street" class="hidden text-sm text-red-500" data-i18n="dac7.fieldRequired">Täytä tämä kenttä</p>
           </div>
 
           <!-- Postinumero -->
@@ -111,7 +111,6 @@
             <input id="field-zip" type="text" required inputmode="numeric" autocomplete="off" data-lpignore="true" data-1p-ignore
               placeholder="00150" data-i18n-placeholder="dac7.zipPlaceholder"
               class="h-14 px-4 border border-slate-400 rounded-lg text-base text-slate-900 placeholder-slate-300 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
-            <p id="err-zip" class="hidden text-sm text-red-500" data-i18n="dac7.fieldRequired">Täytä tämä kenttä</p>
           </div>
 
           <!-- Postitoimipaikka -->
@@ -123,7 +122,6 @@
             <input id="field-city" type="text" required autocomplete="off" data-lpignore="true" data-1p-ignore
               placeholder="Helsinki" data-i18n-placeholder="dac7.cityPlaceholder"
               class="h-14 px-4 border border-slate-400 rounded-lg text-base text-slate-900 placeholder-slate-300 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" />
-            <p id="err-city" class="hidden text-sm text-red-500" data-i18n="dac7.fieldRequired">Täytä tämä kenttä</p>
           </div>
 
           <!-- Submit -->
@@ -290,41 +288,37 @@
         document.getElementById('field-hetu').focus();
       });
 
-      // Form field error helpers
+      /* Production's DAC7 form (legalities/PersonalInfo.vue) has no client
+         check: the server answers 422 and each field shows its message in
+         prod's Input (red-500 border, red-500/10 fill, the message under it).
+         The toast is the server's summary, the first message plus "(ja N
+         muuta virhettä)". Errors stay until the next submit. The rules run
+         in the server's order: address, postal code, city, then the
+         henkilötunnus (left out when a saved one is reused). */
       var FIELDS = [
-        { input: 'field-hetu',   error: 'err-hetu'   },
-        { input: 'field-street', error: 'err-street'  },
-        { input: 'field-zip',    error: 'err-zip'     },
-        { input: 'field-city',   error: 'err-city'    },
+        { input: 'field-street', label: 'dac7.streetLabel' },
+        { input: 'field-zip',    label: 'dac7.zipLabel' },
+        { input: 'field-city',   label: 'dac7.cityLabel' },
+        { input: 'field-hetu',   label: 'dac7.hetuLabel', box: 'hetu-wrapper' },
       ];
 
-      FIELDS.forEach(function(f) {
-        document.getElementById(f.input).addEventListener('input', function() {
-          if (this.value.trim()) {
-            document.getElementById(f.error).classList.add('hidden');
-            var borderEl = f.input === 'field-hetu' ? document.getElementById('hetu-wrapper') : this;
-            borderEl.classList.remove('border-red-500');
-            borderEl.classList.add('border-slate-400');
-          }
-        });
-      });
-
-      // Form submit
       document.getElementById('dac7-form').addEventListener('submit', function(e) {
         e.preventDefault();
-        var valid = true;
+        var messages = [];
         FIELDS.forEach(function(f) {
           var inp = document.getElementById(f.input);
-          var err = document.getElementById(f.error);
+          var box = f.box ? document.getElementById(f.box) : inp;
+          FieldErrors.clear(box);
           if (!inp.value.trim()) {
-            err.textContent = t('dac7.fieldRequired');
-            err.classList.remove('hidden');
-            var borderEl = f.input === 'field-hetu' ? document.getElementById('hetu-wrapper') : inp;
-            borderEl.classList.add('border-red-500');
-            borderEl.classList.remove('border-slate-400', 'border-slate-300');
-            valid = false;
+            var msg = t('dac7.fieldRequired').replace(':attribute', t(f.label));
+            FieldErrors.field(box, msg, { input: inp, clearOn: 'none' });
+            messages.push(msg);
           }
         });
+        var valid = !messages.length;
+        if (!valid) {
+          window.protoToastr(messages[0] + (messages.length > 1 ? ' (ja ' + (messages.length - 1) + ' muuta virhettä)' : ''), 'error');
+        }
         if (valid) {
           window.location.href = 'offers.html?scenario=deal-completed';
         }

@@ -452,6 +452,17 @@
     var base  = location.protocol + '//' + location.host + location.pathname + '?mode=mobile';
     if (plate)     base += '&plate=' + encodeURIComponent(plate);
     if (withEmail) base += '&from=email';
+    /* Production opens a draft that has an owner only for that owner: a phone
+       that is not logged in gets the login page first and comes back to the
+       draft after it (TenderRequestDraftController::edit). A guest's draft
+       opens straight away. The proto's owned draft is one whose seller is
+       logged in. */
+    var owned = false;
+    try { owned = !!JSON.parse(localStorage.getItem('autovex_funnel') || '{}').loggedIn; } catch (_) {}
+    if (owned) {
+      var dir = location.pathname.replace(/[^/]*$/, '');
+      return location.protocol + '//' + location.host + dir + 'login.html?intended=' + encodeURIComponent(base.slice(base.lastIndexOf('/') + 1));
+    }
     return base;
   }
 

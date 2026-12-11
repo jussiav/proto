@@ -66,15 +66,6 @@
       border-color: #0B6DFF;
       box-shadow: 0 0 0 2px rgba(11,109,255,0.15);
     }
-    /* Field validation error */
-    @keyframes av-error-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-      60%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-    .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; }
-    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
-    .av-field-error { margin-top: 0.375rem; line-height: 1rem; }
     .av-neutral-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #64748B; margin: 0.25rem 0 0; }
     /* Checkbox */
     input[type="checkbox"] {
@@ -148,6 +139,8 @@
   </script>
   <script src="proto-mock.js"></script>
   <script src="duplicate-info.js"></script>
+  <script src="field-errors.js"></script>
+  <script src="photo-rules.js"></script>
   <script src="funnel-guard.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script>
@@ -264,21 +257,14 @@
       });
     }
 
-    function scrollAndPulse(el) {
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.remove('av-error-pulse');
-      void el.offsetWidth;
-      el.classList.add('av-error-pulse');
-      el.addEventListener('animationend', () => el.classList.remove('av-error-pulse'), { once: true });
-    }
-
     function validateAndContinue() {
       const d = getStore().details || {};
-      // Don't surface a malli error when merkki hasn't been chosen yet (malli is disabled)
+      /* Production sends model_id with the rest of the form whether or not a
+         make is chosen, so an empty model gets its message too, under the
+         disabled dropdown. */
       const fieldList = [
         { id: 'merkki',         val: d.merkki },
-        ...(d.merkki ? [{ id: 'malli', val: d.malli }] : []),
+        { id: 'malli',          val: d.malli },
         { id: 'vuosimalli',     val: d.vuosimalli },
         { id: 'polttoaine',     val: d.polttoaine },
         { id: 'sijainti',       val: d.sijainti },
@@ -318,62 +304,30 @@
         }
       }
 
-      // Place inline error directly below each missing select/input field
+      /* Production's field errors (field-errors.js): make, model and fuel are
+         dropdowns (message only), year and postal code text fields (red border
+         and fill), the choice groups Chips (message only), the delivery
+         distance its own km field; every message "Pakollinen tieto". */
+      const REQUIRED = t('err.mandatoryInformation');
       missing.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.style.outline = '2px solid #ef4444';
-        el.style.outlineOffset = '-2px';
-        const errId = 'err-' + id;
-        if (!document.getElementById(errId)) {
-          const errEl = document.createElement('p');
-          errEl.id = errId;
-          errEl.className = 'av-error-msg';
-          errEl.textContent = t('err.required');
-          el.parentNode.insertBefore(errEl, el.nextSibling);
-        }
-        const clear = () => { el.style.outline = ''; el.style.outlineOffset = ''; document.getElementById(errId)?.remove(); };
-        el.addEventListener('change', clear, { once: true });
-        el.addEventListener('input',  clear, { once: true });
+        if (el.tagName === 'SELECT') FieldErrors.select(el, REQUIRED, { after: el.closest('.select-wrapper') || el });
+        else FieldErrors.field(el, REQUIRED);
       });
-
-      // Show error below missing radio group containers
       missingRadio.forEach(g => {
         const container = document.getElementById(g.containerId);
         if (!container) return;
         if (g.inputId) {
           const input = document.getElementById(g.inputId);
-          input.style.borderColor = '#ef4444';
-          input.style.background = 'rgba(239, 68, 68, 0.1)';
-          if (!document.getElementById('err-' + g.name)) {
-            const errEl = document.createElement('p');
-            errEl.id = 'err-' + g.name;
-            errEl.className = 'av-error-msg av-field-error';
-            errEl.textContent = t(g.msgKey);
-            input.parentNode.after(errEl);
-          }
+          FieldErrors.field(input, REQUIRED, { after: input.parentNode, clearOn: 'input' });
           return;
         }
-        container.style.outline = '2px solid #ef4444';
-        container.style.outlineOffset = '4px';
-        container.style.borderRadius = '8px';
-        const errId = 'err-' + g.name;
-        if (!document.getElementById(errId)) {
-          const errEl = document.createElement('p');
-          errEl.id = errId;
-          errEl.className = 'av-error-msg';
-          errEl.textContent = t(g.msgKey || 'err.selectOne');
-          container.parentNode.insertBefore(errEl, container.nextSibling);
-        }
-        const clear = () => { container.style.outline = ''; container.style.outlineOffset = ''; container.style.borderRadius = ''; document.getElementById(errId)?.remove(); };
-        container.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', clear, { once: true }));
+        FieldErrors.group(container, REQUIRED);
       });
 
-      // Defer scroll so the panel has time to render before scrollIntoView fires
-      const firstMissingId = missing[0] || missingRadio[0]?.containerId;
-      requestAnimationFrame(() => {
-        scrollAndPulse(document.getElementById(firstMissingId));
-      });
+      // Defer the scroll so the opened panel has rendered first
+      requestAnimationFrame(() => FieldErrors.scrollToFirst());
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -416,9 +370,7 @@
 
       // Clear the page-level required error from validateAndContinue, if present
       function clearDeliveryGroupErr() {
-        document.getElementById('err-toimitus')?.remove();
-        deliveryInput.style.borderColor = '';
-        deliveryInput.style.background = '';
+        FieldErrors.clear(deliveryInput);
       }
 
       function getDeliveryVal() {
@@ -488,7 +440,7 @@
           group.style.display = show ? 'flex' : 'none';
           if (!show) {
             document.querySelectorAll(`input[name="${rims}"]`).forEach(r => { r.checked = false; });
-            document.getElementById('err-' + rims)?.remove();
+            FieldErrors.clear(document.getElementById(rims + '-options'));
           }
         });
         saveDetails();

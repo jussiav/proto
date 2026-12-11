@@ -79,13 +79,6 @@
       transform: rotate(45deg);
     }
     /* Field validation error */
-    @keyframes av-error-pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-      60%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-    .av-error-pulse { animation: av-error-pulse 0.5s ease-out 2; }
-    .av-error-msg { font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; color: #ef4444; margin: 0.25rem 0 0; }
       /* ── Funnel content column ───────────────────────────────────────────────
        Prod caps every step at max-w-md = 448px and CENTRES it in the left half
        (TenderRequestDraftForm.vue's `lg:w-1/2` half + each step component's own
@@ -137,6 +130,8 @@
   </script>
   <script src="proto-mock.js"></script>
   <script src="duplicate-info.js"></script>
+  <script src="field-errors.js"></script>
+  <script src="photo-rules.js"></script>
   <script src="funnel-guard.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script>
@@ -232,77 +227,6 @@
       });
     }
 
-    function scrollAndPulse(el) {
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.remove('av-error-pulse');
-      void el.offsetWidth;
-      el.classList.add('av-error-pulse');
-      el.addEventListener('animationend', () => el.classList.remove('av-error-pulse'), { once: true });
-    }
-
-    function setFieldError(inputEl, msg) {
-      // Resolve the visual target: the element that gets the outline and pulse.
-      // - Checkbox → its parent <label> (so the full label text is highlighted, not just the 16px box)
-      // - Input inside a flex row (phone with country selector) → the flex row wrapper
-      // - Everything else → the input itself
-      let target = inputEl;
-      if (inputEl.type === 'checkbox') {
-        target = inputEl.closest('label') || inputEl;
-      } else if (!inputEl.parentNode.classList.contains('flex-col')) {
-        target = inputEl.parentNode;
-      }
-
-      const isDirectInput = target === inputEl;
-      target.style.outline = '2px solid #ef4444';
-      target.style.outlineOffset = isDirectInput ? '-2px' : '4px';
-      if (!isDirectInput) target.style.borderRadius = '8px';
-
-      const errId = 'err-' + inputEl.id;
-      let err = document.getElementById(errId);
-      if (!err) {
-        err = document.createElement('p');
-        err.id = errId;
-        err.className = 'av-error-msg';
-        target.parentNode.insertBefore(err, target.nextSibling);
-      }
-      err.textContent = msg;
-
-      const clear = () => {
-        target.style.outline = '';
-        target.style.outlineOffset = '';
-        if (!isDirectInput) target.style.borderRadius = '';
-        document.getElementById(errId)?.remove();
-      };
-      inputEl.addEventListener('input', clear, { once: true });
-      inputEl.addEventListener('change', clear, { once: true });
-
-      return target; // caller passes this to scrollAndPulse
-    }
-
-    /* services.html's treatment of an unanswered radio group: outline the
-       options, message below, cleared by the next click inside. */
-    function setGroupError(group, msg) {
-      group.style.outline = '2px solid #ef4444';
-      group.style.outlineOffset = '4px';
-      group.style.borderRadius = '8px';
-      const errId = 'err-' + group.id;
-      if (!document.getElementById(errId)) {
-        const err = document.createElement('p');
-        err.id = errId;
-        err.className = 'av-error-msg';
-        err.textContent = msg;
-        group.parentNode.insertBefore(err, group.nextSibling);
-      }
-      group.addEventListener('change', function () {
-        group.style.outline = '';
-        group.style.outlineOffset = '';
-        group.style.borderRadius = '';
-        document.getElementById(errId)?.remove();
-      }, { once: true });
-      return group;
-    }
-
     function validateContact(e) {
       e.preventDefault();
       const nimi    = document.getElementById('koko-nimi');
@@ -310,35 +234,42 @@
       const sposti  = document.getElementById('sahkoposti');
       const ehdot   = document.getElementById('kayttoehdot');
 
-      let firstTarget = null;
+      /* Production's field errors (field-errors.js). Name and email are Input
+         (red border and fill), the phone PhoneNumberInput (message only), the
+         intent and terms a message under the group. Empty fields read
+         "Pakollinen tieto", unticked terms the server's "Kenttä Käyttöehdot
+         tulee hyväksyä."; a malformed email is stopped earlier by the
+         browser's own check, as the field is type="email" there too. */
+      const REQUIRED = t('err.mandatoryInformation');
+      let invalid = false;
+      [nimi, puhelin, sposti, ehdot].forEach(el => FieldErrors.clear(el.id === 'kayttoehdot' ? document.getElementById('terms-row') : el));
 
       if (!nimi.value.trim()) {
-        const tgt = setFieldError(nimi, t('contact.nameError'));
-        if (!firstTarget) firstTarget = tgt;
+        FieldErrors.field(nimi, REQUIRED);
+        invalid = true;
       }
       if (!puhelin.value.trim()) {
-        const tgt = setFieldError(puhelin, t('contact.phoneError'));
-        if (!firstTarget) firstTarget = tgt;
+        FieldErrors.field(puhelin, REQUIRED, { noBox: true, after: puhelin.parentNode, messageClass: 'pf-error--phone' });
+        invalid = true;
       }
       /* A seller edit cannot change these fields, so nothing here is checked. */
       const editing = !!(window.FunnelGuard && FunnelGuard.reviewEdit());
       const loggedIn = !!getStore().loggedIn || editing;
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sposti.value.trim());
-      if (!loggedIn && !emailOk) {
-        const tgt = setFieldError(sposti, sposti.value.trim() ? t('contact.emailInvalidError') : t('contact.emailEmptyError'));
-        if (!firstTarget) firstTarget = tgt;
+      if (!loggedIn && !sposti.value.trim()) {
+        FieldErrors.field(sposti, REQUIRED);
+        invalid = true;
       }
       if (EXCLUSIVE_ARM === 'v2' && !document.querySelector('input[name="autovex-visibility"]:checked')) {
-        const tgt = setGroupError(document.getElementById('exclusive-choice-options'), t('err.selectionRequired'));
-        if (!firstTarget) firstTarget = tgt;
+        FieldErrors.group(document.getElementById('exclusive-choice-options'), REQUIRED);
+        invalid = true;
       }
       if (!loggedIn && !ehdot.checked) {
-        const tgt = setFieldError(ehdot, t('contact.termsError'));
-        if (!firstTarget) firstTarget = tgt;
+        FieldErrors.check(document.getElementById('terms-row'), t('contact.termsError'));
+        invalid = true;
       }
 
-      if (firstTarget) {
-        scrollAndPulse(firstTarget);
+      if (invalid) {
+        FieldErrors.scrollToFirst();
         return;
       }
 
@@ -374,11 +305,24 @@
          on its own waiting screen whichever page the edit started from. Short of
          photos, publishing is refused and the draft stays rejected. */
       const resubmitted = !!s.rejection;
+      const toOffers = !!_offersScenario && !resubmitted;
+      /* A car outside the review segment needs its asking price to publish.
+         The price step lets the seller past without one, as production's
+         does; the publish then refuses with the asking_price error and
+         production's funnel goes back to the price step
+         (publishFailedOnAskingPrice), which shows the field's message. */
+      if (!resubmitted && !toOffers && s.reviewable === false && !s.askingPrice) {
+        s.askingPriceRefused = true;
+        setStore(s);
+        window.location.href = 'price.html';
+        return;
+      }
       if (resubmitted) FunnelGuard.recordPublishAttempt(s);
+      else if (!toOffers && window.PhotoRules) PhotoRules.attemptPublish(s);
       setStore(s);
-      if (_offersScenario && !resubmitted) {
+      if (toOffers) {
         window.location.href = 'offers.html?scenario=' + encodeURIComponent(_offersScenario);
-      } else if (window.protoVariant('similar-cars', 'control') !== 'control' && FunnelGuard.photosComplete(s)) {
+      } else if (window.protoVariant('similar-cars', 'control') !== 'control' && FunnelGuard.publishable(s)) {
         /* Similar cars: the submit loader shows them before the success page.
            Not when publishing is refused for photos; that seller goes
            straight to the refusal. */
@@ -588,7 +532,7 @@
             <label for="sahkoposti" class="flex items-center gap-1 font-dm font-medium text-base leading-none text-slate-900">
               <span data-i18n="contact.emailLabel">Sähköposti</span> <span class="text-red-500 font-medium">*</span>
             </label>
-            <input id="sahkoposti" type="text" inputmode="email" autocomplete="email" placeholder="Sähköpostiosoitteesi" data-i18n-placeholder="contact.emailPlaceholder"
+            <input id="sahkoposti" type="email" autocomplete="email" placeholder="Sähköpostiosoitteesi" data-i18n-placeholder="contact.emailPlaceholder"
               class="w-full h-14 border border-gray-500 rounded-lg bg-white px-4 font-dm text-base text-slate-900 placeholder:text-slate-300 focus:outline-none focus:border-av-blue focus:ring-1 focus:ring-av-blue transition-colors" />
           </div>
 
@@ -625,7 +569,7 @@
           <!-- Checkboxes -->
           <div id="contact-consents" class="flex flex-col gap-3.5 w-full">
             <!-- Terms -->
-            <label class="flex items-start gap-2.5 cursor-pointer">
+            <label id="terms-row" class="flex items-start gap-2.5 cursor-pointer">
               <input id="kayttoehdot" type="checkbox" class="av-checkbox mt-0.5" />
               <span class="font-dm font-medium text-base leading-5 text-slate-900" data-i18n-html="contact.termsLabel">
                 Hyväksyn AutoVexin <a href="#" class="text-av-blue underline hover:text-av-blue-dark">käyttöehdot</a> <span class="text-red-500">*</span>

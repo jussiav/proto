@@ -6,11 +6,15 @@
  *
  * window.SimilarCars.render(el, opts) -> boolean, false when nothing was drawn
  *   opts.variant  'table' | 'cards'
- *   opts.groups   Array<{ car: {make, model}, cars: Array<SimilarCar> }>, one per
- *                 seller's car in the order the host lists them; cars sharing a
+ *   opts.groups   Array<{ car: {make, model}, plate?, cars: Array<SimilarCar> }>,
+ *                 one per seller's car in the order the host lists them. A
+ *                 group with a plate is its own list, headed by the plate badge
+ *                 (production's offers page); groups without one that share a
  *                 make and model collapse into the first one's list. Each list
  *                 is ordered latest first by ended_at and split into recency
  *                 bands (RECENCY), whatever order the host passes
+ *   opts.surface  'offers' | 'decision' - the white card production draws
+ *                 around the table on that page
  *   opts.car + opts.cars  shorthand for a single group
  *   opts.price    'highest' (default) | 'accepted' - which offer each car shows
  *   opts.initial  shown per group before the load-more button (default 5)
@@ -69,26 +73,29 @@
        transcribe prod classes named beside each rule. */
     st.textContent = [
       '.sc{container-type:inline-size;}',
-      /* The two layout-only columns drop below 520px of the BLOCK's width, not
-         the viewport's, because a funnel sidebar is narrow at any viewport. */
+      /* Production's OSimilarCarsTable (2026-12-09 build). Year and mileage
+         get columns from sm (620px of the viewport), with a fixed layout;
+         below it they fold into a grey line under the specification. */
       '.sc-wide{display:none;}',
       '.sc-meta{display:block;}',
-      '@container (min-width: 520px){.sc-wide{display:table-cell;}.sc-meta{display:none;}}',
-      '.sc-table{width:100%;border-collapse:collapse;}',
-      '.sc-table th,.sc-table td{padding:8px 0;vertical-align:top;}',
-      '.sc-table th+th,.sc-table td+td{padding-left:16px;}',
-      /* Recency band label: caption text with prod's calendar icon, one grey
-         for every band. No fill, border, underline or blue, so it reads as a
-         label rather than something to press, and stays quieter than the
-         cars under it. slate-600: slate-500 is 4.35:1 on the offers page's
-         blue-50, under AA at 12px. */
-      '.sc-recency{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;line-height:1rem;font-weight:500;color:#475569;white-space:nowrap;margin:0;}',
-      '.sc-recency svg{width:14px;height:14px;flex:0 0 auto;}',
-      /* Rows carry no rule of their own; a gray-300 rule sits only above each
-         band label, the first one being the column headings' own. */
+      '.sc-table{width:100%;border-collapse:collapse;table-layout:auto;text-align:left;}',
+      '@media (min-width: 620px){.sc-wide{display:table-cell;}.sc-meta{display:none;}.sc-table{table-layout:fixed;}}',
+      '.sc-table thead{border-bottom:1px solid #E2E8F0;}',
+      '.sc-table thead th{padding:0 12px 12px 0;font-size:.875rem;line-height:1.25rem;font-weight:700;color:#0F172A;vertical-align:bottom;}',
+      '.sc-table thead th:last-child{padding-right:0;}',
+      '.sc-table .sc-col-year{width:7rem;}',
+      '.sc-table .sc-col-km{width:8rem;}',
+      '.sc-table .sc-col-offer{width:9rem;}',
+      '.sc-table tbody{border-bottom:1px solid #E2E8F0;}',
+      '.sc-table tbody:last-child{border-bottom:0;}',
+      '.sc-table td{padding:8px 12px 8px 0;color:#0F172A;vertical-align:top;}',
+      '.sc-table td:last-child{padding-right:0;}',
+      /* Recency band label: pt-4 pb-1, text-xs medium slate-600, the
+         calendar-dots icon at 1em, 6px apart. */
       '.sc-table .sc-recency-row th{padding:16px 0 4px;}',
-      '.sc-table tbody:first-of-type .sc-recency-row th{padding-top:12px;}',
-      '.sc-table tbody + tbody .sc-recency-row th{border-top:1px solid #D1D5DB;}',
+      '.sc-recency{display:flex;align-items:center;gap:6px;font-size:.75rem;line-height:1rem;font-weight:500;color:#475569;white-space:nowrap;margin:0;}',
+      '.sc-recency svg{width:1em;height:1em;flex:0 0 auto;}',
+      '.sc-band .sc-recency{display:inline-flex;}',
       /* OProductCard + OProductCardMedia (aspect-ratio-16/9). Bands sit side
          by side at the cards' own 16px gap, each label 6px above its first
          card. */
@@ -177,8 +184,8 @@
 
   function bandLabel(key) { return tr(key, RECENCY_FALLBACK[key]); }
 
-  /* ph-bold-calendar-dots from prod's sprite. */
-  var ICON_CALENDAR = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm92-76a16,16,0,1,1-16-16A16,16,0,0,1,144,128Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,128ZM96,176a16,16,0,1,1-16-16A16,16,0,0,1,96,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,144,176Zm48,0a16,16,0,1,1-16-16A16,16,0,0,1,192,176Z"/></svg>';
+  /* calendar-dots from prod's sprite, the icon OSimilarCarsTable draws. */
+  var ICON_CALENDAR = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m208 32h-24v-8a8 8 0 0 0 -16 0v8h-80v-8a8 8 0 0 0 -16 0v8h-24a16 16 0 0 0 -16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-160a16 16 0 0 0 -16-16zm-136 16v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32h-160v-32zm136 160h-160v-112h160zm-68-76a12 12 0 1 1 -12-12 12 12 0 0 1 12 12zm44 0a12 12 0 1 1 -12-12 12 12 0 0 1 12 12zm-88 40a12 12 0 1 1 -12-12 12 12 0 0 1 12 12zm44 0a12 12 0 1 1 -12-12 12 12 0 0 1 12 12zm44 0a12 12 0 1 1 -12-12 12 12 0 0 1 12 12z"/></svg>';
 
   function bandTag(key, tag, id) {
     return '<' + tag + ' class="sc-recency"' + (id ? ' id="' + id + '"' : '') + '>' +
@@ -189,8 +196,8 @@
   var ICON_CARET_RIGHT = '<svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg>';
   var ICON_CAR = '<img src="' + ROOT + 'assets/ph-car-simple-white.svg" class="relative opacity-60" style="width:70px;height:70px" alt="" />';
 
-  /* UiButton secondary, size md (text-sm px-5 h-10, no weight of its own). */
-  var BTN_SECONDARY = 'inline-flex items-center justify-center rounded-lg font-dm text-sm px-5 h-10 bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800 transition-colors cursor-pointer';
+  /* AButton secondary, size md (text-sm px-5 h-10, no weight of its own). */
+  var BTN_SECONDARY = 'inline-flex items-center justify-center rounded-lg font-dm text-sm px-5 h-10 bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800 active:text-blue-700 shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.25)] transition-colors cursor-pointer';
   /* UiButton secondary, size sm, iconOnly. */
   var BTN_ICON = 'inline-flex items-center justify-center rounded-lg h-8 w-8 bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default disabled:hover:bg-blue-100';
 
@@ -216,47 +223,49 @@
     var years = tr('years', 'vuosimallit {from}–{to}').replace('{from}', range.from).replace('{to}', range.to);
     return { name: name, years: years };
   }
+  /* Production's list heading: the plate badge when the page lists several
+     cars, then an h3, Barlow (the element rule) at text-lg in slate-500 with
+     the make and model bold slate-900. */
   function subject(g) {
     var t = subjectText(g);
-    return '<div role="heading" aria-level="3" class="font-dm text-base"><span class="font-bold text-slate-900">' + esc(t.name) + '</span>' +
-      ' <span class="text-slate-500">· <span class="whitespace-nowrap">' + esc(t.years) + '</span></span></div>';
+    var badge = g.plate && window.buildRegBadge ? window.buildRegBadge(g.plate) : '';
+    return '<div class="flex flex-wrap items-center gap-3">' + badge +
+      '<h3 class="m-0 text-lg font-normal text-slate-500"><span class="font-bold text-slate-900">' + esc(t.name) + '</span>' +
+      ' · <span class="whitespace-nowrap">' + esc(t.years) + '</span></h3></div>';
   }
 
-  /* Timer.vue's card shell without its border, so the block reads as one of
-     the page's own white cards; its rules are ComissionList.vue's border-b-gray-300,
-     the only consumer-side table prod has. */
   function buildTableGroup(g, gi, shown, kind) {
     var uni = uniformModel(g.cars);
     var firstCol = uni ? tr('colSpec', 'Mallitarkennus') : tr('colCar', 'Auto');
     var t = subjectText(g);
     function row(c) {
       return '<tr class="sc-row">' +
-        '<td class="text-left">' +
-          (uni ? '' : '<span class="block font-bold text-slate-900">' + esc(c.make + ' ' + c.model) + '</span>') +
-          '<span class="block text-black">' + esc(c.model_specification) + '</span>' +
+        '<td>' +
+          (uni ? '' : '<span class="block font-bold">' + esc(c.make + ' ' + c.model) + '</span>') +
+          '<span>' + esc(c.model_specification) + '</span>' +
           '<span class="sc-meta text-sm text-slate-500">' + esc(c.year) + ' · ' + esc(km(c.driven)) + '</span>' +
         '</td>' +
-        '<td class="sc-wide text-left text-black whitespace-nowrap">' + esc(c.year) + '</td>' +
-        '<td class="sc-wide text-right text-black whitespace-nowrap">' + esc(km(c.driven)) + '</td>' +
-        '<td class="text-right font-bold text-black whitespace-nowrap">' + esc(eur(priceOf(c, kind))) + '</td>' +
+        '<td class="sc-wide">' + esc(c.year) + '</td>' +
+        '<td class="sc-wide text-right">' + esc(km(c.driven)) + '</td>' +
+        '<td class="text-right font-bold whitespace-nowrap">' + esc(eur(priceOf(c, kind))) + '</td>' +
       '</tr>';
     }
     /* One tbody per band, its label a rowgroup header. */
     var bodies = bands(g.cars.slice(0, shown)).map(function (b) {
       return '<tbody>' +
-        '<tr class="sc-recency-row"><th colspan="4" scope="rowgroup" class="text-left">' + bandTag(b.key, 'span') + '</th></tr>' +
+        '<tr class="sc-recency-row"><th colspan="4" scope="rowgroup">' + bandTag(b.key, 'span') + '</th></tr>' +
         b.cars.map(row).join('') +
       '</tbody>';
     }).join('');
     return '<div class="flex flex-col gap-4" data-sc-group="' + gi + '">' +
       subject(g) +
-      '<table class="sc-table font-dm text-base">' +
+      '<table class="sc-table">' +
         '<caption class="sr-only">' + esc(t.name + ', ' + t.years) + '</caption>' +
-        '<thead><tr class="border-b border-b-gray-300 text-sm">' +
-          '<th scope="col" class="text-left font-bold text-black">' + esc(firstCol) + '</th>' +
-          '<th scope="col" class="sc-wide text-left font-bold text-black">' + esc(tr('colYear', 'Vuosimalli')) + '</th>' +
-          '<th scope="col" class="sc-wide text-right font-bold text-black">' + esc(tr('colKm', 'Ajokilometrit')) + '</th>' +
-          '<th scope="col" class="text-right font-bold text-black">' + esc(priceLabel(kind)) + '</th>' +
+        '<thead><tr>' +
+          '<th scope="col">' + esc(firstCol) + '</th>' +
+          '<th scope="col" class="sc-wide sc-col-year">' + esc(tr('colYear', 'Vuosimalli')) + '</th>' +
+          '<th scope="col" class="sc-wide sc-col-km text-right">' + esc(tr('colKm', 'Ajokilometrit')) + '</th>' +
+          '<th scope="col" class="sc-col-offer text-right">' + esc(priceLabel(kind)) + '</th>' +
         '</tr></thead>' +
         bodies +
       '</table>' +
@@ -264,8 +273,15 @@
     '</div>';
   }
 
-  function buildTable(groups, shown, kind) {
-    return '<div class="sc sc--table bg-white shadow-sm rounded-xl p-4 sm:p-5 flex flex-col gap-8">' +
+  /* The white card is the page's: the offers page draws one around every
+     list (gap-10 between them), the decision page one around its single
+     list. */
+  var SURFACE_CARD = {
+    offers: 'flex flex-col gap-10 p-5 sm:p-6 bg-white rounded-xl',
+    decision: 'w-full p-5 bg-white rounded-xl'
+  };
+  function buildTable(groups, shown, kind, surface) {
+    return '<div class="sc sc--table font-dm text-base ' + (SURFACE_CARD[surface] || SURFACE_CARD.offers) + '">' +
       groups.map(function (g, gi) { return buildTableGroup(g, gi, shown[gi], kind); }).join('') +
     '</div>';
   }
@@ -348,7 +364,7 @@
     var shown = m.groups.map(function (g, gi) { return Math.min(m.shown[gi], g.cars.length); });
     var scrolls = Array.prototype.map.call(m.el.querySelectorAll('.sc-strip'), function (s) { return s.scrollLeft; });
     var kind = m.opts.price === 'accepted' ? 'accepted' : 'highest';
-    m.el.innerHTML = m.opts.variant === 'cards' ? buildCards(m.groups, shown, kind) : buildTable(m.groups, shown, kind);
+    m.el.innerHTML = m.opts.variant === 'cards' ? buildCards(m.groups, shown, kind) : buildTable(m.groups, shown, kind, m.opts.surface);
     wire(m, scrolls);
     return true;
   }
@@ -417,13 +433,13 @@
     var groups = opts.groups || [{ car: opts.car || null, cars: opts.cars || [] }];
     var seen = {};
     m.groups = groups.filter(function (g) {
-      var key = g.car && g.car.make ? (g.car.make + ' ' + g.car.model).toLowerCase() : null;
+      var key = g.plate ? null : g.car && g.car.make ? (g.car.make + ' ' + g.car.model).toLowerCase() : null;
       if (key && seen[key]) return false;
       if (key) seen[key] = true;
       return (g.cars || []).length >= MIN_RESULTS;
     }).map(function (g) {
       var cars = latestFirst(g.cars);
-      return { car: g.car, cars: opts.max ? cars.slice(0, opts.max) : cars };
+      return { car: g.car, plate: g.plate || null, cars: opts.max ? cars.slice(0, opts.max) : cars };
     });
     m.shown = m.groups.map(function () { return opts.initial || 5; });
     return draw(m);

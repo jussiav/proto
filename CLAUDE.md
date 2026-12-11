@@ -4,7 +4,7 @@ All project context lives in `/docs/`. Read the relevant files before making dec
 
 ## Reference Source Locations (updated 2026-11-20)
 
-- **Production codebase (read-only reference):** `../prod/current/`, a snapshot of the private repo `alltvex/autovex` taken from GitHub, OUTSIDE this repo (since 2026-11-20; ZIP dumps from Bitbucket before that). `current` is the newest successful production deploy from master, and the folder name says when it went live: `autovex-<live date>-<commit>`. **Production can run a branch** before it reaches master; since 2026-12-09 `current` is such a deploy, `autovex-2026-12-07-3907e63abf37` (`feat/intent-question-rollout`), and `prod-update` keeps a `current` that already contains the newest master deploy (`../prod/README.md`). `node ../prod/bin/prod-update.mjs --status` says which snapshot it is and how far behind live; the command without options updates it and writes a private change report to `../prod/reports/`. Guide: `../prod/README.md`. **Older versions** come back with `--at <commit>`; the ZIP dumps' names (`autovex-2026-08-14-435a41f68ebc` … `autovex-2026-11-11-dc54e9a95415`) end in their commit, so each one can be rebuilt exactly. In those old names the date is the download date, not the date of the code. **`prod-watch.json`** in this repo lists which prod files each page, initiative and spec transcribes; the report sorts every change by it, so keep it current when a page or initiative starts depending on a prod file. Never copy a report or a PR title into this repo: it is mirrored publicly. Never push or edit a snapshot; nothing in the proto depends on it at run time. `Prod-codebase/` stays in `.gitignore` and `deploy-filter.txt` in case code is ever dropped in the old place.
+- **Production codebase (read-only reference):** `../prod/current/`, a snapshot of the private repo `alltvex/autovex` taken from GitHub, OUTSIDE this repo (since 2026-11-20; ZIP dumps from Bitbucket before that). `current` is the newest successful production deploy from master, and the folder name says when it went live: `autovex-<live date>-<commit>`. **Production can run a branch** before it reaches master; `current` was such a deploy from 2026-12-09 (`autovex-2026-12-07-3907e63abf37`, `feat/intent-question-rollout`); since 2026-12-10 it is the master deploy that contains it, `autovex-2026-12-09-e216749db0c8`, and the proto is matched to it. `prod-update` keeps a `current` that already contains the newest master deploy (`../prod/README.md`). `node ../prod/bin/prod-update.mjs --status` says which snapshot it is and how far behind live; the command without options updates it and writes a private change report to `../prod/reports/`. Guide: `../prod/README.md`. **Older versions** come back with `--at <commit>`; the ZIP dumps' names (`autovex-2026-08-14-435a41f68ebc` … `autovex-2026-11-11-dc54e9a95415`) end in their commit, so each one can be rebuilt exactly. In those old names the date is the download date, not the date of the code. **`prod-watch.json`** in this repo lists which prod files each page, initiative and spec transcribes; the report sorts every change by it, so keep it current when a page or initiative starts depending on a prod file. Never copy a report or a PR title into this repo: it is mirrored publicly. Never push or edit a snapshot; nothing in the proto depends on it at run time. `Prod-codebase/` stays in `.gitignore` and `deploy-filter.txt` in case code is ever dropped in the old place.
 - **Astro reference app (retired):** the Astro dev server (`localhost:4321`) no longer runs — its production copy was removed 2026-08-13. The custom proto pages/components (offers.astro, decision/, tarjouspyynto/, mocks) are archived at `../_archive-astro-proto/resources/astro/` — read the `.astro` source for structure and scenario mock data.
 - All `resources/assets/js/...` paths in this file resolve inside `../prod/current/`; `resources/astro/...` paths resolve inside the archive.
 
@@ -938,16 +938,16 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Enhanced success page | Live | `enhanced-success-page` | `control` | `control` | `success.html` | `design-specs/enhanced-success-page.html` |
 | Informed decision | **`v6` is the next step: a VWO A/B test, production vs. `v6`** (build brief and snippet `vwo/informed-decision-v6.js`, 2026-11-19): the PM's Nettiauto comparison content in page styling, for every seller who can still reject. **`v1`–`v5` are earlier work** (Jussi, 2026-11-19), kept switchable for comparison and in the spec's "Not part of the next step" band: `v5` the `Tarjouskilpailun tulos` block alone (fair-offer sellers, copy approved by Marketing 2026-10-08), `v1`–`v4` the earlier Nettiauto / triage / warm-up designs | `informed-decision` | `control` | `control` | `decision.html` | `design-specs/informed-decision.html` |
 | Huutokaupat routing | **Decided: `v6`** (2026-10-12) — to ship as a VWO A/B test, ~99 % variant / 1 % control; control mirrors prod's 280 000 bug | `huutokaupat-routing` | `control` | `control` | `index.html` | `design-specs/huutokaupat-routing.html` |
-| Similar cars | **Production A/B test, built by the developers** (2026-11-27): control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy approved. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
+| Similar cars | **Running as a production A/B test since the 2026-12-09 build** (server-side, 50/50 per seller, the group saved on the draft and carried to the account at verification): control vs `v5`, the table with highest offers (offers page 3 rows, decision page 3 → up to 20) and the submit loader's average; copy as approved. `v5` now transcribes production's build (2026-12-10). Earlier: built by the developers from the 2026-11-27 decision. The prototype has only those two arms; `v1`–`v4` and `v6` are earlier iterations on the spec, restorable from the git tag `similar-cars-arms` | `similar-cars` | `control` | `control` | `offers.html`, `decision.html`, `submit-loader.html` (block is `similar-cars.js`, host-agnostic) | `design-specs/similar-cars.html` |
 | AutoVex exclusive | **Ready to build** (2026-12-07): `v2`, copy approved, no open questions — required yes/no on the contact step + thanks on the decision page's warm-up and hero; ships together with the buyer side (its own ticket; tag only while the auction runs, shared data contract on both specs, 2026-12-11); `v1`/`v3` concluded no-go and removed | `autovex-exclusive` | `control` | `control` | `contact.html`, `decision.html` | `design-specs/autovex-exclusive.html` |
 | Informed ad creation | **Draft** (2026-10-15) — `v1` "what the ad needs" panel under the details step's subtitle, in prod's `ContextHelp` (the photo tips' component); copy is Claude's draft, Jussi iterates | `informed-ad-creation` | `control` | `control` | `details.html` | `design-specs/informed-ad-creation.html` |
 | OP routing | **`v4` in a Wingify (VWO) A/B test against control** (Jussi, 2026-12-08). **`v5` (2026-12-08) is an update to that running test on 1.1.2027**: `v4`'s banner with OP's 2027 copy; owner for the switch not named, button link and parameters to confirm with OP. Earlier (2026-11-17): two designs, two placements, one VWO test across both pages. `v3` AutoVex's dashed coupon block (OP accepted the design) and `v4` OP's own banner "Muista vakuuttaa uusi autosi" built as HTML (which copy to use, OP's approval and the OP Chevin web-font licence are open). Both on the success page (verified, in review or published) and on the decision page after an offer is accepted or the offers rejected, linking OP's per-placement `cmpid` URLs. Emails removed: Marketing handles them. `v1`/`v2` retired 2026-11-12 | `op-routing` | `control` | `control` | `success.html`, `decision.html` | `design-specs/op-routing.html` |
 | Price guess | **Ideation** (2026-10-20) — not meant for the funnel. `v1` adds a front-page section linking to `price-guess.html`, a slot-machine "hinta-arvaus" that lands on a deliberately cheap number, then "Haluatko tietää autosi oikean arvon?" into the funnel with the car already found. `v2` (2026-10-21) is the same design as **Arviokone**, an estimate machine, after the team found "guess" offered no value to someone looking for an estimate. `v3` (2026-10-21) is a Christmas campaign on its own page, **Kirje Joulupukille**: the wish is a letter, Santa replies with the estimate; copy is Claude's draft. `v4` (rebuilt 2026-10-23) replaces prod's `/hinta-arvio` on its own page, `hinta-arvio.html`: a **car value tracker** modelled on Motorway's, value + history after an email-link login, then an estimated auction result into the funnel; copy is Claude's draft. `v5` (2026-11-18) is the same page as an email sign-up, from Marketing's review of `v4`: no tracker, the estimate shown after the email step (marketing consent there) and in a mocked welcome email; copy is Claude's draft. `v6` (2026-11-19) is `v5` after Legal's ruling that marketing consent cannot be a condition of the service: the funnel's contact step (name, phone, email, terms, optional consent), a verification link, then the estimate on the logged-in pages' blue and as a transactional email; only consenters join Klaviyo; copy is Claude's draft, built on the free, authentic **AutoVex-arvio** | `price-guess` | `control` | `control` | `index.html`, `price-guess.html`, `santa.html`, `hinta-arvio.html` | `design-specs/price-guess.html` (v6; v1–v5 collapsed) |
 | Hero theme | **Ideation** (2026-10-22) — seasonal decoration on the front page hero, all of it inside the hero section. `v1` **Syksy**: ruska leaves falling (birch, aspen, Norway maple), a birch on the left (from 992px) and a rowan branch with berries top right (from 1200px); narrower heroes get drooping birch twigs and a rowan sprig in the top corners instead. Fly agarics, chanterelles, lingonberries and fallen leaves in the bottom corners at every width. No copy | `hero-theme` | `control` | `control` | `index.html` (drawn by `hero-theme.js`) | none |
 | Seller protection | **`v1` vs `v3` to a production A/B test** (2026-11-05, Jussi) — build brief assumes control + `v1` + `v3` as one VWO front-end test; `v2` kept for a later test. `v3` is `v1` with Jussi's body copy naming what the help covers. `v1` a plain white "AutoVex-turva" card under the offer cards in two halves: a slate logo panel (shield + name + "Ilmaiseksi sinulle") left, the text right. `v2` an "AutoVex-turvattu" row (v1's shield) in each acceptable offer card that opens a modal: what the service is, five topics we help with, a link to the "Tarvitsetko apua?" banner, and "Ilmaiseksi sinulle" last. Copy is Claude's draft | `seller-protection` | `control` | `control` | `decision.html` (runs `vwo/seller-protection-v1.js` / `-v2.js` / `-v3.js`) | `design-specs/seller-protection.html` |
-| Klaviyo consent | **Email change shipped in the 2026-12-03 snapshot** (changes 2 and 3, copy word for word), so control now has it and `v1` differs only in the consent setting (change 1), which is still a **proposal sent to the team** (2026-11-11), ready to build if they agree; **copy approved by UX** (Jussi, 2026-11-11). Consent as a switch (prod's dealer-side car-pickup switch, exactly, without its outlined row) in its own section, read from and saved to Klaviyo at once. Open since the snapshot: Klaviyo is not told about an email change, and prod now has a switch atom (`ASwitch`) the setting could use (spec questions 7 and 8). | `klaviyo-consent` | `control` | `control` | `profile.html` | `design-specs/klaviyo-consent.html` |
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
+| Mandatory service book photos | **Scope decided with the PM, copy is a draft** (2026-12-09): an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 
 **Completed initiatives:**
 
@@ -958,12 +958,16 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Review/No review | **Changes 1–3 shipped, September 2026**; change 4 closed as no change; change 5 still with the PM, Marketing-owned. No arms remain — `price.html` and `contact.html` render the shipped design unasked, and the registry entry is gone | `design-specs/review-no-review.html` |
 | Seller intent | **`v6` shipped to every seller, 2026-12-07** (live branch deploy, snapshot `autovex-2026-12-07-3907e63abf37`); VWO `104_combi` removed. Production's copy differs from the `v6` brief: the question keeps the old test's word order ("Mikä kuvaa tilannettasi parhaiten?"), the two purchase answers say "hankkinut" (Eemeli's wording), the fourth reads "Olen myymässä autoni hankkimatta toista tilalle", the last "Jokin muu", and it shows under the asking price too, not only in the review segment. Stored as `user_intent: { variant: 'selling_situation', value }`, value null for a skip. `price.html` renders it unasked with prod's keys (`intent.options.*`); arms, registry entry and the `v1`–`v6` copy are gone, restorable from the git tag `seller-intent-arms`; the spec inlines the retired copy | `design-specs/seller-intent.html` |
 | Seller edits before review | **Shipped, 2026-12-07** (live branch deploy, same snapshot): both changes as designed, the toasts word for word. Production settled the open question by locking the contact step during an edit (name, phone, email shown disabled, terms hidden, marketing disabled; the completion ignores them) and added: a third toast "Muokkaus ei ole enää mahdollista." when the ad left the edit window, a "changes not saved" error toast, a hard photo minimum during an edit (no "Lisään kuvat myöhemmin", no skip in "Kuvia puuttuu"), no QR box while editing, and no `TenderRequestDraftUpdated` Klaviyo event for an edit's saves. The proto renders it unasked (offers, success, funnel); registry entry gone, restorable from the git tag `seller-edits-before-review-arms` | `design-specs/seller-edits-before-review.html` |
+| Klaviyo consent | **All three changes shipped, December 2026**: the email change (2 and 3) in the 2026-12-03 build, the marketing emails setting (1) in the 2026-12-09 build, copy word for word. Production built the setting with its own switch atom (`ASwitch`, 36 × 20, blue on, slate-500 off, slate-300 while saving), not the dealers' car-pickup switch the design drew; the complete-profile page keeps its checkbox and saves it to Klaviyo with its own save. `profile.html` renders it unasked; arm and registry entry gone. Still open: Klaviyo is not told about an email change | `design-specs/klaviyo-consent.html` |
 | Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked design only: the email change shipped in the 2026-12-03 snapshot without it, and its refused link opens the generic 403 error page | `design-specs/refused-link.html` |
 
-**No live initiative is in a production A/B test now.** Seller intent (VWO
-`104_combi`) was the last: its test was removed and `v6` shipped to every seller
-in the 2026-12-07 build. (Delivery distance, VWO `105_combi`, was decided in
-October 2026.) While an initiative is in a production test its `prodArm` and page
+**Similar cars is in a production A/B test** since the 2026-12-09 build, the
+first one not run through VWO: a server-side flag (`SimilarCarsAnchor`) splits
+sellers 50/50, saves the group on the draft (or the account) and carries it to
+the account when the email is verified. Seller intent (VWO `104_combi`) was the
+one before: its test was removed and `v6` shipped to every seller in the
+2026-12-07 build. (Delivery distance, VWO `105_combi`, was decided in October
+2026.) While an initiative is in a production test its `prodArm` and page
 default stay `control`: that is what the proto renders unasked, which is what a
 user-test participant must land in, and it is the arm the result gets read
 against. Nothing gets deleted until one is promoted.
@@ -2635,6 +2639,33 @@ renamed `◻︎ Superseded — … (not in proto)` on 2026-10-12.
 Shows the seller the highest offers dealerships made on AutoVex for cars like
 theirs, to anchor expectations to real offers. Started 2026-10-08.
 
+- **Live as a production A/B test since the 2026-12-09 build**, and `v5`
+  transcribes production's build since 2026-12-10 (`OSimilarCarsTable`,
+  `OSimilarCarsLoader`, the offers and decision pages' sections). Where the
+  build differs from the design that was handed over, the proto follows the
+  build and the spec says so:
+  - **Offers page: one list per car, headed by its plate badge**, published
+    cars first, then ads in review. The design had shared lists for cars of
+    the same model and no plate. One white card (`p-5 sm:p-6`, `gap-10`)
+    holds every list; the decision page's card is `p-5`, no shadow.
+  - **Table:** an `h3` heading (Barlow via the element rule, `text-lg`
+    slate-500, make and model bold slate-900), slate-200 rules under the
+    headings and between bands, `pr-3` cells, fixed column widths and the
+    year and mileage columns from 620px of the screen (was 520px of the
+    block), the regular `calendar-dots` icon at 1em, "Näytä aiemmat" an
+    `AButton` secondary. Production only lists one make and model, so the
+    "Auto" column and Events' "Mixed models" option are gone (the code path
+    for the parked cards stays).
+  - **Submit loader:** production's full-screen loading screen, as after the
+    front page's form: the car animation (an hourglass with reduced motion),
+    "Ilmoitusta vastaanotetaan" in DM Sans medium 18/20px and the loading
+    line; then the 80px check-circle in green-600 and "Ilmoitus
+    vastaanotettu". The card is `rounded-2xl px-6 py-5`, lead 16px slate-600
+    with a blue chart icon, the figure 24px bold. Same timing (10 s + 1.5 s);
+    production skips the loader when the list takes over 2 s.
+  - Production's eligibility matches the design: ads in review or awaiting
+    verification, and cars live or ended with an offer still open.
+
 - **The A/B test is control vs `v5`, and the prototype has only those two
   arms** (Jussi, 2026-11-27). The developers build it from their own
   technical plan (Chathura, Confluence): a server-side test assigned per
@@ -3042,7 +3073,8 @@ cleared on load.
     Lisänäkyvyys voi nostaa tarjouksia."
   - no: "En halua ilmaista lisänäkyvyyttä" / "Ilmoitukseni näkyy
     autoliikkeille tavalliseen tapaan."
-  Missing choice → `err.selectionRequired` via `setGroupError`. State
+  Missing choice → "Pakollinen tieto" under the options (`FieldErrors.group`,
+  prod's Chips error; it was the proto-only "Valinta vaaditaan."). State
   `contact.autovexVisibility` = `exclusive` | `standard`, restored on revisit.
   Copy `contact.visibility*` + `contact.exclusiveBadge`, **approved by Jussi
   2026-12-07** (may change as usual); English is a working translation.
@@ -3057,7 +3089,10 @@ cleared on load.
   autosi myynnissä vain AutoVexissä. Kun hyväksyt tarjouksen, autoliike ottaa
   sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta,
   kauppasopimuksesta ja maksusta." Any other hero replaces it, which is
-  intended. EN glosses in `decision-i18n.js`. The hero was briefly taken out
+  intended. EN glosses in `decision-i18n.js`. **Since the 2026-12-09 build
+  every seller gets the last two sentences** (prod's
+  `auction_hero.offers_pending_action.text`), so the change now adds only the
+  first sentence; control and the spec follow. The hero was briefly taken out
   of scope the same day and then put back into the test.
   **The thanks names the commitment, not the wait** (Timo, 2026-12-07): the
   visibility is given because the seller kept the car on sale only in AutoVex,
@@ -3187,13 +3222,22 @@ control must be exactly prod). What changed in `photos.html`:
   `Button`; copy `photos.skipModal*`, `notEnough*`, `tooMany*`, `confirm*`.
   The old skip modal's copy ("Ilmoituksesi lähetetään ilman kuvia") was
   invented and untrue.
-- **Photos count as complete at 5 in total**, prod's publish rule, in all nine
-  copies (the five steps' `isComplete`, `funnel-guard.js`, `proto-mock.js`,
-  `success.html`, `submit-loader.html`).
+- **Photos count as complete at 5 in total**, prod's publish rule. The five
+  steps' `isComplete` and `proto-mock.js` count it themselves; the publish
+  check (`success.html`, `submit-loader.html`, `contact.html`, `funnel-guard.js`)
+  reads `photo-rules.js`, which adds Mandatory service book photos' rule in
+  `v2`.
 - **The cream column holds prod's `QRCodeBox`** ("Lataa kuvat puhelimeltasi")
   from 992px and is hidden below it, as prod's sidebar is on this step. The
   proto's own email-link row is gone; a click on the QR still opens the
-  proto's phone frame (`mobile-upload-widget.js`).
+  proto's phone frame (`mobile-upload-widget.js`). **Since the 2026-12-09
+  build the QR opens a draft that has an owner only after a login**: the
+  phone gets the login page and comes back to the draft afterwards
+  (`TenderRequestDraftController::edit`); a guest's draft opens straight
+  away. The proto treats a logged-in seller's draft as owned, so the frame
+  opens `login.html?intended=photos.html?mode=mobile…`; `login.html` honours
+  `intended` (prod's `url.intended`, prototype pages only) and then skips its
+  logged-in bounce, since the frame shares this browser's storage.
 - **Services step:** the last Huoltohistoria answer is prod's "Ei tiedossa"
   (was "Ei huoltokirjaa"), and Huoltokirjan tyyppi is optional, as in prod.
 
@@ -4254,7 +4298,16 @@ advisors; the page never says so. The initiative names that help
 - **Related:** findings DEC-09 (nothing says who buys the car). Timo (PM) has
   his own local prototype of the idea; not used as the base.
 
-## Klaviyo consent — email change shipped, `v1` = the consent setting (proposal sent, copy approved)
+## Klaviyo consent — completed (December 2026)
+
+**Everything below is the record.** The setting shipped in the 2026-12-09
+build with production's `ASwitch` (36 × 20px, `bg-blue` on, `bg-slate-500`
+off, `bg-slate-300` while saving, a 14px knob moving 16px) inside a `label`
+row (`flex items-center justify-between gap-4 text-base font-medium
+text-black`, `cursor-not-allowed` while saving); `profile.html` transcribes it
+and the arm is gone. The Events section "Klaviyo — marketing consent" stays,
+for every visitor. The notes below about the car-pickup switch describe the
+design, not what shipped.
 
 Started 2026-11-11 from the developers' plan doc ("Klaviyo Consent and Data
 Retention Plan", by Esa, who is the same person as the doc's byline Ehsan) and
@@ -4514,6 +4567,75 @@ see it accept offers more often? Two parts, and the spec says so first:
   key); EN gloss `Nähneet ostajat` → "Buyers who saw it" in `decision-i18n.js`. Open (spec): live
   counting on the offers page, how the gap to bidders reads on the decision
   page, the early-auction zero, no-offers.
+
+## Mandatory service book photos — `v1` + `v2` (scope decided)
+
+Started 2026-12-08 (Jussi): require service book photos before a consumer ad
+is published, and measure what it costs in funnel completion. Decided
+2026-12-09 with the PM (Timo): a **hard block**, not a confirmation (prod
+already asks "Lisäsitkö kuvat huoltokirjasta?" in a new ad); **who** = service
+book type paper, or both paper and digital (digital, "En tiedä" and "Ei
+tiedossa" stay out); the **5-photo minimum copy ships to every seller before
+the test**, so the test measures the service book rule alone. C2B only. The
+deciding metric is the PM's call; the spec carries design's suggestions.
+All new copy is Claude's draft; Jussi checks it in the proto.
+
+- **Arms** (registry `mandatory-service-book-photos`): `control` = prod;
+  `v1` = change 1, the test's control; `v2` = `v1` + change 2, the test
+  variant. Same shape as Dealer impressions.
+- **The rule lives in `photo-rules.js`** (`window.PhotoRules`), loaded after
+  `proto-mode.js` and before `funnel-guard.js` on the five funnel steps, and on
+  `success.html` and `submit-loader.html`. `missing(s)` = `{ photos: total < 5,
+  serviceBook: v2 && eligible && !rejection && no huoltokirja photo }`;
+  `publishable`, `message` (the endpoint's 422 message: "Lisää vähintään 5
+  kuvaa", "Lisää kuvat huoltokirjasta", or the combined "Lisää vähintään 5
+  kuvaa, mukaan lukien huoltokirja") and `attemptPublish`, which stores
+  `s.publishToast` on a refusal.
+- **Where it runs:** a first publish (`contact.html`), and the photos step's
+  Jatka during a seller edit before review (prod's edit save runs the publish
+  rules). Not on a rejected draft's re-publish (`recordPublishAttempt` keeps
+  prod's rule because `serviceBookRequired` is false while `s.rejection` is
+  set), and not on a new ad's photos step.
+- **Change 1 (`v1`, `v2`):** the description ends "Vähintään 5 kuvaa
+  vaaditaan." (prod's B2B description sentence); "Ohita kuvien lisäys?" says
+  "…emme voi julkaista myynti-ilmoitustasi ennen kuin olet lisännyt vähintään
+  5 kuvaa." (myynti-ilmoitus from the terminology table, where prod says
+  tarjouspyyntö; flagged as open).
+- **Change 2 (`v2`, eligible):** the description's sentence becomes
+  "…vaaditaan, mukaan lukien huoltokirja." (Jussi, 2026-12-10), the one
+  phrase for the requirement: the skip modal and the both-missing refusal
+  end "…lisännyt vähintään 5 kuvaa, mukaan lukien huoltokirjan" (object
+  form after "olet lisännyt") and the combined endpoint message is "Lisää
+  vähintään 5 kuvaa, mukaan lukien huoltokirja". The Huoltokirja label's row
+  carries a red reminder "Muista myös nämä!" (`photos.serviceBookReminder`,
+  Jussi's copy; red-500 14px like the funnel's field errors,
+  `.service-required`) from the start, and the help line stays prod's
+  (Jussi, 2026-12-10: the earlier "Pakollinen." in the help line was not
+  visible enough; "Pakollinen tieto" there was tried and replaced). The
+  refusal's first paragraph has three versions (`success.photoErrPrimary*`),
+  the toast is the endpoint's message, and back on the photos step (from the
+  refusal's "Lisää kuvat", or a refused edit save) prod's `images-error` line
+  shows it above the sections and the Huoltokirja section is marked as prod
+  marks a field with an error: its dashed border red-500, fill red-500/10,
+  `aria-invalid`, scrolled to the middle of the screen by the funnel's own
+  scroll (`.section-container.is-missing`, hand-written; no animation, see
+  **Field errors** below). Both go when that section gets a photo.
+- **Prod's publish toast is now in control too** (it was a proto gap): a
+  refused publish shows prod's error toast with "Lisää vähintään 5 kuvaa"
+  (`tenderDraftRepository.js` toasts a 422's `message`). One-shot, via
+  `store.publishToast`.
+- **Seed car → Photos** gained "No service book photos" (`?photos=no-service-book`):
+  every seed section but Huoltokirja, still above the minimum.
+- **The spec has two parts** (Jussi, 2026-12-10): Part 1, the update for
+  every seller (change 1, its own ticket); Part 2, the A/B test (who, when,
+  change 2, how the test group stays with the draft, metric suggestions).
+  Cross-device notes, checked against the 2026-12-07 build: the VWO group is
+  saved on the draft (and a logged-in seller's account), never on the tender
+  request, and draft links pass it to a second device. Two edge cases (the
+  draft keeps the latest group a browser reports; VWO code needs statistics
+  consent) are left to the developers, not design work.
+- **Not built:** prod's bundled photos field (only drafts whose every photo an
+  advisor added; that path is left as prod).
 
 ## Refused link page — shipped, prod's `OVerificationLinkRefused`
 
@@ -5026,8 +5148,9 @@ labels from `app.menu.*`:
   (`/offers` for a consumer), the proto keeps `index.html` everywhere.
 
 **`profile.html` is prod's `pages/user/edit` for a consumer**: `UserDetails`
-(Koko nimi, Puhelinnumero with the country picker, Sähköposti, the terms and
-marketing checkboxes, "Päivitä") and `UpdatePassword`. Everything else on that
+(Koko nimi, Puhelinnumero with the country picker, Sähköposti, the terms
+checkbox, "Päivitä"), `MarketingEmails` (the Klaviyo consent switch, since the
+2026-12-09 build) and `UpdatePassword`. Everything else on that
 page is gated to company, admin, dealer or B2B roles. Card
 `max-w-screen-md p-8 md:p-12 lg:p-16 sm:rounded-2xl sm:shadow-md`, the full
 name in blue above a bare `h2 text-5xl` (40px Barlow through the element rule,
@@ -5215,6 +5338,62 @@ whose own rule sends a consumer on; the final stop was not traced); after
 login the proto always goes to `offers.html`, where prod first honours a DAC7
 form that is due or the page that asked for the login; "Muista minut" does
 nothing; the two-factor step exists in prod but a consumer cannot turn 2FA on.
+
+## Field errors — production's pattern, `field-errors.js`
+
+Every form in the proto marks an empty or invalid field the way production
+does (Jussi, 2026-12-10: "no proto-only design patterns where production
+already has its own way"). The proto used to draw a 2px red outline, pulse
+it twice and scroll to it, with its own messages; none of that is prod's.
+Transcribed from the 2026-12-07 build:
+
+| Field | Prod component | The field | Message |
+|---|---|---|---|
+| Text, number | `fields/Input`, `NumberInput`, legacy `elements/Input` | border red-500, fill red-500/10, `aria-invalid` | `<p>` red-500 14/16, 6px under |
+| Textarea | `fields/TextArea` | same | 14px, 4px above and below |
+| Dropdown | `elements/VueSelect` | no change (`vs--error` has no CSS) | medium weight, 21px line-height, 4px under |
+| Phone | `elements/PhoneNumberInput` | no change | 14/20, 4px under |
+| Option group, checkbox | `Chips`, the terms row | no change | `<div aria-invalid>` 14/16, 6px under |
+| Front page hero | `LandingPageForm` → `MFieldInput` | plate pill border red-500; mileage border red-500 + fill red-500/10 | red-300 on the blue, 14/16, 6px under |
+
+- **Messages are the server's.** An empty required field is "Pakollinen
+  tieto" (`err.mandatoryInformation`, prod's
+  `tenderform.error.mandatory_information`) everywhere in the funnel and the
+  hero. Unticked terms: "Kenttä Käyttöehdot tulee hyväksyä."
+  (`contact.termsError`). A malformed plate: "Tarkista rekisterinumero. Esim.
+  ABC-123." DAC7: "Kenttä :attribute vaaditaan." (`dac7.fieldRequired`) with
+  the field's label, plus prod's error toast (the first message and "(ja N
+  muuta virhettä)"). Gone as proto-only: `err.required` ("Pakollinen
+  kenttä."), `err.selectOne`, `err.selectionRequired`, the hero's "Syötä
+  ajokilometrit" in place of "Pakollinen tieto". `contact.nameError`,
+  `phoneError`, `emailEmptyError`, `emailInvalidError` and `hero.mileageError`
+  stay only for the Price guess campaign pages (`santa.html`,
+  `price-guess.html`), whose own look was asked for.
+- **Funnel:** after a failed Jatka the page scrolls smoothly to the topmost
+  `[aria-invalid="true"]`, centred (`TenderRequestDraftForm.vue`). Prod also
+  adds a `highlight-error` outline, but its selector never matches, so nothing
+  flashes. Errors clear when the seller leaves a filled field, picks an option
+  or ticks the box. DAC7 keeps them until the next submit; the hero until the
+  next submit too, except the mileage limit, which shows while typing.
+- **The email field is `type="email"`**, so a malformed address is stopped by
+  the browser's own check before the form runs, as in prod's contact step.
+- **Details step:** an empty model is flagged even with no make chosen (prod
+  sends `model_id` with the form either way).
+- **Price step:** the field is digits only, formatted as typed (prod's
+  `NumberInput`), and Jatka never stops the seller: the asking price is
+  required only at publish. A car outside the review segment submitted
+  without one is sent back from the contact step to the price step
+  (`store.askingPriceRefused`, prod's `publishFailedOnAskingPrice`), with
+  "Kerro vielä pyyntihintasi: Pakollinen tieto" (`price.askingPublishError`)
+  under the field. The old `price.targetError` / `askingError` are gone.
+- **Helper:** `FieldErrors.field(box, msg, {input, after, noBox, textarea,
+  messageClass, clearOn})`, `.select()`, `.group()`, `.check()`, `.clear()`,
+  `.scrollToFirst()`. A message's gap is measured from the field: a flex or
+  grid column's own gap is taken off its top margin. Loaded on the five
+  funnel steps, DAC7 and `hinta-arvio.html`; the front page hero and
+  `hinta-arvio.html`'s forms use the same values in hand-written CSS.
+- **Already prod and untouched:** `profile.html`, `login.html`,
+  `reset-password.html` (server responses transcribed earlier).
 
 ## Login state — `loggedIn`
 

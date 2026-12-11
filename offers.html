@@ -291,7 +291,7 @@
        Set from the Market data section of the bar's Events popover. */
     var SIMILAR_DATA = (function () {
       var v = _offersParams.get('similar');
-      return ['same', 'mixed', 'few', 'none'].indexOf(v) !== -1 ? v : 'same';
+      return ['same', 'few', 'none'].indexOf(v) !== -1 ? v : 'same';
     }());
     var FI_WEEKDAY_NAMES = { 1: 'maanantaina', 2: 'tiistaina', 3: 'keskiviikkona', 4: 'torstaina', 5: 'perjantaina' };
     function _nextWorkDayName() {
@@ -1024,17 +1024,20 @@
     function renderSimilarCars(req, state, drafts) {
       var section = document.getElementById('section-similar');
       var groups = [];
+      /* Production's order: the published cars first, then the drafts in
+         review, each car its own list headed by its plate. */
       if (SIMILAR_ARM !== 'control') {
+        if (req && SIMILAR_STATES.indexOf(state) !== -1) groups.push({ car: { make: req.make, model: req.model }, plate: req.registration_number });
         drafts.forEach(function (d) {
-          if (d.status === 'in_review') groups.push({ car: { make: d.make_name, model: d.model_name } });
+          if (d.status === 'in_review') groups.push({ car: { make: d.make_name, model: d.model_name }, plate: d.registration_number });
         });
-        if (req && SIMILAR_STATES.indexOf(state) !== -1) groups.push({ car: { make: req.make, model: req.model } });
         groups.forEach(function (g) { g.cars = window.SimilarCars.mock(g.car, SIMILAR_DATA); });
       }
       /* Each car's three newest and no "Näytä aiemmat"; only the decision
          page lists more. */
       var drawn = groups.length > 0 && window.SimilarCars.render(document.getElementById('similar-cars'), {
         variant: 'table',
+        surface: 'offers',
         initial: 3,
         max: 3,
         groups: groups
@@ -1777,7 +1780,6 @@
       actionsLabel: 'Market data — similar cars',
       actions: [
         { label: 'Same model only',          key: 'same' },
-        { label: 'Mixed models in each list', key: 'mixed' },
         { label: 'Only 3 cars (minimum shown)', key: 'few' },
         { label: '2 cars — block hidden',     key: 'none' }
       ].map(function (a) {

@@ -191,14 +191,6 @@
       spec: null,
       prodArm: 'control'
     },
-    /* v1 is a suggestion to the developers working on Klaviyo as the only
-       store of marketing consent, on profile.html. */
-    {
-      slug: 'klaviyo-consent',
-      name: 'Klaviyo consent',
-      spec: 'design-specs/klaviyo-consent.html',
-      prodArm: 'control'
-    },
     /* v1 mocks a Contentsquare embedded survey on decision.html; production
        adds only the anchor it is embedded into. */
     {
@@ -213,6 +205,14 @@
       slug: 'dealer-impressions',
       name: 'Dealer impressions',
       spec: 'design-specs/dealer-impressions.html',
+      prodArm: 'control'
+    },
+    /* v1 states the 5-photo minimum on the photos step; v2 also requires
+       service book photos from sellers with a paper book (photo-rules.js). */
+    {
+      slug: 'mandatory-service-book-photos',
+      name: 'Mandatory service book photos',
+      spec: 'design-specs/mandatory-service-book-photos.html',
       prodArm: 'control'
     }
   ];

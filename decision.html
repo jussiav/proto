@@ -750,7 +750,7 @@
     var DI_ALIGNED = DI_ARM !== 'control';
     /* World state, not a variant: what the Analytics query would return.
        Set from the Market data section of the bar's Events popover. */
-    var SIMILAR_DATA = ['same', 'mixed', 'few', 'none'].indexOf(_params.get('similar')) !== -1 ? _params.get('similar') : 'same';
+    var SIMILAR_DATA = ['same', 'few', 'none'].indexOf(_params.get('similar')) !== -1 ? _params.get('similar') : 'same';
     var _similarKey = null;
     /* renderMain runs after every action on the page, and drawing the block
        again would collapse a list the seller has opened with "Näytä aiemmat",
@@ -763,6 +763,7 @@
       if (key === _similarKey) return;
       var drawn = window.SimilarCars.render(document.getElementById('similar-cars'), {
         variant: 'table',
+        surface: 'decision',
         initial: 3,
         max: 20,
         car: car,
@@ -1639,7 +1640,7 @@
        vielä pelattu") and three separate warm-up cards. All of them are gone from
        prod. Shared objects here rather than four copies, so they cannot drift
        apart again. */
-    var HERO_OFFERS_PENDING = { title: 'Nyt on aikasi toimia!', desc: 'Hyväksy tarjous, niin autoliike ottaa sinuun yhteyttä.' };
+    var HERO_OFFERS_PENDING = { title: 'Nyt on aikasi toimia!', desc: 'Kun hyväksyt tarjouksen, autoliike ottaa sinuun yhteyttä. Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.' };
 
     var HERO_COPY = {
       excellent_auction:    HERO_OFFERS_PENDING,
@@ -4277,7 +4278,6 @@
         label: 'Market data — similar cars',
         actions: [
           { label: 'Same model only',          key: 'same' },
-          { label: 'Mixed models in the list', key: 'mixed' },
           { label: 'Only 3 cars (minimum shown)', key: 'few' },
           { label: '2 cars — block hidden',     key: 'none' }
         ].map(function (a) {

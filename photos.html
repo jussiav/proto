@@ -91,6 +91,14 @@
     .funnel-col > *             { width: 100%; max-width: 28rem; }
     .funnel-col > .funnel-logo  { width: auto; max-width: none; align-self: flex-start; }
     .funnel-col > .funnel-steps { max-width: 32rem; }
+    /* Mandatory service book photos v2: the Huoltokirja section while its
+       photos are missing, marked as production marks a field with an error
+       (border red-500, fill red-500/10; its dashed line stays). Two classes,
+       so it beats border-gray-500 whatever order the Play CDN injects it in. */
+    .section-container.is-missing { border-color: #EF4444; background-color: rgba(239,68,68,0.1); }
+    /* Red-500 at 14px, the colour and size of the funnel's field errors,
+       set inline on the label's row. */
+    .service-required { display: inline; margin-left: 0.25rem; font-family: "DM Sans", sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: #ef4444; }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/libheif-js@1.18.2/libheif-web.js" onerror="console.warn('[AutoVex] libheif-js failed to load')"></script>
   <script src="translations.js"></script>
@@ -112,6 +120,8 @@
   </script>
   <script src="proto-mock.js"></script>
   <script src="duplicate-info.js"></script>
+  <script src="field-errors.js"></script>
+  <script src="photo-rules.js"></script>
   <script src="funnel-guard.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   <script>
@@ -495,7 +505,7 @@
               // Show add-slot once all placeholder slots are fully filled
               const stillEmpty = section.querySelectorAll('.placeholder-slot:not([data-filled="true"])');
               if (stillEmpty.length === 0) addSlot.classList.remove('hidden');
-              sectionCounts[sectionName] = (sectionCounts[sectionName] || 0) + 1;
+              sectionCounts[sectionName] = (sectionCounts[sectionName] || 0) + 1; refreshPhotoRuleError();
               totalUploaded++;
               savePhotoDataUrl(sectionName, e.target.result);
             };
@@ -527,7 +537,7 @@
                   preview.classList.remove('hidden');
                 }
                 thumb.querySelector('.delete-btn').classList.remove('hidden');
-                sectionCounts[sectionName] = (sectionCounts[sectionName] || 0) + 1;
+                sectionCounts[sectionName] = (sectionCounts[sectionName] || 0) + 1; refreshPhotoRuleError();
                 totalUploaded++;
                   savePhotoDataUrl(sectionName, e.target.result);
               }, 350);
@@ -589,7 +599,7 @@
        TooManyImagesModal, ImageConfirmationModal) share one shell and differ in
        copy and buttons, so one static shell (#photo-modal) is filled per kind. */
     const PHOTO_MODALS = {
-      skip:      { title: 'photos.skipModalTitle', p1: 'photos.skipModalP1', p2: 'photos.skipModalP2', primary: 'photos.skipModalUpload', secondary: 'plain', next: skipStep },
+      skip:      { title: 'photos.skipModalTitle', p1: skipModalP1, p2: 'photos.skipModalP2', primary: 'photos.skipModalUpload', secondary: 'plain', next: skipStep },
       notEnough: { title: 'photos.notEnoughTitle', p1: 'photos.notEnoughP1', p2: 'photos.notEnoughP2', primary: 'photos.uploadNow',       secondary: 'plain', next: submitPhotos },
       tooMany:   { title: 'photos.tooManyTitle',   p1: 'photos.tooManyP1',   p2: null,                 primary: 'photos.tooManyRemove',   secondary: null },
       notEnoughLocked: { title: 'photos.notEnoughTitle', p1: 'photos.notEnoughP1', p2: null,           primary: 'photos.uploadNow',       secondary: null },
@@ -615,7 +625,7 @@
     function openPhotoModal(kind) {
       const m = kind === 'confirm' ? confirmationModal() : PHOTO_MODALS[kind];
       document.getElementById('photo-modal-title').textContent = fillCopy(m.title);
-      document.getElementById('photo-modal-p1').textContent = fillCopy(m.p1);
+      document.getElementById('photo-modal-p1').textContent = fillCopy(typeof m.p1 === 'function' ? m.p1() : m.p1);
       const p2 = document.getElementById('photo-modal-p2');
       p2.textContent = m.p2 ? fillCopy(m.p2) : '';
       p2.style.display = m.p2 ? '' : 'none';
@@ -681,6 +691,13 @@
       if (totalUploaded === 0 && !editing) { openPhotoModal('skip'); return; }
       if (totalUploaded < MIN_IMAGES) { openPhotoModal(editing ? 'notEnoughLocked' : 'notEnough'); return; }
       if (totalUploaded > MAX_IMAGES) { openPhotoModal('tooMany'); return; }
+      /* During an edit the step's save runs the publish rules, so the
+         service book rule refuses it here, where prod's save fails with the
+         error above the sections. */
+      if (editing && serviceBookMissingNow()) {
+        showPhotoRuleError();
+        return;
+      }
       const firstFourFilled = ['ulkopuoli', 'sisatilat', 'huoltokirja', 'renkaat'].every(n => sectionCounts[n] > 0);
       if (!HAD_IMAGES_ON_LOAD && !firstFourFilled) { openPhotoModal('confirm'); return; }
       submitPhotos();
@@ -1011,6 +1028,11 @@
         (_PHOTO_SCENARIO !== 'empty' && Object.values(getStore().photos || {}).some(a => a && a.length > 0));
       setUpServiceSection();
       if (editingSubmittedAd()) document.getElementById('add-later-row').style.display = 'none';
+      /* Back from the publish step's refusal: prod clears the step's errors on
+         the way, v2 carries the service book one along. */
+      if (new URLSearchParams(window.location.search).get('from') === 'success' && PhotoRules.missing(getStore()).serviceBook) {
+        showPhotoRuleError();
+      }
       if (_PHOTO_SCENARIO === 'filled') {
         _clearPhotosNow();
         _loadFilledScenario();
@@ -1071,6 +1093,65 @@
       if (help) help.style.display = (bookType === 'paper' || bookType === 'both') ? '' : 'none';
       const second = document.getElementById('service-placeholder-2');
       if (second) second.src = bookType === 'digital' ? 'assets/edit-placeholders/document.png' : 'assets/edit-placeholders/service_book.png';
+      applyPhotoRuleCopy();
+    }
+
+    /* Mandatory service book photos (photo-rules.js): v1 and v2 state the
+       minimum; v2 also names the service book for an eligible seller. The
+       data-i18n keys are swapped so a language switch keeps the arm's copy. */
+    function setI18n(el, key) {
+      el.setAttribute('data-i18n', key);
+      el.textContent = t(key);
+    }
+
+    function applyPhotoRuleCopy() {
+      const s = getStore();
+      const states = PhotoRules.statesMinimum();
+      const required = PhotoRules.serviceBookRequired(s);
+      document.getElementById('photos-minimum-wrap').style.display = states ? '' : 'none';
+      setI18n(document.getElementById('photos-minimum'), required ? 'photos.minimumService' : 'photos.minimum');
+      document.getElementById('service-required').style.display = required ? '' : 'none';
+    }
+
+    function skipModalP1() {
+      if (!PhotoRules.statesMinimum()) return 'photos.skipModalP1';
+      return PhotoRules.serviceBookRequired(getStore()) ? 'photos.skipModalP1MinService' : 'photos.skipModalP1Min';
+    }
+
+    /* The publish endpoint's message above the sections, and the Huoltokirja
+       section marked, while the service book photos are missing. prod keeps a
+       step's errors until the step is left; this one also goes once the
+       section has a photo. */
+    let photoRuleErrorOn = false;
+
+    function serviceBookMissingNow() {
+      return PhotoRules.serviceBookRequired(getStore()) && !(sectionCounts.huoltokirja > 0);
+    }
+
+    function showPhotoRuleError() {
+      const el = document.getElementById('photos-error');
+      const total = Math.max(totalUploaded, PhotoRules.counts(getStore()).total);
+      const m = { photos: total < PhotoRules.MIN, serviceBook: true };
+      el.textContent = PhotoRules.message(m);
+      el.style.display = '';
+      const box = document.querySelector('#section-huoltokirja .section-container');
+      box.classList.add('is-missing');
+      box.setAttribute('aria-invalid', 'true');
+      photoRuleErrorOn = true;
+      /* Production scrolls to the topmost field marked aria-invalid. The
+         restored thumbnails change the page's height as they load, so on
+         arrival the scroll waits for them. */
+      if (document.readyState === 'complete') FieldErrors.scrollToFirst();
+      else window.addEventListener('load', () => setTimeout(FieldErrors.scrollToFirst, 50), { once: true });
+    }
+
+    function refreshPhotoRuleError() {
+      if (!photoRuleErrorOn || serviceBookMissingNow()) return;
+      document.getElementById('photos-error').style.display = 'none';
+      const box = document.querySelector('#section-huoltokirja .section-container');
+      box.classList.remove('is-missing');
+      box.removeAttribute('aria-invalid');
+      photoRuleErrorOn = false;
     }
 
     // When the browser restores the page from bfcache (browser back button),
@@ -1131,7 +1212,7 @@
         <!-- Headline + intro -->
         <div class="flex flex-col gap-2.5 w-full">
           <h1 class="font-barlow font-bold text-slate-900 text-3xl leading-[36px] lg:text-5xl lg:leading-[48px]" data-i18n="photos.title">Lisää vielä kuvat</h1>
-          <p class="font-dm text-base leading-5 text-black" data-i18n="photos.subtitle">Lisää vielä kuvat auton eri puolilta, sisätiloista, renkaista ja huoltokirjasta.</p>
+          <p class="font-dm text-base leading-5 text-black"><span data-i18n="photos.subtitle">Lisää vielä kuvat auton eri puolilta, sisätiloista, renkaista ja huoltokirjasta.</span><span id="photos-minimum-wrap" style="display:none"> <span id="photos-minimum" data-i18n="photos.minimum">Vähintään 5 kuvaa vaaditaan.</span></span></p>
         </div>
 
         <!-- Photo tips: prod's ContextHelp (ImageSections.vue) -->
@@ -1171,6 +1252,10 @@
           </button>
         </div>
 
+        <!-- prod's images-error line (ImageSections.vue). Mandatory service
+             book photos v2 shows it when the service book photos are missing. -->
+        <div id="photos-error" role="alert" class="text-red-500 text-sm" data-testid="images-error" style="display:none"></div>
+
         <!-- Prod's six sections (ImageSections.vue): all equal, no required or
              optional grouping; the windscreen section only when the windscreen
              is not intact. -->
@@ -1203,7 +1288,7 @@
         </fieldset>
 
         <fieldset id="section-huoltokirja" class="w-full">
-          <legend class="text-base font-medium" data-i18n="photos.serviceBook">Huoltokirja</legend>
+          <legend class="text-base font-medium"><span data-i18n="photos.serviceBook">Huoltokirja</span> <span id="service-required" class="service-required" style="display:none" data-i18n="photos.serviceBookReminder">Muista myös nämä!</span></legend>
           <p id="service-help" class="mb-1 text-sm" style="display:none" data-i18n="photos.serviceHint">Lisää kuvat jokaisesta sivusta.</p>
           <div class="section-container mt-2 w-full border-2 border-dashed border-gray-500 rounded-lg p-4">
             <div class="photo-grid flex flex-wrap gap-4">
@@ -1363,6 +1448,15 @@
     window.protoPage = {
       scenarios: [{ id: 'empty', label: 'Empty (default)' }, { id: 'filled', label: 'Photos filled' }],
       initiatives: [
+        {
+          slug:    'mandatory-service-book-photos',
+          default: 'control',
+          variants: [
+            { id: 'control', label: 'Control — production behaviour' },
+            { id: 'v1',      label: 'Variant 1 — minimum of 5 stated (before the test, all sellers)' },
+            { id: 'v2',      label: 'Variant 2 — service book photos required (test variant)' }
+          ]
+        },
         {
           slug:    'seller-file-upload',   // name + spec live in proto-mode's registry
           default: 'control',              // no param = today's design, no files section

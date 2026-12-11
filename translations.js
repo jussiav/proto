@@ -742,6 +742,9 @@ window.TRANSLATIONS = {
          `{min}` is prod's own `:min` interpolation. */
       photoErrTitle:        'Lisää vielä kuvat autostasi',
       photoErrPrimary:      'Autosi tiedot on tallennettu, mutta voimme aloittaa tarjouskilpailun vasta kun olet lisännyt vähintään {min} kuvaa. Selkeät, puhelimella otetut kuvat riittävät hyvin.',
+      /* Mandatory service book photos v2, draft copy: the refusal names what is missing. */
+      photoErrPrimaryService:       'Autosi tiedot on tallennettu, mutta voimme aloittaa tarjouskilpailun vasta kun olet lisännyt kuvat huoltokirjasta. Selkeät, puhelimella otetut kuvat riittävät hyvin.',
+      photoErrPrimaryMinAndService: 'Autosi tiedot on tallennettu, mutta voimme aloittaa tarjouskilpailun vasta kun olet lisännyt vähintään 5 kuvaa, mukaan lukien huoltokirjan. Selkeät, puhelimella otetut kuvat riittävät hyvin.',
       photoErrSecondary:    'Kuvat auttavat autoliikkeitä arvioimaan auton paremmin, jotta ne voivat tehdä sinulle kilpailukykyisiä tarjouksia.',
       photoErrSubmit:       'Lisää kuvat',
       /* Enhanced success page, v1 — a DRAFT proposal, no prod equivalent. Kept as
@@ -775,7 +778,7 @@ window.TRANSLATIONS = {
     dac7: {
       /* One message for every field — the page shows this and its own submit
          handler writes the same string. */
-      fieldRequired:    'Täytä tämä kenttä',
+      fieldRequired:    'Kenttä :attribute vaaditaan.',
       pageTitle:        'Täytä tietosi – AutoVex',
       title:            'Täytä tietosi',
       intro1:           'Jotta voit jatkaa AutoVexin käyttöä, täydennä henkilötietosi alla olevaan lomakkeeseen.',
@@ -902,12 +905,11 @@ window.TRANSLATIONS = {
       cancel:   'Peruuta',
     },
 
-    /* ── Shared: validation error messages ── */
+    /* ── Shared: validation error messages ──
+       prod's tenderform.error.mandatory_information, the server's message for
+       every empty required field in the ad funnel. */
     err: {
-      required:          'Pakollinen kenttä.',
       mandatoryInformation: 'Pakollinen tieto',
-      selectOne:         'Valitse yksi vaihtoehto.',
-      selectionRequired: 'Valinta vaaditaan.',
     },
 
     /* ── Details page ── */
@@ -1094,6 +1096,15 @@ window.TRANSLATIONS = {
       confirmTireP1:        'Tulet saamaan parempia tarjouksia, kun lisäät kuvat renkaista.',
       confirmBothTitle:     'Lisäsitkö kuvat huoltokirjasta ja renkaista?',
       confirmBothP1:        'Tulet saamaan parempia tarjouksia, kun lisäät kuvat huoltokirjasta sekä renkaista.',
+      /* Mandatory service book photos (photo-rules.js). minimum: prod's B2B
+         images_step.description sentence, for every arm but control.
+         minimumService, serviceBookReminder, skipModalP1Min*: draft copy
+         (v2 for eligible sellers; skipModalP1Min for v1 and v2). */
+      minimum:              'Vähintään 5 kuvaa vaaditaan.',
+      minimumService:       'Vähintään 5 kuvaa vaaditaan, mukaan lukien huoltokirja.',
+      serviceBookReminder:  'Muista myös nämä!',
+      skipModalP1Min:       'Voit jatkaa eteenpäin, mutta emme voi julkaista myynti-ilmoitustasi ennen kuin olet lisännyt vähintään 5 kuvaa.',
+      skipModalP1MinService:'Voit jatkaa eteenpäin, mutta emme voi julkaista myynti-ilmoitustasi ennen kuin olet lisännyt vähintään 5 kuvaa, mukaan lukien huoltokirjan.',
     },
 
     /* ── "Seller file upload" initiative (v1 arm on the photos step) ──
@@ -1150,7 +1161,6 @@ window.TRANSLATIONS = {
          input. */
       targetLabel:     'Oma arvio (vapaaehtoinen)',
       targetPlaceholder: 'Oma arvio (vapaaehtoinen)',
-      targetError:     'Anna hinta numeroina, esim. 12 500.',
       targetNote:      'Ei vaikuta tarjouskilpailuun eikä velvoita myymään.',
       /* Asking-price variant — shown when the car falls outside the Filament
          review segment (can_review false). Verbatim from prod
@@ -1162,7 +1172,7 @@ window.TRANSLATIONS = {
       askingLabel:       'Pyyntihintasi',
       askingPlaceholder: 'Esim. 12 500',
       askingInfo:        'Auttaa ostajia ymmärtämään, millaista hintaa toivot. Tarjoukset usein ylittävät pyyntihinnan.',
-      askingError:       'Anna pyyntihinta numeroina, esim. 12 500.',
+      askingPublishError: 'Kerro vielä pyyntihintasi: Pakollinen tieto',
     },
 
     /* ── Intent question on the price step ──
@@ -1209,7 +1219,7 @@ window.TRANSLATIONS = {
       phoneError:         'Kirjoita puhelinnumerosi.',
       emailEmptyError:    'Kirjoita sähköpostiosoitteesi.',
       emailInvalidError:  'Tarkista sähköposti.',
-      termsError:         'Hyväksy käyttöehdot jatkaaksesi.',
+      termsError:         'Kenttä Käyttöehdot tulee hyväksyä.',
     },
   },
 
@@ -1874,6 +1884,8 @@ window.TRANSLATIONS = {
     success: {
       photoErrTitle:        'Add photos of your car',
       photoErrPrimary:      'Your car details are saved, but we can only start the bidding once you have added at least {min} photos. Clear photos taken with a phone are perfectly fine.',
+      photoErrPrimaryService:       'Your car details are saved, but we can only start the bidding once you have added photos of the service book. Clear photos taken with a phone are perfectly fine.',
+      photoErrPrimaryMinAndService: 'Your car details are saved, but we can only start the bidding once you have added at least 5 photos, including the service book. Clear photos taken with a phone are perfectly fine.',
       photoErrSecondary:    'Photos help dealerships assess the car better, so they can make you competitive offers.',
       photoErrSubmit:       'Add photos',
       headlineMissingPhotos:'Listing received – photos still missing',
@@ -1904,7 +1916,7 @@ window.TRANSLATIONS = {
     dac7: {
       /* One message for every field — the page shows this and its own submit
          handler writes the same string. */
-      fieldRequired:    'Please fill in this field',
+      fieldRequired:    'The :attribute field is required.',
       pageTitle:        'Fill in your details – AutoVex',
       title:            'Fill in your details',
       intro1:           'To continue using AutoVex, please complete your personal details in the form below.',
@@ -2026,10 +2038,7 @@ window.TRANSLATIONS = {
     },
 
     err: {
-      required:          'Required field.',
       mandatoryInformation: 'Required information',
-      selectOne:         'Select one option.',
-      selectionRequired: 'A selection is required.',
     },
 
     details: {
@@ -2198,6 +2207,11 @@ window.TRANSLATIONS = {
       confirmTireP1:        'You\'ll get better offers when you add photos of the tyres.',
       confirmBothTitle:     'Did you add photos of the service book and the tyres?',
       confirmBothP1:        'You\'ll get better offers when you add photos of the service book and the tyres.',
+      minimum:              'At least 5 photos are required.',
+      minimumService:       'At least 5 photos are required, including the service book.',
+      serviceBookReminder:  'Remember these too!',
+      skipModalP1Min:       'You can continue, but we can\'t publish your ad until you have added at least 5 photos.',
+      skipModalP1MinService:'You can continue, but we can\'t publish your ad until you have added at least 5 photos, including the service book.',
     },
 
     files: {
@@ -2220,14 +2234,13 @@ window.TRANSLATIONS = {
       subtitle:           'Your own estimate is optional and helps us understand your expectations.',
       targetLabel:        'My estimate (optional)',
       targetPlaceholder:  'My estimate (optional)',
-      targetError:        'Enter price as numbers, e.g. 12,500.',
       targetNote:         'Doesn\'t affect the auction and doesn\'t commit you to selling.',
       askingTitle:        'What offer would you be happy with?',
       askingSubtitle:     'A realistic asking price improves your chances in the auction.',
       askingLabel:        'Your asking price',
       askingPlaceholder:  'E.g. 12,500',
       askingInfo:         'Helps buyers understand the price you\'re hoping for. Offers often exceed the asking price.',
-      askingError:        'Enter the asking price as numbers, e.g. 12,500.',
+      askingPublishError: 'Tell us your asking price: Required information',
     },
 
     /* Intent question — working translation; prod has no English for it. */
@@ -2272,7 +2285,7 @@ window.TRANSLATIONS = {
       phoneError:        'Enter your phone number.',
       emailEmptyError:   'Enter your email address.',
       emailInvalidError: 'Check your email address.',
-      termsError:        'Accept the terms to continue.',
+      termsError:        'The Terms of use field must be accepted.',
     },
   },
 };

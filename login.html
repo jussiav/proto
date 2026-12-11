@@ -50,8 +50,17 @@
   <script src="proto-mock.js"></script>
   <script src="toastr.js"></script>
   <script>
-    /* The route is guest-only in prod: a logged-in seller never sees it. */
-    try { if ((JSON.parse(localStorage.getItem('autovex_funnel') || '{}') || {}).loggedIn) location.replace('offers.html'); } catch (e) {}
+    /* The page that asked for the login (prod's url.intended), e.g. a draft
+       opened on a phone from the photos step's QR code. Only a page of this
+       prototype is honoured. */
+    var INTENDED = (function () {
+      var v = new URLSearchParams(location.search).get('intended') || '';
+      return /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(v) ? v : null;
+    }());
+    /* The route is guest-only in prod: a logged-in seller never sees it. The
+       phone frame shares this browser's storage, so a login asked for by a
+       page skips the check: on a real phone the seller is not logged in. */
+    try { if (!INTENDED && (JSON.parse(localStorage.getItem('autovex_funnel') || '{}') || {}).loggedIn) location.replace('offers.html'); } catch (e) {}
   </script>
   <style>
     /* custom.scss */
@@ -417,7 +426,7 @@
     function finishLogin(data) {
       /* role consumer → /offers unless the server names a path (a DAC7 form
          due, or the page that asked for a login). */
-      location.href = data.redirect_path || 'offers.html';
+      location.href = INTENDED || data.redirect_path || 'offers.html';
     }
     function tooMany() {
       message = null;

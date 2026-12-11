@@ -62,6 +62,7 @@
     }());
   </script>
   <script src="proto-mock.js"></script>
+  <script src="photo-rules.js"></script>
   <script src="duplicate-info.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 </head>
@@ -313,10 +314,9 @@
     }());
     var ESP_V1 = ESP_ARM === 'v1';
 
+    /* The publish step's photo rule, per arm (photo-rules.js). */
     function photosComplete(s) {
-      const ph = s.photos || {};
-      const total = Object.values(ph).reduce((n, a) => n + (a ? a.length : 0), 0);
-      return total >= 5;
+      return window.PhotoRules.publishable(s);
     }
 
     // ── Scenario param — forces one of prod's draft-status branches, overriding the
@@ -335,6 +335,15 @@
          and the switcher does nothing on the other states. That is honest: the
          initiative proposes one screen, and the bar says which arm is pinned. */
       initiatives: [
+        {
+          slug:    'mandatory-service-book-photos',
+          default: 'control',
+          variants: [
+            { id: 'control', label: 'Control — production behaviour' },
+            { id: 'v1',      label: 'Variant 1 — minimum of 5 stated (before the test, all sellers)' },
+            { id: 'v2',      label: 'Variant 2 — service book photos required (test variant)' }
+          ]
+        },
         {
           slug:    'enhanced-success-page',
           default: 'control',
@@ -703,6 +712,14 @@
       return true;
     }
 
+    /* Mandatory service book photos v2: the line names what is missing. With
+       only the minimum missing, or the rule off, it is prod's line. */
+    function photoErrPrimary(s) {
+      const m = window.PhotoRules.missing(s);
+      if (m.serviceBook) return t(m.photos ? 'success.photoErrPrimaryMinAndService' : 'success.photoErrPrimaryService');
+      return t('success.photoErrPrimary').replace('{min}', '5');
+    }
+
     function updateContent() {
       if (FORCED_SCENARIO && renderForcedScenario(FORCED_SCENARIO, FORCED_COPY)) return;
       const s = getStore();
@@ -762,7 +779,7 @@
           pe.classList.remove('hidden');
           pe.classList.add('flex');
           document.getElementById('success-photo-error-title').textContent     = t('success.photoErrTitle');
-          document.getElementById('success-photo-error-primary').textContent   = t('success.photoErrPrimary').replace('{min}', '5');
+          document.getElementById('success-photo-error-primary').textContent   = photoErrPrimary(s);
           document.getElementById('success-photo-error-secondary').textContent = t('success.photoErrSecondary');
           document.querySelector('#success-photo-error-btn span').textContent  = t('success.photoErrSubmit');
           return;
@@ -927,6 +944,15 @@
         delete _back.pendingToast;
         setStore(_back);
         window.protoToastr(_toast.msg, _toast.type);
+      }
+
+      /* A publish refused for its photos: prod's error toast carries the
+         endpoint's 422 message (photo-rules.js), once, on arrival. */
+      if (_back.publishToast) {
+        var _msg = _back.publishToast;
+        delete _back.publishToast;
+        setStore(_back);
+        window.protoToastr(_msg, 'error');
       }
 
       /* Past the send limit prod answers 429 with only a message, and the

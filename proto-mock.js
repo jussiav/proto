@@ -341,13 +341,23 @@
         }
       } },
     { key: 'photos', param: 'photos', label: 'Photos', needsCar: true,
-      options: [ { id: 'complete', label: 'Complete' }, { id: 'missing', label: 'Missing — publish refused' } ],
-      get: function (s) { return photosComplete(s) ? 'complete' : 'missing'; },
+      options: [ { id: 'complete', label: 'Complete' }, { id: 'missing', label: 'Missing — publish refused' },
+                 { id: 'no-service-book', label: 'No service book photos' } ],
+      get: function (s) {
+        if (!photosComplete(s)) return 'missing';
+        return (s.photos.huoltokirja || []).length ? 'complete' : 'no-service-book';
+      },
       set: function (s, v) {
         s.photosVisited = true;
         /* Missing = two exterior photos, below the five-photo minimum, which is
-           what lands the seller on the publish step's refusal. */
-        s.photos = v === 'missing' ? { ulkopuoli: SCENARIO_PHOTOS.ulkopuoli.slice(0, 2) } : clone(SCENARIO_PHOTOS);
+           what lands the seller on the publish step's refusal. No service book
+           photos = the other sections only, still above the minimum: refused
+           only under Mandatory service book photos v2, for a paper book. */
+        if (v === 'missing') s.photos = { ulkopuoli: SCENARIO_PHOTOS.ulkopuoli.slice(0, 2) };
+        else {
+          s.photos = clone(SCENARIO_PHOTOS);
+          if (v === 'no-service-book') delete s.photos.huoltokirja;
+        }
       } },
     { key: 'price', param: 'price', type: 'number', needsCar: true,
       label: function (s) { return s.reviewable === false ? 'Asking price €' : 'Price estimate € (optional)'; },
