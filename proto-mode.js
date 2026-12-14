@@ -210,6 +210,14 @@
       name: 'DAC7 login',
       spec: null,
       prodArm: 'control'
+    },
+    /* No spec page yet (ideation): v1 is the PM's sketch, a three-step
+       onboarding in place of the decision page's warm-up card. */
+    {
+      slug: 'decision-onboarding',
+      name: 'Decision onboarding',
+      spec: null,
+      prodArm: 'control'
     }
   ];
 

@@ -28,7 +28,10 @@ window.DECISION_I18N = {
     { re: /^Autoliikkeet pyrkivät tekemään jo huutokaupan aikana kilpailukykyisiä tarjouksia\. Vastatarjouksesi tämän hintaluokan autossa voi olla enintään (.+)\.$/,
       en: 'Dealerships aim to make competitive offers already during the auction. For a car in this price range, your counter offer can be at most $1.' },
     { re: /^Lähetä vastatarjous \((\d+) jäljellä\)$/, en: 'Send counter offer ($1 left)' },
-    { re: /^Vastatarjouksia jäljellä (\d+)$/,         en: 'Counter offers left: $1' }
+    { re: /^Vastatarjouksia jäljellä (\d+)$/,         en: 'Counter offers left: $1' },
+    /* Decision onboarding v1 */
+    { re: /^Vastatarjous (\d[\d\s\u00a0]*€)$/,       en: 'Counter offer $1' },
+    { re: /^Vaihe (\d)\/(\d)$/,                     en: 'Step $1/$2' }
   ],
 
   strings: {
@@ -202,6 +205,41 @@ window.DECISION_I18N = {
                                              'If you\'d like to publish your listing once more and try the auction again, email us at',
     'Vieraile tukisivulla':                  'Visit the support page',
     '(arkisin klo 10–16)':                   '(weekdays 10–16)',
+
+    /* Decision onboarding v1 (the PM's sketch) */
+    'Näin luet tuloksiasi':                  'How to read your results',
+    'Ennen kuin katsot tarjouksesi, käydään lyhyesti läpi, miten päätössivu toimii.':
+      'Before you look at your offers, let\'s briefly go through how the decision page works.',
+    'Näet sivulla yhden tai kaksi korkeinta tarjousta, jotka autosi sai.':
+      'The page shows the one or two highest offers your car received.',
+    'Voit hyväksyä kumman tahansa tarjouksen.': 'You can accept either offer.',
+    'Korkeimman tarjoajan kanssa voit myös neuvotella tekemällä vastatarjouksen.':
+      'With the highest bidder you can also negotiate by making a counter offer.',
+    'Kun hyväksyt tarjouksen':               'When you accept an offer',
+    'Kauppa etenee suoraan autoliikkeen kanssa.': 'The sale continues directly with the dealership.',
+    'Autoliike ottaa sinuun yhteyttä, ja sovitte yhdessä auton luovutuksen tai noudon aikataulusta.':
+      'The dealership contacts you, and together you agree on the schedule for handing over or collecting the car.',
+    'Jos autossasi on loppuvelkaa, autoliike auttaa hoitamaan sen rahoitusyhtiön kanssa.':
+      'If your car has a remaining loan, the dealership helps settle it with the finance company.',
+    'Kun teet vastatarjouksen':              'When you make a counter offer',
+    'Neuvottelet korkeimman tarjoajan kanssa.': 'You negotiate with the highest bidder.',
+    'Kaikki saamasi tarjoukset pysyvät voimassa, vaikka tekisit vastatarjouksen.':
+      'All the offers you received stay valid even if you make a counter offer.',
+    'Autoliike voi hyväksyä vastatarjouksesi tai tehdä sinulle oman vastatarjouksensa.':
+      'The dealership can accept your counter offer or make you a counter offer of its own.',
+    'Neuvottelukierroksia on kaksi. Toisella kierroksella tekemäsi vastatarjous on lopullinen.':
+      'There are two rounds of negotiation. The counter offer you make in the second round is final.',
+    'Hyväksy':                               'Accept',
+    'Tarjous hyväksytty':                    'Offer accepted',
+    'Autoliike ottaa yhteyttä':              'The dealership gets in touch',
+    'Luovutus tai nouto':                    'Handover or collection',
+    'Loppuvelka':                            'Remaining loan',
+    'Aiemmat tarjoukset voimassa':           'Earlier offers still valid',
+    'Kierros 1/2 · Sinä':                    'Round 1/2 · You',
+    'Autoliike':                             'Dealership',
+    'Kierros 2/2 · Lopullinen':              'Round 2/2 · Final',
+    'Opastuksen vaiheet':                    'Guide steps',
+    'Takaisin':                              'Back',
 
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */

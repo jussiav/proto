@@ -192,6 +192,12 @@
        The cost is no open/close animation — which is exactly what the FAQ
        delivers today anyway, since its animation never runs. */
 
+    /* Decision onboarding v1: the PM's sketch's own rules, as drawn. */
+    .onboarding-step { transition: opacity 200ms ease; }
+    .onboarding-list { display: grid; gap: .75rem; }
+    .onboarding-list li { position: relative; padding-left: 1.75rem; font-size: 1rem; line-height: 1.4; color: #000; }
+    .onboarding-list li::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #D7EDFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B6DFF'%3E%3Cpath d='M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z'/%3E%3C/svg%3E") center / .65rem no-repeat; }
+
   </style>
 </head>
 <body class="font-body bg-blue-50 min-h-screen">
@@ -202,20 +208,21 @@
   <main class="max-w-[768px] mx-auto p-6 sm:py-14">
 
     <!-- WARMUP STATE -->
-    <div id="state-warmup" class="hidden flex flex-col justify-center md:min-h-[700px] my-auto">
-      <div class="relative bg-white px-4 pt-4 pb-[20px] shadow-md rounded-xl">
+    <!-- C2BDecision.vue's warm-up wrapper and WarmUpCard.vue. -->
+    <div id="state-warmup" class="hidden flex flex-col justify-center md:h-[700px] my-auto">
+      <div id="warmup-card" class="relative bg-white px-4 pt-4 pb-[20px] shadow-md rounded-xl">
         <div class="w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4">
 
           <!-- Image half -->
           <div class="w-full md:w-1/2 h-[270px] md:h-full px-5 md:px-0 flex justify-center items-center mb-6 md:mb-0 py-4">
-            <img id="warmup-img" src="" alt="Tarjouskaupan tulokset" class="max-h-full object-contain" />
+            <img id="warmup-img" src="" alt="Auction results" class="max-h-full object-contain" />
           </div>
 
           <!-- Content half -->
           <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center px-2.5">
             <!-- UiBadge color="light_lime": rounded border bg-lime-50 border-lime-400 text-lime-700 -->
-            <div class="inline-flex items-center space-x-2 px-2 py-1 text-xs rounded border bg-lime-50 border-lime-400">
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" class="text-lime-700" aria-hidden="true"><path d="m246.14 113.86-16-16a20 20 0 0 0-23.06-3.75l-45.2-45.2a20 20 0 0 0-3.74-23.06l-16-16a20 20 0 0 0-28.28 0l-64 64a20 20 0 0 0 0 28.28l16 16a20 20 0 0 0 23 3.79l-59.5 59.46a32 32 0 0 0 45.26 45.26L134 167.21a20 20 0 0 0 3.81 22.94l16 16a20 20 0 0 0 28.29 0l64-64a20 20 0 0 0 0-28.29ZM80 98.34 69.64 88 128 29.65 138.34 40ZM57.64 209.67a8 8 0 0 1-11.31-11.32l59.52-59.52 11.31 11.32Zm92.7-60.29-43.72-43.72 39-39 43.72 43.72Zm17.65 37L157.65 176 216 117.66 226.34 128Z"/></svg>
+            <div class="inline-flex items-center space-x-2 px-2 py-1 text-xs xs:text-sm rounded border bg-lime-50 border-lime-400">
+              <svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" class="text-lime-700" aria-hidden="true"><path d="m246.14 113.86-16-16a20 20 0 0 0-23.06-3.75l-45.2-45.2a20 20 0 0 0-3.74-23.06l-16-16a20 20 0 0 0-28.28 0l-64 64a20 20 0 0 0 0 28.28l16 16a20 20 0 0 0 23 3.79l-59.5 59.46a32 32 0 0 0 45.26 45.26L134 167.21a20 20 0 0 0 3.81 22.94l16 16a20 20 0 0 0 28.29 0l64-64a20 20 0 0 0 0-28.29ZM80 98.34 69.64 88 128 29.65 138.34 40ZM57.64 209.67a8 8 0 0 1-11.31-11.32l59.52-59.52 11.31 11.32Zm92.7-60.29-43.72-43.72 39-39 43.72 43.72Zm17.65 37L157.65 176 216 117.66 226.34 128Z"/></svg>
               <span class="text-lime-700">Tarjouskilpailu on päättynyt</span>
             </div>
 
@@ -228,12 +235,154 @@
             <h2 id="warmup-heading" class="font-display text-3xl font-bold mt-2 lg:leading-[36px]"></h2>
             <p id="warmup-message" class="text-black text-base px-2.5 mb-16 md:mb-6 mt-1"></p>
 
-            <button id="warmup-cta" onclick="revealOffers()" class="w-full md:w-auto inline-flex items-center justify-center px-6 h-12 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-base font-medium shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)]">
+            <!-- UiButton variant="primary" size="lg": no font weight of its own. -->
+            <button id="warmup-cta" onclick="revealOffers()" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100 w-full md:w-auto">
               Katso tulokset
             </button>
 
           </div>
 
+        </div>
+      </div>
+
+      <!-- Decision onboarding, variant 1: the PM's sketch as drawn, in place of
+           the warm-up card for the four price tiers. Steps 2 and 3, the dots and
+           the buttons start in their step-1 state so every class the script
+           toggles is present at first paint (the Play CDN generates late). -->
+      <div id="onboarding" class="hidden relative bg-white px-4 pt-4 pb-[20px] shadow-md rounded-xl" data-step="1">
+        <a id="onboarding-skip" href="decision.html" class="absolute top-3 right-4 z-10 font-dm text-sm font-medium text-slate-500 hover:text-slate-700 underline-offset-2 hover:underline">Ohita</a>
+
+        <div class="grid">
+          <!-- Step 1: how to read the decision page -->
+          <section class="onboarding-step [grid-area:1/1] w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4" data-step="1" aria-labelledby="onboarding-h-1">
+            <div class="w-full md:w-1/2 flex justify-center items-center mb-6 md:mb-0 py-4" aria-hidden="true">
+              <div class="relative w-full max-w-[320px] h-[250px] md:h-[300px] rounded-xl bg-blue-50 flex items-center justify-center overflow-hidden">
+                <div class="absolute left-[6%] bottom-[8%] w-[60%] rounded-lg border-2 border-blue-500 bg-white shadow-md z-10">
+                  <div class="flex">
+                    <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-tl-md bg-blue text-white">
+                      <svg width="10" height="10" viewBox="0 0 256 256" fill="currentColor"><path d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16ZM48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm184-24a24 24 0 0 1-24 24h-.5a81.81 81.81 0 0 0 .5-8.9V80h24Z"/></svg>
+                      <span class="text-[10px] font-bold">Korkein tarjous</span>
+                    </div>
+                    <span class="flex items-end text-white bg-blue"><svg width="7" height="20" viewBox="0 0 11 32" fill="none"><path d="M0 16L11 32V0L0 16Z" fill="currentColor"/></svg></span>
+                  </div>
+                  <div class="px-3 pt-2 pb-3 flex flex-col gap-1.5">
+                    <div class="font-display text-2xl font-bold text-center text-slate-900">11&nbsp;500&nbsp;€</div>
+                    <div class="h-7 rounded-md bg-green-400 text-[10px] text-black flex items-center justify-center">Hyväksy</div>
+                    <div class="h-7 rounded-md bg-blue-100 text-[10px] text-blue-800 flex items-center justify-center">Tee vastatarjous</div>
+                  </div>
+                </div>
+                <div class="absolute right-[6%] top-[8%] w-[52%] rounded-lg border-2 border-slate-200 bg-white shadow-sm">
+                  <div class="flex">
+                    <div class="inline-flex items-center px-1.5 py-0.5 rounded-tl-md bg-blue-100 text-blue-800">
+                      <span class="text-[10px] font-bold">Toiseksi korkein</span>
+                    </div>
+                  </div>
+                  <div class="px-3 pt-2 pb-10 flex flex-col gap-1.5">
+                    <div class="font-display text-xl font-bold text-center text-slate-900">11&nbsp;000&nbsp;€</div>
+                    <div class="h-7 rounded-md bg-green-400 text-[10px] text-black flex items-center justify-center">Hyväksy</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center px-2.5">
+              <div class="inline-flex items-center space-x-2 px-2 py-1 text-xs rounded border bg-lime-50 border-lime-400">
+                <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" class="text-lime-700" aria-hidden="true"><path d="m246.14 113.86-16-16a20 20 0 0 0-23.06-3.75l-45.2-45.2a20 20 0 0 0-3.74-23.06l-16-16a20 20 0 0 0-28.28 0l-64 64a20 20 0 0 0 0 28.28l16 16a20 20 0 0 0 23 3.79l-59.5 59.46a32 32 0 0 0 45.26 45.26L134 167.21a20 20 0 0 0 3.81 22.94l16 16a20 20 0 0 0 28.29 0l64-64a20 20 0 0 0 0-28.29ZM80 98.34 69.64 88 128 29.65 138.34 40ZM57.64 209.67a8 8 0 0 1-11.31-11.32l59.52-59.52 11.31 11.32Zm92.7-60.29-43.72-43.72 39-39 43.72 43.72Zm17.65 37L157.65 176 216 117.66 226.34 128Z"/></svg>
+                <span class="text-lime-700">Tarjouskilpailu on päättynyt</span>
+              </div>
+              <h2 id="onboarding-h-1" class="font-display text-3xl font-bold mt-2 lg:leading-[36px]">Näin luet tuloksiasi</h2>
+              <p class="text-black text-base mt-1">Ennen kuin katsot tarjouksesi, käydään lyhyesti läpi, miten päätössivu toimii.</p>
+              <ul class="onboarding-list mt-4 text-left">
+                <li>Näet sivulla yhden tai kaksi korkeinta tarjousta, jotka autosi sai.</li>
+                <li>Voit hyväksyä kumman tahansa tarjouksen.</li>
+                <li>Korkeimman tarjoajan kanssa voit myös neuvotella tekemällä vastatarjouksen.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Step 2: after accepting an offer -->
+          <section class="onboarding-step [grid-area:1/1] w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4 invisible opacity-0" data-step="2" aria-labelledby="onboarding-h-2" aria-hidden="true">
+            <div class="w-full md:w-1/2 flex justify-center items-center mb-6 md:mb-0 py-4" aria-hidden="true">
+              <div class="w-full max-w-[320px] h-[250px] md:h-[300px] rounded-xl bg-blue-50 flex flex-col items-center justify-center gap-3 px-6">
+                <div class="inline-flex items-center gap-1.5 px-2 py-1 text-xs rounded border bg-lime-300 border-lime-400 text-lime-800">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z"/></svg>
+                  <span>Tarjous hyväksytty</span>
+                </div>
+                <div class="w-full rounded-lg bg-white shadow-md px-3 py-3 flex items-center gap-3">
+                  <span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                    <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M240 208h-16V96a16 16 0 0 0-16-16h-64V32a16 16 0 0 0-24.88-13.32L39.12 72A16 16 0 0 0 32 85.34V208H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16ZM208 96v112h-64V96ZM48 85.34 128 32v176H48ZM112 112v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0Zm-32 0v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0Zm0 56v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0Zm32 0v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0Z"/></svg>
+                  </span>
+                  <span class="flex-1 text-sm font-bold text-slate-900">Autoliike ottaa yhteyttä</span>
+                  <span class="w-9 h-9 shrink-0 rounded-full bg-green-400 text-black flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.513 2.31a1.5 1.5 0 0 1-1.024 1.743l-.267.089a.75.75 0 0 0-.46.947 11.04 11.04 0 0 0 6.36 6.36.75.75 0 0 0 .947-.46l.089-.267a1.5 1.5 0 0 1 1.742-1.024l2.311.513A1.5 1.5 0 0 1 18 14.352V15.5a1.5 1.5 0 0 1-1.5 1.5H15c-7.18 0-13-5.82-13-13V3.5Z"/></svg>
+                  </span>
+                </div>
+                <div class="w-full grid grid-cols-2 gap-2">
+                  <div class="rounded-lg bg-white shadow-sm px-2 py-2.5 flex flex-col items-center gap-1 text-blue-600">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd"/></svg>
+                    <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">Luovutus tai nouto</span>
+                  </div>
+                  <div class="rounded-lg bg-white shadow-sm px-2 py-2.5 flex flex-col items-center gap-1 text-blue-600">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2.5 4A1.5 1.5 0 0 0 1 5.5V6h18v-.5A1.5 1.5 0 0 0 17.5 4h-15ZM19 8.5H1v6A1.5 1.5 0 0 0 2.5 16h15a1.5 1.5 0 0 0 1.5-1.5v-6ZM3 13.25a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5a.75.75 0 0 1-.75-.75Zm4.75-.75a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5h-3.5Z"/></svg>
+                    <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">Loppuvelka</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center px-2.5">
+              <h2 id="onboarding-h-2" class="font-display text-3xl font-bold mt-2 lg:leading-[36px]">Kun hyväksyt tarjouksen</h2>
+              <p class="text-black text-base mt-1">Kauppa etenee suoraan autoliikkeen kanssa.</p>
+              <ul class="onboarding-list mt-4 text-left">
+                <li>Autoliike ottaa sinuun yhteyttä, ja sovitte yhdessä auton luovutuksen tai noudon aikataulusta.</li>
+                <li>Jos autossasi on loppuvelkaa, autoliike auttaa hoitamaan sen rahoitusyhtiön kanssa.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Step 3: negotiating -->
+          <section class="onboarding-step [grid-area:1/1] w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4 invisible opacity-0" data-step="3" aria-labelledby="onboarding-h-3" aria-hidden="true">
+            <div class="w-full md:w-1/2 flex justify-center items-center mb-6 md:mb-0 py-4" aria-hidden="true">
+              <div class="w-full max-w-[320px] h-[250px] md:h-[300px] rounded-xl bg-blue-50 flex flex-col justify-center gap-2 px-5">
+                <div class="self-center inline-flex items-center gap-1.5 px-2 py-1 mb-1 text-xs rounded border bg-lime-50 border-lime-400 text-lime-700">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z"/></svg>
+                  <span>Aiemmat tarjoukset voimassa</span>
+                </div>
+                <div class="self-end max-w-[78%] rounded-xl rounded-br-sm bg-blue-600 text-white px-3 py-2">
+                  <div class="text-[10px] opacity-80">Kierros 1/2 · Sinä</div>
+                  <div class="text-sm font-bold">Vastatarjous 12&nbsp;200&nbsp;€</div>
+                </div>
+                <div class="self-start max-w-[78%] rounded-xl rounded-bl-sm bg-white shadow-sm text-slate-900 px-3 py-2">
+                  <div class="text-[10px] text-slate-500">Autoliike</div>
+                  <div class="text-sm font-bold">Vastatarjous 11&nbsp;800&nbsp;€</div>
+                </div>
+                <div class="self-end max-w-[78%] rounded-xl rounded-br-sm bg-blue-800 text-white px-3 py-2">
+                  <div class="text-[10px] opacity-80">Kierros 2/2 · Lopullinen</div>
+                  <div class="text-sm font-bold">Vastatarjous 12&nbsp;000&nbsp;€</div>
+                </div>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center px-2.5">
+              <h2 id="onboarding-h-3" class="font-display text-3xl font-bold mt-2 lg:leading-[36px]">Kun teet vastatarjouksen</h2>
+              <p class="text-black text-base mt-1">Neuvottelet korkeimman tarjoajan kanssa.</p>
+              <ul class="onboarding-list mt-4 text-left">
+                <li>Kaikki saamasi tarjoukset pysyvät voimassa, vaikka tekisit vastatarjouksen.</li>
+                <li>Autoliike voi hyväksyä vastatarjouksesi tai tehdä sinulle oman vastatarjouksensa.</li>
+                <li>Neuvottelukierroksia on kaksi. Toisella kierroksella tekemäsi vastatarjous on lopullinen.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <div class="md:w-1/2 md:ml-auto md:pl-2 px-2.5 mt-6">
+          <div class="flex justify-center gap-2 mb-4" role="tablist" aria-label="Opastuksen vaiheet">
+            <button type="button" class="onboarding-dot h-2 rounded-full transition-all w-6 bg-blue-600" data-go="1" role="tab" aria-label="Vaihe 1/3" aria-selected="true"></button>
+            <button type="button" class="onboarding-dot h-2 rounded-full transition-all w-2 bg-slate-300" data-go="2" role="tab" aria-label="Vaihe 2/3" aria-selected="false"></button>
+            <button type="button" class="onboarding-dot h-2 rounded-full transition-all w-2 bg-slate-300" data-go="3" role="tab" aria-label="Vaihe 3/3" aria-selected="false"></button>
+          </div>
+          <div class="flex gap-3">
+            <button id="onboarding-back" type="button" class="hidden inline-flex items-center justify-center px-6 h-12 rounded-lg text-base font-medium bg-transparent hover:bg-blue-50 active:bg-blue-100 text-blue-600">Takaisin</button>
+            <button id="onboarding-next" type="button" class="flex-1 inline-flex items-center justify-center px-6 h-12 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-base font-medium shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)]">Seuraava</button>
+            <a id="onboarding-done" href="decision.html" class="hidden flex-1 inline-flex items-center justify-center px-6 h-12 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-base font-medium shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)]">Katso tulokset</a>
+          </div>
         </div>
       </div>
 
@@ -356,6 +505,14 @@
     }());
     var DI_V1 = DI_ARM === 'v1';
     var DI_ALIGNED = DI_ARM !== 'control';
+    /* "Decision onboarding" (ideation, no spec page yet). v1 replaces the
+       warm-up card of the four price tiers with a three-step onboarding; the
+       no-offers and expired cards stay as production draws them. */
+    var DO_ARM = (function () {
+      var arm = window.protoVariant('decision-onboarding', 'control');
+      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
+      return arm;
+    }());
     /* World state, not a variant: what the Analytics query would return.
        Set from the Market data section of the bar's Events popover. */
     var SIMILAR_DATA = ['same', 'few', 'none'].indexOf(_params.get('similar')) !== -1 ? _params.get('similar') : 'same';
@@ -1820,6 +1977,12 @@
         document.getElementById('warmup-heading').textContent = wc.heading;
         document.getElementById('warmup-message').textContent = wc.message;
         document.getElementById('warmup-img').src = 'assets/' + wc.image;
+
+        var onboard = DO_ARM === 'v1' && base === WARMUP_AUCTION_ENDED;
+        document.getElementById('warmup-card').classList.toggle('hidden', onboard);
+        document.getElementById('onboarding').classList.toggle('hidden', !onboard);
+        if (onboard) initOnboarding();
+
         warmupEl.classList.remove('hidden');
         warmupEl.classList.add('flex');
       } else {
@@ -1833,7 +1996,73 @@
 
     }
 
+    /* Decision onboarding v1: the sketch's step script (its
+       shared/onboarding.js). "Ohita" and "Katso tulokset" were links back to
+       decision.html there; on this page they reveal the offers in place, and
+       the arrow keys act only while the onboarding is on screen. */
+    var onboardingReady = false;
+    function initOnboarding() {
+      if (onboardingReady) return;
+      onboardingReady = true;
+      var root  = document.getElementById('onboarding');
+      var steps = root.querySelectorAll('.onboarding-step');
+      var dots  = root.querySelectorAll('.onboarding-dot');
+      var back  = document.getElementById('onboarding-back');
+      var next  = document.getElementById('onboarding-next');
+      var done  = document.getElementById('onboarding-done');
+      var total = steps.length;
+
+      function show(n) {
+        n = Math.max(1, Math.min(total, n));
+        root.setAttribute('data-step', String(n));
+        steps.forEach(function (st) {
+          var active = Number(st.getAttribute('data-step')) === n;
+          st.classList.toggle('invisible', !active);
+          st.classList.toggle('opacity-0', !active);
+          st.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        dots.forEach(function (d) {
+          var active = Number(d.getAttribute('data-go')) === n;
+          d.classList.toggle('w-6', active);
+          d.classList.toggle('bg-blue-600', active);
+          d.classList.toggle('w-2', !active);
+          d.classList.toggle('bg-slate-300', !active);
+          d.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        back.classList.toggle('hidden', n === 1);
+        next.classList.toggle('hidden', n === total);
+        done.classList.toggle('hidden', n !== total);
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('step', String(n));
+          history.replaceState(history.state, '', url);
+        } catch (e) {}
+      }
+      function current() { return Number(root.getAttribute('data-step')); }
+      function visible() { return !root.classList.contains('hidden') && !document.getElementById('state-warmup').classList.contains('hidden'); }
+
+      next.addEventListener('click', function () { show(current() + 1); });
+      back.addEventListener('click', function () { show(current() - 1); });
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () { show(Number(d.getAttribute('data-go'))); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!visible()) return;
+        if (e.key === 'ArrowRight') show(current() + 1);
+        if (e.key === 'ArrowLeft') show(current() - 1);
+      });
+      [document.getElementById('onboarding-skip'), done].forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); revealOffers(); });
+      });
+
+      show(Number(new URLSearchParams(window.location.search).get('step')) || 1);
+    }
+
     function revealOffers() {
+      try {
+        var url = new URL(window.location.href);
+        if (url.searchParams.has('step')) { url.searchParams.delete('step'); history.replaceState(history.state, '', url); }
+      } catch (e) {}
       var data = getData();
       document.getElementById('state-warmup').classList.add('hidden');
       document.getElementById('state-warmup').classList.remove('flex');
@@ -2986,6 +3215,14 @@
     window.protoPage = {
       scenarios: SCENARIO_GROUPS,
       initiatives: [
+        {
+          slug:    'decision-onboarding',
+          default: 'control',
+          variants: [
+            { id: 'control', label: 'Control - production warm-up card' },
+            { id: 'v1',      label: 'Variant 1 - Timo’s sketch as-is: three-step onboarding in place of the warm-up' }
+          ]
+        },
         {
           slug:    'informed-decision',
           default: 'control',

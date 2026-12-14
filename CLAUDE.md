@@ -274,14 +274,18 @@ These rules apply to all new pages and components in this prototype, without exc
     **Two divergences found in the same audit and NOT changed**, because they
     are geometry and weight rather than the label size that was asked about:
 
-    - **`UiButton` sets no `font-weight` at all**, so prod's card, warm-up and
+    - **`UiButton` sets no `font-weight` at all**, so prod's card and
       offers-page labels inherit the body's 400. The proto writes `font-medium`
       (500) on all of them. `Button.vue` DOES set `font-medium`, so the modal
       footers are right and only the `UiButton` surfaces are heavy.
-    - **Heights and paddings.** The warm-up CTA is `px-6 h-12` against prod's
-      `px-8 h-14`, and the offers-page card CTAs are `px-4 py-2` (36px) against
-      prod's `px-5 h-10` (40px). Both change layout, so they are a decision
-      rather than a transcription fix.
+    - **Heights and paddings.** The offers-page card CTAs are `px-4 py-2`
+      (36px) against prod's `px-5 h-10` (40px). It changes layout, so it is a
+      decision rather than a transcription fix.
+
+    **The warm-up card is prod's now** (2026-12-11, for Decision onboarding's
+    control): `UiButton` primary `lg` with no weight (`px-8 h-14`), the badge
+    `text-xs xs:text-sm` with a 1em icon, and the wrapper `md:h-[700px]`
+    (prod's `C2BDecision.vue`; it was `md:min-h-[700px]`).
 
 11. **Accordion/FAQ.** Use the MAccordion pattern: `<details class="group peer">` + sibling content div with `grid grid-rows-[0fr] opacity-0 peer-open:grid-rows-[1fr] peer-open:opacity-100 duration-150 transition-[grid-template-rows,opacity]`. Item wrapper: `bg-white p-3 rounded-md`. Title: `text-sm text-gray-700 group-open:font-bold`. Icons: `caret-down`/`caret-up` 16×16 `text-slate-500`. List gap: `space-y-2.5`. FAQ content comes from `faq.sellers_profile_faqs` in `vue-i18n-locales.generated.js` — all items, exact HTML.
 
@@ -947,6 +951,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 | DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
+| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v2`, an iteration of it, comes next. Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | none |
 
 **Completed initiatives:**
 
@@ -5488,6 +5493,45 @@ weeks) without a login, and `control` does the same.
 - **On promotion:** delete the head check's arm branch so the check always
   runs, the page's `initiatives` declaration and the registry entry, and move
   the row to Completed initiatives.
+
+## Decision onboarding — `v1` (ideation)
+
+Started 2026-12-11 from Timo's (PM) Slack thread: replace the decision page's
+warm-up card with an onboarding that tells the seller how the offers work, what
+happens after accepting and how negotiating works, because sellers hesitate
+over what follows. Team input: Marko asked not to push counter offers on
+offers that are already fair, and that loan copy never reads as "the buyer
+pays my loan"; Henri suggested the same content in the Klaviyo flows
+(Marketing's). Jussi: drop "skip", keep it quick to read and mobile friendly,
+treat it as a platform for content tests.
+
+- **`control`** is prod's warm-up card (`WarmUpCard.vue`), now transcribed
+  exactly (rule 10). Prod shows it until `offers_seen_at` is set, so for a
+  consumer seller on any outcome; the four price tiers share one card, no
+  offers and expired keep their own.
+- **`v1`** is Timo's sketch (`warmup.html` in his claude.ai artifact, "Offers
+  onboarding prototype"), transcribed as drawn: markup, copy, illustrations
+  with example figures, his CSS and step script. It replaces the card for the
+  four price tiers only; no offers and expired keep prod's cards. Three steps
+  in one grid cell (opacity fade), dots, Takaisin / Seuraava / Katso tulokset,
+  "Ohita" top right. Two changes, both forced by being one page: "Ohita" and
+  "Katso tulokset" reveal the offers in place (they linked to the decision
+  page), and the arrow keys act only while the onboarding is shown. `?step=`
+  stays, as in the sketch, and is dropped on reveal.
+- **Copy in `v1` is Timo's draft**, kept as drawn, and two claims do not match
+  production (2026-12-09 build): "Kaikki saamasi tarjoukset pysyvät voimassa"
+  (only the negotiated highest offer is kept open; the second can expire while
+  the seller waits for the dealer), and step 3 says nothing about an accepted
+  counter offer closing the deal. "Two rounds" is right
+  (`StoreNegotiationFormRequest`). When the dealer calls is said three ways in
+  prod copy (as soon as possible, about one, about two business days); Ops
+  picks one before any copy states it. Loan wording needs Ops/Legal.
+- **EN** is a reading aid in `decision-i18n.js`, like the rest of the page.
+- **Icons in `v1` are the sketch's**, not prod sprite picks; any icon in `v2`
+  follows the icon rule (Jussi picks from the sprite).
+- **Not decided:** the shape of `v2`, a spec page, how the test is set up, and
+  whether Informed decision `v6`'s warm-up note (it hooks the warm-up image)
+  moves into the onboarding.
 
 ## Login state — `loggedIn`
 
