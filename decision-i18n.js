@@ -299,6 +299,7 @@ window.DECISION_I18N = {
     'Autoliike ottaa sinuun yhteyttä':       'The dealership contacts you',
     'Auton luovutus':                        'Handover of the car',
     /* Decision onboarding, variant 3 (Claude's draft from Jussi's topics). */
+    'Hyväksyttyäsi tarjouksen':            'After you accept the offer',
     'Voit tehdä vastatarjouksen, korkein tarjous pysyy silti voimassa':
       'You can make a counter offer, and the highest offer still stays valid',
     'Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä enintään kaksi vastatarjousta.':

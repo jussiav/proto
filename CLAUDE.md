@@ -5559,9 +5559,10 @@ treat it as a platform for content tests.
     gesture, which leaves an onboarding shown only once. The touch-swipe
     handler went with them; arrow keys stay.
   - **Illustrations are production's own set**, none drawn:
-    `excellent_auction.png` (the warm-up's own image), `ok_auction.png`
-    (unused in prod today) and the front page hero's armchair seller
-    (`homepage/hero-illustration.png`). Swap freely.
+    in slide order the front page hero's armchair seller
+    (`homepage/hero-illustration.png`), `ok_auction.png` (unused in prod
+    today) and `excellent_auction.png` (the warm-up's own image, the cheering
+    pair with the check badge, last since 2026-12-15, Jussi). Swap freely.
   - **Slides:**
     1. "Tarjouskilpailu on päättynyt" over production's warm-up message,
        "Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen
@@ -5574,16 +5575,17 @@ treat it as a platform for content tests.
        enintään kaksi vastatarjousta." "Nostaa", not "korottaa", so it does
        not read as the table's "Korotettu tarjous" (a final offer); "useimmiten
        saman päivän aikana" is prod's older reply-time wording.
-    3. "Kun hyväksyt tarjouksen" (kept); body Jussi's own (fourteenth
+    3. "Hyväksyttyäsi tarjouksen" (was "Kun hyväksyt tarjouksen", Jussi,
+       2026-12-15); body Jussi's own (fourteenth
        pass): "Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi,
        jos tarvitset apua." (comma before "jos" added). **Never write that
        accepting makes the sale at once** ("Kaupat syntyvät heti" was drafted
        and is wrong, Jussi). Earlier lines dropped: "suosittelemme
        hyväksymään" (reached every price tier) and AutoVex-turva (an A/B arm
        some sellers never see).
-       Illustration: the front page hero's relaxed seller in the armchair
-       (production's `homepage/hero-illustration.png`, already in the proto
-       as `assets/29dce3a9-…png`), a plain image like slides 1 and 2. Tried
+       Illustration: the warm-up card's own `excellent_auction.png`, moved
+       here from slide 1 (Jussi, 2026-12-15); slide 1 took the front page
+       hero's armchair seller (`assets/29dce3a9-…png`). Tried
        and dropped: an AutoVex-turva card over a couple, the couple framed
        as an offer card, the leaning seller pointing at an AutoVex-turva
        panel or at a highest-offer card.
