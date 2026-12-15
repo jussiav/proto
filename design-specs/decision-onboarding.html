@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision onboarding · AutoVex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: {
+              DEFAULT: '#0B6DFF',
+              50:  '#EEF6FA',
+              100: '#D7EDFF',
+              200: '#B9E0FF',
+              300: '#88CFFF',
+              400: '#50B2FF',
+              500: '#2890FF',
+              600: '#0B6DFF',
+              700: '#0A59EB',
+              800: '#0F47BE',
+              900: '#134195',
+              950: '#11285A',
+            },
+            'av-blue':      '#0B6DFF',
+            'av-blue-dark': '#0050C8',
+            'av-blue-500':  '#2890FF',
+            'av-dark':      '#08234D',
+            'av-turquoise': '#00F0DC',
+            'av-sky':       '#DAF0F5',
+            'av-peach':     '#F5AB84',
+            'av-cream':     '#FAEADA',
+            // Semantic scales from design-library/tokens.css
+            warning: { 50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 700: '#B45309', 800: '#92400E', 900: '#78350F' },
+            success: { 50: '#F7FEE7', 100: '#ECFCCB', 200: '#D9F99D', 700: '#4D7C0F', 800: '#3F6212', 900: '#365314' },
+            info:    { 50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 700: '#0369A1', 800: '#075985', 900: '#0C4A6E' },
+          },
+          fontFamily: {
+            display: ['Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body:    ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            barlow:  ['Barlow', 'sans-serif'],
+            dm:      ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <script src="../translations.js"></script>
+  <script src="../i18n.js"></script>
+  <style>
+    .av-hero  { background: linear-gradient(to bottom, #0B6DFF 12%, #0050C8 62%); }
+    .av-hero-title  { text-shadow: 0 2px 14px rgba(8, 35, 77, 0.35); }
+    .av-arc      { display: block; width: 100%; height: 42px; }
+    .av-arc-down { filter: drop-shadow(0 -6px 14px rgba(8, 35, 77, 0.30)); }
+    .av-arc-up   { filter: drop-shadow(0 6px 14px rgba(8, 35, 77, 0.18)); }
+    .av-arc-flip { transform: rotate(180deg); }
+    .av-container  { width: 100%; max-width: 1366px; margin: 0 auto; padding-left: 2.5rem; padding-right: 2.5rem; }
+    @media (max-width: 767px) { .av-container { padding-left: 1.25rem; padding-right: 1.25rem; } }
+    .av-band       { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .av-band-grey  { background: linear-gradient(to bottom, #fdfdfd, #f5f5f5 58%); }
+    .av-band + .av-band { border-top: 1px solid #EDEFF3; }
+    code { overflow-wrap: anywhere; }
+
+    /* Replicas of the prototype's own slides at a 375 x 667 phone screen. */
+    .do3-phone { width: 375px; max-width: 100%; height: 667px; }
+  </style>
+</head>
+<body class="font-body text-slate-900" style="background:#f5f5f5">
+
+  <header class="av-hero overflow-hidden">
+    <div class="av-container pt-12 pb-10 max-md:pt-10 flex flex-col gap-8">
+      <img src="../assets/3052c32b-59c9-4847-a303-88ace8a9bed7.svg" alt="AutoVex"
+           class="w-[107px] h-[22px] flex-shrink-0 object-contain" style="filter:brightness(0) invert(1);" />
+      <div class="flex flex-col gap-4">
+        <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; decision page</p>
+        <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Decision onboarding</h1>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Three short full-screen slides in place of the decision page's warm-up card. Before the seller sees the offers, they say that the auction is over, that a counter offer does not cost the highest offer, and what happens after accepting.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 font-dm text-xs">
+        <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
+          Status: proposal for the team &middot; Variant 3 &middot; copy is a draft
+        </span>
+        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">December 2026</span>
+      </div>
+    </div>
+    <svg class="av-arc av-arc-down" viewBox="0 0 407 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M407 42L236.756 21.9189C215.047 19.3604 191.953 19.3604 170.244 21.9189L0 42" fill="#fdfdfd"/>
+    </svg>
+  </header>
+
+  <main>
+
+    <section class="av-band av-band-grey">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Summary</h2>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">In short</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Replaces the warm-up card</b> (&ldquo;Hyvä tarjouskilpailu takana!&rdquo;) the first time a consumer seller opens the decision page after an auction that ended with offers.</li>
+            <li><b>Three slides, one topic each:</b> the auction is over; a counter offer is possible and the highest offer stays valid; what happens after accepting. Accepting comes last, because it is what the seller should remember.</li>
+            <li><b>Each slide is a big illustration, a headline and one or two short sentences</b>, on a white full-screen view over the decision page.</li>
+            <li><b>A grey &times; in the corner skips</b> straight to the offers. The last slide's &ldquo;Katso tulokset&rdquo; shows them too, as the warm-up's button does today.</li>
+            <li><b>Starter content that is true for every seller.</b> Once it is in, the same slides can carry content tests: which content helps which seller, car or auction result.</li>
+          </ul>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v3" target="_blank" rel="noopener">Variant 3 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=control" target="_blank" rel="noopener">production</a></p>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">The hypothesis</p>
+          <p>Sellers who know what happens after accepting, and that a counter offer does not cost them the highest offer, accept offers more often.</p>
+          <p class="mt-2">In closing calls, some sellers said they were unsure about the process. Others hesitated to accept because they did not know what follows (&ldquo;will the car be collected from my yard right away?&rdquo;), or did not make a counter offer for fear of losing the highest offer.</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Stays as production</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>The decision page itself: the hero, the offer cards and everything below them.</li>
+            <li>The warm-up cards for no offers and for expired offers.</li>
+            <li>Business sellers, who get no warm-up in production either.</li>
+            <li>Every email.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="flow">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The flow</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">What a seller goes through, in plain steps. Only the slides are new; what comes after them is the decision page as it is today.</p>
+      <ol class="max-w-3xl space-y-3 font-dm text-sm leading-6 text-slate-800 list-decimal pl-5">
+        <li>The auction ends with at least one offer. The seller opens the decision page for the first time, from the email or from the offers page.</li>
+        <li>Where production shows the warm-up card, slide 1 covers the screen: the auction is over.</li>
+        <li><b>Seuraava</b> moves to slide 2, counter offers, and then to slide 3, accepting. From slide 2 on, the arrow button beside it goes back one slide.</li>
+        <li>On slide 3, <b>Katso tulokset</b> closes the slides and the offers are there. The &times; does the same on any slide.</li>
+        <li>The slides do not show again. They follow the warm-up's own rule: they show until the seller has seen the offers.</li>
+      </ol>
+      <div class="mt-6 max-w-3xl bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+        <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Who sees it</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><b>Consumer sellers whose auction ended with offers</b>: every seller who sees &ldquo;Hyvä tarjouskilpailu takana!&rdquo; today.</li>
+          <li><b>No offers, or offers that have expired:</b> production's own warm-up cards, unchanged.</li>
+          <li><b>Business sellers:</b> nothing; production shows them no warm-up.</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="slides">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The three slides</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">As on a 375 &times; 667 phone. On a larger screen the same column sits in the middle of a white page; it is at most 700px tall from the logo to the step count.</p>
+      <div class="rounded-xl p-6 max-md:p-3 flex flex-wrap gap-6 justify-center" style="background:#EEF6FA">
+        <figure class="m-0">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 1 of 3</figcaption>
+  <div class="do3-phone relative bg-white flex items-center justify-center px-6 py-6 rounded-2xl shadow-md" inert>
+    <button type="button" class="absolute top-0 right-0 h-14 w-14 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
+    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
+      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
+        <img src="../assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
+      </div>
+      <section class="onboarding3-step flex-1 min-h-0 flex flex-col">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="../assets/excellent_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h3 class="font-display text-2xl font-bold leading-[30px] text-black">Tarjouskilpailu on päättynyt</h3>
+          <p class="text-gray-600 text-base mt-2">Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.</p>
+        </div>
+      </section>
+
+      <div class="shrink-0 pt-5">
+        <div class="flex gap-3">
+          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span class="inline-flex items-center gap-2"><span>Seuraava</span><svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M14.9075 9.06381L10.1263 13.8451C9.97659 13.9948 9.77355 14.0789 9.56184 14.0789C9.35013 14.0789 9.14709 13.9948 8.99738 13.8451C8.84768 13.6954 8.76358 13.4923 8.76358 13.2806C8.76358 13.0689 8.84768 12.8659 8.99738 12.7162L12.418 9.2969H2.65625C2.44491 9.2969 2.24222 9.21294 2.09277 9.0635C1.94333 8.91406 1.85938 8.71137 1.85938 8.50002C1.85938 8.28868 1.94333 8.08599 2.09277 7.93655C2.24222 7.78711 2.44491 7.70315 2.65625 7.70315H12.418L8.99871 4.2819C8.84901 4.1322 8.76491 3.92916 8.76491 3.71745C8.76491 3.50574 8.84901 3.3027 8.99871 3.15299C9.14841 3.00329 9.35145 2.91919 9.56316 2.91919C9.77487 2.91919 9.97791 3.00329 10.1276 3.15299L14.9089 7.93424C14.9832 8.00838 15.0421 8.09646 15.0823 8.19343C15.1224 8.2904 15.143 8.39435 15.1429 8.4993C15.1428 8.60426 15.1219 8.70816 15.0815 8.80504C15.0411 8.90192 14.982 8.98986 14.9075 9.06381Z"/></svg></span></button>
+        </div>
+        <div class="pt-5 pb-2 flex items-center justify-center">
+          <p class="text-sm text-slate-500">1/3</p>
+        </div>
+      </div>
+    </div>
+  </div>
+        </figure>
+        <figure class="m-0">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 2 of 3</figcaption>
+  <div class="do3-phone relative bg-white flex items-center justify-center px-6 py-6 rounded-2xl shadow-md" inert>
+    <button type="button" class="absolute top-0 right-0 h-14 w-14 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
+    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
+      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
+        <img src="../assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
+      </div>
+      <section class="onboarding3-step flex-1 min-h-0 flex flex-col">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="../assets/ok_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h3 class="font-display text-2xl font-bold leading-[30px] text-black">Voit tehdä vastatarjouksen, korkein tarjous pysyy silti voimassa</h3>
+          <p class="text-gray-600 text-base mt-2">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä enintään kaksi vastatarjousta.</p>
+        </div>
+      </section>
+
+      <div class="shrink-0 pt-5">
+        <div class="flex gap-3">
+          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 h-14 w-14 shrink-0 rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.25)] bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800" aria-label="Takaisin">
+            <svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/></svg>
+          </button>
+          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span class="inline-flex items-center gap-2"><span>Seuraava</span><svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M14.9075 9.06381L10.1263 13.8451C9.97659 13.9948 9.77355 14.0789 9.56184 14.0789C9.35013 14.0789 9.14709 13.9948 8.99738 13.8451C8.84768 13.6954 8.76358 13.4923 8.76358 13.2806C8.76358 13.0689 8.84768 12.8659 8.99738 12.7162L12.418 9.2969H2.65625C2.44491 9.2969 2.24222 9.21294 2.09277 9.0635C1.94333 8.91406 1.85938 8.71137 1.85938 8.50002C1.85938 8.28868 1.94333 8.08599 2.09277 7.93655C2.24222 7.78711 2.44491 7.70315 2.65625 7.70315H12.418L8.99871 4.2819C8.84901 4.1322 8.76491 3.92916 8.76491 3.71745C8.76491 3.50574 8.84901 3.3027 8.99871 3.15299C9.14841 3.00329 9.35145 2.91919 9.56316 2.91919C9.77487 2.91919 9.97791 3.00329 10.1276 3.15299L14.9089 7.93424C14.9832 8.00838 15.0421 8.09646 15.0823 8.19343C15.1224 8.2904 15.143 8.39435 15.1429 8.4993C15.1428 8.60426 15.1219 8.70816 15.0815 8.80504C15.0411 8.90192 14.982 8.98986 14.9075 9.06381Z"/></svg></span></button>
+        </div>
+        <div class="pt-5 pb-2 flex items-center justify-center">
+          <p class="text-sm text-slate-500">2/3</p>
+        </div>
+      </div>
+    </div>
+  </div>
+        </figure>
+        <figure class="m-0">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 3 of 3</figcaption>
+  <div class="do3-phone relative bg-white flex items-center justify-center px-6 py-6 rounded-2xl shadow-md" inert>
+    <button type="button" class="absolute top-0 right-0 h-14 w-14 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
+    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
+      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
+        <img src="../assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
+      </div>
+      <section class="onboarding3-step flex-1 min-h-0 flex flex-col">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="../assets/29dce3a9-3ee1-4d06-9f6b-159711d06702.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h3 class="font-display text-2xl font-bold leading-[30px] text-black">Kun hyväksyt tarjouksen</h3>
+          <p class="text-gray-600 text-base mt-2">Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi, jos tarvitset apua.</p>
+        </div>
+      </section>
+
+      <div class="shrink-0 pt-5">
+        <div class="flex gap-3">
+          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 h-14 w-14 shrink-0 rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.25)] bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800" aria-label="Takaisin">
+            <svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/></svg>
+          </button>
+          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span>Katso tulokset</span></button>
+        </div>
+        <div class="pt-5 pb-2 flex items-center justify-center">
+          <p class="text-sm text-slate-500">3/3</p>
+        </div>
+      </div>
+    </div>
+  </div>
+        </figure>
+      </div>
+
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Behaviour</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1 max-w-3xl">
+        <li><b>Full screen, over the decision page:</b> no site header or footer, the AutoVex logo on top. The page underneath stays as it is, with production's warm-up card, so closing the slides lands on the decision page exactly as today.</li>
+        <li><b>Skip:</b> the grey &times; in the screen's top-right corner, and Esc, close the slides on any slide and show the offers.</li>
+        <li><b>Buttons:</b> &ldquo;Seuraava&rdquo; with an arrow on slides 1 and 2, &ldquo;Katso tulokset&rdquo; without one on slide 3. From slide 2 on, a secondary arrow button left of it goes back one slide. The arrow keys move between slides too.</li>
+        <li><b>Step count</b> &ldquo;1/3&rdquo; under the buttons shows how much is left.</li>
+        <li><b>No dots and no swiping.</b> Dots read as a swipeable carousel, and on a phone a sideways swipe is the browser's own back gesture, which would leave the page on a screen that shows only once.</li>
+        <li><b>Fits any screen:</b> the illustration is at most 350px tall and shrinks first, so the buttons stay in view down to a 320 &times; 568 phone.</li>
+        <li><b>Shows once:</b> the warm-up's own rule. Once the offers have been seen, the decision page opens straight on them.</li>
+      </ul>
+
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Copy</h3>
+      <p class="font-dm text-xs text-slate-500 mb-3 max-w-3xl">Finnish is the copy. The English is a reading aid, not copy.</p>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
+        <table class="w-full font-dm text-sm text-left" style="min-width:680px">
+          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
+            <tr><th class="p-3 font-medium">Where</th><th class="p-3 font-medium">Finnish</th><th class="p-3 font-medium">English reading aid</th><th class="p-3 font-medium">Source</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
+            <tr><td class="p-3">Slide 1 headline</td><td class="p-3">Tarjouskilpailu on päättynyt</td><td class="p-3 text-slate-500">The auction has ended</td><td class="p-3">Production's warm-up badge</td></tr>
+            <tr><td class="p-3">Slide 1 text</td><td class="p-3">Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.</td><td class="p-3 text-slate-500">Your car went through the whole auction and reached a network of hundreds of dealerships.</td><td class="p-3">Production's warm-up message</td></tr>
+            <tr><td class="p-3">Slide 2 headline</td><td class="p-3">Voit tehdä vastatarjouksen, korkein tarjous pysyy silti voimassa</td><td class="p-3 text-slate-500">You can make a counter offer, and the highest offer still stays valid</td><td class="p-3">New, draft</td></tr>
+            <tr><td class="p-3">Slide 2 text</td><td class="p-3">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä enintään kaksi vastatarjousta.</td><td class="p-3 text-slate-500">The dealership can accept your counter offer or raise its offer, most often the same day. You can make at most two counter offers.</td><td class="p-3">New, draft</td></tr>
+            <tr><td class="p-3">Slide 3 headline</td><td class="p-3">Kun hyväksyt tarjouksen</td><td class="p-3 text-slate-500">When you accept the offer</td><td class="p-3">New, draft</td></tr>
+            <tr><td class="p-3">Slide 3 text</td><td class="p-3">Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi, jos tarvitset apua.</td><td class="p-3 text-slate-500">The dealership contacts you. We support you free of charge if you need help.</td><td class="p-3">New, draft</td></tr>
+            <tr><td class="p-3">Button, slides 1&ndash;2</td><td class="p-3">Seuraava</td><td class="p-3 text-slate-500">Next</td><td class="p-3">New</td></tr>
+            <tr><td class="p-3">Button, slide 3</td><td class="p-3">Katso tulokset</td><td class="p-3 text-slate-500">See the results</td><td class="p-3">Production's warm-up button</td></tr>
+            <tr><td class="p-3">Back button (screen readers)</td><td class="p-3">Takaisin</td><td class="p-3 text-slate-500">Back</td><td class="p-3">New</td></tr>
+            <tr><td class="p-3">&times; (screen readers)</td><td class="p-3">Sulje</td><td class="p-3 text-slate-500">Close</td><td class="p-3">Production's close label</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Illustrations and icons</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1 max-w-3xl">
+        <li><b>All three illustrations are production's own</b>, nothing drawn new: slide 1 is the warm-up card's own image (the cheering pair), slide 2 the advisor and a seller in front of a car (in production's set, not used on any page today), slide 3 the front page hero's seller relaxing in an armchair.</li>
+        <li><b>The arrows</b> are one mirrored pair from production's icon set, <code>arrow-left-bold</code> and <code>arrow-right-bold</code>, both 18px.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="questions">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
+        <li><b>&ldquo;Olemme tukenasi ilmaiseksi, jos tarvitset apua&rdquo;</b> promises help after the sale. Who gives it today, and is &ldquo;ilmaiseksi&rdquo; right for every seller? <span class="text-slate-500">Ops</span></li>
+        <li><b>&ldquo;Useimmiten saman päivän aikana&rdquo;</b> on slide 2: does it still describe how fast dealerships answer a counter offer? <span class="text-slate-500">Ops</span></li>
+        <li><b>How it ships.</b> To every seller with a small group kept on today's warm-up, or as an A/B test. Either way, accepted offers is the main measure and counter offers started a guard, so the slides do not push counter offers on offers that are already fair. <span class="text-slate-500">PM</span></li>
+        <li><b>The warm-up's other content.</b> Informed decision's next test adds a note under the warm-up card. With the slides over the card, that note needs a new place, or it becomes a slide. <span class="text-slate-500">PM, design</span></li>
+        <li><b>The same content in emails.</b> The marketing emails could carry it too. <span class="text-slate-500">Marketing</span></li>
+        <li><b>Content to test later</b>, each its own A/B test: what the seller is paid after a remaining loan, whether to make a counter offer at all, Nettiauto prices compared with the offer, trading in versus selling directly, similar cars.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="tasks">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Who does what</h2>
+      <div class="grid md:grid-cols-2 gap-5 max-w-5xl">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Team discussion</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Everyone:</b> agree that this is the direction, or what changes.</li>
+            <li><b>PM:</b> how it ships and what is measured. Done when the test (or the holdout) and its main and guard measures are written down.</li>
+            <li><b>Ops:</b> confirm the two promises in the copy. Done when both lines are confirmed or reworded.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Once agreed</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Design:</b> final copy, and the illustrations confirmed with Marketing. Done when the copy table above is final.</li>
+            <li><b>Developers:</b> build the slides for the sellers named under Who sees it, shown once, as on this page. Done when the buttons stay in view down to a 320 &times; 568 screen, and the team can see how many sellers skip, on which slide, and how many reach the offers.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="v1">
+      <div class="av-container">
+      <details class="max-w-3xl">
+        <summary class="cursor-pointer font-barlow font-bold text-black text-2xl md:text-3xl leading-tight">Variant 1 &mdash; the PM's sketch, as drawn</summary>
+        <div class="mt-4 font-dm text-sm leading-6 text-slate-800 space-y-3">
+          <p>Where this initiative started: three steps inside the warm-up card, transcribed into the prototype as the PM drew them. Variant 3 differs in four ways:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Variant 1 keeps the warm-up card's shape, with each step's text as a list beside an illustration; Variant 3 is one topic per full screen.</li>
+            <li>Its illustrations carry <b>example euro amounts</b> (offers and counter offers).</li>
+            <li>One of its claims <b>does not match production</b>: &ldquo;Kaikki saamasi tarjoukset pysyvät voimassa, vaikka tekisit vastatarjouksen&rdquo;. Only the highest offer stays valid.</li>
+            <li>On a 375px phone its card is <b>812px tall</b>, so the buttons sit below the fold.</li>
+          </ul>
+          <p><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v1" target="_blank" rel="noopener">Variant 1 in the prototype</a></p>
+        </div>
+      </details>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Try it in the prototype</h2>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
+        <li>Variant 3: <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v3" target="_blank" rel="noopener">slide 1</a> &middot; <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v3&amp;step=2" target="_blank" rel="noopener">slide 2</a> &middot; <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v3&amp;step=3" target="_blank" rel="noopener">slide 3</a>. Narrow the window to see the phone layout.</li>
+        <li><a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=control" target="_blank" rel="noopener">Production's warm-up card</a>, for comparison.</li>
+        <li><a class="text-av-blue underline" href="../decision.html?scenario=no-offers&amp;decision-onboarding=v3" target="_blank" rel="noopener">No offers</a>: production's own card, with Variant 3 on.</li>
+        <li>A link remembers its variant on every page of the prototype. To go back to production, open Variants in the prototype bar and choose All to production.</li>
+      </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-av-blue overflow-hidden">
+    <svg class="av-arc av-arc-up av-arc-flip" viewBox="0 0 407 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M407 42L236.756 21.9189C215.047 19.3604 191.953 19.3604 170.244 21.9189L0 42" fill="#f5f5f5"/>
+    </svg>
+    <div class="flex flex-col items-center gap-[38px] pt-10 pb-14">
+    <div class="av-container flex flex-col gap-3.5">
+      <div class="flex flex-col gap-3 px-4 py-1.5 text-sm text-white md:flex-row md:items-center md:justify-between md:gap-2">
+        <span class="font-dm font-bold">Decision onboarding</span>
+        <span class="font-dm font-normal">© 2026 All rights reserved</span>
+      </div>
+    </div>
+    <div class="av-container">
+      <img src="../assets/a58f6f26-6867-4bc8-ac6a-42028691bfe2.svg" alt="AutoVex" class="w-full h-auto block" />
+    </div>
+    </div>
+  </footer>
+</body>
+</html>

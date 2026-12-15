@@ -291,40 +291,20 @@ window.DECISION_I18N = {
     'Kierros 2/2 · Lopullinen':              'Round 2/2 · Final',
     'Opastuksen vaiheet':                    'Guide steps',
     'Takaisin':                              'Back',
-    /* Decision onboarding v2 */
-    'Käydään ensin lyhyesti läpi, miten tästä edetään.':
-      'First, a quick look at how things go from here.',
-    'Näet korkeimman tarjouksen, jonka autosi sai.': 'You see the highest offer your car received.',
-    'Tarjouksessa näkyy, noutaako autoliike auton vai toimitatko sen liikkeeseen.':
-      'The offer shows whether the dealership collects the car or you deliver it to the dealership.',
-    'Näet myös, kuinka kauan tarjous on voimassa.': 'You also see how long the offer is valid.',
-    'Jos teet vastatarjouksen':              'If you make a counter offer',
-    'Voit tehdä sen korkeimmalle tarjoajalle.': 'You can make it to the highest bidder.',
-    'Korkein tarjous pysyy voimassa, vaikka tekisit vastatarjouksen.':
-      'The highest offer stays valid even if you make a counter offer.',
-    'Jos autoliike hyväksyy vastatarjouksesi, kaupat syntyvät.':
-      'If the dealership accepts your counter offer, the sale is made.',
+    /* Strings also used elsewhere on the page */
     'Voit tehdä enintään kaksi vastatarjousta.': 'You can make at most two counter offers.',
-    'Korkein tarjous pysyy voimassa':        'The highest offer stays valid',
-    'Kauppa etenee autoliikkeen kanssa.':    'The sale continues with the dealership.',
     'Autoliike ottaa sinuun yhteyttä.':      'The dealership contacts you.',
     'Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.':
       'Together you agree on the handover of the car, the schedule, the purchase agreement and the payment.',
-    'Mahdollisen loppuvelan autoliike hoitaa puolestasi kauppahinnasta.':
-      'The dealership settles any remaining loan for you out of the sale price.',
-    /* Decision onboarding, variant 4 (Claude's draft). */
-    'Mitä tapahtuu seuraavaksi?':            'What happens next?',
-    'Tutustu tarjoukseen':                   'Look at the offer',
-    'Näet korkeimman tarjouksen ja sen, kuinka kauan se on voimassa.':
-      'You see the highest offer and how long it is valid.',
-    'Jos teet vastatarjouksen, korkein tarjous pysyy silti voimassa.':
-      'If you make a counter offer, the highest offer still stays valid.',
     'Autoliike ottaa sinuun yhteyttä':       'The dealership contacts you',
     'Auton luovutus':                        'Handover of the car',
-    'Autoliike noutaa auton sovittuna päivänä.': 'The dealership collects the car on the agreed day.',
-    'Toimitat auton liikkeeseen sovittuna päivänä.': 'You deliver the car to the dealership on the agreed day.',
-    'Luovutat auton sovittuna päivänä.':     'You hand over the car on the agreed day.',
-
+    /* Decision onboarding, variant 3 (Claude's draft from Jussi's topics). */
+    'Voit tehdä vastatarjouksen, korkein tarjous pysyy silti voimassa':
+      'You can make a counter offer, and the highest offer still stays valid',
+    'Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä enintään kaksi vastatarjousta.':
+      'The dealership can accept your counter offer or raise its offer, most often the same day. You can make at most two counter offers.',
+    'Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi, jos tarvitset apua.':
+      'The dealership contacts you. We support you free of charge if you need help.',
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */
     'Anna palautetta: Mietityttääkö jokin päätöksenteossa?': 'Give feedback: Is anything on your mind as you decide?',

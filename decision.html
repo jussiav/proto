@@ -218,11 +218,6 @@
     .onboarding-list { display: grid; gap: .75rem; }
     .onboarding-list li { position: relative; padding-left: 1.75rem; font-size: 1rem; line-height: 1.4; color: #000; }
     .onboarding-list li::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #D7EDFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B6DFF'%3E%3Cpath d='M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z'/%3E%3C/svg%3E") center / .65rem no-repeat; }
-    /* v2 marks its bullets with the funnel's own check: prod's `check` sprite, 20px,
-       intent primary, as InitialDetails.vue's three selling points draw it. */
-    .onboarding-list--check { gap: .5rem; }
-    @media (min-width: 768px) { .onboarding-list--check { gap: .75rem; } }
-    .onboarding-list--check li::before { top: .1rem; width: 20px; height: 20px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230B6DFF'%3E%3Cpath d='M10 0.25C8.07164 0.25 6.18657 0.821828 4.58319 1.89317C2.97982 2.96451 1.73013 4.48726 0.992179 6.26884C0.254225 8.05042 0.061142 10.0108 0.437348 11.9021C0.813554 13.7934 1.74215 15.5307 3.10571 16.8943C4.46928 18.2579 6.20656 19.1865 8.09787 19.5627C9.98919 19.9389 11.9496 19.7458 13.7312 19.0078C15.5127 18.2699 17.0355 17.0202 18.1068 15.4168C19.1782 13.8134 19.75 11.9284 19.75 10C19.7473 7.41498 18.7192 4.93661 16.8913 3.10872C15.0634 1.28084 12.585 0.25273 10 0.25ZM14.2806 8.28063L9.03063 13.5306C8.96097 13.6004 8.87826 13.6557 8.78721 13.6934C8.69616 13.7312 8.59857 13.7506 8.5 13.7506C8.40144 13.7506 8.30385 13.7312 8.2128 13.6934C8.12175 13.6557 8.03903 13.6004 7.96938 13.5306L5.71938 11.2806C5.57865 11.1399 5.49959 10.949 5.49959 10.75C5.49959 10.551 5.57865 10.3601 5.71938 10.2194C5.86011 10.0786 6.05098 9.99958 6.25 9.99958C6.44903 9.99958 6.6399 10.0786 6.78063 10.2194L8.5 11.9397L13.2194 7.21937C13.2891 7.14969 13.3718 7.09442 13.4628 7.0567C13.5539 7.01899 13.6515 6.99958 13.75 6.99958C13.8486 6.99958 13.9461 7.01899 14.0372 7.0567C14.1282 7.09442 14.2109 7.14969 14.2806 7.21937C14.3503 7.28906 14.4056 7.37178 14.4433 7.46283C14.481 7.55387 14.5004 7.65145 14.5004 7.75C14.5004 7.84855 14.481 7.94613 14.4433 8.03717C14.4056 8.12822 14.3503 8.21094 14.2806 8.28063Z'/%3E%3C/svg%3E") center / 20px no-repeat; }
 
   </style>
 </head>
@@ -412,156 +407,6 @@
         </div>
       </div>
 
-      <!-- Decision onboarding, variant 2: Timo's three steps iterated. No
-           "Ohita"; illustrations shorter below md so Seuraava stays in view on
-           a phone, with no euro amounts; copy corrected against production. -->
-      <div id="onboarding2" class="hidden relative bg-white px-4 pt-4 pb-[20px] shadow-md rounded-xl" data-step="1">
-        <div class="grid">
-          <!-- Step 1: one offer, how to read it -->
-          <section class="onboarding-step [grid-area:1/1] w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4" data-step="1" aria-labelledby="onboarding2-h-1">
-            <div class="w-full md:w-1/2 flex justify-center items-center mb-3 md:mb-0 md:py-4" aria-hidden="true">
-              <div class="w-full max-w-[320px] h-[148px] md:h-[300px] rounded-xl bg-blue-50 flex items-center justify-center overflow-hidden">
-                <div class="w-[64%] rounded-lg border-2 border-blue-500 bg-white shadow-md">
-                  <div class="flex">
-                    <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-tl-md bg-blue text-white">
-                      <svg width="10" height="10" viewBox="0 0 256 256" fill="currentColor"><path d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16ZM48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm184-24a24 24 0 0 1-24 24h-.5a81.81 81.81 0 0 0 .5-8.9V80h24Z"/></svg>
-                      <span class="text-[10px] font-bold">Korkein tarjous</span>
-                    </div>
-                    <span class="flex items-end text-white bg-blue"><svg width="7" height="20" viewBox="0 0 11 32" fill="none"><path d="M0 16L11 32V0L0 16Z" fill="currentColor"/></svg></span>
-                  </div>
-                  <div class="px-3 pt-1.5 pb-2 md:pt-2 md:pb-3 flex flex-col gap-1 md:gap-1.5">
-                    <div class="text-[10px] font-bold text-blue text-center">Nouto pihasta</div>
-                    <div class="mx-auto md:my-1 h-4 md:h-5 w-24 rounded bg-slate-200"></div>
-                    <div class="flex items-center justify-center gap-1 text-[10px] text-red-500"><span>Umpeutuu:</span><span class="h-2 w-10 rounded bg-red-100"></span></div>
-                    <div class="h-6 md:h-7 rounded-md bg-green-400 text-[10px] text-black flex items-center justify-center">Hyväksy</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center md:px-2.5">
-              <div class="inline-flex items-center space-x-2 px-2 py-1 text-xs rounded border bg-lime-50 border-lime-400">
-                <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" class="text-lime-700" aria-hidden="true"><path d="m246.14 113.86-16-16a20 20 0 0 0-23.06-3.75l-45.2-45.2a20 20 0 0 0-3.74-23.06l-16-16a20 20 0 0 0-28.28 0l-64 64a20 20 0 0 0 0 28.28l16 16a20 20 0 0 0 23 3.79l-59.5 59.46a32 32 0 0 0 45.26 45.26L134 167.21a20 20 0 0 0 3.81 22.94l16 16a20 20 0 0 0 28.29 0l64-64a20 20 0 0 0 0-28.29ZM80 98.34 69.64 88 128 29.65 138.34 40ZM57.64 209.67a8 8 0 0 1-11.31-11.32l59.52-59.52 11.31 11.32Zm92.7-60.29-43.72-43.72 39-39 43.72 43.72Zm17.65 37L157.65 176 216 117.66 226.34 128Z"/></svg>
-                <span class="text-lime-700">Tarjouskilpailu on päättynyt</span>
-              </div>
-              <h2 id="onboarding2-h-1" class="font-display text-2xl md:text-3xl font-bold mt-2 lg:leading-[36px]">Näin luet tuloksiasi</h2>
-              <p class="text-black text-base mt-1">Käydään ensin lyhyesti läpi, miten tästä edetään.</p>
-              <ul class="onboarding-list onboarding-list--check mt-4 text-left">
-                <li>Näet korkeimman tarjouksen, jonka autosi sai.</li>
-                <li>Tarjouksessa näkyy, noutaako autoliike auton vai toimitatko sen liikkeeseen.</li>
-                <li>Näet myös, kuinka kauan tarjous on voimassa.</li>
-              </ul>
-            </div>
-          </section>
-
-          <!-- Step 2: counter offers, offered as an alternative -->
-          <section class="onboarding-step [grid-area:1/1] w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4 invisible opacity-0" data-step="2" aria-labelledby="onboarding2-h-2" aria-hidden="true">
-            <div class="w-full md:w-1/2 flex justify-center items-center mb-3 md:mb-0 md:py-4" aria-hidden="true">
-              <div class="w-full max-w-[320px] h-[148px] md:h-[300px] rounded-xl bg-blue-50 flex flex-col justify-center gap-1 md:gap-2 px-5">
-                <div class="self-center inline-flex items-center gap-1.5 px-2 py-0.5 md:py-1 md:mb-1 text-xs rounded border bg-lime-50 border-lime-400 text-lime-700">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z"/></svg>
-                  <span>Korkein tarjous pysyy voimassa</span>
-                </div>
-                <div class="self-end max-w-[78%] rounded-xl rounded-br-sm bg-blue-600 text-white px-3 py-0.5 md:py-2">
-                  <div class="text-[10px] leading-3 md:leading-normal opacity-80">Kierros 1/2 · Sinä</div>
-                  <div class="text-sm leading-4 md:leading-5 font-bold">Vastatarjous</div>
-                </div>
-                <div class="self-start max-w-[78%] rounded-xl rounded-bl-sm bg-white shadow-sm text-slate-900 px-3 py-0.5 md:py-2">
-                  <div class="text-[10px] leading-3 md:leading-normal text-slate-500">Autoliike</div>
-                  <div class="text-sm leading-4 md:leading-5 font-bold">Vastatarjous</div>
-                </div>
-                <div class="self-end max-w-[78%] rounded-xl rounded-br-sm bg-blue-600 text-white px-3 py-0.5 md:py-2">
-                  <div class="text-[10px] leading-3 md:leading-normal opacity-80">Kierros 2/2 · Lopullinen</div>
-                  <div class="text-sm leading-4 md:leading-5 font-bold">Vastatarjous</div>
-                </div>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center md:px-2.5">
-              <h2 id="onboarding2-h-2" class="font-display text-2xl md:text-3xl font-bold mt-2 lg:leading-[36px]">Jos teet vastatarjouksen</h2>
-              <p class="text-black text-base mt-1">Voit tehdä sen korkeimmalle tarjoajalle.</p>
-              <ul class="onboarding-list onboarding-list--check mt-4 text-left">
-                <li>Korkein tarjous pysyy voimassa, vaikka tekisit vastatarjouksen.</li>
-                <li>Jos autoliike hyväksyy vastatarjouksesi, kaupat syntyvät.</li>
-                <li>Voit tehdä enintään kaksi vastatarjousta.</li>
-              </ul>
-            </div>
-          </section>
-
-          <!-- Step 3: after accepting an offer, last so it is what the seller remembers -->
-          <section class="onboarding-step [grid-area:1/1] w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4 invisible opacity-0" data-step="3" aria-labelledby="onboarding2-h-3" aria-hidden="true">
-            <div class="w-full md:w-1/2 flex justify-center items-center mb-3 md:mb-0 md:py-4" aria-hidden="true">
-              <div class="w-full max-w-[320px] h-[148px] md:h-[300px] rounded-xl bg-blue-50 flex flex-col items-center justify-center gap-1.5 md:gap-3 px-6">
-                <div class="inline-flex items-center gap-1.5 px-2 py-1 text-xs rounded border bg-lime-300 border-lime-400 text-lime-800">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z"/></svg>
-                  <span>Tarjous hyväksytty</span>
-                </div>
-                <div class="w-full rounded-lg bg-white shadow-md px-3 py-1.5 md:py-3 flex items-center gap-3">
-                  <span class="w-8 h-8 md:w-10 md:h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M240 208h-16V96a16 16 0 0 0-16-16h-64V32a16 16 0 0 0-24.88-13.32L39.12 72A16 16 0 0 0 32 85.34V208H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16ZM208 96v112h-64V96ZM48 85.34 128 32v176H48ZM112 112v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0Zm-32 0v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0Zm0 56v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0Zm32 0v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0Z"/></svg>
-                  </span>
-                  <span class="flex-1 text-sm font-bold text-slate-900">Autoliike ottaa yhteyttä</span>
-                  <span class="w-7 h-7 md:w-9 md:h-9 shrink-0 rounded-full bg-green-400 text-black flex items-center justify-center">
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.513 2.31a1.5 1.5 0 0 1-1.024 1.743l-.267.089a.75.75 0 0 0-.46.947 11.04 11.04 0 0 0 6.36 6.36.75.75 0 0 0 .947-.46l.089-.267a1.5 1.5 0 0 1 1.742-1.024l2.311.513A1.5 1.5 0 0 1 18 14.352V15.5a1.5 1.5 0 0 1-1.5 1.5H15c-7.18 0-13-5.82-13-13V3.5Z"/></svg>
-                  </span>
-                </div>
-                <div class="w-full grid grid-cols-2 gap-2">
-                  <div class="rounded-lg bg-white shadow-sm px-2 py-1.5 md:py-2.5 flex md:flex-col items-center justify-center gap-1.5 md:gap-1 text-blue-600">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd"/></svg>
-                    <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">Luovutus tai nouto</span>
-                  </div>
-                  <div class="rounded-lg bg-white shadow-sm px-2 py-1.5 md:py-2.5 flex md:flex-col items-center justify-center gap-1.5 md:gap-1 text-blue-600">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2.5 4A1.5 1.5 0 0 0 1 5.5V6h18v-.5A1.5 1.5 0 0 0 17.5 4h-15ZM19 8.5H1v6A1.5 1.5 0 0 0 2.5 16h15a1.5 1.5 0 0 0 1.5-1.5v-6ZM3 13.25a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5a.75.75 0 0 1-.75-.75Zm4.75-.75a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5h-3.5Z"/></svg>
-                    <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">Loppuvelka</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center md:px-2.5">
-              <h2 id="onboarding2-h-3" class="font-display text-2xl md:text-3xl font-bold mt-2 lg:leading-[36px]">Kun hyväksyt tarjouksen</h2>
-              <p class="text-black text-base mt-1">Kauppa etenee autoliikkeen kanssa.</p>
-              <ul class="onboarding-list onboarding-list--check mt-4 text-left">
-                <li>Autoliike ottaa sinuun yhteyttä.</li>
-                <li>Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.</li>
-                <li>Mahdollisen loppuvelan autoliike hoitaa puolestasi kauppahinnasta.</li>
-              </ul>
-            </div>
-          </section>
-        </div>
-
-        <div class="w-full md:max-w-sm mx-auto px-2.5 mt-6">
-          <div class="flex justify-center gap-2 mb-4" role="tablist" aria-label="Opastuksen vaiheet">
-            <button type="button" class="onboarding-dot h-2 rounded-full transition-all w-6 bg-blue-600" data-go="1" role="tab" aria-label="Vaihe 1/3" aria-selected="true"></button>
-            <button type="button" class="onboarding-dot h-2 rounded-full transition-all w-2 bg-slate-300" data-go="2" role="tab" aria-label="Vaihe 2/3" aria-selected="false"></button>
-            <button type="button" class="onboarding-dot h-2 rounded-full transition-all w-2 bg-slate-300" data-go="3" role="tab" aria-label="Vaihe 3/3" aria-selected="false"></button>
-          </div>
-          <div class="flex gap-3">
-            <button id="onboarding2-back" type="button" class="hidden inline-flex items-center justify-center px-6 h-12 rounded-lg text-base font-medium bg-transparent hover:bg-blue-50 active:bg-blue-100 text-blue-600">Takaisin</button>
-            <button id="onboarding2-next" type="button" class="flex-1 inline-flex items-center justify-center px-6 h-12 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-base font-medium shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)]">Seuraava</button>
-            <a id="onboarding2-done" href="decision.html" class="hidden flex-1 inline-flex items-center justify-center px-6 h-12 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-base font-medium shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)]">Katso tulokset</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Decision onboarding, variant 4: one screen in place of the warm-up
-           card, one click to the offers as with production's card. The list is
-           production's own "what happens next" (WhatHappensNext's heading over
-           MNumberedSteps), which the seller already met in the ad creation
-           funnel, carried on from the auction to the handover. Its steps are
-           drawn by do4StepsHtml, shared with the list the hero link reopens. -->
-      <div id="onboarding4" class="hidden relative bg-white px-5 py-6 md:px-6 md:py-12 shadow-md rounded-xl">
-        <div class="w-full max-w-md mx-auto">
-          <!-- UiBadge color="light_lime": production's warm-up badge -->
-          <div class="inline-flex items-center space-x-2 px-2 py-1 text-xs xs:text-sm rounded border bg-lime-50 border-lime-400">
-            <svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" class="text-lime-700" aria-hidden="true"><path d="m246.14 113.86-16-16a20 20 0 0 0-23.06-3.75l-45.2-45.2a20 20 0 0 0-3.74-23.06l-16-16a20 20 0 0 0-28.28 0l-64 64a20 20 0 0 0 0 28.28l16 16a20 20 0 0 0 23 3.79l-59.5 59.46a32 32 0 0 0 45.26 45.26L134 167.21a20 20 0 0 0 3.81 22.94l16 16a20 20 0 0 0 28.29 0l64-64a20 20 0 0 0 0-28.29ZM80 98.34 69.64 88 128 29.65 138.34 40ZM57.64 209.67a8 8 0 0 1-11.31-11.32l59.52-59.52 11.31 11.32Zm92.7-60.29-43.72-43.72 39-39 43.72 43.72Zm17.65 37L157.65 176 216 117.66 226.34 128Z"/></svg>
-            <span class="text-lime-700">Tarjouskilpailu on päättynyt</span>
-          </div>
-          <!-- WhatHappensNext: `mb-6 font-semibold text-2xl` -->
-          <h2 id="onboarding4-title" class="font-semibold text-2xl mt-3 mb-6">Mitä tapahtuu seuraavaksi?</h2>
-          <div id="onboarding4-steps"></div>
-          <!-- UiButton variant="primary" size="fw", production's warm-up label -->
-          <button id="onboarding4-cta" type="button" onclick="revealOffers()" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 w-full mt-6 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100">Katso tulokset</button>
-        </div>
-      </div>
-
     </div>
 
     <!-- MAIN STATE -->
@@ -628,26 +473,74 @@
     </div>
   </main>
 
-  <!-- Decision onboarding, variant 4: the same list again once the offers
-       are open, from the hero's link. Production's Reveal shell at max-w-lg
-       with NegotiationGuidance's title row and OfferActions' "Sulje". -->
-  <div id="do4-modal" class="hidden fixed inset-0 z-50 overflow-y-auto overflow-x-hidden" style="background: rgba(30,41,59,0.5)">
-    <div id="do4-modal-overlay" class="min-h-full px-4 py-8 flex items-start justify-center">
-      <div class="relative bg-white rounded-lg w-full max-w-lg" role="dialog" aria-modal="true" aria-labelledby="do4-modal-title">
-        <button id="do4-modal-close" type="button" class="absolute -top-0.5 -right-0.5 p-4 h-12 w-12 sm:h-16 sm:w-16 flex items-center justify-center text-2xl sm:text-4xl leading-none text-black hover:text-slate-600 z-10" aria-label="Sulje">&times;</button>
-        <div class="p-4 lg:p-6 lg:pt-12">
-          <div class="neg-guidance mb-4 lg:-mt-6">
-            <h2 id="do4-modal-title" class="neg-guidance-title text-xl leading-[27px] font-bold text-slate-900 pb-2 pr-12 sm:pr-16">Mitä tapahtuu seuraavaksi?</h2>
-          </div>
-          <div id="do4-modal-steps"></div>
+  <!-- Decision onboarding, variant 3: a full-screen onboarding over the
+       decision page, white like production's OFullscreenLoading, with the
+       logo on top and a grey close in the corner. One topic per slide: a big
+       illustration from production's own set, a headline, one or two short
+       sentences, and the buttons kept in view at every screen height. -->
+  <div id="onboarding3" class="hidden fixed inset-0 z-[60] bg-white flex items-center justify-center px-6 py-6" role="dialog" aria-modal="true" aria-labelledby="onboarding3-title-1" data-step="1">
+    <!-- Reveal's close, in grey, in the screen's corner: skips to the offers -->
+    <button id="onboarding3-close" type="button" class="absolute top-0 right-0 h-14 w-14 md:h-16 md:w-16 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
+
+    <!-- Logo to "Takaisin" is at most 700px tall and centred; on a shorter
+         screen it takes the height left and the illustration gives way. -->
+    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
+      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
+        <img src="assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
+      </div>
+      <section class="onboarding3-step flex-1 min-h-0 flex flex-col" data-step="1">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="assets/excellent_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
         </div>
-        <div class="p-4 border-t border-gray-300 flex justify-end">
-          <!-- AButton variant="default" intent="neutral" size="lg" -->
-          <button id="do4-modal-done" type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 w-full sm:w-auto text-base leading-tight rounded-lg relative border bg-white border-slate-400 hover:bg-gray-100 active:bg-slate-200 text-slate-700 hover:text-slate-800 active:text-slate-600">Sulje</button>
+        <div class="shrink-0 text-center pt-4">
+          <h2 id="onboarding3-title-1" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Tarjouskilpailu on päättynyt</h2>
+          <!-- Production's warm-up message -->
+          <p class="text-gray-600 text-base mt-2">Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.</p>
+        </div>
+      </section>
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-step="2">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="assets/ok_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h2 id="onboarding3-title-2" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Voit tehdä vastatarjouksen, korkein tarjous pysyy silti voimassa</h2>
+          <p class="text-gray-600 text-base mt-2">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä enintään kaksi vastatarjousta.</p>
+        </div>
+      </section>
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-step="3">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <!-- The front page hero's relaxed seller, production's
+               homepage/hero-illustration.png -->
+          <img src="assets/29dce3a9-3ee1-4d06-9f6b-159711d06702.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h2 id="onboarding3-title-3" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Kun hyväksyt tarjouksen</h2>
+          <p class="text-gray-600 text-base mt-2">Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi, jos tarvitset apua.</p>
+        </div>
+      </section>
+
+      <div class="shrink-0 pt-5">
+        <!-- A secondary arrow button (AButton variant="secondary", icon only)
+             beside the primary one from slide 2 on. The two arrows are one
+             mirrored pair from production's sprite, `arrow-left-bold` and
+             `arrow-right-bold`, both 18px; "Katso tulokset" has none. -->
+        <div class="flex gap-3">
+          <button id="onboarding3-back" type="button" class="hidden inline-flex justify-center items-center transition cursor-pointer outline-offset-2 h-14 w-14 shrink-0 rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.25)] bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800" aria-label="Takaisin">
+            <svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/></svg>
+          </button>
+          <!-- UiButton variant="primary" size="fw" -->
+          <button id="onboarding3-next" type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span id="onboarding3-next-label" class="inline-flex items-center gap-2"><span>Seuraava</span><svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M14.9075 9.06381L10.1263 13.8451C9.97659 13.9948 9.77355 14.0789 9.56184 14.0789C9.35013 14.0789 9.14709 13.9948 8.99738 13.8451C8.84768 13.6954 8.76358 13.4923 8.76358 13.2806C8.76358 13.0689 8.84768 12.8659 8.99738 12.7162L12.418 9.2969H2.65625C2.44491 9.2969 2.24222 9.21294 2.09277 9.0635C1.94333 8.91406 1.85938 8.71137 1.85938 8.50002C1.85938 8.28868 1.94333 8.08599 2.09277 7.93655C2.24222 7.78711 2.44491 7.70315 2.65625 7.70315H12.418L8.99871 4.2819C8.84901 4.1322 8.76491 3.92916 8.76491 3.71745C8.76491 3.50574 8.84901 3.3027 8.99871 3.15299C9.14841 3.00329 9.35145 2.91919 9.56316 2.91919C9.77487 2.91919 9.97791 3.00329 10.1276 3.15299L14.9089 7.93424C14.9832 8.00838 15.0421 8.09646 15.0823 8.19343C15.1224 8.2904 15.143 8.39435 15.1429 8.4993C15.1428 8.60426 15.1219 8.70816 15.0815 8.80504C15.0411 8.90192 14.982 8.98986 14.9075 9.06381Z"/></svg></span><span id="onboarding3-done-label" class="hidden">Katso tulokset</span></button>
+        </div>
+        <!-- How far along the seller is, under the buttons. No dots: dots read
+             as a swipeable carousel, and on a phone a sideways swipe is the
+             browser's own back gesture, which would leave this page. -->
+        <div class="pt-5 pb-2 flex items-center justify-center">
+          <p id="onboarding3-progress" class="text-sm text-slate-500" aria-live="polite">1/3</p>
         </div>
       </div>
     </div>
   </div>
+
 
   <!-- The logged-in app's short footer (prod OFooter). -->
   <div id="site-footer"></div>
@@ -702,12 +595,13 @@
     }());
     var DI_V1 = DI_ARM === 'v1';
     var DI_ALIGNED = DI_ARM !== 'control';
-    /* "Decision onboarding" (ideation). v1 and v2 replace the warm-up card
-       of the four price tiers with a three-step onboarding, v4 with one
-       screen; the no-offers and expired cards stay as production draws them. */
+    /* "Decision onboarding" (ideation). v1 replaces the warm-up card of the
+       four price tiers with a three-step onboarding, v3 puts a full-screen
+       one over the page; the no-offers and expired cards stay as production
+       draws them. */
     var DO_ARM = (function () {
       var arm = window.protoVariant('decision-onboarding', 'control');
-      if (['control', 'v1', 'v2', 'v4'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
+      if (['control', 'v1', 'v3'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
       return arm;
     }());
     /* "Decision rejection survey". v1 replaces the survey step of the reject
@@ -2185,14 +2079,11 @@
 
         var onboardId = base !== WARMUP_AUCTION_ENDED ? null
                       : DO_ARM === 'v1' ? 'onboarding'
-                      : DO_ARM === 'v2' ? 'onboarding2'
-                      : DO_ARM === 'v4' ? 'onboarding4' : null;
+                      : null;
         document.getElementById('warmup-card').classList.toggle('hidden', !!onboardId);
         document.getElementById('onboarding').classList.toggle('hidden', onboardId !== 'onboarding');
-        document.getElementById('onboarding2').classList.toggle('hidden', onboardId !== 'onboarding2');
-        document.getElementById('onboarding4').classList.toggle('hidden', onboardId !== 'onboarding4');
-        if (onboardId === 'onboarding4') document.getElementById('onboarding4-steps').innerHTML = do4StepsHtml(offers);
-        else if (onboardId) initOnboarding(onboardId);
+        if (onboardId) initOnboarding(onboardId);
+        if (base === WARMUP_AUCTION_ENDED && DO_ARM === 'v3') initOnboarding3();
 
         warmupEl.classList.remove('hidden');
         warmupEl.classList.add('flex');
@@ -2208,7 +2099,7 @@
     }
 
     /* Decision onboarding: the sketch's step script (its
-       shared/onboarding.js), for v1's `#onboarding` and v2's `#onboarding2`.
+       shared/onboarding.js), for v1's `#onboarding`.
        "Ohita" and "Katso tulokset" were links back to decision.html there; on
        this page they reveal the offers in place, and the arrow keys act only
        while the onboarding is on screen. */
@@ -2270,59 +2161,53 @@
       show(Number(new URLSearchParams(window.location.search).get('step')) || 1);
     }
 
-    /* Decision onboarding, variant 4. The last step names how the car changes
-       hands when every offer on screen agrees on it: the highest offer alone
-       when it includes pickup, or two offers that both leave delivery to the
-       seller; otherwise it stays general. */
-    var DO4_STATES = ['excellent_auction', 'matches_expectations', 'good_auction', 'not_great_auction',
-      'negotiation_counter_offer_sent', 'negotiation_dealer_replied'];
-    function do4StepsHtml(offers) {
-      var shown = selectOffers(offers || []);
-      var pickups = shown.filter(function (o) { return o.car_pickup; }).length;
-      var handover = shown.length && pickups === shown.length ? 'Autoliike noutaa auton sovittuna päivänä.'
-                   : shown.length && pickups === 0 ? 'Toimitat auton liikkeeseen sovittuna päivänä.'
-                   : 'Luovutat auton sovittuna päivänä.';
-      var steps = [
-        ['Tutustu tarjoukseen', ['Näet korkeimman tarjouksen ja sen, kuinka kauan se on voimassa.']],
-        ['Hyväksy tarjous', ['Jos teet vastatarjouksen, korkein tarjous pysyy silti voimassa.']],
-        ['Autoliike ottaa sinuun yhteyttä', ['Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.']],
-        ['Auton luovutus', [handover, 'Mahdollisen loppuvelan autoliike hoitaa puolestasi kauppahinnasta.']]
-      ];
-      /* MNumberedSteps, as production renders it. */
-      return '<ol class="space-y-4">' + steps.map(function (st, i) {
-        return '<li class="flex gap-x-2">' +
-          '<span class="inline-flex items-center justify-center text-base text-white bg-blue-600 rounded-full w-6 h-6 p-2 shrink-0" aria-hidden="true">' + (i + 1) + '</span>' +
-          '<div class="flex flex-col">' +
-            '<span class="font-medium">' + st[0] + '</span>' +
-            '<span>' + st[1].map(function (t) { return '<span>' + t + '</span>'; }).join(' ') + '</span>' +
-          '</div>' +
-        '</li>';
-      }).join('') + '</ol>';
+    /* Decision onboarding, variant 3: full screen over the page. The warm-up
+       card stays underneath, so closing lands where production's card would
+       have; both the close and the last button reveal the offers. */
+    function initOnboarding3() {
+      var root  = document.getElementById('onboarding3');
+      var steps = root.querySelectorAll('.onboarding3-step');
+      var next  = document.getElementById('onboarding3-next');
+      var back  = document.getElementById('onboarding3-back');
+      var total = steps.length;
+
+      function current() { return Number(root.getAttribute('data-step')); }
+      function show(n) {
+        n = Math.max(1, Math.min(total, n));
+        root.setAttribute('data-step', String(n));
+        root.setAttribute('aria-labelledby', 'onboarding3-title-' + n);
+        steps.forEach(function (st) { st.classList.toggle('hidden', Number(st.getAttribute('data-step')) !== n); });
+        document.getElementById('onboarding3-progress').textContent = n + '/' + total;
+        document.getElementById('onboarding3-next-label').classList.toggle('hidden', n === total);
+        document.getElementById('onboarding3-done-label').classList.toggle('hidden', n !== total);
+        back.classList.toggle('hidden', n === 1);
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('step', String(n));
+          history.replaceState(history.state, '', url);
+        } catch (e) {}
+      }
+      function close() {
+        root.classList.add('hidden');
+        document.body.style.overflow = '';
+        revealOffers();
+      }
+
+      next.addEventListener('click', function () { if (current() === total) close(); else show(current() + 1); });
+      back.addEventListener('click', function () { show(current() - 1); });
+      document.getElementById('onboarding3-close').addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (root.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') show(current() + 1);
+        if (e.key === 'ArrowLeft') show(current() - 1);
+        if (e.key === 'Escape') close();
+      });
+
+      root.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      show(Number(new URLSearchParams(window.location.search).get('step')) || 1);
     }
 
-    var do4Opener = null;
-    function openDo4(opener) {
-      var data = getData();
-      document.getElementById('do4-modal-steps').innerHTML = do4StepsHtml(data.offers);
-      document.getElementById('do4-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      do4Opener = opener || null;
-      document.getElementById('do4-modal-close').focus();
-    }
-    function closeDo4() {
-      var modal = document.getElementById('do4-modal');
-      if (modal.classList.contains('hidden')) return;
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-      if (do4Opener) do4Opener.focus();
-      do4Opener = null;
-    }
-    document.addEventListener('click', function (e) {
-      var opener = e.target.closest && e.target.closest('[data-do4-open]');
-      if (opener) { openDo4(opener); return; }
-      if (e.target.id === 'do4-modal-close' || e.target.id === 'do4-modal-done' || e.target.id === 'do4-modal-overlay') closeDo4();
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDo4(); });
 
     function revealOffers() {
       try {
@@ -2381,11 +2266,6 @@
         hc = { title: hc.title, desc: AE_HERO_DESC };
       }
       heroEl.innerHTML = buildHero(hc, carPhoto);
-      if (DO_ARM === 'v4' && DO4_STATES.indexOf(pas) !== -1) {
-        /* AButton variant="link": the onboarding's list, reopened. */
-        heroEl.querySelector('.px-4').insertAdjacentHTML('beforeend',
-          '<button type="button" data-do4-open class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 mt-3 text-base leading-tight bg-transparent border-none p-0 h-auto rounded-none shadow-none hover:underline text-blue-600 active:text-blue-500">Mitä tapahtuu seuraavaksi?</button>');
-      }
       grid.appendChild(heroEl);
 
       // Each card as direct grid child (mirrors v-for in index.vue)
@@ -3713,8 +3593,7 @@
           variants: [
             { id: 'control', label: 'Control - production warm-up card' },
             { id: 'v1',      label: 'Variant 1 - Timo’s sketch as-is: three-step onboarding in place of the warm-up' },
-            { id: 'v2',      label: 'Variant 2 - iteration: no skip, fits a phone, no example figures, copy corrected' },
-            { id: 'v4',      label: 'Variant 4 - Claude’s version: one screen, production’s “what happens next” list, reopened from the hero' }
+            { id: 'v3',      label: 'Variant 3 - full screen over the page: big illustration, headline, one sentence, grey close' },
           ]
         },
         {

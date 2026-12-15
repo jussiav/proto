@@ -951,7 +951,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 | DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
-| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v2` iterates it (no skip, fits a phone, no example figures, copy corrected; first draft 2026-12-14); `v4` is Claude's own one-screen version (2026-12-15). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | `design-specs/decision-onboarding.html` |
+| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); **`v3` is the proposal for the team** (2026-12-15): three full-screen slides from Jussi's brief, one topic each, a grey × to skip. `v2` and `v4` left the prototype the same day (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | `design-specs/decision-onboarding.html` |
 | Decision rejection survey | **Ideation** (2026-12-15, Timo's artifact "Offer rejection survey"): `v1` replaces the reject flow's survey step with Timo's two-step model (main reason, then one follow-up; "other" opens a text field), in prod components, no face rating. The last pick enables prod's red "Hylkää tarjous" rather than submitting (Jussi). Re-picking the selected answer moves on (Jussi's fix to the artifact). Dealership side unchanged: it reads one stored reason code, and the final offer depends on it | `decision-rejection-survey` | `control` | `control` | `decision.html` | `design-specs/decision-rejection-survey.html` |
 
 **Completed initiatives:**
@@ -5495,7 +5495,7 @@ weeks) without a login, and `control` does the same.
   runs, the page's `initiatives` declaration and the registry entry, and move
   the row to Completed initiatives.
 
-## Decision onboarding — `v1` (ideation)
+## Decision onboarding — `v3` proposed (ideation)
 
 Started 2026-12-11 from Timo's (PM) Slack thread: replace the decision page's
 warm-up card with an onboarding that tells the seller how the offers work, what
@@ -5528,94 +5528,82 @@ treat it as a platform for content tests.
   prod copy (as soon as possible, about one, about two business days); Ops
   picks one before any copy states it. Loan wording needs Ops/Legal.
 - **EN** is a reading aid in `decision-i18n.js`, like the rest of the page.
-- **Icons in `v1` are the sketch's**, not prod sprite picks; any icon in `v2`
-  follows the icon rule (Jussi picks from the sprite).
-- **`v2`** (2026-12-14, Jussi's picks): Timo's three steps kept, iterated.
-  - **No "Ohita".** Three clicks to the offers, as in `v1`.
-  - **Fits a phone:** below `md` the illustration panels are 148px (300px from
-    `md`, 2026-12-15; were 185), headings `text-2xl` (`text-3xl` from `md`), the
-    text column drops its side padding, the illustrations' contents tighten
-    (one-row tiles on step 3, slimmer bubbles) and the list gap is 8px (12px
-    from `md`). Measured at 375×812: card 599px, the button ends at 683px
-    (`v1`: card 812px, button below the fold).
-  - **Dots and buttons are centred on the whole card** (`md:max-w-sm mx-auto`,
-    384px from `md`), not under the text half.
-  - **No euro amounts in the illustrations:** grey bars stand where the offer
-    amounts were, and the counter-offer bubbles say only "Vastatarjous", so no
-    figure reads as the seller's result or as a suggested counter offer.
-  - **Second pass (2026-12-15, Jussi's notes):**
-    - **Order: offers, counter offers, accepting.** Accepting is last because
-      it is what the seller should remember.
-    - **Three bullets on every step.**
-    - **Step 1 talks about one offer** and never mentions counter offers:
-      "Käydään ensin lyhyesti läpi, miten tästä edetään." (no "päätössivu",
-      internal lingo), then the highest offer, pickup or delivery (prod's
-      card labels "Nouto pihasta" / "Toimita liikkeeseen") and how long it
-      is valid ("Umpeutuu:"). "One or two offers" made a one-offer seller
-      wonder what they did wrong. Its illustration is one card, without the
-      second card or "Tee vastatarjous". **Prod fact behind not naming the
-      second offer:** the second card shows whenever the highest has no
-      pickup (`resolveSelectedOffers`), and it need not include pickup itself.
-    - **Step 2 "Jos teet vastatarjouksen"**, not "Kun…", so it reads as an
-      alternative: "Voit tehdä sen korkeimmalle tarjoajalle." then the highest
-      offer stays valid (first: sellers' main fear), "Jos autoliike hyväksyy
-      vastatarjouksesi, kaupat syntyvät.", at most two.
-    - **Step 3 "Kun hyväksyt tarjouksen":** intro "Kauppa etenee
-      autoliikkeen kanssa." (no "suoraan"); the dealership contacts you;
-      prod's hero sentence "Sovitte yhdessä auton luovutuksesta, aikataulusta,
-      kauppasopimuksesta ja maksusta."; the loan line "Mahdollisen loppuvelan
-      autoliike hoitaa puolestasi kauppahinnasta." (Jussi's shorter line,
-      keeping "kauppahinnasta" so it cannot read as the dealership paying the
-      loan on top of the price; **Ops/Legal to confirm**).
-    - **Step 2's illustration:** the badge reads "Korkein tarjous pysyy
-      voimassa", and both of the seller's bubbles are AutoVex blue (the final
-      one was blue-800).
-    - **Bullets use the funnel's check** (Jussi picked it from three
-      candidates): prod's `check` sprite, 20px, intent primary, as the funnel's
-      first step (`InitialDetails.vue`) marks its three selling points.
-      `.onboarding-list--check`; `v1` keeps Timo's pale circle.
-    - New copy avoids "neuvotella"/"neuvottelu" (C2B table); Timo's `v1`
-      keeps it as drawn.
-  - Markup `#onboarding2`; the step script takes the element id
-    (`initOnboarding(id)`), so both variants share it.
-- **`v4`** (2026-12-15, Jussi asked for Claude's own version, free of Timo's
-  illustrations and copy; there is no `v3`). One screen in place of the card,
-  one click to the offers as in control, so a test would measure the content
-  and not extra clicks.
-  - **Production's own list:** WhatHappensNext's heading "Mitä tapahtuu
-    seuraavaksi?" (`mb-6 font-semibold text-2xl`, as an `h2` here) over
-    `MNumberedSteps` (blue 24px number discs, `font-medium` title, plain
-    description). The seller met the same list in the ad creation funnel;
-    here it carries on from the auction to the handover. Prod's warm-up
-    badge on top, `UiButton` primary `fw` "Katso tulokset" below, no
-    illustration, no new icons. Column `max-w-md`, left-aligned.
-  - **Four steps, accepting is the spine:** Tutustu tarjoukseen · Hyväksy
-    tarjous (the counter offer only as "Jos teet vastatarjouksen, korkein
-    tarjous pysyy silti voimassa.") · Autoliike ottaa sinuun yhteyttä
-    (prod's hero sentence) · Auton luovutus + the loan line.
-  - **The handover sentence follows the offers on screen**
-    (`do4StepsHtml`): every shown offer with pickup → "Autoliike noutaa
-    auton…", none → "Toimitat auton liikkeeseen…", mixed → "Luovutat
-    auton sovittuna päivänä." Default scenario is mixed.
-  - **Reopenable:** after the reveal, the hero gets an `AButton` link
-    "Mitä tapahtuu seuraavaksi?" that opens the same list in prod's Reveal
-    shell (`max-w-lg`, NegotiationGuidance title row, `AButton` default
-    neutral "Sulje"; ×, Esc and overlay close, focus returns to the link).
-    Shown in the four price tiers and the two live-negotiation states, not
-    on a final offer or a closed negotiation (no counter offer possible).
-  - 375×812: card 646px, button ends at ~718px; desktop 720×586.
-  - Copy is Claude's draft; EN in `decision-i18n.js`.
-- **Spec page** `design-specs/decision-onboarding.html` (2026-12-15), kept
-  light until `v2` goes to the team as a proposal (Jussi): summary and
-  hypothesis, the flow and who sees it, `v2`'s three steps as static phone
-  replicas (built from `#onboarding2` with every breakpoint class stripped, so
-  re-build them after a markup change), behaviour, a FI + EN copy table, open
-  questions, `v1` collapsed, try-it links. **No change log while `v2` is
-  iterated.** No closing-call figure on it (internal). "Who does what" is
-  added with the proposal. Its copy table is static (the sync rule).
-- **Not decided:** how the test is set up, the contact timing after
-  accepting (Ops), the loan wording (Ops/Legal), and whether Informed decision
-  `v6`'s warm-up note (it hooks the warm-up image) moves into the onboarding.
+- **Icons in `v1` are the sketch's**, not prod sprite picks; any other arm's
+  icons follow the icon rule (Jussi picks from the sprite).
+- **`v2` and `v4` left the prototype on 2026-12-15** (Jussi), when `v3`
+  went to the team. `v2` iterated Timo's card (no skip, `check` bullets,
+  offers / counter offers / accepting); `v4` was Claude's one-screen version
+  (production's "Mitä tapahtuu seuraavaksi?" list, reopenable from the hero).
+  Both are restorable from the git tag `decision-onboarding-v2-v4`.
+- **`v3`** (2026-12-15, Jussi's brief and a sample image; second pass the
+  same day): a full-screen onboarding over the decision page
+  (`#onboarding3`, `fixed inset-0 z-[60] bg-white`, like prod's
+  `OFullscreenLoading`), no site nav or footer. A grey `×` in the screen's
+  top-right corner (Reveal's close in slate-400) skips to the offers.
+  - **Frame:** logo to "Takaisin" is one column, `max-w-md`, at most
+    **700px** tall and centred, with at least 24px above and below; on a
+    shorter screen it takes the height left and the illustration gives way.
+  - Per slide: an illustration that fills what is left up to 350px tall, a headline, a short
+    body; then `UiButton` primary `fw` ("Seuraava", "Katso tulokset" on the
+    last), from slide 2 on with a secondary icon-only back button on its
+    left (56px square, blue-100 / blue-800), and 20px under them the step
+    count "1/3" centred, slate-500.
+  - **Arrows are one mirrored pair from production's sprite** (Jussi,
+    seventh pass): `arrow-left-bold` on the back button and
+    `arrow-right-bold` after "Seuraava", both 18px; "Katso tulokset" has
+    none. The sprite's `arrow-left` and `arrow-right` are two different
+    drawings (the funnel's Jatka arrow is Heroicons, the B2B back arrow is
+    not), so they cannot pair; `caret-*-bold` is the only other pair.
+  - **No dots and no swipe** (Jussi, fourth pass): dots read as a swipeable
+    carousel, and on a phone a sideways swipe is the browser's own back
+    gesture, which leaves an onboarding shown only once. The touch-swipe
+    handler went with them; arrow keys stay.
+  - **Illustrations are production's own set**, none drawn:
+    `excellent_auction.png` (the warm-up's own image), `ok_auction.png`
+    (unused in prod today) and the front page hero's armchair seller
+    (`homepage/hero-illustration.png`). Swap freely.
+  - **Slides:**
+    1. "Tarjouskilpailu on päättynyt" over production's warm-up message,
+       "Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen
+       autoliikkeiden verkoston." (Jussi, third pass; the offer count and
+       24 h validity it replaced are on the cards anyway).
+    2. "Voit tehdä vastatarjouksen, korkein tarjous pysyy silti voimassa"
+       (Jussi: the opportunity and the "during" both in the headline); body,
+       shortened in the eighth pass: "Autoliike voi hyväksyä vastatarjouksesi
+       tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä
+       enintään kaksi vastatarjousta." "Nostaa", not "korottaa", so it does
+       not read as the table's "Korotettu tarjous" (a final offer); "useimmiten
+       saman päivän aikana" is prod's older reply-time wording.
+    3. "Kun hyväksyt tarjouksen" (kept); body Jussi's own (fourteenth
+       pass): "Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi,
+       jos tarvitset apua." (comma before "jos" added). **Never write that
+       accepting makes the sale at once** ("Kaupat syntyvät heti" was drafted
+       and is wrong, Jussi). Earlier lines dropped: "suosittelemme
+       hyväksymään" (reached every price tier) and AutoVex-turva (an A/B arm
+       some sellers never see).
+       Illustration: the front page hero's relaxed seller in the armchair
+       (production's `homepage/hero-illustration.png`, already in the proto
+       as `assets/29dce3a9-…png`), a plain image like slides 1 and 2. Tried
+       and dropped: an AutoVex-turva card over a couple, the couple framed
+       as an offer card, the leaning seller pointing at an AutoVex-turva
+       panel or at a highest-offer card.
+  - The warm-up card stays underneath; ×, Esc and the last button call
+    `revealOffers()`. `?step=` as in v1. The last button's two labels are separate spans: proto-i18n did not translate a
+    `textContent` swap back to a known string.
+  - Measured: 700px frame with 50px above and below at 1280×800; at
+    375×667 the illustrations are 241–349px; at 360×640 214–322px.
+- **Spec page** `design-specs/decision-onboarding.html` (2026-12-15) is
+  `v3`'s proposal for the team: summary and hypothesis, the flow and who sees
+  it, the three slides as static 375×667 replicas (generated from
+  `#onboarding3` with every `md:` class and id stripped, so re-build them
+  after a markup change), behaviour, a FI + EN copy table with sources,
+  illustrations and icons, open questions, who does what, `v1` collapsed,
+  try-it links. **No change log.** No closing-call figure on it (internal).
+  Its copy table is static (the sync rule).
+- **Not decided:** how it ships (test or holdout) and what is measured (PM),
+  the two promises in the copy, "useimmiten saman päivän aikana" and
+  "Olemme tukenasi ilmaiseksi" (Ops), and whether Informed decision `v6`'s
+  warm-up note (it hooks the warm-up image) moves into the slides.
 
 ## Decision rejection survey — `v1` (ideation)
 

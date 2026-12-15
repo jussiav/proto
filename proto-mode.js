@@ -212,7 +212,8 @@
       prodArm: 'control'
     },
     /* Ideation: v1 is the PM's sketch, a three-step onboarding in place of
-       the decision page's warm-up card; v2 iterates it; v4 is one screen. */
+       the decision page's warm-up card; v3 is a full-screen version over the
+       page. */
     {
       slug: 'decision-onboarding',
       name: 'Decision onboarding',
