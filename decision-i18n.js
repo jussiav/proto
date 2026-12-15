@@ -240,6 +240,20 @@ window.DECISION_I18N = {
     'Kierros 2/2 · Lopullinen':              'Round 2/2 · Final',
     'Opastuksen vaiheet':                    'Guide steps',
     'Takaisin':                              'Back',
+    /* Decision onboarding v2 */
+    'Käydään ensin lyhyesti läpi, miten päätössivu toimii.':
+      'First, a quick look at how the decision page works.',
+    'Näet sivulla yhden tai kaksi korkeinta tarjousta.': 'The page shows the one or two highest offers.',
+    'Korkeimmalle tarjoajalle voit myös tehdä vastatarjouksen.':
+      'You can also make a counter offer to the highest bidder.',
+    'Jos autossasi on loppuvelkaa, autoliike maksaa sen rahoitusyhtiölle kauppahinnasta.':
+      'If your car has a remaining loan, the dealership pays it to the finance company out of the sale price.',
+    'Korkein tarjous voimassa':              'Highest offer still valid',
+    'Vastatarjouksen voit tehdä korkeimmalle tarjoajalle.':
+      'You can make a counter offer to the highest bidder.',
+    'Korkein tarjous pysyy voimassa, vaikka tekisit vastatarjouksen.':
+      'The highest offer stays valid even if you make a counter offer.',
+    'Voit tehdä enintään kaksi vastatarjousta.': 'You can make at most two counter offers.',
 
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */

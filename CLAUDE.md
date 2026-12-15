@@ -951,7 +951,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 | DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
-| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v2`, an iteration of it, comes next. Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | none |
+| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v2` iterates it (no skip, fits a phone, no example figures, copy corrected; first draft 2026-12-14). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | none |
 
 **Completed initiatives:**
 
@@ -5529,9 +5529,32 @@ treat it as a platform for content tests.
 - **EN** is a reading aid in `decision-i18n.js`, like the rest of the page.
 - **Icons in `v1` are the sketch's**, not prod sprite picks; any icon in `v2`
   follows the icon rule (Jussi picks from the sprite).
-- **Not decided:** the shape of `v2`, a spec page, how the test is set up, and
-  whether Informed decision `v6`'s warm-up note (it hooks the warm-up image)
-  moves into the onboarding.
+- **`v2`** (2026-12-14, Jussi's picks): Timo's three steps kept, iterated.
+  - **No "Ohita".** Three clicks to the offers, as in `v1`.
+  - **Fits a phone:** below `md` the illustration panels are 185px (300px from
+    `md`), headings `text-2xl` (`text-3xl` from `md`), the text column drops its
+    side padding, and the illustrations' inner gaps tighten. Measured at
+    375×812: Seuraava ends at 728px (`v1`: below the fold, card 812px tall). A
+    375×667 screen still needs a scroll.
+  - **No euro amounts in the illustrations:** grey bars stand where the offer
+    amounts were, and the counter-offer bubbles say only "Vastatarjous", so no
+    figure reads as the seller's result or as a suggested counter offer.
+  - **Timo's copy, corrected and shortened.** Step 1 bullets shorter; "Näet
+    sivulla yhden tai kaksi korkeinta tarjousta". Step 2's loan line is
+    "Jos autossasi on loppuvelkaa, autoliike maksaa sen rahoitusyhtiölle
+    kauppahinnasta." (from prod's FAQ facts; says the loan comes out of the
+    price, Marko's concern; **Ops/Legal to confirm**). Step 3: "Korkein tarjous
+    pysyy voimassa, vaikka tekisit vastatarjouksen.", prod's own
+    `negotiation.counter_offer_outcomes` (accepting a counter offer closes the
+    deal; the offer can rise or stay), and "Voit tehdä enintään kaksi
+    vastatarjousta.". The illustration badge reads "Korkein tarjous
+    voimassa". New copy avoids "neuvotella"/"neuvottelu", which the C2B table
+    rules out for a seller's counter offer; Timo's `v1` keeps it as drawn.
+  - Markup `#onboarding2`; the step script takes the element id
+    (`initOnboarding(id)`), so both variants share it.
+- **Not decided:** a spec page, how the test is set up, the contact timing
+  after accepting (Ops), and whether Informed decision `v6`'s warm-up note
+  (it hooks the warm-up image) moves into the onboarding.
 
 ## Login state — `loggedIn`
 
