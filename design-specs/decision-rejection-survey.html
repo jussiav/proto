@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision rejection survey · AutoVex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: {
+              DEFAULT: '#0B6DFF',
+              50:  '#EEF6FA',
+              100: '#D7EDFF',
+              200: '#B9E0FF',
+              300: '#88CFFF',
+              400: '#50B2FF',
+              500: '#2890FF',
+              600: '#0B6DFF',
+              700: '#0A59EB',
+              800: '#0F47BE',
+              900: '#134195',
+              950: '#11285A',
+            },
+            'av-blue':      '#0B6DFF',
+            'av-blue-dark': '#0050C8',
+            'av-dark':      '#08234D',
+            'av-cream':     '#FAEADA',
+            warning: { 50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 700: '#B45309', 800: '#92400E', 900: '#78350F' },
+            success: { 50: '#F7FEE7', 100: '#ECFCCB', 200: '#D9F99D', 700: '#4D7C0F', 800: '#3F6212', 900: '#365314' },
+            info:    { 50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 700: '#0369A1', 800: '#075985', 900: '#0C4A6E' },
+          },
+          fontFamily: {
+            display: ['Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body:    ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            barlow:  ['Barlow', 'sans-serif'],
+            dm:      ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    .av-hero  { background: linear-gradient(to bottom, #0B6DFF 12%, #0050C8 62%); }
+    .av-hero-title  { text-shadow: 0 2px 14px rgba(8, 35, 77, 0.35); }
+    .av-arc      { display: block; width: 100%; height: 42px; }
+    .av-arc-down { filter: drop-shadow(0 -6px 14px rgba(8, 35, 77, 0.30)); }
+    .av-container  { width: 100%; max-width: 1366px; margin: 0 auto; padding-left: 2.5rem; padding-right: 2.5rem; }
+    @media (max-width: 767px) { .av-container { padding-left: 1.25rem; padding-right: 1.25rem; } }
+    .av-band       { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .av-band-grey  { background: linear-gradient(to bottom, #fdfdfd, #f5f5f5 58%); }
+    .av-band + .av-band { border-top: 1px solid #EDEFF3; }
+    code { overflow-wrap: anywhere; }
+    .av-table { width: 100%; border-collapse: collapse; }
+    .av-table th { text-align: left; font-weight: 600; color: #475569; font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; padding: .75rem; background: #f8fafc; }
+
+    /* The prototype's own survey markup (decision.html, Variant 1): prod's
+       Chips card around a native radio. Replicas render the phone layout:
+       343px is the modal's width on a 375px screen. */
+    .rs-phone { width: 343px; max-width: 100%; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(15, 23, 42, .12); padding: 16px; }
+    .rs-options { display: flex; flex-direction: column; gap: 14px; }
+    .rs-opt { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 16px; border-radius: 8px; background: #fff; outline: 1px solid #6B7280; outline-offset: 0; }
+    .rs-opt.is-on { outline: 2px solid #0B6DFF; outline-offset: -1px; z-index: 10; }
+    .rs-opt input { flex-shrink: 0; width: 16px; height: 16px; margin: 4px 0 0; accent-color: #0B6DFF; }
+    .rs-opt span { font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.5rem; color: #000; }
+    .rs-title { font-family: 'DM Sans', sans-serif; font-size: 1.25rem; line-height: 1.6875rem; font-weight: 700; color: #0f172a; padding: 0 2.5rem .5rem 0; }
+    .rs-help { font-size: .875rem; line-height: 1.375; color: #475569; margin-bottom: 1rem; }
+    .rs-btn { display: flex; width: 100%; justify-content: center; align-items: center; height: 3.5rem; border-radius: .5rem; font-size: 1rem; }
+    .rs-btn-off { background: #e2e8f0; color: #cbd5e1; }
+    .rs-btn-red { background: #ef4444; color: #fff; }
+    .rs-btn-back { background: #fff; border: 1px solid #94a3b8; color: #334155; }
+  </style>
+</head>
+<body class="font-body text-slate-900" style="background:#f5f5f5">
+
+  <header class="av-hero overflow-hidden">
+    <div class="av-container pt-12 pb-10 max-md:pt-10 flex flex-col gap-8">
+      <img src="../assets/3052c32b-59c9-4847-a303-88ace8a9bed7.svg" alt="AutoVex"
+           class="w-[107px] h-[22px] flex-shrink-0 object-contain" style="filter:brightness(0) invert(1);" />
+      <div class="flex flex-col gap-4">
+        <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; decision page</p>
+        <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Decision rejection survey</h1>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">A two-step survey in place of the one-page survey a seller fills in when rejecting the offers: first the main reason, then one follow-up question for that reason.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 font-dm text-xs">
+        <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
+          Status: ideation &middot; Variant 1 from the PM &middot; copy is a draft
+        </span>
+        <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">December 2026</span>
+      </div>
+    </div>
+    <svg class="av-arc av-arc-down" viewBox="0 0 407 42" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M407 42L236.756 21.9189C215.047 19.3604 191.953 19.3604 170.244 21.9189L0 42" fill="#fdfdfd"/>
+    </svg>
+  </header>
+
+  <main>
+
+    <section class="av-band av-band-grey">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Summary</h2>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">In short</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Replaces the survey step</b> of the reject flow on the consumer decision page. Today it is one page: seven reasons, a follow-up that changes with the reason, extra fields for some answers and a required face rating.</li>
+            <li><b>Two steps.</b> Step 1 asks the main reason (six answers) and moves on as soon as one is picked. Step 2 asks one follow-up question for that reason. Any &ldquo;other&rdquo; answer opens a text field.</li>
+            <li><b>The answers say whether the seller still wants to sell</b> (sell now, sell later, not selling, already sold), saved with the answer as <code>intent</code>. The seller never sees the groups.</li>
+            <li><b>The red &ldquo;Hylkää tarjous&rdquo; button still rejects the offers.</b> Picking an answer never does.</li>
+            <li><b>No face rating</b> (&ldquo;Mitä pidit palvelustamme?&rdquo;).</li>
+          </ul>
+          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;decision-rejection-survey=v1" target="_blank" rel="noopener">Variant 1 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=seen-offers&amp;decision-rejection-survey=control" target="_blank" rel="noopener">production</a> <span class="text-slate-500">(open &ldquo;Hylkää tarjouskilpailu&rdquo;, then &ldquo;Hylkää tarjous&rdquo;)</span></p>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Why</p>
+          <p>The survey is how we learn why sellers walk away from an auction result. Today's answers mix up what the seller wants (sell now, later, never) with why (price, uncertainty, a better offer), so they are hard to act on. The new model asks the main reason first and keeps whether the seller still wants to sell as its own value.</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Stays as production</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>The step before it (&ldquo;Oletko varma että haluat hylätä tarjouksen?&rdquo;, or the counter-offer form when the highest offer can still be countered).</li>
+            <li>The thank-you screen after it.</li>
+            <li>Business sellers' own reject form.</li>
+            <li><b>The dealership side, for now</b>: see <a class="text-av-blue underline" href="#buyer-side">What this means for the dealership side</a>. It depends on the stored reason and has to change in step with this survey.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="flow">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The flow</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">What a seller goes through, in plain steps. Only steps 3 to 6 are new.</p>
+      <ol class="max-w-3xl space-y-3 font-dm text-sm leading-6 text-slate-800 list-decimal pl-5">
+        <li>On the decision page the seller presses &ldquo;Hylkää tarjouskilpailu&rdquo;.</li>
+        <li>Production's confirmation opens, as today: &ldquo;Oletko varma…?&rdquo; or the counter-offer form. The seller presses &ldquo;Hylkää tarjous&rdquo;.</li>
+        <li><b>Step 1</b>: &ldquo;Mikä on tärkein syy siihen, että haluat hylätä tarjouksen?&rdquo; with six answers. Picking one moves on to step 2 after a short pause, so the seller sees the selection land.</li>
+        <li><b>Step 2</b>: the follow-up question for that reason. Picking an answer selects it and enables the red &ldquo;Hylkää tarjous&rdquo; button. An &ldquo;other&rdquo; answer opens a text field, and the button waits for text. &ldquo;Jokin muu syy&rdquo; in step 1 has no list, only the text field.</li>
+        <li>&ldquo;Takaisin&rdquo; returns to step 1 with the answers kept. Picking the same main reason again moves on to step 2 with the follow-up still selected; picking another one starts the follow-up afresh.</li>
+        <li>&ldquo;Hylkää tarjous&rdquo; rejects every offer and saves the answers.</li>
+        <li>Production's thank-you screen, as today.</li>
+      </ol>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="design">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The design</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">The PM's questions, answers and two steps, drawn with production's own parts: the modal's title row (as on the counter-offer and reject steps), its one-line guidance under the title for the step count, the funnel's option card for every answer, and production's buttons. Replicas at a phone's width.</p>
+
+      <div class="flex flex-wrap gap-8 items-start">
+        <figure>
+          <div class="rs-phone font-dm">
+            <h3 class="rs-title">Mikä on tärkein syy siihen, että haluat hylätä tarjouksen?</h3>
+            <p class="rs-help">Vaihe 1/2</p>
+            <div class="rs-options">
+              <label class="rs-opt"><input type="radio" disabled><span>Tarjottu hinta on liian alhainen</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>Olen epävarma kaupanteosta</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>Haluan myydä autoni, mutten vielä</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>En ole myymässä autoani lainkaan</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>Olen jo myynyt autoni</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>Jokin muu syy</span></label>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200"><span class="rs-btn rs-btn-off">Hylkää tarjous</span></div>
+          </div>
+          <figcaption class="font-dm text-xs text-slate-600 mt-3 max-w-[343px]">Step 1. The red button shows, disabled, as production's does until the survey is answered.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="rs-phone font-dm">
+            <h3 class="rs-title">Miten myit autosi?</h3>
+            <p class="rs-help">Vaihe 2/2</p>
+            <div class="rs-options">
+              <label class="rs-opt"><input type="radio" disabled><span>Myin autoni autoliikkeelle</span></label>
+              <label class="rs-opt is-on"><input type="radio" checked disabled><span>Annoin autoni vaihdossa autoliikkeelle</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>Myin autoni yksityiselle ostajalle</span></label>
+              <label class="rs-opt"><input type="radio" disabled><span>Jollakin muulla tavalla</span></label>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col gap-2"><span class="rs-btn rs-btn-red">Hylkää tarjous</span><span class="rs-btn rs-btn-back">Takaisin</span></div>
+          </div>
+          <figcaption class="font-dm text-xs text-slate-600 mt-3 max-w-[343px]">Step 2 with an answer picked: the button is enabled. From 620px the two buttons sit in a row, &ldquo;Takaisin&rdquo; left.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="rs-phone font-dm">
+            <h3 class="rs-title">Mihin verrattuna hinta on liian alhainen?</h3>
+            <p class="rs-help">Vaihe 2/2</p>
+            <div class="rs-options">
+              <label class="rs-opt"><input type="radio" disabled><span>Jäljellä olevaan autolainaani</span></label>
+              <label class="rs-opt is-on"><input type="radio" checked disabled><span>Johonkin muuhun</span></label>
+            </div>
+            <p class="font-dm text-xs text-slate-400 mt-2">(five answers above, left out here)</p>
+            <p class="mt-8 mb-3 text-base font-medium leading-none text-black">Kerro tarkemmin</p>
+            <div class="relative"><div class="h-32 border border-slate-400 rounded-lg p-4 text-base text-slate-400">&nbsp;</div><span class="absolute right-3 bottom-1 text-sm">0 / 150</span></div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col gap-2"><span class="rs-btn rs-btn-off">Hylkää tarjous</span><span class="rs-btn rs-btn-back">Takaisin</span></div>
+          </div>
+          <figcaption class="font-dm text-xs text-slate-600 mt-3 max-w-[343px]">An &ldquo;other&rdquo; answer: the text field is production's, 150 characters with a counter. The button waits for text.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="font-barlow font-bold text-black text-xl mt-10 mb-3">Behaviour</h3>
+      <ul class="max-w-3xl list-disc pl-5 space-y-2 font-dm text-sm leading-6 text-slate-800">
+        <li><b>Step 1 moves on by itself</b>, a quarter of a second after the pick, and focus moves to step 2's title (or to the text field for &ldquo;Jokin muu syy&rdquo;).</li>
+        <li><b>Picking the answer that is already selected also moves on.</b> This fixes a dead end in the PM's model: a seller who went back to step 1 to check their answer and kept it had no way forward, since clicking a selected radio does nothing by default.</li>
+        <li><b>Keyboard:</b> the arrow keys move the selection without moving on; Enter or Space confirms the selected answer.</li>
+        <li><b>Step 2 never submits on a pick.</b> The pick enables &ldquo;Hylkää tarjous&rdquo;; the rejection cannot be undone, so it stays on a button.</li>
+        <li><b>Changing the main reason</b> clears the follow-up and the text. Going back and picking the same one keeps both.</li>
+        <li><b>Text</b> is required wherever the field shows and is saved only with an &ldquo;other&rdquo; answer. Moving from &ldquo;other&rdquo; to another follow-up hides the field.</li>
+        <li><b>Closing the modal</b> (×, the overlay or Esc) rejects nothing, as today.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="answers">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Every answer, and what it is proposed to store</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-2">The dealership side does not read the survey. It reads <b>one stored reason per rejected offer</b>, a fixed code that production's survey maps its first answer onto today. The column &ldquo;Stored reason&rdquo; is the proposed mapping for the new answers, chosen so that what dealerships see and may do stays as close to today as the new answers allow. The last two columns are what the dealership side does with that code today.</p>
+      <p class="font-dm text-xs leading-5 text-slate-600 max-w-3xl mb-6">Finnish is the PM's draft; the English under it is a reading aid, not copy.</p>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
+        <table class="av-table font-dm text-sm">
+          <thead><tr><th>Step 1</th><th>Step 2</th><th>Stored reason (proposal)</th><th>Dealership sees</th><th>Final offer</th></tr></thead>
+          <tbody>
+<tr class="border-t border-slate-200 align-top"><td class="p-3" rowspan="7"><p class="font-semibold text-slate-900">1. Tarjottu hinta on liian alhainen</p><p class="text-xs text-slate-500">The price offered is too low</p><p class="mt-2"><code class="text-xs">price_too_low</code> &middot; intent <code class="text-xs">sell_now</code></p><p class="mt-2 text-xs text-slate-600">Step 2: Mihin verrattuna hinta on liian alhainen?<br><span class="text-slate-500">Too low compared with what?</span></p></td><td class="p-3"><p class="text-slate-900">Omaan arviooni autoni arvosta</p><p class="text-xs text-slate-500">My own estimate of my car’s value</p><p class="mt-1"><code class="text-xs">own_valuation_higher</code></p></td><td class="p-3"><code class="text-xs">PRICE_DIFFERENCE_TOO_BIG</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Vastaavien autojen hintoihin netissä, esim. Nettiautossa</p><p class="text-xs text-slate-500">Prices of similar cars online, e.g. on Nettiauto</p><p class="mt-1"><code class="text-xs">similar_cars_higher_online</code></p></td><td class="p-3"><code class="text-xs">PRICE_DIFFERENCE_TOO_BIG</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Autoliikkeen tekemään parempaan tarjoukseen</p><p class="text-xs text-slate-500">A better offer from a dealership</p><p class="mt-1"><code class="text-xs">better_offer_dealer</code></p></td><td class="p-3"><code class="text-xs">I_HAVE_A_BETTER_OFFER</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Yksityisen ostajan tekemään parempaan tarjoukseen</p><p class="text-xs text-slate-500">A better offer from a private buyer</p><p class="mt-1"><code class="text-xs">better_offer_private</code></p></td><td class="p-3"><code class="text-xs">I_HAVE_A_BETTER_OFFER</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Jäljellä olevaan autolainaani</p><p class="text-xs text-slate-500">My remaining car loan</p><p class="mt-1"><code class="text-xs">does_not_cover_loan</code></p></td><td class="p-3"><code class="text-xs">PRICE_DIFFERENCE_TOO_BIG</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Siihen, mitä olen hiljattain käyttänyt autoni huoltoon tai varusteisiin</p><p class="text-xs text-slate-500">What I have recently spent on servicing or equipment for my car</p><p class="mt-1"><code class="text-xs">recent_spend</code></p></td><td class="p-3"><code class="text-xs">PRICE_DIFFERENCE_TOO_BIG</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Johonkin muuhun</p><p class="text-xs text-slate-500">Something else</p><p class="mt-1"><code class="text-xs">other</code> &middot; text field</p></td><td class="p-3"><code class="text-xs">PRICE_DIFFERENCE_TOO_BIG</code></td><td class="p-3"><p>Liian suuri hintaero</p><p class="text-xs text-slate-500">Price difference too big</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3" rowspan="6"><p class="font-semibold text-slate-900">2. Olen epävarma kaupanteosta</p><p class="text-xs text-slate-500">I am unsure about making the deal</p><p class="mt-2"><code class="text-xs">unsure_of_process</code> &middot; intent <code class="text-xs">sell_now</code></p><p class="mt-2 text-xs text-slate-600">Step 2: Mikä kaupanteossa mietityttää sinua?<br><span class="text-slate-500">What about the deal is on your mind?</span></p></td><td class="p-3"><p class="text-slate-900">En tiedä, mihin sitoudun hyväksymällä tarjouksen</p><p class="text-xs text-slate-500">I do not know what I commit to by accepting the offer</p><p class="mt-1"><code class="text-xs">commitment</code></p></td><td class="p-3"><code class="text-xs">IM_NOT_SURE_ABOUT_OFFER</code></td><td class="p-3"><p>Myyjä epäröi myyntiä tällä hinnalla</p><p class="text-xs text-slate-500">The seller hesitated to sell at this price</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">En tiedä, miten jäljellä oleva autolainani hoidetaan</p><p class="text-xs text-slate-500">I do not know how my remaining car loan is handled</p><p class="mt-1"><code class="text-xs">loan_handling</code></p></td><td class="p-3"><code class="text-xs">IM_NOT_SURE_ABOUT_OFFER</code></td><td class="p-3"><p>Myyjä epäröi myyntiä tällä hinnalla</p><p class="text-xs text-slate-500">The seller hesitated to sell at this price</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Olen epävarma auton luovutuksesta tai kuljetuksesta</p><p class="text-xs text-slate-500">I am unsure about the handover or transport of the car</p><p class="mt-1"><code class="text-xs">handover_transport</code></p></td><td class="p-3"><code class="text-xs">IM_NOT_SURE_ABOUT_OFFER</code></td><td class="p-3"><p>Myyjä epäröi myyntiä tällä hinnalla</p><p class="text-xs text-slate-500">The seller hesitated to sell at this price</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Olen epävarma maksun saamisesta tai kaupan turvallisuudesta</p><p class="text-xs text-slate-500">I am unsure about getting paid or about the safety of the deal</p><p class="mt-1"><code class="text-xs">payment_safety</code></p></td><td class="p-3"><code class="text-xs">IM_NOT_SURE_ABOUT_OFFER</code></td><td class="p-3"><p>Myyjä epäröi myyntiä tällä hinnalla</p><p class="text-xs text-slate-500">The seller hesitated to sell at this price</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Olen epävarma kaupan paperitöistä, kuten omistajanvaihdoksesta</p><p class="text-xs text-slate-500">I am unsure about the paperwork, such as the change of ownership</p><p class="mt-1"><code class="text-xs">paperwork</code></p></td><td class="p-3"><code class="text-xs">IM_NOT_SURE_ABOUT_OFFER</code></td><td class="p-3"><p>Myyjä epäröi myyntiä tällä hinnalla</p><p class="text-xs text-slate-500">The seller hesitated to sell at this price</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Jokin muu syy</p><p class="text-xs text-slate-500">Some other reason</p><p class="mt-1"><code class="text-xs">other</code> &middot; text field</p></td><td class="p-3"><code class="text-xs">IM_NOT_SURE_ABOUT_OFFER</code></td><td class="p-3"><p>Myyjä epäröi myyntiä tällä hinnalla</p><p class="text-xs text-slate-500">The seller hesitated to sell at this price</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3" rowspan="4"><p class="font-semibold text-slate-900">3. Haluan myydä autoni, mutten vielä</p><p class="text-xs text-slate-500">I want to sell my car, but not yet</p><p class="mt-2"><code class="text-xs">sell_later</code> &middot; intent <code class="text-xs">sell_later</code></p><p class="mt-2 text-xs text-slate-600">Step 2: Miksi haluat myydä autosi vasta myöhemmin?<br><span class="text-slate-500">Why do you want to sell your car only later?</span></p></td><td class="p-3"><p class="text-slate-900">En ole vielä löytänyt seuraavaa autoani</p><p class="text-xs text-slate-500">I have not found my next car yet</p><p class="mt-1"><code class="text-xs">next_car_not_found</code></p></td><td class="p-3"><code class="text-xs">NEED_MORE_TIME</code></td><td class="p-3"><p>Hylkäsi muista syistä</p><p class="text-xs text-slate-500">Rejected for other reasons</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Seuraavaa autoani ei ole vielä toimitettu</p><p class="text-xs text-slate-500">My next car has not been delivered yet</p><p class="mt-1"><code class="text-xs">next_car_not_delivered</code></p></td><td class="p-3"><code class="text-xs">NEED_MORE_TIME</code></td><td class="p-3"><p>Hylkäsi muista syistä</p><p class="text-xs text-slate-500">Rejected for other reasons</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Ennen autosta kokonaan luopumista tarvitsen nykyistä autoani vielä hetken</p><p class="text-xs text-slate-500">Before giving up the car for good, I still need my current car for a while</p><p class="mt-1"><code class="text-xs">need_car_longer</code></p></td><td class="p-3"><code class="text-xs">NEED_MORE_TIME</code></td><td class="p-3"><p>Hylkäsi muista syistä</p><p class="text-xs text-slate-500">Rejected for other reasons</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Jokin muu syy</p><p class="text-xs text-slate-500">Some other reason</p><p class="mt-1"><code class="text-xs">other</code> &middot; text field</p></td><td class="p-3"><code class="text-xs">NEED_MORE_TIME</code></td><td class="p-3"><p>Hylkäsi muista syistä</p><p class="text-xs text-slate-500">Rejected for other reasons</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3" rowspan="5"><p class="font-semibold text-slate-900">4. En ole myymässä autoani lainkaan</p><p class="text-xs text-slate-500">I am not selling my car at all</p><p class="mt-2"><code class="text-xs">not_selling</code> &middot; intent <code class="text-xs">not_selling</code></p><p class="mt-2 text-xs text-slate-600">Step 2: Miksi et ole myymässä autoasi?<br><span class="text-slate-500">Why are you not selling your car?</span></p></td><td class="p-3"><p class="text-slate-900">Tilanteeni muuttui, ja tarvitsen nykyistä autoani sittenkin</p><p class="text-xs text-slate-500">My situation changed, and I need my current car after all</p><p class="mt-1"><code class="text-xs">situation_changed</code></p></td><td class="p-3"><code class="text-xs">NOT_SELLING</code></td><td class="p-3"><p>Päätti jättää myymättä</p><p class="text-xs text-slate-500">Decided not to sell</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Puolisoni tai auton toinen omistaja ei halua myydä autoa</p><p class="text-xs text-slate-500">My spouse or the car’s other owner does not want to sell the car</p><p class="mt-1"><code class="text-xs">co_owner_against</code></p></td><td class="p-3"><code class="text-xs">NOT_SELLING</code></td><td class="p-3"><p>Päätti jättää myymättä</p><p class="text-xs text-slate-500">Decided not to sell</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Halusin vain selvittää autoni arvon</p><p class="text-xs text-slate-500">I only wanted to find out my car’s value</p><p class="mt-1"><code class="text-xs">checking_value</code></p></td><td class="p-3"><code class="text-xs">NOT_SELLING</code></td><td class="p-3"><p>Päätti jättää myymättä</p><p class="text-xs text-slate-500">Decided not to sell</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Halusin vain tutustua palveluun</p><p class="text-xs text-slate-500">I only wanted to try the service</p><p class="mt-1"><code class="text-xs">exploring_service</code></p></td><td class="p-3"><code class="text-xs">NOT_SELLING</code></td><td class="p-3"><p>Päätti jättää myymättä</p><p class="text-xs text-slate-500">Decided not to sell</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Jokin muu syy</p><p class="text-xs text-slate-500">Some other reason</p><p class="mt-1"><code class="text-xs">other</code> &middot; text field</p></td><td class="p-3"><code class="text-xs">NOT_SELLING</code></td><td class="p-3"><p>Päätti jättää myymättä</p><p class="text-xs text-slate-500">Decided not to sell</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3" rowspan="4"><p class="font-semibold text-slate-900">5. Olen jo myynyt autoni</p><p class="text-xs text-slate-500">I have already sold my car</p><p class="mt-2"><code class="text-xs">sold_elsewhere</code> &middot; intent <code class="text-xs">sold</code></p><p class="mt-2 text-xs text-slate-600">Step 2: Miten myit autosi?<br><span class="text-slate-500">How did you sell your car?</span></p></td><td class="p-3"><p class="text-slate-900">Myin autoni autoliikkeelle</p><p class="text-xs text-slate-500">I sold my car to a dealership</p><p class="mt-1"><code class="text-xs">sold_to_dealer</code></p></td><td class="p-3"><code class="text-xs">CAR_SOLD</code></td><td class="p-3"><p>Myi auton muuta kautta</p><p class="text-xs text-slate-500">Sold the car another way</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Annoin autoni vaihdossa autoliikkeelle</p><p class="text-xs text-slate-500">I traded my car in at a dealership</p><p class="mt-1"><code class="text-xs">traded_in</code></p></td><td class="p-3"><code class="text-xs">CAR_SOLD</code></td><td class="p-3"><p>Myi auton muuta kautta</p><p class="text-xs text-slate-500">Sold the car another way</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Myin autoni yksityiselle ostajalle</p><p class="text-xs text-slate-500">I sold my car to a private buyer</p><p class="mt-1"><code class="text-xs">sold_private</code></p></td><td class="p-3"><code class="text-xs">CAR_SOLD</code></td><td class="p-3"><p>Myi auton muuta kautta</p><p class="text-xs text-slate-500">Sold the car another way</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3"><p class="text-slate-900">Jollakin muulla tavalla</p><p class="text-xs text-slate-500">Some other way</p><p class="mt-1"><code class="text-xs">other</code> &middot; text field</p></td><td class="p-3"><code class="text-xs">CAR_SOLD</code></td><td class="p-3"><p>Myi auton muuta kautta</p><p class="text-xs text-slate-500">Sold the car another way</p></td><td class="p-3"><span class="font-bold text-red-700">Blocked</span></td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3" rowspan="1"><p class="font-semibold text-slate-900">6. Jokin muu syy</p><p class="text-xs text-slate-500">Some other reason</p><p class="mt-2"><code class="text-xs">other</code> &middot; intent <code class="text-xs">unknown</code></p><p class="mt-2 text-xs text-slate-600">Step 2: Kertoisitko tarkemmin, miksi haluat hylätä tarjouksen?<br><span class="text-slate-500">Could you tell us more about why you want to reject the offer?</span></p></td><td class="p-3 text-slate-600">No follow-up list: a text field, required</td><td class="p-3"><code class="text-xs">OTHER</code></td><td class="p-3"><p>Muu syy</p><p class="text-xs text-slate-500">Other reason</p></td><td class="p-3"><span class="text-slate-700">Allowed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="saved">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">What is saved</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">A proposal. It keeps the field names production's saved feedback already uses, so the back office's rejected-offer and failed-sales views keep reading it, and adds two fields.</p>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
+          <table class="av-table font-dm text-sm">
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>tracking_form_name</code></td><td class="p-3"><code>reject_feedback</code>, as today</td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>form_version</code> <span class="text-xs text-slate-500">new</span></td><td class="p-3"><code>2</code>. Old and new answers then never mix in the same report columns without a way to tell them apart.</td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>intent</code> <span class="text-xs text-slate-500">new</span></td><td class="p-3"><code>sell_now</code> &middot; <code>sell_later</code> &middot; <code>not_selling</code> &middot; <code>sold</code> &middot; <code>unknown</code></td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>rejected_reason</code></td><td class="p-3">Step 1's answer id, e.g. <code>sold_elsewhere</code></td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>dynamic_question</code></td><td class="p-3">Step 2's question as shown, empty for &ldquo;Jokin muu syy&rdquo;</td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>additionalReason</code></td><td class="p-3">Step 2's answer id, e.g. <code>traded_in</code>; empty for &ldquo;Jokin muu syy&rdquo;</td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>otherReasonText</code></td><td class="p-3">The seller's text, only with an &ldquo;other&rdquo; answer</td></tr>
+              <tr class="border-t border-slate-200 align-top"><td class="p-3"><code>reason</code></td><td class="p-3">The stored reason code from the table above; this is what the dealership side reads</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">No longer collected</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>The face rating (<code>StarRating</code>), required today.</li>
+            <li>The price the seller would sell at (after &ldquo;En halua myydä tarjotulla hinnalla&rdquo;).</li>
+            <li>How much more time the seller needs, and the price of a competing trade-in offer.</li>
+            <li>The two-way split of &ldquo;Olen epävarma…&rdquo; by how the offer compares with the estimate.</li>
+          </ul>
+          <p class="mt-3">Worth a check with whoever reads these today (the back office's feedback view shows all of them) before they go.</p>
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Example</p>
+          <pre class="text-xs bg-slate-50 rounded p-3 overflow-x-auto">{
+  "tracking_form_name": "reject_feedback",
+  "form_version": 2,
+  "intent": "sold",
+  "rejected_reason": "sold_elsewhere",
+  "dynamic_question": "Miten myit autosi?",
+  "additionalReason": "traded_in",
+  "otherReasonText": "",
+  "reason": "CAR_SOLD"
+}</pre>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="buyer-side">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">What this means for the dealership side</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6"><b>Not changed in this initiative yet.</b> Listed so the survey and the dealership side change together: everything below reads the one stored reason code, never the survey's own answers.</p>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Where the stored reason is used</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>The rejected tab (&ldquo;Hylätyt&rdquo;)</b> shows the car with &ldquo;Tarjous hylättiin&rdquo; and &ldquo;Syy – &lt;reason&gt;&rdquo;, the dealership-facing label of the code (the &ldquo;Dealership sees&rdquo; column above). With no code it reads &ldquo;Hylkäsi tarjoukset ilman syytä&rdquo;.</li>
+            <li><b>The final offer.</b> The highest bidder may make one final offer after a rejection unless the code is <b>sold (<code>CAR_SOLD</code>), traded in (<code>GIVEN_IN_EXCHANGE</code>) or not selling (<code>NOT_SELLING</code>)</b>. Today those come from &ldquo;Olen jo myynyt autoni.&rdquo; and &ldquo;En ollut myymässä autoani.&rdquo;. The same three codes decide five things: whether the dealership may send the final offer, whether the car shows as a final-offer task, whether the card offers &ldquo;Lähetä viimeinen tarjous&rdquo;, which tab the car is filed under for the top bidder, and the push notification's &ldquo;Tee tarjous&rdquo; action.</li>
+            <li><b>&ldquo;Call the seller&rdquo;</b> on the older rejected card, and the &ldquo;callable&rdquo; flag dealerships can filter on, each use their own list of codes (see issue 4 below).</li>
+            <li><b>The text the seller typed</b> is shown to the dealership, on the older rejected card, when the code is &ldquo;other&rdquo; (<code>OTHER</code>) or &ldquo;more time&rdquo; (<code>NEED_MORE_TIME</code>).</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">What moves with the new answers</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>The final offer keeps working only through the mapping.</b> &ldquo;Olen jo myynyt autoni&rdquo; has to keep storing a sold code and &ldquo;En ole myymässä autoani lainkaan&rdquo; the not-selling code. If the new ids were stored as they are, no code would match and <b>every rejected car, sold ones included, would be open to a final offer</b>.</li>
+            <li><b>Keeping the car for now moves from &ldquo;allowed&rdquo; to &ldquo;blocked&rdquo;.</b> Today &ldquo;En voi myydä autoani juuri nyt → Haluan pitää autoni toistaiseksi&rdquo; stores &ldquo;more time&rdquo;, which allows a final offer. The closest new answer, &ldquo;Tilanteeni muuttui, ja tarvitsen nykyistä autoani sittenkin&rdquo;, sits under &ldquo;not selling&rdquo; and blocks it. A decision for the PM.</li>
+            <li><b>A better offer elsewhere</b> is a top-level answer today and a follow-up under the price in the new model. The proposal keeps its own code for the two better-offer answers, so nothing changes for the dealership (both codes read &ldquo;Liian suuri hintaero&rdquo; there).</li>
+            <li><b>&ldquo;Olen epävarma kaupanteosta&rdquo; means something else than today's &ldquo;unsure&rdquo;</b>: the deal itself, not the price. The closest code is labelled &ldquo;Myyjä epäröi myyntiä tällä hinnalla&rdquo; for the dealership, which no longer fits, and it hides &ldquo;call the seller&rdquo;, though a call is what an unsure seller may need most.</li>
+            <li><b>A trade-in could finally be told apart.</b> Today &ldquo;Tein vaihtokaupan autosta.&rdquo; is stored as sold, so the dealership label &ldquo;Antoi auton vaihdossa&rdquo; never shows. Storing the trade-in code for &ldquo;Annoin autoni vaihdossa autoliikkeelle&rdquo; would show it and still block the final offer.</li>
+            <li><b>Typed text reaches more answers.</b> Every reason but one now has an &ldquo;other&rdquo; with a text field. Which of those texts a dealership may read, and whether the seller should be told, is open.</li>
+            <li><b>Dealerships see no more detail than today</b> (one label). Showing the follow-up, e.g. &ldquo;Myi auton yksityiselle&rdquo;, would be dealership-side design work of its own.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="issues">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Issues found in production's logic</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">Found while reading production's code (build of 9 December 2026) for this survey. Issues 1 to 4 are there today, with or without the new survey; 5 to 7 come with it. Marked &ldquo;to confirm&rdquo; where the effect depends on timing a developer should check.</p>
+      <ol class="max-w-4xl space-y-4 font-dm text-sm leading-6 text-slate-800 list-decimal pl-5">
+        <li><b>The reason is saved after the rejection, separately, and a failed save is ignored.</b> The rejection goes first; the survey's answers follow in a second request once it has succeeded, and if that request fails nothing is shown or retried. Until it lands, or for good if it fails, the offer has no reason: the dealership reads &ldquo;Hylkäsi tarjoukset ilman syytä&rdquo; and a final offer is allowed, even for a car the seller said is sold.</li>
+        <li><b>The push notification ignores the reason.</b> When the highest offer is rejected, the dealership gets a push (&ldquo;Tarjouksesi on hylätty&rdquo;) with a &ldquo;Tee tarjous&rdquo; action for a final offer unless the reason blocks it. It is sent before the reason exists (issue 1), and it looks for the reason on the car's listing, where it is never stored (it is stored on the offer). So the action is offered for every rejected highest offer. A dealership that follows it for a sold car is refused with &ldquo;Myyjä ilmoitti että auto ei ole enää myynnissä&rdquo;.</li>
+        <li><b>Saving the reason does not refresh the dealership listings' search data</b> (to confirm). The rejection refreshes it at once, before the reason exists, and the reason is then written without triggering another refresh. What the listings take from that data (which tab the top bidder sees the car under, whether it counts as callable) can keep the &ldquo;no reason&rdquo; state until something else refreshes the car. The final-offer task created after a rejection is checked in the background and can likewise run before or after the reason lands (to confirm).</li>
+        <li><b>Three lists of codes disagree.</b> The final offer is blocked for sold, traded in and not selling. &ldquo;Call the seller&rdquo; on the older rejected card is hidden for sold, traded in and unsure, so a dealership may call a seller who said they are not selling, but not one who is unsure. The &ldquo;callable&rdquo; flag allows price, other, distance, more time and no reason, so a better offer elsewhere and unsure are not callable there either.</li>
+        <li><b>The rating is required by the server.</b> The saved feedback is refused without a rating for this form. The new survey has none, so unless that requirement goes with it, every save fails silently (issue 1) and <b>no reason is stored at all</b>: every rejected car would be open to a final offer and show &ldquo;ilman syytä&rdquo;.</li>
+        <li><b>A marketing conversion keys on today's price answer.</b> A conversion event fires when a seller rejects, on price, an offer close to their asking price. It matches today's answer id &ldquo;En halua myydä tarjotulla hinnalla.&rdquo; exactly, so with the new ids it stops firing unless it is pointed at &ldquo;Tarjottu hinta on liian alhainen&rdquo; (and it is decided whether the two better-offer follow-ups count).</li>
+        <li><b>The back office's reports print the stored ids.</b> The failed-sales and rejected-offer views show the answer ids with underscores removed, and the feedback view also lists the face rating, the counter price and the competing price, which go. New and old ids will share those columns; the proposed <code>form_version</code> lets them be told apart.</li>
+      </ol>
+      <p class="font-dm text-xs leading-5 text-slate-600 max-w-4xl mt-6">Also today, not an error but worth knowing: after &ldquo;En voi myydä autoani juuri nyt&rdquo; the seller's follow-up answer is copied into the free-text field, so a dealership that opens the reason reads the seller's picked answer as if typed. Business sellers have their own form and are not affected.</p>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="tasks">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Who does what</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">Goals and what &ldquo;done&rdquo; means. How to build it is the team's call.</p>
+      <div class="grid lg:grid-cols-3 gap-5 items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Developers</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>The survey</b> as in <a class="text-av-blue underline" href="#design">The design</a>, with the copy below. Done: the prototype's behaviour, keyboard included.</li>
+            <li><b>A rejection never ends up without its reason.</b> Done: the reason is stored before anything on the dealership side reads it, and a failed save is not silent (issues 1 and 3).</li>
+            <li><b>The server accepts the new form</b>: no rating required for it, the new ids and <code>intent</code> accepted. Done: a v2 answer saves (issue 5).</li>
+            <li><b>The stored reason follows the agreed mapping.</b> Done: every row of the answers table stores its agreed code; the final offer is blocked for sold and not selling, as today.</li>
+            <li><b>The push notification reads the reason where it is stored</b> (issue 2).</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">PM</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>Agree the mapping</b>, in particular: does keeping the car for now block a final offer, and does a trade-in get its own code.</li>
+            <li><b>Decide the three code lists</b> (issue 4): who a dealership may send a final offer to, and who it may call.</li>
+            <li><b>Which typed texts dealerships may read</b>, and whether the seller is told.</li>
+            <li><b>Ship as an A/B test or replace</b>, and what is read from it.</li>
+            <li><b>The marketing conversion</b> (issue 6): which answers count as a price rejection.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
+          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Design</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><b>Copy review</b> against the terminology table (open question 1) and approval.</li>
+            <li><b>The dealership side</b>, in its own ticket, once the mapping is agreed: the rejected tab's reason labels and anything that shows more than one label.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="open-questions">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Open questions</h2>
+      <ol class="max-w-3xl space-y-3 font-dm text-sm leading-6 text-slate-800 list-decimal pl-5">
+        <li><b>&ldquo;Tarjottu hinta on liian alhainen&rdquo;</b> calls an offer a price. AutoVex's C2B terminology uses &ldquo;Tarjous&rdquo; for an offer received and rules out &ldquo;Hinta&rdquo; for it, so the answer and its follow-up (&ldquo;Mihin verrattuna hinta on liian alhainen?&rdquo;) may want &ldquo;tarjous&rdquo;. Kept as the PM wrote it until decided.</li>
+        <li><b>The mapping</b> in the answers table, the two cases in &ldquo;What moves with the new answers&rdquo; first.</li>
+        <li><b>Typed text and the dealership</b>: shown, hidden, or shown with a line telling the seller.</li>
+        <li><b>The 150-character limit</b> is production's text field's; the PM's model set none.</li>
+        <li><b>The data that goes</b> (&ldquo;No longer collected&rdquo;): is any of it read today?</li>
+      </ol>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="copy">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">Copy</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">Every string, as the prototype shows it. Finnish is the PM's draft; the English is a reading aid. The buttons (&ldquo;Hylkää tarjous&rdquo;, &ldquo;Takaisin&rdquo;) and the thank-you screen are production's.</p>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
+        <table class="av-table font-dm text-sm">
+          <thead><tr><th>Finnish</th><th>English (reading aid)</th><th>Where</th></tr></thead>
+          <tbody>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Mikä on tärkein syy siihen, että haluat hylätä tarjouksen?</td><td class="p-3 text-slate-500">What is the main reason you want to reject the offer?</td><td class="p-3 text-slate-600">Step 1 title</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Vaihe 1/2</td><td class="p-3 text-slate-500">Step 1/2</td><td class="p-3 text-slate-600">Step 1, under the title</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Tarjottu hinta on liian alhainen</td><td class="p-3 text-slate-500">The price offered is too low</td><td class="p-3 text-slate-600">Step 1 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Olen epävarma kaupanteosta</td><td class="p-3 text-slate-500">I am unsure about making the deal</td><td class="p-3 text-slate-600">Step 1 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Haluan myydä autoni, mutten vielä</td><td class="p-3 text-slate-500">I want to sell my car, but not yet</td><td class="p-3 text-slate-600">Step 1 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">En ole myymässä autoani lainkaan</td><td class="p-3 text-slate-500">I am not selling my car at all</td><td class="p-3 text-slate-600">Step 1 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Olen jo myynyt autoni</td><td class="p-3 text-slate-500">I have already sold my car</td><td class="p-3 text-slate-600">Step 1 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Jokin muu syy</td><td class="p-3 text-slate-500">Some other reason</td><td class="p-3 text-slate-600">Step 1 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Vaihe 2/2</td><td class="p-3 text-slate-500">Step 2/2</td><td class="p-3 text-slate-600">Step 2, under the title</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Mihin verrattuna hinta on liian alhainen?</td><td class="p-3 text-slate-500">Too low compared with what?</td><td class="p-3 text-slate-600">Step 2 title after &ldquo;Tarjottu hinta on liian alhainen&rdquo;</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Omaan arviooni autoni arvosta</td><td class="p-3 text-slate-500">My own estimate of my car’s value</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Vastaavien autojen hintoihin netissä, esim. Nettiautossa</td><td class="p-3 text-slate-500">Prices of similar cars online, e.g. on Nettiauto</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Autoliikkeen tekemään parempaan tarjoukseen</td><td class="p-3 text-slate-500">A better offer from a dealership</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Yksityisen ostajan tekemään parempaan tarjoukseen</td><td class="p-3 text-slate-500">A better offer from a private buyer</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Jäljellä olevaan autolainaani</td><td class="p-3 text-slate-500">My remaining car loan</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Siihen, mitä olen hiljattain käyttänyt autoni huoltoon tai varusteisiin</td><td class="p-3 text-slate-500">What I have recently spent on servicing or equipment for my car</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Johonkin muuhun</td><td class="p-3 text-slate-500">Something else</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Mikä kaupanteossa mietityttää sinua?</td><td class="p-3 text-slate-500">What about the deal is on your mind?</td><td class="p-3 text-slate-600">Step 2 title after &ldquo;Olen epävarma kaupanteosta&rdquo;</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">En tiedä, mihin sitoudun hyväksymällä tarjouksen</td><td class="p-3 text-slate-500">I do not know what I commit to by accepting the offer</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">En tiedä, miten jäljellä oleva autolainani hoidetaan</td><td class="p-3 text-slate-500">I do not know how my remaining car loan is handled</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Olen epävarma auton luovutuksesta tai kuljetuksesta</td><td class="p-3 text-slate-500">I am unsure about the handover or transport of the car</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Olen epävarma maksun saamisesta tai kaupan turvallisuudesta</td><td class="p-3 text-slate-500">I am unsure about getting paid or about the safety of the deal</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Olen epävarma kaupan paperitöistä, kuten omistajanvaihdoksesta</td><td class="p-3 text-slate-500">I am unsure about the paperwork, such as the change of ownership</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Jokin muu syy</td><td class="p-3 text-slate-500">Some other reason</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Miksi haluat myydä autosi vasta myöhemmin?</td><td class="p-3 text-slate-500">Why do you want to sell your car only later?</td><td class="p-3 text-slate-600">Step 2 title after &ldquo;Haluan myydä autoni, mutten vielä&rdquo;</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">En ole vielä löytänyt seuraavaa autoani</td><td class="p-3 text-slate-500">I have not found my next car yet</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Seuraavaa autoani ei ole vielä toimitettu</td><td class="p-3 text-slate-500">My next car has not been delivered yet</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Ennen autosta kokonaan luopumista tarvitsen nykyistä autoani vielä hetken</td><td class="p-3 text-slate-500">Before giving up the car for good, I still need my current car for a while</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Jokin muu syy</td><td class="p-3 text-slate-500">Some other reason</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Miksi et ole myymässä autoasi?</td><td class="p-3 text-slate-500">Why are you not selling your car?</td><td class="p-3 text-slate-600">Step 2 title after &ldquo;En ole myymässä autoani lainkaan&rdquo;</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Tilanteeni muuttui, ja tarvitsen nykyistä autoani sittenkin</td><td class="p-3 text-slate-500">My situation changed, and I need my current car after all</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Puolisoni tai auton toinen omistaja ei halua myydä autoa</td><td class="p-3 text-slate-500">My spouse or the car’s other owner does not want to sell the car</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Halusin vain selvittää autoni arvon</td><td class="p-3 text-slate-500">I only wanted to find out my car’s value</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Halusin vain tutustua palveluun</td><td class="p-3 text-slate-500">I only wanted to try the service</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Jokin muu syy</td><td class="p-3 text-slate-500">Some other reason</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Miten myit autosi?</td><td class="p-3 text-slate-500">How did you sell your car?</td><td class="p-3 text-slate-600">Step 2 title after &ldquo;Olen jo myynyt autoni&rdquo;</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Myin autoni autoliikkeelle</td><td class="p-3 text-slate-500">I sold my car to a dealership</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Annoin autoni vaihdossa autoliikkeelle</td><td class="p-3 text-slate-500">I traded my car in at a dealership</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Myin autoni yksityiselle ostajalle</td><td class="p-3 text-slate-500">I sold my car to a private buyer</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Jollakin muulla tavalla</td><td class="p-3 text-slate-500">Some other way</td><td class="p-3 text-slate-600">Step 2 answer</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Kertoisitko tarkemmin, miksi haluat hylätä tarjouksen?</td><td class="p-3 text-slate-500">Could you tell us more about why you want to reject the offer?</td><td class="p-3 text-slate-600">Step 2 title after &ldquo;Jokin muu syy&rdquo;</td></tr>
+<tr class="border-t border-slate-200 align-top"><td class="p-3 text-slate-900">Kerro tarkemmin</td><td class="p-3 text-slate-500">Tell us more</td><td class="p-3 text-slate-600">Label of the text field under a step-2 &ldquo;other&rdquo; answer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -134,3 +134,28 @@ modal and the reject flow.
 - **Last checked:** staging, 2026-11-27, present
 - **Next step:** Find the element that sets the 364px minimum (start with the offer cards and the auction chart) and let it shrink. Small dev ticket.
 - **Touches:** OP routing, any initiative that adds a block to the decision page
+
+### DEC-18 · The reject reason is saved after the rejection, and dealership features run before it lands
+- **Status:** Open · **Type:** Defect · **Severity:** Medium
+- **Where:** Consumer reject flow on the decision page, and what the dealership holding the highest offer sees after it
+- **Found:** 2026-12-15, reading prod for the Decision rejection survey initiative
+- **Evidence:**
+  - `OfferActions.vue` rejects every offer first, then posts the survey to `offers/{id}/nps-tracking`; a failure there is swallowed. Until it lands, or for good if it fails, the offer's `negotiations_rejected_reason` is empty: the dealership reads "Hylkäsi tarjoukset ilman syytä" and a final offer is allowed even for a car the seller said is sold.
+  - `RejectAllOffers` dispatches `PushRejectedOfferToDealer` and refreshes the search index before the reason exists. `NpsTrackingService` then writes the reason with a query-builder update, which fires no model events, so the index is not refreshed again (to confirm what that leaves wrong in the dealership's tabs). The queued `CreateOfferRejectionBuyerRequirements` can run before or after the reason lands.
+  - `PushRejectedOfferToDealer::dealerCanMakeFinalOffer()` reads `negotiations_rejected_reason` from the tender request, but the column exists only on `tender_offers`, so it is always empty: the push's "Tee tarjous" final-offer action is offered for every rejected highest offer, and following it for a sold car ends in "Myyjä ilmoitti että auto ei ole enää myynnissä".
+- **Last checked:** prod snapshot 2026-12-09, present
+- **Next step:** Store the reason with the rejection (or before anything on the dealership side reads it) and read it from the offer in the push. Dev ticket; listed on the Decision rejection survey spec as issues 1 to 3.
+- **Touches:** Decision rejection survey
+
+### DEC-19 · Three lists of reject reasons disagree on the dealership side
+- **Status:** Open · **Type:** Defect · **Severity:** Low
+- **Where:** Dealership's rejected cars: final offer, "call the seller", the callable flag, and the reason label
+- **Found:** 2026-12-15, reading prod for the Decision rejection survey initiative
+- **Evidence:**
+  - Final offer is blocked for `CAR_SOLD`, `GIVEN_IN_EXCHANGE`, `NOT_SELLING` (`config/offers.php`, `TenderRequestPolicy`, `TenderRequestOfferHelper::offersInRejected`, `RetrievesTenderRequestsRequiringBuyerAction`).
+  - `RejectedTeaser.vue` hides "call the seller" for `CAR_SOLD`, `GIVEN_IN_EXCHANGE`, `IM_NOT_SURE_ABOUT_OFFER`, so a seller who is not selling can be called and an unsure one cannot.
+  - `callableOffersInRejected` allows only `PRICE_DIFFERENCE_TOO_BIG`, `OTHER`, `DISTANCE`, `NEED_MORE_TIME` and none.
+  - Labels: `I_HAVE_A_BETTER_OFFER` reads "Liian suuri hintaero", the same as a price rejection. The seller form never stores `GIVEN_IN_EXCHANGE` ("Tein vaihtokaupan autosta." is stored as `CAR_SOLD`).
+- **Last checked:** prod snapshot 2026-12-09, present
+- **Next step:** A PM decision on who may get a final offer and a call, then one list. Comes up with the Decision rejection survey's reason mapping.
+- **Touches:** Decision rejection survey

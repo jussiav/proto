@@ -190,6 +190,57 @@ window.DECISION_I18N = {
     'Muu syy':                               'Other reason',
     'Kiitos kun käytit palveluamme!':        'Thank you for using our service!',
 
+    /* Decision rejection survey v1 (Timo's copy, a draft) */
+    'Mikä on tärkein syy siihen, että haluat hylätä tarjouksen?':
+      'What is the main reason you want to reject the offer?',
+    'Tarjottu hinta on liian alhainen':      'The price offered is too low',
+    'Olen epävarma kaupanteosta':            'I am unsure about making the deal',
+    'Haluan myydä autoni, mutten vielä':     'I want to sell my car, but not yet',
+    'En ole myymässä autoani lainkaan':      'I am not selling my car at all',
+    'Olen jo myynyt autoni':                 'I have already sold my car',
+    'Jokin muu syy':                         'Some other reason',
+    'Mihin verrattuna hinta on liian alhainen?': 'Too low compared with what?',
+    'Omaan arviooni autoni arvosta':         'My own estimate of my car’s value',
+    'Vastaavien autojen hintoihin netissä, esim. Nettiautossa':
+      'Prices of similar cars online, e.g. on Nettiauto',
+    'Autoliikkeen tekemään parempaan tarjoukseen': 'A better offer from a dealership',
+    'Yksityisen ostajan tekemään parempaan tarjoukseen': 'A better offer from a private buyer',
+    'Jäljellä olevaan autolainaani':         'My remaining car loan',
+    'Siihen, mitä olen hiljattain käyttänyt autoni huoltoon tai varusteisiin':
+      'What I have recently spent on servicing or equipment for my car',
+    'Johonkin muuhun':                       'Something else',
+    'Mikä kaupanteossa mietityttää sinua?':  'What about the deal is on your mind?',
+    'En tiedä, mihin sitoudun hyväksymällä tarjouksen':
+      'I do not know what I commit to by accepting the offer',
+    'En tiedä, miten jäljellä oleva autolainani hoidetaan':
+      'I do not know how my remaining car loan is handled',
+    'Olen epävarma auton luovutuksesta tai kuljetuksesta':
+      'I am unsure about the handover or transport of the car',
+    'Olen epävarma maksun saamisesta tai kaupan turvallisuudesta':
+      'I am unsure about getting paid or about the safety of the deal',
+    'Olen epävarma kaupan paperitöistä, kuten omistajanvaihdoksesta':
+      'I am unsure about the paperwork, such as the change of ownership',
+    'Miksi haluat myydä autosi vasta myöhemmin?': 'Why do you want to sell your car only later?',
+    'En ole vielä löytänyt seuraavaa autoani': 'I have not found my next car yet',
+    'Seuraavaa autoani ei ole vielä toimitettu': 'My next car has not been delivered yet',
+    'Ennen autosta kokonaan luopumista tarvitsen nykyistä autoani vielä hetken':
+      'Before giving up the car for good, I still need my current car for a while',
+    'Miksi et ole myymässä autoasi?':        'Why are you not selling your car?',
+    'Tilanteeni muuttui, ja tarvitsen nykyistä autoani sittenkin':
+      'My situation changed, and I need my current car after all',
+    'Puolisoni tai auton toinen omistaja ei halua myydä autoa':
+      'My spouse or the car’s other owner does not want to sell the car',
+    'Halusin vain selvittää autoni arvon':   'I only wanted to find out my car’s value',
+    'Halusin vain tutustua palveluun':       'I only wanted to try the service',
+    'Miten myit autosi?':                    'How did you sell your car?',
+    'Myin autoni autoliikkeelle':            'I sold my car to a dealership',
+    'Annoin autoni vaihdossa autoliikkeelle': 'I traded my car in at a dealership',
+    'Myin autoni yksityiselle ostajalle':     'I sold my car to a private buyer',
+    'Jollakin muulla tavalla':               'Some other way',
+    'Kertoisitko tarkemmin, miksi haluat hylätä tarjouksen?':
+      'Could you tell us more about why you want to reject the offer?',
+    'Kerro tarkemmin':                       'Tell us more',
+
     /* The page's own footer — decision.html inlines it rather than using
        layout.js, so these three carry no `data-i18n` key and only this
        dictionary reaches them. */
@@ -241,19 +292,38 @@ window.DECISION_I18N = {
     'Opastuksen vaiheet':                    'Guide steps',
     'Takaisin':                              'Back',
     /* Decision onboarding v2 */
-    'Käydään ensin lyhyesti läpi, miten päätössivu toimii.':
-      'First, a quick look at how the decision page works.',
-    'Näet sivulla yhden tai kaksi korkeinta tarjousta.': 'The page shows the one or two highest offers.',
-    'Korkeimmalle tarjoajalle voit myös tehdä vastatarjouksen.':
-      'You can also make a counter offer to the highest bidder.',
-    'Jos autossasi on loppuvelkaa, autoliike maksaa sen rahoitusyhtiölle kauppahinnasta.':
-      'If your car has a remaining loan, the dealership pays it to the finance company out of the sale price.',
-    'Korkein tarjous voimassa':              'Highest offer still valid',
-    'Vastatarjouksen voit tehdä korkeimmalle tarjoajalle.':
-      'You can make a counter offer to the highest bidder.',
+    'Käydään ensin lyhyesti läpi, miten tästä edetään.':
+      'First, a quick look at how things go from here.',
+    'Näet korkeimman tarjouksen, jonka autosi sai.': 'You see the highest offer your car received.',
+    'Tarjouksessa näkyy, noutaako autoliike auton vai toimitatko sen liikkeeseen.':
+      'The offer shows whether the dealership collects the car or you deliver it to the dealership.',
+    'Näet myös, kuinka kauan tarjous on voimassa.': 'You also see how long the offer is valid.',
+    'Jos teet vastatarjouksen':              'If you make a counter offer',
+    'Voit tehdä sen korkeimmalle tarjoajalle.': 'You can make it to the highest bidder.',
     'Korkein tarjous pysyy voimassa, vaikka tekisit vastatarjouksen.':
       'The highest offer stays valid even if you make a counter offer.',
+    'Jos autoliike hyväksyy vastatarjouksesi, kaupat syntyvät.':
+      'If the dealership accepts your counter offer, the sale is made.',
     'Voit tehdä enintään kaksi vastatarjousta.': 'You can make at most two counter offers.',
+    'Korkein tarjous pysyy voimassa':        'The highest offer stays valid',
+    'Kauppa etenee autoliikkeen kanssa.':    'The sale continues with the dealership.',
+    'Autoliike ottaa sinuun yhteyttä.':      'The dealership contacts you.',
+    'Sovitte yhdessä auton luovutuksesta, aikataulusta, kauppasopimuksesta ja maksusta.':
+      'Together you agree on the handover of the car, the schedule, the purchase agreement and the payment.',
+    'Mahdollisen loppuvelan autoliike hoitaa puolestasi kauppahinnasta.':
+      'The dealership settles any remaining loan for you out of the sale price.',
+    /* Decision onboarding, variant 4 (Claude's draft). */
+    'Mitä tapahtuu seuraavaksi?':            'What happens next?',
+    'Tutustu tarjoukseen':                   'Look at the offer',
+    'Näet korkeimman tarjouksen ja sen, kuinka kauan se on voimassa.':
+      'You see the highest offer and how long it is valid.',
+    'Jos teet vastatarjouksen, korkein tarjous pysyy silti voimassa.':
+      'If you make a counter offer, the highest offer still stays valid.',
+    'Autoliike ottaa sinuun yhteyttä':       'The dealership contacts you',
+    'Auton luovutus':                        'Handover of the car',
+    'Autoliike noutaa auton sovittuna päivänä.': 'The dealership collects the car on the agreed day.',
+    'Toimitat auton liikkeeseen sovittuna päivänä.': 'You deliver the car to the dealership on the agreed day.',
+    'Luovutat auton sovittuna päivänä.':     'You hand over the car on the agreed day.',
 
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */

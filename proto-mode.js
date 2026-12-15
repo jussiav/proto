@@ -211,12 +211,20 @@
       spec: null,
       prodArm: 'control'
     },
-    /* No spec page yet (ideation): v1 is the PM's sketch, a three-step
-       onboarding in place of the decision page's warm-up card. */
+    /* Ideation: v1 is the PM's sketch, a three-step onboarding in place of
+       the decision page's warm-up card; v2 iterates it; v4 is one screen. */
     {
       slug: 'decision-onboarding',
       name: 'Decision onboarding',
-      spec: null,
+      spec: 'design-specs/decision-onboarding.html',
+      prodArm: 'control'
+    },
+    /* Ideation: v1 is the PM's two-step reject survey in place of
+       production's one-page survey on the decision page. */
+    {
+      slug: 'decision-rejection-survey',
+      name: 'Decision rejection survey',
+      spec: 'design-specs/decision-rejection-survey.html',
       prodArm: 'control'
     }
   ];
