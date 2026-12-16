@@ -1,10 +1,9 @@
-/* Decision onboarding, variant 4: VWO front-end test snippet for the consumer
- * decision page (autovex.fi/decision/<id>). Covers the first-visit warm-up card
- * with three full-screen slides and closes through the card's own "Katso
- * tulokset" button, so production records the visit exactly as it does today.
+/* Decision onboarding, variant 4: for the prototype only. The VWO test runs
+ * decision-onboarding-v5.js, never this file.
  *
- * Source of truth: design-specs/decision-onboarding.html#build. The
- * prototype's decision page runs this exact file for the arm.
+ * Covers the first-visit warm-up card with three full-screen slides and closes
+ * through the card's own "Katso tulokset" button, so production records the
+ * visit exactly as it does today.
  */
 (function () {
   // VWO runs the code again on every in-app page change. The first run keeps

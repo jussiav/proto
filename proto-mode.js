@@ -213,8 +213,8 @@
     },
     /* v1 is the PM's sketch, a three-step onboarding in place of the decision
        page's warm-up card; v3 is a full-screen version over the page; v4 is
-       v3's design with v1's content structure, and the one that goes to a VWO
-       test. */
+       v3's design with v1's content structure; v5 is v4 with the texts as bullet
+       points, specified for a VWO test. */
     {
       slug: 'decision-onboarding',
       name: 'Decision onboarding',

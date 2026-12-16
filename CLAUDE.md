@@ -951,7 +951,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 | DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
-| Decision onboarding | **`v4` is the next step: a VWO (Wingify) A/B test against the warm-up card, staging first** (2026-12-16; build brief on the spec, snippets `vwo/decision-onboarding-v4.js` and `-baseline.js`; five decisions by Timo and Ops block production). Started 2026-12-11 from Timo's Slack thread: an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v3` (2026-12-15) is three full-screen slides from Jussi's brief, one topic each, a grey × to skip. **`v4`** (2026-12-16) is `v3`'s design with Timo's content, after his feedback on `v3`: the results, counter offers, accepting last. The earlier `v2` and `v4` left the prototype on 2026-12-15 (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` (runs `vwo/decision-onboarding-v4.js`) | `design-specs/decision-onboarding.html` |
+| Decision onboarding | **`v5` is the next step once Timo agrees: a VWO (Wingify) A/B test against the warm-up card, staging first** (2026-12-16; build brief on the spec, snippets `vwo/decision-onboarding-v5.js` and `-baseline.js`; five decisions by Timo and Ops block production). `v4` was the brief for half a day and must not be built. Started 2026-12-11 from Timo's Slack thread: an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v3` (2026-12-15) is three full-screen slides from Jussi's brief, one topic each, a grey × to skip. **`v4`** (2026-12-16) is `v3`'s design with Timo's content, after his feedback on `v3`: the results, counter offers, accepting last. **`v5`** (2026-12-16) is `v4` with its texts as bullet points, after Timo's next feedback. The earlier `v2` and `v4` left the prototype on 2026-12-15 (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` (runs `vwo/decision-onboarding-v5.js`) | `design-specs/decision-onboarding.html` |
 | Decision rejection survey | **Ideation** (2026-12-15, Timo's artifact "Offer rejection survey"): `v1` replaces the reject flow's survey step with Timo's two-step model (main reason, then one follow-up; "other" opens a text field), in prod components, no face rating. The last pick enables prod's red "Hylkää tarjous" rather than submitting (Jussi). Re-picking the selected answer moves on (Jussi's fix to the artifact). Dealership side unchanged: it reads one stored reason code, and the final offer depends on it | `decision-rejection-survey` | `control` | `control` | `decision.html` | `design-specs/decision-rejection-survey.html` |
 
 **Completed initiatives:**
@@ -5495,7 +5495,7 @@ weeks) without a login, and `control` does the same.
   runs, the page's `initiatives` declaration and the registry entry, and move
   the row to Completed initiatives.
 
-## Decision onboarding — `v4`, VWO test, staging first
+## Decision onboarding — `v5`, VWO test, staging first
 
 Started 2026-12-11 from Timo's (PM) Slack thread: replace the decision page's
 warm-up card with an onboarding that tells the seller how the offers work, what
@@ -5595,7 +5595,8 @@ treat it as a platform for content tests.
     `textContent` swap back to a known string.
   - Measured: 700px frame with 50px above and below at 1280×800; at
     375×667 the illustrations are 241–349px; at 360×640 214–322px.
-- **`v4`** (2026-12-16): `v3`'s frame with Timo's content structure. His
+- **`v4`** (2026-12-16, an earlier version since `v5`; its facts and order
+  still hold): `v3`'s frame with Timo's content structure. His
   feedback on `v3`: the design is good, but the content should explain which
   actions are available after the onboarding, what each one means, and answer
   the fears we know of. Jussi largely agrees. Drawn by its VWO snippet, not
@@ -5635,10 +5636,34 @@ treat it as a platform for content tests.
   - **Ops to confirm:** that the car stays with the seller until the agreed
     day, and the loan line. The rest of the copy is approved (Jussi,
     2026-12-16).
+- **`v5`** (2026-12-16, the test's variant): Timo asked for bullets or icons, because each
+  slide's two or three points were baked into one paragraph and the
+  illustration was easier to spot than the message. `v4`'s order and facts,
+  split: a short headline, then points with a bold lead and an optional line
+  under it (`MNumberedSteps`' title and description, without numbers, which
+  would clash with the "1/3" count). **Layout** (Jussi, 2026-12-16): logo and
+  text left-aligned; lead 16/20 and detail 14/20, 16/24 both from 768px wide
+  when the window is also 720px tall; the illustration takes all the room
+  left, at most 448px wide in an 800px frame. **The buttons must be visible on
+  a phone while the browser shows its bars**, so the frame's height is `svh`
+  based (the height with bars), never the full screen's. All slides share one
+  grid whose text row is as tall as the longest text, so the illustration and
+  the headline never move between slides. **The "1/3" count sits above the
+  headline, left-aligned, at every size** (Jussi), so nothing is below the
+  buttons. Under 480px of height the illustration goes, under 400px (a phone
+  held sideways) the gaps tighten. Measured at visible heights from 320 × 460
+  up and sideways from 667 × 320: no scrolling; not yet seen in real Safari
+  (the simulator needs a full Xcode). In dev mode the prototype bar lies over
+  the bottom 30px, so `decision.html` ends the `v3`-`v5` screens above it:
+  measure with the bar both on and off. The loan lead is only "Jos autossa on loppuvelkaa": a
+  lead saying the dealership pays the loan, scanned alone, reads as money on
+  top of the price. Plain list dots; icons from the sprite are an idea for
+  later, and Jussi picks them. Its own snippet, `vwo/decision-onboarding-v5.js`,
+  with `v4`'s logic. `v4`'s file stays for the prototype only, and says so.
 - **The VWO test** (2026-12-16, Jussi: Timo builds it in Wingify with his own
   Claude, on staging first, then retargets it to production). The snippets ARE
   the implementation, as for Seller protection: `decision.html` loads
-  `vwo/decision-onboarding-v4.js` from `<head>` for `v4`. **Edit the snippet,
+  `vwo/decision-onboarding-v5.js` from `<head>` for `v5`. **Edit the snippet,
   never a proto copy**, then run `node bin/vwo-spec-sync.mjs`.
   - **A layer on `body`, not a change to the card.** Production redraws the
     warm-up card every time the seller returns to the tab (`refetch` on
@@ -5661,7 +5686,7 @@ treat it as a platform for content tests.
     so the developers must not delete it while the test runs.
   - **Checked on production's real `C2BDecision.vue`** (2026-12-16, snapshot
     2026-12-09): Business's engine copied to a scratch folder with a C2B
-    fixture, headless Chrome, 51 checks, plus runs together with the other
+    fixture, headless Chrome, `v5` with 53 checks, plus runs together with the other
     tests' snippets. Not checked: VWO itself, staging data, Safari.
   - **Clashes:** Seller protection (#119) none on the page, both measure
     accepted offers; Nettiauto `v6` (#121) real, its warm-up note ends up
@@ -5673,7 +5698,7 @@ treat it as a platform for content tests.
   earlier versions. **Each decision card ends in "Decision: open"; write the
   answer there when Timo or Ops gives it**, and change its chip. Previews are
   iframes of `design-specs/decision-onboarding-preview.html` (production's
-  trimmed warm-up DOM running the snippet; `?variant=v4&slide=2`). **No change
+  trimmed warm-up DOM running the snippet; `?variant=v5&slide=2`). **No change
   log, no result figures, no closing-call figure.** Its copy table is static
   (the sync rule).
 - **Not decided** (the spec's five): run beside Seller protection or wait, the

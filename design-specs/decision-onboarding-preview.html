@@ -29,12 +29,13 @@
     }
   </script>
   <script src="../tw-tokens.js"></script>
-  <!-- ?variant=v4 runs the build snippet on this page, exactly as VWO would on
+  <!-- ?variant=v4 (or v5) runs the build snippet on this page, exactly as VWO would on
        the decision page. ?slide=2 or 3 opens it on that slide. Without a
        variant the page shows production's warm-up card. -->
   <script>
     (function () {
-      if (new URLSearchParams(location.search).get('variant') === 'v4') document.write('<script src="../vwo/decision-onboarding-v4.js"><\/script>');
+      var variant = new URLSearchParams(location.search).get('variant');
+      if (variant === 'v4' || variant === 'v5') document.write('<script src="../vwo/decision-onboarding-' + variant + '.js"><\/script>');
     }());
   </script>
   <style>
@@ -79,9 +80,10 @@
       });
 
       var target = Number(query.get('slide'));
-      if (query.get('variant') !== 'v4' || !(target > 1)) return;
+      var snippet = { v4: 'do4', v5: 'do5' }[query.get('variant')];
+      if (!snippet || !(target > 1)) return;
       var timer = setInterval(function () {
-        var next = document.querySelector('#av-do4 .av-do4-next');
+        var next = document.querySelector('#av-' + snippet + ' .av-' + snippet + '-next');
         if (!next) return;
         clearInterval(timer);
         for (var n = 1; n < target; n++) next.click();

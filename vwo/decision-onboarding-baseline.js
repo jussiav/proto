@@ -1,6 +1,6 @@
 /* Decision onboarding, baseline: VWO code for the comparison group. Changes
  * nothing on the page; counts the sellers who meet the first-visit warm-up
- * card, with the same rule as variant 4, so both groups are read from the same
+ * card, with the same rule as the slides, so both groups are read from the same
  * sellers.
  *
  * Source of truth: design-specs/decision-onboarding.html#build.
@@ -10,7 +10,7 @@
   window.avDecisionOnboarding = true;
 
   // Production draws the card for a moment to sellers whose offers have expired
-  // too, so it counts only once it has stayed this long. Same wait as variant 4.
+  // too, so it counts only once it has stayed this long. Same wait as the slides.
   var SETTLE_MS = 400;
   var countedOn = null;
   var settling = null;

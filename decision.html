@@ -81,11 +81,13 @@
       document.write('<script src="vwo/c2b-decision-page-survey.js"><\/script>');
     }());
   </script>
-  <!-- Decision onboarding: variant 4 runs its VWO test snippet itself
+  <!-- Decision onboarding: variant 5 runs its VWO test snippet itself, and
+       variant 4 a snippet kept for comparison
        (design-specs/decision-onboarding.html#build). -->
   <script>
     (function () {
-      if (window.protoVariant('decision-onboarding', 'control') === 'v4') document.write('<script src="vwo/decision-onboarding-v4.js"><\/script>');
+      var onboarding = window.protoVariant('decision-onboarding', 'control');
+      if (onboarding === 'v4' || onboarding === 'v5') document.write('<script src="vwo/decision-onboarding-' + onboarding + '.js"><\/script>');
     }());
   </script>
   <!-- Informed decision: variant 6 runs its VWO test snippet itself
@@ -226,6 +228,16 @@
     .onboarding-list li { position: relative; padding-left: 1.75rem; font-size: 1rem; line-height: 1.4; color: #000; }
     .onboarding-list li::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #D7EDFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B6DFF'%3E%3Cpath d='M20.285 2 9 13.567 3.714 8.556 0 12.272 9 21 24 5.715z'/%3E%3C/svg%3E") center / .65rem no-repeat; }
 
+
+    /* The prototype bar lies over the bottom 30px of the screen, so the
+       full-screen onboardings end where it starts. */
+    body.proto-bar-on #onboarding3, body.proto-bar-on #av-do4, body.proto-bar-on #av-do5 { bottom: 30px; }
+    @media (max-width: 767px) {
+      body.proto-bar-on #av-do5 .av-do5-frame { height: calc(100svh - 54px); }
+    }
+    @media (max-height: 399px) {
+      body.proto-bar-on #av-do5 .av-do5-frame { height: calc(100svh - 46px); }
+    }
   </style>
 </head>
 <body class="font-body bg-blue-50 min-h-screen">
@@ -606,11 +618,11 @@
     /* "Decision onboarding". v1 replaces the warm-up card of the
        four price tiers with a three-step onboarding, v3 puts a full-screen
        one over the page; the no-offers and expired cards stay as production
-       draws them. v4 is its VWO snippet, loaded from <head>: it opens over the
-       card and closes through the card's own button. */
+       draws them. v4 and v5 are VWO snippets, loaded from <head>: they open over
+       the card and close through the card's own button. */
     var DO_ARM = (function () {
       var arm = window.protoVariant('decision-onboarding', 'control');
-      if (['control', 'v1', 'v3', 'v4'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
+      if (['control', 'v1', 'v3', 'v4', 'v5'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
       return arm;
     }());
     /* "Decision rejection survey". v1 replaces the survey step of the reject
@@ -3604,9 +3616,10 @@
           default: 'control',
           variants: [
             { id: 'control', label: 'Control - production warm-up card' },
-            { id: 'v1',      label: 'Variant 1 - Timo’s sketch as-is: three-step onboarding in place of the warm-up' },
-            { id: 'v3',      label: 'Variant 3 - full screen over the page: big illustration, headline, one sentence, grey close' },
-            { id: 'v4',      label: 'Variant 4 - to a VWO test: Variant 3’s design, Timo’s content (the results, counter offers, accepting)' }
+            { id: 'v5',      label: 'Variant 5 - to a VWO test: full-screen slides with bullet points (the results, counter offers, accepting)' },
+            { id: 'v1',      label: 'Earlier - Variant 1: Timo’s sketch as-is, three steps in place of the warm-up' },
+            { id: 'v3',      label: 'Earlier - Variant 3: full screen over the page, big illustration, headline, one sentence' },
+            { id: 'v4',      label: 'Earlier - Variant 4: Variant 5’s content as paragraphs' }
           ]
         },
         {

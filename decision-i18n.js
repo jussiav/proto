@@ -315,6 +315,21 @@ window.DECISION_I18N = {
     'Jos teet vastatarjouksen, korkein tarjous pysyy voimassa': 'If you make a counter offer, the highest offer stays valid',
     'Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.':
       'The dealership can accept your counter offer or raise its offer. You can make at most two counter offers.',
+    /* Decision onboarding, variant 5 */
+    'Näet korkeimman tarjouksen':            'You see the highest offer',
+    'Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman.':
+      'If it does not include pickup of the car, you also see the second highest.',
+    'Voit myös tehdä vastatarjouksen':       'You can also make a counter offer',
+    'Jos teet vastatarjouksen':              'If you make a counter offer',
+    'Korkein tarjous pysyy voimassa':        'The highest offer stays valid',
+    'Autoliike voi hyväksyä vastatarjouksesi': 'The dealership can accept your counter offer',
+    'Se voi myös nostaa tarjoustaan.':       'It can also raise its offer.',
+    'Voit tehdä kaksi vastatarjousta':       'You can make two counter offers',
+    'Sovitte luovutus- tai noutopäivän':     'You agree on a handover or pickup day',
+    'Auto pysyy sinulla siihen asti.':       'The car stays with you until then.',
+    'Jos autossa on loppuvelkaa':            'If there is a loan left on the car',
+    'Autoliike maksaa sen pois ja vähentää summan kauppahinnasta.':
+      'The dealership pays it off and deducts the amount from the purchase price.',
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */
     'Anna palautetta: Mietityttääkö jokin päätöksenteossa?': 'Give feedback: Is anything on your mind as you decide?',
