@@ -213,7 +213,7 @@
     },
     /* Ideation: v1 is the PM's sketch, a three-step onboarding in place of
        the decision page's warm-up card; v3 is a full-screen version over the
-       page. */
+       page; v4 is v3's design with v1's content structure. */
     {
       slug: 'decision-onboarding',
       name: 'Decision onboarding',

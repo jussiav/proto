@@ -951,7 +951,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
 | DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
-| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); **`v3` is the proposal for the team** (2026-12-15): three full-screen slides from Jussi's brief, one topic each, a grey × to skip. `v2` and `v4` left the prototype the same day (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | `design-specs/decision-onboarding.html` |
+| Decision onboarding | **Ideation** (2026-12-11, Timo's Slack thread): an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v3` (2026-12-15) is three full-screen slides from Jussi's brief, one topic each, a grey × to skip. **`v4` is the proposal for the team** (2026-12-16): `v3`'s design with Timo's content, after his feedback on `v3`: the results, counter offers, accepting last. The earlier `v2` and `v4` left the prototype on 2026-12-15 (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` | `design-specs/decision-onboarding.html` |
 | Decision rejection survey | **Ideation** (2026-12-15, Timo's artifact "Offer rejection survey"): `v1` replaces the reject flow's survey step with Timo's two-step model (main reason, then one follow-up; "other" opens a text field), in prod components, no face rating. The last pick enables prod's red "Hylkää tarjous" rather than submitting (Jussi). Re-picking the selected answer moves on (Jussi's fix to the artifact). Dealership side unchanged: it reads one stored reason code, and the final offer depends on it | `decision-rejection-survey` | `control` | `control` | `decision.html` | `design-specs/decision-rejection-survey.html` |
 
 **Completed initiatives:**
@@ -5495,7 +5495,7 @@ weeks) without a login, and `control` does the same.
   runs, the page's `initiatives` declaration and the registry entry, and move
   the row to Completed initiatives.
 
-## Decision onboarding — `v3` proposed (ideation)
+## Decision onboarding — `v4` proposed (ideation)
 
 Started 2026-12-11 from Timo's (PM) Slack thread: replace the decision page's
 warm-up card with an onboarding that tells the seller how the offers work, what
@@ -5530,11 +5530,12 @@ treat it as a platform for content tests.
 - **EN** is a reading aid in `decision-i18n.js`, like the rest of the page.
 - **Icons in `v1` are the sketch's**, not prod sprite picks; any other arm's
   icons follow the icon rule (Jussi picks from the sprite).
-- **`v2` and `v4` left the prototype on 2026-12-15** (Jussi), when `v3`
+- **`v2` and the first `v4` left the prototype on 2026-12-15** (Jussi), when `v3`
   went to the team. `v2` iterated Timo's card (no skip, `check` bullets,
   offers / counter offers / accepting); `v4` was Claude's one-screen version
   (production's "Mitä tapahtuu seuraavaksi?" list, reopenable from the hero).
-  Both are restorable from the git tag `decision-onboarding-v2-v4`.
+  Both are restorable from the git tag `decision-onboarding-v2-v4`. The id `v4`
+  was reused on 2026-12-16 for the arm below; the two share nothing.
 - **`v3`** (2026-12-15, Jussi's brief and a sample image; second pass the
   same day): a full-screen onboarding over the decision page
   (`#onboarding3`, `fixed inset-0 z-[60] bg-white`, like prod's
@@ -5594,18 +5595,59 @@ treat it as a platform for content tests.
     `textContent` swap back to a known string.
   - Measured: 700px frame with 50px above and below at 1280×800; at
     375×667 the illustrations are 241–349px; at 360×640 214–322px.
-- **Spec page** `design-specs/decision-onboarding.html` (2026-12-15) is
-  `v3`'s proposal for the team: summary and hypothesis, the flow and who sees
+- **`v4`** (2026-12-16): `v3`'s frame with Timo's content structure. His
+  feedback on `v3`: the design is good, but the content should explain which
+  actions are available after the onboarding, what each one means, and answer
+  the fears we know of. Jussi largely agrees. Same overlay and controls
+  (`#onboarding3`); each arm's slides carry `data-arm`, and
+  `initOnboarding3(arm)` shows only its own.
+  1. **The results and the actions.** "Näin luet tuloksiasi" (Timo's own
+     headline; it says why there is an onboarding) / "Näet korkeimman
+     tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi
+     korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen." One
+     text for every seller (Jussi): naming two offers is wrong for a seller
+     who sees one, and the reason for the second is worth telling. The reason
+     is production's rule (`resolveSelectedOffers.js`): the highest alone when
+     it includes pickup, else the top two. **Never say that the second offer
+     includes pickup**: it is only the next highest. "Näet" (Jussi, over
+     "saatat nähdä") is untrue in one case: a single bidder whose offer has
+     no pickup.
+  2. **Counter offer.** "Jos teet vastatarjouksen, korkein tarjous pysyy
+     voimassa" / "Autoliike voi hyväksyä vastatarjouksesi tai nostaa
+     tarjoustaan. Voit tehdä enintään kaksi vastatarjousta."
+  3. **Accepting.** "Hyväksyttyäsi tarjouksen autoliike ottaa sinuun
+     yhteyttä" / "Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy
+     sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen
+     pois ja vähentää summan kauppahinnasta." It answers two known fears (the
+     car leaving at once, a remaining loan). **The loan clause never says the
+     dealership "helps with" the loan** (Timo's wording; not true, Jussi):
+     production's copy (`faq.php`, `auction.php`) says the dealership pays the
+     loan off in full and charges the seller whatever exceeds the price.
+     "Vähentää summan kauppahinnasta" holds in both cases and cannot read as
+     money on top of the price (Marko's point).
+  - **Counter offer before accepting is deliberate** (Jussi, 2026-12-16; it
+    reverses Timo's order): slide 1 ends on the counter offer, so slide 2
+    continues from it, and the onboarding ends on the decision we want. The
+    hypothesis: ending there steers the seller towards accepting.
+  - Illustrations follow the topic: armchair seller, cheering pair on
+    accepting, `ok_auction.png` on the counter offer.
+  - Timo's points 1 and 3 were narrowed to what production does: a counter
+    offer goes to the highest bidder only, and only that offer is kept valid.
+  - **Ops to confirm:** that the car stays with the seller until the agreed
+    day, and the loan line. The copy is Claude's draft.
+- **Spec page** `design-specs/decision-onboarding.html` (2026-12-16) is
+  `v4`'s proposal for the team: summary and hypothesis, the flow and who sees
   it, the three slides as static 375×667 replicas (generated from
   `#onboarding3` with every `md:` class and id stripped, so re-build them
-  after a markup change), behaviour, a FI + EN copy table with sources,
-  illustrations and icons, open questions, who does what, `v1` collapsed,
-  try-it links. **No change log.** No closing-call figure on it (internal).
-  Its copy table is static (the sync rule).
+  after a markup change), behaviour, a FI + EN copy table with sources, what
+  the copy rests on (each claim against production's rule), illustrations and
+  icons, open questions, who does what, `v1` and `v3` collapsed under Earlier
+  versions, try-it links. **No change log.** No closing-call figure on it
+  (internal). Its copy table is static (the sync rule).
 - **Not decided:** how it ships (test or holdout) and what is measured (PM),
-  the two promises in the copy, "useimmiten saman päivän aikana" and
-  "Olemme tukenasi ilmaiseksi" (Ops), and whether Informed decision `v6`'s
-  warm-up note (it hooks the warm-up image) moves into the slides.
+  the two lines on slide 3, the car stays with the seller and the loan (Ops),
+  and whether Informed decision `v6`'s warm-up note (it hooks the warm-up
+  image) moves into the slides.
 
 ## Decision rejection survey — `v1` (ideation)
 

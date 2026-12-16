@@ -473,7 +473,7 @@
     </div>
   </main>
 
-  <!-- Decision onboarding, variant 3: a full-screen onboarding over the
+  <!-- Decision onboarding, variants 3 and 4: a full-screen onboarding over the
        decision page, white like production's OFullscreenLoading, with the
        logo on top and a grey close in the corner. One topic per slide: a big
        illustration from production's own set, a headline, one or two short
@@ -488,7 +488,7 @@
       <div class="shrink-0 flex justify-center items-center h-10 mb-2">
         <img src="assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
       </div>
-      <section class="onboarding3-step flex-1 min-h-0 flex flex-col" data-step="1">
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-arm="v3" data-step="1">
         <div class="flex-1 min-h-0 flex items-center justify-center">
           <!-- The front page hero's relaxed seller, production's
                homepage/hero-illustration.png -->
@@ -500,7 +500,7 @@
           <p class="text-gray-600 text-base mt-2">Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.</p>
         </div>
       </section>
-      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-step="2">
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-arm="v3" data-step="2">
         <div class="flex-1 min-h-0 flex items-center justify-center">
           <img src="assets/ok_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
         </div>
@@ -509,7 +509,7 @@
           <p class="text-gray-600 text-base mt-2">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan, useimmiten saman päivän aikana. Voit tehdä enintään kaksi vastatarjousta.</p>
         </div>
       </section>
-      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-step="3">
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-arm="v3" data-step="3">
         <div class="flex-1 min-h-0 flex items-center justify-center">
           <!-- The warm-up card's own image, production's excellent_auction.png -->
           <img src="assets/excellent_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
@@ -517,6 +517,36 @@
         <div class="shrink-0 text-center pt-4">
           <h2 id="onboarding3-title-3" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Hyväksyttyäsi tarjouksen</h2>
           <p class="text-gray-600 text-base mt-2">Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi, jos tarvitset apua.</p>
+        </div>
+      </section>
+
+      <!-- Variant 4: variant 3's frame with the PM's structure, one slide per
+           action the decision page offers. -->
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-arm="v4" data-step="1">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="assets/29dce3a9-3ee1-4d06-9f6b-159711d06702.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h2 id="onboarding3-v4-title-1" style="text-wrap:balance" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Näin luet tuloksiasi</h2>
+          <p class="text-gray-600 text-base mt-2">Näet korkeimman tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen.</p>
+        </div>
+      </section>
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-arm="v4" data-step="2">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="assets/ok_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h2 id="onboarding3-v4-title-2" style="text-wrap:balance" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Jos teet vastatarjouksen, korkein tarjous pysyy voimassa</h2>
+          <p class="text-gray-600 text-base mt-2">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.</p>
+        </div>
+      </section>
+      <section class="onboarding3-step hidden flex-1 min-h-0 flex flex-col" data-arm="v4" data-step="3">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <img src="assets/excellent_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
+        </div>
+        <div class="shrink-0 text-center pt-4">
+          <h2 id="onboarding3-v4-title-3" style="text-wrap:balance" class="font-display text-2xl md:text-3xl font-bold leading-[30px] md:leading-[36px] text-black">Hyväksyttyäsi tarjouksen autoliike ottaa sinuun yhteyttä</h2>
+          <p class="text-gray-600 text-base mt-2">Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta.</p>
         </div>
       </section>
 
@@ -598,11 +628,11 @@
     var DI_ALIGNED = DI_ARM !== 'control';
     /* "Decision onboarding" (ideation). v1 replaces the warm-up card of the
        four price tiers with a three-step onboarding, v3 puts a full-screen
-       one over the page; the no-offers and expired cards stay as production
-       draws them. */
+       one over the page, v4 is v3's design with v1's content structure; the
+       no-offers and expired cards stay as production draws them. */
     var DO_ARM = (function () {
       var arm = window.protoVariant('decision-onboarding', 'control');
-      if (['control', 'v1', 'v3'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
+      if (['control', 'v1', 'v3', 'v4'].indexOf(arm) === -1) { window.protoVariantSet('decision-onboarding', null); return 'control'; }
       return arm;
     }());
     /* "Decision rejection survey". v1 replaces the survey step of the reject
@@ -2084,7 +2114,7 @@
         document.getElementById('warmup-card').classList.toggle('hidden', !!onboardId);
         document.getElementById('onboarding').classList.toggle('hidden', onboardId !== 'onboarding');
         if (onboardId) initOnboarding(onboardId);
-        if (base === WARMUP_AUCTION_ENDED && DO_ARM === 'v3') initOnboarding3();
+        if (base === WARMUP_AUCTION_ENDED && (DO_ARM === 'v3' || DO_ARM === 'v4')) initOnboarding3(DO_ARM);
 
         warmupEl.classList.remove('hidden');
         warmupEl.classList.add('flex');
@@ -2162,12 +2192,13 @@
       show(Number(new URLSearchParams(window.location.search).get('step')) || 1);
     }
 
-    /* Decision onboarding, variant 3: full screen over the page. The warm-up
-       card stays underneath, so closing lands where production's card would
-       have; both the close and the last button reveal the offers. */
-    function initOnboarding3() {
+    /* Decision onboarding, variants 3 and 4: full screen over the page, one
+       frame with each arm's own slides. The warm-up card stays underneath, so
+       closing lands where production's card would have; both the close and the
+       last button reveal the offers. */
+    function initOnboarding3(arm) {
       var root  = document.getElementById('onboarding3');
-      var steps = root.querySelectorAll('.onboarding3-step');
+      var steps = root.querySelectorAll('.onboarding3-step[data-arm="' + arm + '"]');
       var next  = document.getElementById('onboarding3-next');
       var back  = document.getElementById('onboarding3-back');
       var total = steps.length;
@@ -2176,8 +2207,11 @@
       function show(n) {
         n = Math.max(1, Math.min(total, n));
         root.setAttribute('data-step', String(n));
-        root.setAttribute('aria-labelledby', 'onboarding3-title-' + n);
-        steps.forEach(function (st) { st.classList.toggle('hidden', Number(st.getAttribute('data-step')) !== n); });
+        steps.forEach(function (st) {
+          var on = Number(st.getAttribute('data-step')) === n;
+          st.classList.toggle('hidden', !on);
+          if (on) root.setAttribute('aria-labelledby', st.querySelector('h2').id);
+        });
         document.getElementById('onboarding3-progress').textContent = n + '/' + total;
         document.getElementById('onboarding3-next-label').classList.toggle('hidden', n === total);
         document.getElementById('onboarding3-done-label').classList.toggle('hidden', n !== total);
@@ -3595,6 +3629,7 @@
             { id: 'control', label: 'Control - production warm-up card' },
             { id: 'v1',      label: 'Variant 1 - Timo’s sketch as-is: three-step onboarding in place of the warm-up' },
             { id: 'v3',      label: 'Variant 3 - full screen over the page: big illustration, headline, one sentence, grey close' },
+            { id: 'v4',      label: 'Variant 4 - Variant 3’s design, Timo’s content: the results, counter offers, accepting' }
           ]
         },
         {

@@ -306,6 +306,15 @@ window.DECISION_I18N = {
       'The dealership can accept your counter offer or raise its offer, most often the same day. You can make at most two counter offers.',
     'Autoliike ottaa sinuun yhteyttä. Olemme tukenasi ilmaiseksi, jos tarvitset apua.':
       'The dealership contacts you. We support you free of charge if you need help.',
+    /* Decision onboarding, variant 4 */
+    'Näet korkeimman tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen.':
+      'You see the highest offer. If it does not include pickup of the car, you also see the second highest. You can accept an offer or make a counter offer.',
+    'Hyväksyttyäsi tarjouksen autoliike ottaa sinuun yhteyttä': 'After you accept an offer, the dealership contacts you',
+    'Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta.':
+      'Together you agree on a handover or pickup day, and the car stays with you until then. If there is a loan left on the car, the dealership pays it off and deducts the amount from the purchase price.',
+    'Jos teet vastatarjouksen, korkein tarjous pysyy voimassa': 'If you make a counter offer, the highest offer stays valid',
+    'Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.':
+      'The dealership can accept your counter offer or raise its offer. You can make at most two counter offers.',
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */
     'Anna palautetta: Mietityttääkö jokin päätöksenteossa?': 'Give feedback: Is anything on your mind as you decide?',

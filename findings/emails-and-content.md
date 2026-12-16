@@ -68,3 +68,12 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Last checked:** Klaviyo 2026-12-09, present. Not in the codebase, so prod snapshots do not show it
 - **Next step:** Marketing rewords the sentence, for example to "Aiempi tarjous pysyy voimassa, vaikka tekisit vastatarjouksen", and searches their other templates for it. Only this message was read; the flow's other branches (90-100 %, over 100 %) and its reminder emails were not
 - **Touches:** Marketing's Klaviyo flows; the negotiation copy shipped with Enhanced negotiations
+
+### EML-09 · The FAQ gives the wrong reason for the second offer
+- **Status:** Open · **Type:** Copy · **Severity:** Low
+- **Where:** Offers page and decision page FAQ, "Näenkö tarjoukset kilpailutuksen aikana?"
+- **Found:** 2026-12-16, checking the rule for the Decision onboarding initiative
+- **Evidence:** The answer says the seller may see an alternative offer "mikäli toivot auton noutoa kotoasi". The seller's wish decides nothing: `resolveSelectedOffers.js` shows the second highest offer when the highest one does not include pickup, and the second may not include pickup either.
+- **Last checked:** prod snapshot 2026-12-09 (code); FAQ text as transcribed in the prototype, not re-read from the CMS
+- **Next step:** One sentence in the CMS, e.g. the onboarding's "Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman."
+- **Touches:** Decision onboarding
