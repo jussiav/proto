@@ -5701,17 +5701,21 @@ thank-you after it stay prod's. Consumer only.
   `intent` and `form_version: 2`, and `reason` = the legacy code each answer
   maps to (`legacy` in `RS_REASONS`). Kept in `REJECT_FEEDBACK` like control.
 - **The dealership side reads only that legacy code** (`tender_offers.
-  negotiations_rejected_reason`): the rejected tab's "Syy – …" label, and the
-  final offer, blocked for `CAR_SOLD`, `GIVEN_IN_EXCHANGE`, `NOT_SELLING` in
-  five places. So "Olen jo myynyt autoni" must keep storing `CAR_SOLD` and "En
+  negotiations_rejected_reason`): the label on the car in "Hylätyt"
+  (`RejectedTeaser.vue`) and in "Keskeneräiset tehtäväni", and the final offer,
+  blocked for `CAR_SOLD`, `GIVEN_IN_EXCHANGE`, `NOT_SELLING` in five places. So "Olen jo myynyt autoni" must keep storing `CAR_SOLD` and "En
   ole myymässä autoani lainkaan" `NOT_SELLING`. Not changed yet (Jussi); the
   spec lists what moves and seven prod logic issues, two now findings DEC-18
   (reason saved after the rejection; the push reads it from the request, where
   it never exists) and DEC-19 (three disagreeing code lists).
 - **The server requires `StarRating` for `reject_feedback`**; without relaxing
   it every v1 save fails silently and no reason is stored.
-- **Copy is Timo's draft.** "Tarjottu hinta on liian alhainen" uses "hinta" for
-  an offer, which the C2B table rules out; kept and flagged, not changed.
+- **Copy is Timo's draft, with one correction** (Jussi, 2026-12-16): his
+  "Tarjottu hinta on liian alhainen" and "Mihin verrattuna hinta on liian
+  alhainen?" read "Tarjous on liian alhainen" and "Mihin verrattuna tarjous on
+  liian alhainen?" in the proto and the spec, since the C2B table rules out
+  "hinta" for an offer received. The id `price_too_low` is unchanged. Timo's
+  artifact had the old wording when read on 2026-12-15; do not copy it back.
 - Code: `RS_REASONS`, `renderRejectSurveyV1`, `rsPaintFooter`, `.rs-*` CSS in
   `decision.html`; EN glosses in `decision-i18n.js`. The spec's answers and copy
   tables were generated from `RS_REASONS`; edit them by hand from now on.

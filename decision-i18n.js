@@ -193,13 +193,13 @@ window.DECISION_I18N = {
     /* Decision rejection survey v1 (Timo's copy, a draft) */
     'Mikä on tärkein syy siihen, että haluat hylätä tarjouksen?':
       'What is the main reason you want to reject the offer?',
-    'Tarjottu hinta on liian alhainen':      'The price offered is too low',
+    'Tarjous on liian alhainen':             'The offer is too low',
     'Olen epävarma kaupanteosta':            'I am unsure about making the deal',
     'Haluan myydä autoni, mutten vielä':     'I want to sell my car, but not yet',
     'En ole myymässä autoani lainkaan':      'I am not selling my car at all',
     'Olen jo myynyt autoni':                 'I have already sold my car',
     'Jokin muu syy':                         'Some other reason',
-    'Mihin verrattuna hinta on liian alhainen?': 'Too low compared with what?',
+    'Mihin verrattuna tarjous on liian alhainen?': 'Too low compared with what?',
     'Omaan arviooni autoni arvosta':         'My own estimate of my car’s value',
     'Vastaavien autojen hintoihin netissä, esim. Nettiautossa':
       'Prices of similar cars online, e.g. on Nettiauto',
