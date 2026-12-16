@@ -159,3 +159,12 @@ modal and the reject flow.
 - **Last checked:** prod snapshot 2026-12-09, present
 - **Next step:** A PM decision on who may get a final offer and a call, then one list. Comes up with the Decision rejection survey's reason mapping.
 - **Touches:** Decision rejection survey
+
+### DEC-20 · Expired offers: the decision page first says "Hyvä tarjouskilpailu takana!"
+- **Status:** Open · **Type:** Defect · **Severity:** Low
+- **Where:** Decision page, first visit after the offers have expired, on a fresh page load (not when coming from the offers page with the settings already loaded)
+- **Found:** 2026-12-16, testing the Decision onboarding VWO snippet on prod's own page
+- **Evidence:** `isExpiredByTime` treats a missing reaction window as "not expired", and the window comes from the `/configurations` request, which starts only when the page content mounts. Until it answers, the warm-up shows the offers-waiting card ("Hyvä tarjouskilpailu takana!", "Katso tulokset"), then swaps to "Tarjoukset ovat umpeutuneet, mutta vielä on toivoa". About one request long: ~150 ms in the test, longer on a slow connection.
+- **Last checked:** prod snapshot 2026-12-09, present
+- **Next step:** Keep the page's spinner until the configurations have loaded. Small dev ticket.
+- **Touches:** Decision onboarding (its snippet waits 400 ms for this reason)

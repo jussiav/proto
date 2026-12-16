@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fi" class="bg-blue-50">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision onboarding preview · AutoVex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: {
+              DEFAULT: '#0B6DFF',
+              50:  '#EEF6FA', 100: '#D7EDFF', 200: '#B9E0FF', 300: '#88CFFF',
+              400: '#50B2FF', 500: '#2890FF', 600: '#0B6DFF', 700: '#0A59EB',
+              800: '#0F47BE', 900: '#134195', 950: '#11285A',
+            },
+          },
+          fontFamily: {
+            display: ['Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body:    ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <script src="../tw-tokens.js"></script>
+  <!-- ?variant=v4 runs the build snippet on this page, exactly as VWO would on
+       the decision page. ?slide=2 or 3 opens it on that slide. Without a
+       variant the page shows production's warm-up card. -->
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('variant') === 'v4') document.write('<script src="../vwo/decision-onboarding-v4.js"><\/script>');
+    }());
+  </script>
+  <style>
+    .lds-ring { width: 32px; height: 32px; border: 4px solid #0B6DFF; border-right-color: transparent; border-radius: 999px; animation: ring 1s linear infinite; }
+    @keyframes ring { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="font-body text-slate-900 bg-blue-50">
+  <!-- Stands in for production's 80px navigation bar. -->
+  <div class="h-20 bg-blue"></div>
+
+  <!-- Production's first-visit warm-up (WarmUpCard.vue). Same structure and
+       classes, which is what the snippet selects on. -->
+  <main class="max-w-[768px] mx-auto p-6 sm:py-14">
+    <div class="flex flex-col justify-center md:h-[700px] my-auto">
+      <div class="relative bg-white px-4 pt-4 pb-[20px] shadow-md rounded-xl h-auto">
+        <div class="w-full flex flex-col md:flex-row items-center md:items-stretch md:gap-4">
+          <div class="w-full md:w-1/2 h-[270px] md:h-full px-5 md:px-0 flex justify-center items-center mb-6 md:mb-0 py-4">
+            <img src="../assets/excellent_auction.png" alt="Auction results" class="max-h-full object-contain">
+          </div>
+          <div class="w-full md:w-1/2 flex flex-col items-center justify-center text-center px-2.5">
+            <div class="inline-flex items-center space-x-2 px-2 py-1 text-xs rounded border bg-lime-50 border-lime-400"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" class="text-lime-700" aria-hidden="true"><path d="m246.14 113.86-16-16a20 20 0 0 0-23.06-3.75l-45.2-45.2a20 20 0 0 0-3.74-23.06l-16-16a20 20 0 0 0-28.28 0l-64 64a20 20 0 0 0 0 28.28l16 16a20 20 0 0 0 23 3.79l-59.5 59.46a32 32 0 0 0 45.26 45.26L134 167.21a20 20 0 0 0 3.81 22.94l16 16a20 20 0 0 0 28.29 0l64-64a20 20 0 0 0 0-28.29ZM80 98.34 69.64 88 128 29.65 138.34 40ZM57.64 209.67a8 8 0 0 1-11.31-11.32l59.52-59.52 11.31 11.32Zm92.7-60.29-43.72-43.72 39-39 43.72 43.72Zm17.65 37L157.65 176 216 117.66 226.34 128Z"/></svg><span class="text-lime-700">Tarjouskilpailu on päättynyt</span></div>
+            <h2 class="text-3xl font-bold mt-2 lg:leading-[36px]">Hyvä tarjouskilpailu takana!</h2>
+            <p class="text-black text-base px-2.5 mb-16 md:mb-6 mt-1">Autosi kävi läpi koko tarjouskilpailun ja tavoitti satojen autoliikkeiden verkoston.</p>
+            <button class="w-full md:w-auto inline-flex items-center justify-center px-8 h-14 rounded-lg text-base leading-tight bg-blue-600 hover:bg-blue-700 text-white">Katso tulokset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var query = new URLSearchParams(location.search);
+      var main = document.querySelector('main');
+      // Production saves the visit, shows a spinner and then the offers.
+      main.querySelector('button').addEventListener('click', function () {
+        main.innerHTML = '<div class="flex justify-center py-24"><div class="lds-ring"></div></div>';
+        setTimeout(function () {
+          main.innerHTML = '<div class="rounded-xl border-2 border-dashed border-slate-300 p-8 text-center text-slate-600">The decision page with the offers, unchanged by the test.<br><a class="text-blue underline" href="' + location.href.replace(/"/g, '') + '">Start again</a></div>';
+        }, 600);
+      });
+
+      var target = Number(query.get('slide'));
+      if (query.get('variant') !== 'v4' || !(target > 1)) return;
+      var timer = setInterval(function () {
+        var next = document.querySelector('#av-do4 .av-do4-next');
+        if (!next) return;
+        clearInterval(timer);
+        for (var n = 1; n < target; n++) next.click();
+      }, 50);
+    }());
+  </script>
+</body>
+</html>

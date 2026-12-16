@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decision onboarding · AutoVex</title>
+  <title>Decision onboarding · Variant 4 · A/B test · AutoVex</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -66,8 +66,12 @@
     .av-band + .av-band { border-top: 1px solid #EDEFF3; }
     code { overflow-wrap: anywhere; }
 
-    /* Replicas of the prototype's own slides at a 375 x 667 phone screen. */
-    .do3-phone { width: 375px; max-width: 100%; height: 667px; }
+    .av-band-build { background: #eef2f7; }
+    .av-gloss { font-size: 0.875rem; line-height: 1.6; color: #64748B; margin: 0.25rem 0 0; }
+    .av-code { background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; padding: 1rem 1.25rem; border-radius: 0.5rem; overflow-x: auto; white-space: pre; margin: 0; }
+    .av-prompt { white-space: pre-wrap; }
+    .av-code-long { max-height: 480px; overflow: auto; }
+    .av-frame { display: block; width: 100%; border: 1px solid #CBD5E1; border-radius: 0.75rem; background: #EEF6FA; }
   </style>
 </head>
 <body class="font-body text-slate-900" style="background:#f5f5f5">
@@ -77,14 +81,14 @@
       <img src="../assets/3052c32b-59c9-4847-a303-88ace8a9bed7.svg" alt="AutoVex"
            class="w-[107px] h-[22px] flex-shrink-0 object-contain" style="filter:brightness(0) invert(1);" />
       <div class="flex flex-col gap-4">
-        <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; decision page</p>
-        <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Decision onboarding</h1>
-        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Three short full-screen slides in place of the decision page's warm-up card. Before the seller sees the offers, they explain what the results show, what happens if the seller makes a counter offer, and what happens after accepting.</p>
+        <p class="font-dm text-sm font-bold uppercase tracking-widest text-white">Design initiative &middot; decision page &middot; A/B test</p>
+        <h1 class="av-hero-title font-barlow font-bold text-white text-4xl leading-10 md:text-5xl md:leading-tight">Decision onboarding, Variant 4</h1>
+        <p class="font-dm font-medium text-slate-200 text-xl leading-6 max-w-2xl">Three short full-screen slides in place of the decision page's warm-up card, tested against the card in Wingify (VWO): first on staging, then in production.</p>
       </div>
       <div class="flex flex-wrap gap-2 font-dm text-xs">
         <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1 inline-flex items-center gap-1.5 shadow-lg">
           <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
-          Status: proposal for the team &middot; Variant 4 &middot; copy is a draft
+          Status: ready to build on staging &middot; production waits for the decisions below
         </span>
         <span class="border border-white/60 text-white font-medium rounded-full px-3 py-1">December 2026</span>
       </div>
@@ -98,31 +102,119 @@
 
     <section class="av-band av-band-grey">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Summary</h2>
+      <p class="font-dm text-xs font-bold uppercase tracking-widest text-av-blue mb-2">Part 1 &middot; for the team</p>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">Summary</h2>
       <div class="grid lg:grid-cols-2 gap-5 items-start">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">In short</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Replaces the warm-up card</b> (&ldquo;Hyvä tarjouskilpailu takana!&rdquo;) the first time a consumer seller opens the decision page after an auction that ended with offers.</li>
-            <li><b>Three slides, one per action on the decision page:</b> reading the results, making a counter offer, accepting. Each says what the action means and answers a worry we know sellers have.</li>
-            <li><b>Accepting comes last.</b> Slide 1 ends on the counter offer and slide 2 continues from it, so the seller goes into the offers with accepting fresh in mind.</li>
-            <li><b>Each slide is a big illustration, a headline and two or three short sentences</b>, on a white full-screen view over the decision page.</li>
-            <li><b>A grey &times; in the corner skips</b> straight to the offers. The last slide's &ldquo;Katso tulokset&rdquo; shows them too, as the warm-up's button does today.</li>
-            <li><b>Starter content that is true for every seller.</b> Once it is in, the same slides can carry content tests: which content helps which seller, car or auction result.</li>
-          </ul>
-          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4" target="_blank" rel="noopener">Variant 4 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=control" target="_blank" rel="noopener">production</a></p>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">In short</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li><b>What changes:</b> the first time a consumer seller opens the decision page after an auction with offers, three slides cover the warm-up card (&ldquo;Hyvä tarjouskilpailu takana!&rdquo;).</li>
+        <li><b>One slide per action:</b> reading the results, making a counter offer, accepting. Each says what the action means and answers a worry we know sellers have.</li>
+        <li><b>Accepting comes last,</b> so the seller goes into the offers with it fresh in mind.</li>
+        <li><b>How it ships:</b> an A/B test in Wingify, with no change to the codebase. The code is written and is on this page.</li>
+        <li><b>Order:</b> build on staging, run the <a class="text-av-blue underline font-medium" href="#staging">staging checks</a>, close the <a class="text-av-blue underline font-medium" href="#decisions">decisions</a>, then <a class="text-av-blue underline font-medium" href="#production">launch in production</a>.</li>
+      </ul>          <p class="mt-4"><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4" target="_blank" rel="noopener">Variant 4 in the prototype</a> &middot; <a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=control" target="_blank" rel="noopener">today's warm-up card</a></p>
         </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">The hypothesis</p>
-          <p>Sellers who know what happens after accepting, and that a counter offer does not cost them the highest offer, accept offers more often. Ending on accepting steers the seller towards it.</p>
-          <p class="mt-2">In closing calls, some sellers said they were unsure about the process. Others hesitated to accept because they did not know what follows (&ldquo;will the car be collected from my yard right away?&rdquo;), or did not make a counter offer for fear of losing the highest offer.</p>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">The hypothesis</p>          <p>Sellers who know what happens after accepting, and that a counter offer does not cost them the highest offer, accept offers more often.</p>
+          <p class="mt-2">In closing calls, some sellers hesitated to accept because they did not know what follows (&ldquo;will the car be collected from my yard right away?&rdquo;), or did not make a counter offer for fear of losing the highest offer.</p>
           <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3 mt-4">Stays as production</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li>The decision page itself: the hero, the offer cards and everything below them.</li>
-            <li>The warm-up cards for no offers and for expired offers.</li>
-            <li>Business sellers, who get no warm-up in production either.</li>
-            <li>Every email.</li>
-          </ul>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li>The decision page itself: the hero, the offer cards and everything below them.</li>
+        <li>The warm-up cards for no offers and for expired offers.</li>
+        <li>Business sellers, who get no warm-up today either.</li>
+        <li>Every email.</li>
+      </ul>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-grey" id="decisions">
+      <div class="av-container">
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">Decide before production</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">Staging can start now. <b>Production cannot, until each of these has an answer.</b> Timo answers or gets the answer, and design writes it here.</p>
+      <div class="grid lg:grid-cols-2 gap-5 items-start">
+        <article class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="decision-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+            <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Open</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Timo (PM)</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Blocks production</span>
+          </div>
+          <h3 class="font-barlow font-bold text-black text-xl leading-tight mb-2">1. The Seller protection test is running on the same page</h3>
+          <p>Seller protection (#119) has been live on <code>autovex.fi/decision/*</code> since November, with accepted offers as its main goal, the same as here. Nothing breaks: run together, the slides show first and the AutoVex-turva card after them, with the offers. The question is the results. Both tests calm a worry about accepting, so one can hide or strengthen the effect of the other. Splitting sellers so that each is in one test only is not available on our Wingify plan (mutually exclusive groups are locked).</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 mt-3">
+        <li><b>A. Run both at once.</b> Each test splits its sellers on its own, so each comparison stays fair. Change neither test while both run, and expect the effects to blend somewhat.</li>
+        <li><b>B. Wait</b> until Seller protection has a result and is off. The cleanest reading, and a later start.</li>
+        <li><b>C. Stop Seller protection now.</b> This test gets the page to itself, and that one ends without a result.</li>
+      </ul>
+          <p class="mt-3"><b>Suggestion:</b> A, unless Seller protection is close to a result. Then B.</p>
+          <p class="mt-3 rounded-md bg-slate-100 px-3 py-2"><b>Decision:</b> open</p>
+        </article>
+        <article class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="decision-2">
+          <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+            <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Open</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Timo (PM)</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Blocks production</span>
+          </div>
+          <h3 class="font-barlow font-bold text-black text-xl leading-tight mb-2">2. The Nettiauto test uses the same warm-up card</h3>
+          <p>Nettiauto info boxes, Variant 6 (#121), is a draft for the same page. <b>The two do clash:</b> it adds a note under the warm-up card, and the slides cover the card. Run together, sellers in the onboarding group never see the note and the others do, so neither result can be trusted.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 mt-3">
+        <li><b>A. Run them one after the other.</b></li>
+        <li><b>B. Take the warm-up note out</b> of the Nettiauto test. Its section further down the decision page works beside the slides. Design makes that version.</li>
+      </ul>
+          <p class="mt-3"><b>Suggestion:</b> A, with the onboarding first. Until this is decided, do not start #121.</p>
+          <p class="mt-3 rounded-md bg-slate-100 px-3 py-2"><b>Decision:</b> open</p>
+        </article>
+        <article class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="decision-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+            <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Open</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Timo (PM)</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Blocks production</span>
+          </div>
+          <h3 class="font-barlow font-bold text-black text-xl leading-tight mb-2">3. Which decision page test comes when</h3>
+          <p>Dealer impressions (#126) is also being prepared for the decision page with the same main goal. It does not touch the warm-up, so nothing breaks, but every extra test at once makes each result harder to read.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 mt-3">
+        <li><b>Write down the order</b> of Seller protection, Decision onboarding, Nettiauto and Dealer impressions, and how many may run at the same time.</li>
+      </ul>
+          <p class="mt-3"><b>Suggestion:</b> no more than two of them at a time.</p>
+          <p class="mt-3 rounded-md bg-slate-100 px-3 py-2"><b>Decision:</b> open</p>
+        </article>
+        <article class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="decision-4">
+          <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+            <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Open</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Timo (PM)</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Blocks production</span>
+          </div>
+          <h3 class="font-barlow font-bold text-black text-xl leading-tight mb-2">4. What decides the result, and when the test ends</h3>
+          <p>This page assumes an even split and accepted offers as the main goal. Counter offers and full rejections are followed beside it, because slide 2 says a counter offer is safe and may lead to more of them. Every seller who opens the decision page is counted, also those who saw their offers earlier and never meet the warm-up. That is fair to both groups, but the test takes longer to show a difference.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 mt-3">
+        <li><b>Confirm</b> the split and the goals in <a class="text-av-blue underline font-medium" href="#tracking">B6</a>, or change them.</li>
+        <li><b>Write down</b> when the test ends (a length or a number of sellers), and what happens if accepted offers do not change but counter offers grow.</li>
+      </ul>
+          <p class="mt-3"><b>Suggestion:</b> keep the goals as written, and fix the end rule before the start.</p>
+          <p class="mt-3 rounded-md bg-slate-100 px-3 py-2"><b>Decision:</b> open</p>
+        </article>
+        <article class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800" id="decision-5">
+          <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+            <span class="bg-warning-100 text-warning-800 font-bold rounded-full px-3 py-1">Open</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Ops, through Timo</span>
+            <span class="border border-slate-300 text-slate-700 font-medium rounded-full px-3 py-1">Blocks production</span>
+          </div>
+          <h3 class="font-barlow font-bold text-black text-xl leading-tight mb-2">5. Two promises on slide 3</h3>
+          <p>Slide 3 tells the seller how the deal goes. Both lines follow how production describes it today, but real sellers will rely on them, so Ops has to confirm them.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 mt-3">
+        <li><b>&ldquo;Auto pysyy sinulla siihen asti&rdquo;:</b> the car stays with the seller until the agreed day. Is that so with every dealership?</li>
+        <li><b>&ldquo;Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta&rdquo;:</b> the dealership pays off a remaining loan and takes it off the price. Is that how it goes in practice?</li>
+      </ul>
+          <p class="mt-3"><b>Suggestion:</b> ask Ops while the staging test runs. If a line is not right, design rewrites it and the code changes with it.</p>
+          <p class="mt-3 rounded-md bg-slate-100 px-3 py-2"><b>Decision:</b> open</p>
+        </article>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Checked, no conflict</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li><b>Decision page survey (#124):</b> appears only once the offers are on the page, so after the slides. It works in both groups.</li>
+        <li><b>OP insurance (#122):</b> appears on the decision page only after the seller has accepted or rejected.</li>
+        <li><b>Later:</b> AutoVex exclusive would thank the seller in the warm-up card. It is on hold. If it is picked up while this test runs, the slides would cover that thank-you.</li>
+      </ul>
         </div>
       </div>
       </div>
@@ -130,220 +222,665 @@
 
     <section class="av-band av-band-grey" id="flow">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The flow</h2>
-      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">What a seller goes through, in plain steps. Only the slides are new; what comes after them is the decision page as it is today.</p>
-      <ol class="max-w-3xl space-y-3 font-dm text-sm leading-6 text-slate-800 list-decimal pl-5">
-        <li>The auction ends with at least one offer. The seller opens the decision page for the first time, from the email or from the offers page.</li>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">The flow</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">What a seller goes through. Only the slides are new; what comes after them is the decision page as it is today.</p>
+      <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-1.5 max-w-3xl">
+        <li>The auction ends with at least one offer. The seller opens the decision page for the first time.</li>
         <li>Where production shows the warm-up card, slide 1 covers the screen: how to read the results.</li>
-        <li><b>Seuraava</b> moves to slide 2, counter offers, and then to slide 3, accepting. From slide 2 on, the arrow button beside it goes back one slide.</li>
+        <li><b>Seuraava</b> moves to slide 2, counter offers, and slide 3, accepting. From slide 2 on, the arrow button goes back one slide.</li>
         <li>On slide 3, <b>Katso tulokset</b> closes the slides and the offers are there. The &times; does the same on any slide.</li>
-        <li>The slides do not show again. They follow the warm-up's own rule: they show until the seller has seen the offers.</li>
+        <li>The slides do not come back. Closing them presses the warm-up card's own button, so production records that the offers have been seen, exactly as today.</li>
       </ol>
-      <div class="mt-6 max-w-3xl bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-        <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Who sees it</p>
-        <ul class="list-disc pl-5 space-y-1">
-          <li><b>Consumer sellers whose auction ended with offers</b>: every seller who sees &ldquo;Hyvä tarjouskilpailu takana!&rdquo; today.</li>
-          <li><b>No offers, or offers that have expired:</b> production's own warm-up cards, unchanged.</li>
-          <li><b>Business sellers:</b> nothing; production shows them no warm-up.</li>
-        </ul>
+      <div class="mt-6 max-w-3xl">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Who sees it</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li><b>Consumer sellers on their first visit after an auction with offers,</b> in the test group: everyone who would see &ldquo;Hyvä tarjouskilpailu takana!&rdquo;.</li>
+        <li><b>No offers, or expired offers:</b> production's own cards, unchanged.</li>
+        <li><b>Business sellers:</b> nothing new.</li>
+        <li><b>Sellers who have not allowed statistics cookies:</b> today's warm-up. Wingify does not run for them, so they are not in the test.</li>
+      </ul>
+        </div>
       </div>
       </div>
     </section>
 
-    <section class="av-band av-band-grey" id="slides">
+    <section class="av-band av-band-grey" id="design">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-2">The three slides</h2>
-      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl mb-6">As on a 375 &times; 667 phone. On a larger screen the same column sits in the middle of a white page; it is at most 700px tall from the logo to the step count.</p>
-      <div class="rounded-xl p-6 max-md:p-3 flex flex-wrap gap-6 justify-center" style="background:#EEF6FA">
-        <figure class="m-0">
-          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 1 of 3</figcaption>
-  <div class="do3-phone relative bg-white flex items-center justify-center px-6 py-6 rounded-2xl shadow-md" inert>
-    <button type="button" class="absolute top-0 right-0 h-14 w-14 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
-    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
-      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
-        <img src="../assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
-      </div>
-      <section class="onboarding3-step flex-1 min-h-0 flex flex-col">
-        <div class="flex-1 min-h-0 flex items-center justify-center">
-          <img src="../assets/29dce3a9-3ee1-4d06-9f6b-159711d06702.png" alt="" class="h-full w-full max-h-[350px] object-contain">
-        </div>
-        <div class="shrink-0 text-center pt-4">
-          <h3 class="font-display text-2xl font-bold leading-[30px] text-black" style="text-wrap:balance">Näin luet tuloksiasi</h3>
-          <p class="text-gray-600 text-base mt-2">Näet korkeimman tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen.</p>
-        </div>
-      </section>
-
-      <div class="shrink-0 pt-5">
-        <div class="flex gap-3">
-          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span class="inline-flex items-center gap-2"><span>Seuraava</span><svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M14.9075 9.06381L10.1263 13.8451C9.97659 13.9948 9.77355 14.0789 9.56184 14.0789C9.35013 14.0789 9.14709 13.9948 8.99738 13.8451C8.84768 13.6954 8.76358 13.4923 8.76358 13.2806C8.76358 13.0689 8.84768 12.8659 8.99738 12.7162L12.418 9.2969H2.65625C2.44491 9.2969 2.24222 9.21294 2.09277 9.0635C1.94333 8.91406 1.85938 8.71137 1.85938 8.50002C1.85938 8.28868 1.94333 8.08599 2.09277 7.93655C2.24222 7.78711 2.44491 7.70315 2.65625 7.70315H12.418L8.99871 4.2819C8.84901 4.1322 8.76491 3.92916 8.76491 3.71745C8.76491 3.50574 8.84901 3.3027 8.99871 3.15299C9.14841 3.00329 9.35145 2.91919 9.56316 2.91919C9.77487 2.91919 9.97791 3.00329 10.1276 3.15299L14.9089 7.93424C14.9832 8.00838 15.0421 8.09646 15.0823 8.19343C15.1224 8.2904 15.143 8.39435 15.1429 8.4993C15.1428 8.60426 15.1219 8.70816 15.0815 8.80504C15.0411 8.90192 14.982 8.98986 14.9075 9.06381Z"/></svg></span></button>
-        </div>
-        <div class="pt-5 pb-2 flex items-center justify-center">
-          <p class="text-sm text-slate-500">1/3</p>
-        </div>
-      </div>
-    </div>
-  </div>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">The design</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">Live previews of the build code, as on a 375 &times; 667 phone. The buttons work.</p>
+      <div class="flex flex-wrap gap-6">
+        <figure class="m-0" style="width:375px;max-width:100%">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 1: the results</figcaption>
+          <iframe class="av-frame" src="decision-onboarding-preview.html?variant=v4" height="667" title="Slide 1: the results" loading="lazy"></iframe>
         </figure>
-        <figure class="m-0">
-          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 2 of 3</figcaption>
-  <div class="do3-phone relative bg-white flex items-center justify-center px-6 py-6 rounded-2xl shadow-md" inert>
-    <button type="button" class="absolute top-0 right-0 h-14 w-14 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
-    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
-      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
-        <img src="../assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
-      </div>
-      <section class="onboarding3-step flex-1 min-h-0 flex flex-col">
-        <div class="flex-1 min-h-0 flex items-center justify-center">
-          <img src="../assets/ok_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
-        </div>
-        <div class="shrink-0 text-center pt-4">
-          <h3 class="font-display text-2xl font-bold leading-[30px] text-black" style="text-wrap:balance">Jos teet vastatarjouksen, korkein tarjous pysyy voimassa</h3>
-          <p class="text-gray-600 text-base mt-2">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.</p>
-        </div>
-      </section>
-
-      <div class="shrink-0 pt-5">
-        <div class="flex gap-3">
-          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 h-14 w-14 shrink-0 rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.25)] bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800" aria-label="Takaisin">
-            <svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/></svg>
-          </button>
-          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span class="inline-flex items-center gap-2"><span>Seuraava</span><svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M14.9075 9.06381L10.1263 13.8451C9.97659 13.9948 9.77355 14.0789 9.56184 14.0789C9.35013 14.0789 9.14709 13.9948 8.99738 13.8451C8.84768 13.6954 8.76358 13.4923 8.76358 13.2806C8.76358 13.0689 8.84768 12.8659 8.99738 12.7162L12.418 9.2969H2.65625C2.44491 9.2969 2.24222 9.21294 2.09277 9.0635C1.94333 8.91406 1.85938 8.71137 1.85938 8.50002C1.85938 8.28868 1.94333 8.08599 2.09277 7.93655C2.24222 7.78711 2.44491 7.70315 2.65625 7.70315H12.418L8.99871 4.2819C8.84901 4.1322 8.76491 3.92916 8.76491 3.71745C8.76491 3.50574 8.84901 3.3027 8.99871 3.15299C9.14841 3.00329 9.35145 2.91919 9.56316 2.91919C9.77487 2.91919 9.97791 3.00329 10.1276 3.15299L14.9089 7.93424C14.9832 8.00838 15.0421 8.09646 15.0823 8.19343C15.1224 8.2904 15.143 8.39435 15.1429 8.4993C15.1428 8.60426 15.1219 8.70816 15.0815 8.80504C15.0411 8.90192 14.982 8.98986 14.9075 9.06381Z"/></svg></span></button>
-        </div>
-        <div class="pt-5 pb-2 flex items-center justify-center">
-          <p class="text-sm text-slate-500">2/3</p>
-        </div>
-      </div>
-    </div>
-  </div>
+        <figure class="m-0" style="width:375px;max-width:100%">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 2: counter offer</figcaption>
+          <iframe class="av-frame" src="decision-onboarding-preview.html?variant=v4&amp;slide=2" height="667" title="Slide 2: counter offer" loading="lazy"></iframe>
         </figure>
-        <figure class="m-0">
-          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 3 of 3</figcaption>
-  <div class="do3-phone relative bg-white flex items-center justify-center px-6 py-6 rounded-2xl shadow-md" inert>
-    <button type="button" class="absolute top-0 right-0 h-14 w-14 flex items-center justify-center text-3xl leading-none text-slate-400 hover:text-slate-600" aria-label="Sulje">&times;</button>
-    <div class="w-full max-w-md h-full max-h-[700px] flex flex-col">
-      <div class="shrink-0 flex justify-center items-center h-10 mb-2">
-        <img src="../assets/logo-fi.svg" alt="AutoVex" width="108" height="22">
-      </div>
-      <section class="onboarding3-step flex-1 min-h-0 flex flex-col">
-        <div class="flex-1 min-h-0 flex items-center justify-center">
-          <img src="../assets/excellent_auction.png" alt="" class="h-full w-full max-h-[350px] object-contain">
-        </div>
-        <div class="shrink-0 text-center pt-4">
-          <h3 class="font-display text-2xl font-bold leading-[30px] text-black" style="text-wrap:balance">Hyväksyttyäsi tarjouksen autoliike ottaa sinuun yhteyttä</h3>
-          <p class="text-gray-600 text-base mt-2">Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta.</p>
-        </div>
-      </section>
-
-      <div class="shrink-0 pt-5">
-        <div class="flex gap-3">
-          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 h-14 w-14 shrink-0 rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.25)] bg-blue-100 hover:bg-blue-200 active:bg-blue-300 text-blue-800" aria-label="Takaisin">
-            <svg width="18" height="18" viewBox="0 0 17 17" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/></svg>
-          </button>
-          <button type="button" class="inline-flex justify-center items-center transition cursor-pointer outline-offset-2 py-1.5 px-8 h-14 flex-1 text-base leading-tight rounded-lg relative shadow-[inset_0px_1px_2px_1px_rgba(255,255,255,0.20)] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white active:text-blue-100"><span>Katso tulokset</span></button>
-        </div>
-        <div class="pt-5 pb-2 flex items-center justify-center">
-          <p class="text-sm text-slate-500">3/3</p>
-        </div>
-      </div>
-    </div>
-  </div>
+        <figure class="m-0" style="width:375px;max-width:100%">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Slide 3: accepting</figcaption>
+          <iframe class="av-frame" src="decision-onboarding-preview.html?variant=v4&amp;slide=3" height="667" title="Slide 3: accepting" loading="lazy"></iframe>
         </figure>
       </div>
-
-      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Behaviour</h3>
-      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1 max-w-3xl">
-        <li><b>Full screen, over the decision page:</b> no site header or footer, the AutoVex logo on top. The page underneath stays as it is, with production's warm-up card, so closing the slides lands on the decision page exactly as today.</li>
-        <li><b>Skip:</b> the grey &times; in the screen's top-right corner, and Esc, close the slides on any slide and show the offers.</li>
-        <li><b>Buttons:</b> &ldquo;Seuraava&rdquo; with an arrow on slides 1 and 2, &ldquo;Katso tulokset&rdquo; without one on slide 3. From slide 2 on, a secondary arrow button left of it goes back one slide. The arrow keys move between slides too.</li>
-        <li><b>Step count</b> &ldquo;1/3&rdquo; under the buttons shows how much is left.</li>
-        <li><b>No dots and no swiping.</b> Dots read as a swipeable carousel, and on a phone a sideways swipe is the browser's own back gesture, which would leave the page on a screen that shows only once.</li>
-        <li><b>Fits any screen:</b> the illustration is at most 350px tall and shrinks first, so the buttons stay in view down to a 320 &times; 568 phone.</li>
-        <li><b>Shows once:</b> the warm-up's own rule. Once the offers have been seen, the decision page opens straight on them.</li>
-      </ul>
-
-      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Copy</h3>
-      <p class="font-dm text-xs text-slate-500 mb-3 max-w-3xl">Finnish is the copy. The English is a reading aid, not copy.</p>
-      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
-        <table class="w-full font-dm text-sm text-left" style="min-width:680px">
-          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200">
-            <tr><th class="p-3 font-medium">Where</th><th class="p-3 font-medium">Finnish</th><th class="p-3 font-medium">English reading aid</th><th class="p-3 font-medium">Source</th></tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-800 align-top">
-            <tr><td class="p-3">Slide 1 headline</td><td class="p-3">Näin luet tuloksiasi</td><td class="p-3 text-slate-500">How to read your results</td><td class="p-3">The PM's sketch</td></tr>
-            <tr><td class="p-3">Slide 1 text</td><td class="p-3">Näet korkeimman tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen.</td><td class="p-3 text-slate-500">You see the highest offer. If it does not include pickup of the car, you also see the second highest. You can accept an offer or make a counter offer.</td><td class="p-3">New, draft</td></tr>
-            <tr><td class="p-3">Slide 2 headline</td><td class="p-3">Jos teet vastatarjouksen, korkein tarjous pysyy voimassa</td><td class="p-3 text-slate-500">If you make a counter offer, the highest offer stays valid</td><td class="p-3">New, draft</td></tr>
-            <tr><td class="p-3">Slide 2 text</td><td class="p-3">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.</td><td class="p-3 text-slate-500">The dealership can accept your counter offer or raise its offer. You can make at most two counter offers.</td><td class="p-3">New, draft</td></tr>
-            <tr><td class="p-3">Slide 3 headline</td><td class="p-3">Hyväksyttyäsi tarjouksen autoliike ottaa sinuun yhteyttä</td><td class="p-3 text-slate-500">After you accept an offer, the dealership contacts you</td><td class="p-3">New, draft</td></tr>
-            <tr><td class="p-3">Slide 3 text</td><td class="p-3">Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta.</td><td class="p-3 text-slate-500">Together you agree on a handover or pickup day, and the car stays with you until then. If there is a loan left on the car, the dealership pays it off and deducts the amount from the purchase price.</td><td class="p-3">New, draft</td></tr>
-            <tr><td class="p-3">Button, slides 1&ndash;2</td><td class="p-3">Seuraava</td><td class="p-3 text-slate-500">Next</td><td class="p-3">New</td></tr>
-            <tr><td class="p-3">Button, slide 3</td><td class="p-3">Katso tulokset</td><td class="p-3 text-slate-500">See the results</td><td class="p-3">Production's warm-up button</td></tr>
-            <tr><td class="p-3">Back button (screen readers)</td><td class="p-3">Takaisin</td><td class="p-3 text-slate-500">Back</td><td class="p-3">New</td></tr>
-            <tr><td class="p-3">&times; (screen readers)</td><td class="p-3">Sulje</td><td class="p-3 text-slate-500">Close</td><td class="p-3">Production's close label</td></tr>
-          </tbody>
-        </table>
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <figure class="m-0" style="width:100%;max-width:100%">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Today: the warm-up card</figcaption>
+          <iframe class="av-frame" src="decision-onboarding-preview.html" height="860" title="Today: the warm-up card" loading="lazy"></iframe>
+        </figure>
+        <figure class="m-0" style="width:100%;max-width:100%">
+          <figcaption class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Variant 4 on a computer</figcaption>
+          <iframe class="av-frame" src="decision-onboarding-preview.html?variant=v4" height="860" title="Variant 4 on a computer" loading="lazy"></iframe>
+        </figure>
       </div>
-
-      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">What the copy rests on</h3>
-      <p class="font-dm text-sm leading-6 text-slate-800 mb-3 max-w-3xl">Each claim, and how production works today. A copy change has to keep these true.</p>
-      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1 max-w-3xl">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mt-10 mb-3">What the copy rests on</h3>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-3 max-w-3xl">How production works today. A copy change has to keep these true.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
         <li><b>One offer or two:</b> when the highest offer includes pickup, the seller sees only that one. Otherwise they see the two highest. The second may not include pickup either, so the copy never says it does. One exception: a single dealership made an offer, without pickup; then there is no second one to show.</li>
         <li><b>Accepting or countering:</b> the seller can accept either offer, and can make a counter offer to the highest one only.</li>
         <li><b>What stays valid:</b> a counter offer keeps the highest offer open while the seller waits. The second highest can still expire.</li>
         <li><b>Two counter offers</b> is the limit, and the dealership's offer can only go up.</li>
-        <li><b>A remaining loan:</b> the dealership pays it to the finance company in full and takes the amount off the price. If the loan is bigger than the price, the seller pays the difference. Production's own FAQ says the same.</li>
-      </ul>
-
-      <h3 class="font-barlow font-bold text-black text-xl leading-tight mt-10 mb-3">Illustrations and icons</h3>
-      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1 max-w-3xl">
-        <li><b>All three illustrations are production's own</b>, nothing drawn new: slide 1 is the front page hero's seller relaxing in an armchair, slide 2 the advisor and a seller in front of a car (in production's set, not used on any page today), slide 3 the warm-up card's own image (the cheering pair with the check-mark badge).</li>
-        <li><b>The arrows</b> are one mirrored pair from production's icon set, <code>arrow-left-bold</code> and <code>arrow-right-bold</code>, both 18px.</li>
-      </ul>
-      </div>
-    </section>
-
-    <section class="av-band av-band-grey" id="questions">
-      <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Open questions</h2>
-      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
-        <li><b>&ldquo;Auto pysyy sinulla siihen asti&rdquo;</b> on slide 3: is it right that the car stays with the seller until the agreed day, for every dealership? <span class="text-slate-500">Ops</span></li>
-        <li><b>The loan line</b> on slide 3 follows production's FAQ. Is it how dealerships handle a remaining loan in practice? <span class="text-slate-500">Ops</span></li>
-        <li><b>How it ships.</b> To every seller with a small group kept on today's warm-up, or as an A/B test. Either way, accepted offers is the main measure and counter offers started a guard, so the slides do not push counter offers on offers that are already fair. <span class="text-slate-500">PM</span></li>
-        <li><b>The warm-up's other content.</b> Informed decision's next test adds a note under the warm-up card. With the slides over the card, that note needs a new place, or it becomes a slide. <span class="text-slate-500">PM, design</span></li>
-        <li><b>The same content in emails.</b> The marketing emails could carry it too. <span class="text-slate-500">Marketing</span></li>
-        <li><b>Content to test later</b>, each its own A/B test: whether to make a counter offer at all, Nettiauto prices compared with the offer, trading in versus selling directly, similar cars.</li>
+        <li><b>A remaining loan:</b> production's FAQ says the dealership pays it to the finance company in full and takes the amount off the price. If the loan is bigger than the price, the seller pays the difference.</li>
       </ul>
       </div>
     </section>
 
     <section class="av-band av-band-grey" id="tasks">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Who does what</h2>
-      <div class="grid md:grid-cols-2 gap-5 max-w-5xl">
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Team discussion</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Everyone:</b> agree that this is the direction, or what changes.</li>
-            <li><b>PM:</b> how it ships and what is measured. Done when the test (or the holdout) and its main and guard measures are written down.</li>
-            <li><b>Ops:</b> confirm the two lines on slide 3: the car stays with the seller, and the loan. Done when both are confirmed or reworded.</li>
-          </ul>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">Who does what</h2>
+      <div class="grid md:grid-cols-2 gap-5 max-w-5xl items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Timo (PM)</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li><b>Build the test on staging</b> with Claude, from Part 2. Done when both variations are in Wingify with the code unchanged.</li>
+        <li><b>Run the staging checks</b> (B8). Done when every row passes.</li>
+        <li><b>Close the five decisions.</b> Done when none is open.</li>
+        <li><b>Launch in production</b> (B9), and stop the test if something looks wrong.</li>
+      </ul>
         </div>
-        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Once agreed</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><b>Design:</b> final copy, and the illustrations confirmed with Marketing. Done when the copy table above is final.</li>
-            <li><b>Developers:</b> build the slides for the sellers named under Who sees it, shown once, as on this page. Done when the buttons stay in view down to a 320 &times; 568 screen, and the team can see how many sellers skip, on which slide, and how many reach the offers.</li>
-          </ul>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Others</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li><b>Ops:</b> confirm the two promises on slide 3 (decision 5).</li>
+        <li><b>Design (Jussi):</b> fix the code if a staging check fails, and keep this page, the prototype and the test the same.</li>
+        <li><b>Developers:</b> nothing to build for the test. Two requests while it runs: tell Timo before changing the warm-up card, and keep <code>ok_auction.png</code> in the codebase. No page uses it today, but slide 2 does.</li>
+      </ul>
         </div>
       </div>
       </div>
     </section>
 
+    <section class="av-band av-band-build" id="build">
+      <div class="av-container">
+      <p class="font-dm text-xs font-bold uppercase tracking-widest text-av-blue mb-2">Part 2 &middot; build brief</p>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">Build the test in Wingify</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">Everything needed to build and launch the test is in this part. <b>Build it in Wingify, not in the codebase.</b> The code in B5 is the variation's whole JavaScript and the source of truth: use it as written. The previews above and the prototype run the same file.</p>
+      <div class="max-w-3xl">
+        <p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">For Timo: start your Claude with this</p>
+        <pre class="av-code av-prompt">Read https://jussiav.github.io/proto/design-specs/decision-onboarding.html, Part 2.
+
+Set up the A/B test in Wingify for STAGING only, exactly as B1-B6 say.
+Take the code for both variations from the two files linked in B5 and use it unchanged.
+Do not touch any other campaign, and do not start this one before I have looked at it.
+
+When it is ready, tell me what you set up. After I start it, go through the staging
+checks in B8 with me one by one and keep a list of what passed.
+
+Do not create or retarget anything for production before every item under
+"Decide before production" has my answer. Ask me for the ones that are still open.</pre>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="campaign">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B1. The campaign</h3>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 max-w-5xl">
+        <table class="w-full font-dm text-sm text-left" style="min-width:760px">
+          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200"><tr><th class="p-3 font-medium">Setting</th><th class="p-3 font-medium">Staging, first</th><th class="p-3 font-medium">Production, later</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top leading-6">
+            <tr><td class="p-3">Account</td><td class="p-3">Autovex. Staging is a connected site in it, not an account of its own</td><td class="p-3">The same</td></tr>
+            <tr><td class="p-3">Type</td><td class="p-3">A/B test, one page</td><td class="p-3">The same</td></tr>
+            <tr><td class="p-3">Name</td><td class="p-3">Decision onboarding (staging)</td><td class="p-3">Decision onboarding</td></tr>
+            <tr><td class="p-3">Page</td><td class="p-3"><code>https://staging.autovex.fi/decision/*</code></td><td class="p-3"><code>https://autovex.fi/decision/*</code></td></tr>
+            <tr><td class="p-3">Control, Wingify's original</td><td class="p-3">Off. It cannot run code, so it could not count who meets the warm-up. Dealer impressions (staging) is set up the same way</td><td class="p-3">The same</td></tr>
+            <tr><td class="p-3">Variation &ldquo;Baseline&rdquo;</td><td class="p-3">The baseline code in B5. The page looks exactly as today. Use this as the comparison in the report</td><td class="p-3">The same</td></tr>
+            <tr><td class="p-3">Variation &ldquo;Variant 4&rdquo;</td><td class="p-3">The Variant 4 code in B5. Keep the name, so results map to this page</td><td class="p-3">The same</td></tr>
+            <tr><td class="p-3">Split</td><td class="p-3">Even, 50 / 50</td><td class="p-3">50 / 50, unless <a class="text-av-blue underline font-medium" href="#decision-4">decision 4</a> says otherwise</td></tr>
+            <tr><td class="p-3">Visitors</td><td class="p-3">All. No audience rule: the code decides who sees the slides</td><td class="p-3">The same</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="font-dm text-sm leading-6 text-slate-800 mt-4 max-w-3xl">Both variations are JavaScript only: no CSS box and no visual editor changes.</p>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B2. Where and when</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl mb-5">
+        <li><b>Page:</b> the consumer seller's decision page, <code>/decision/&lt;id&gt;</code>. Sellers are logged in. It is a single-page app: most sellers come to it from the offers page without a page load.</li>
+        <li><b>When:</b> while the warm-up card with the image <code>excellent_auction</code> is on the page. Production draws that one only on the first visit to an auction that has offers and has not expired. The cards for no offers and expired offers use another image.</li>
+        <li><b>Where:</b> a layer on top of the whole page, added at the end of <code>body</code>. The card underneath is not changed.</li>
+        <li><b>Closing:</b> the code presses the card's own &ldquo;Katso tulokset&rdquo;. Production then saves that the offers have been seen (<code>offers_seen_at</code>) and shows them. Wingify needs no memory of its own.</li>
+      </ul>
+      <div class="bg-white rounded-lg border border-slate-200 p-5 max-w-4xl"><p class="font-dm text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Production's warm-up card, trimmed</p><pre class="av-code">&lt;main class="max-w-[768px] mx-auto p-6 sm:py-14"&gt;
+  &lt;div class="flex flex-col justify-center md:h-[700px] my-auto"&gt;
+    &lt;div class="relative bg-white px-4 pt-4 pb-[20px] shadow-md rounded-xl h-auto"&gt;   &lt;- the card
+      …
+      &lt;img src="…excellent_auction….png" alt="Auction results"&gt;                     &lt;- how the code finds it
+      …
+      &lt;h2&gt;Hyvä tarjouskilpailu takana!&lt;/h2&gt;
+      &lt;p&gt;Autosi kävi läpi koko tarjouskilpailun …&lt;/p&gt;
+      &lt;button&gt;Katso tulokset&lt;/button&gt;                                               &lt;- what closing presses
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="copy">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B3. Copy</h3>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">Final from UX, 16 December 2026, with two lines waiting for Ops (<a class="text-av-blue underline font-medium" href="#decision-5">decision 5</a>). It is already in the code. The grey English is a reading aid only.</p>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 max-w-3xl">
+        <table class="w-full font-dm text-sm text-left" style="min-width:520px">
+          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200"><tr><th class="p-3 font-medium">Where</th><th class="p-3 font-medium">Copy</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top leading-6">
+            <tr><td class="p-3">Slide 1 headline</td><td class="p-3">Näin luet tuloksiasi<div class="av-gloss">How to read your results</div></td></tr>
+            <tr><td class="p-3">Slide 1 text</td><td class="p-3">Näet korkeimman tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen.<div class="av-gloss">You see the highest offer. If it does not include pickup of the car, you also see the second highest. You can accept an offer or make a counter offer.</div></td></tr>
+            <tr><td class="p-3">Slide 2 headline</td><td class="p-3">Jos teet vastatarjouksen, korkein tarjous pysyy voimassa<div class="av-gloss">If you make a counter offer, the highest offer stays valid</div></td></tr>
+            <tr><td class="p-3">Slide 2 text</td><td class="p-3">Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.<div class="av-gloss">The dealership can accept your counter offer or raise its offer. You can make at most two counter offers.</div></td></tr>
+            <tr><td class="p-3">Slide 3 headline</td><td class="p-3">Hyväksyttyäsi tarjouksen autoliike ottaa sinuun yhteyttä<div class="av-gloss">After you accept an offer, the dealership contacts you</div></td></tr>
+            <tr><td class="p-3">Slide 3 text</td><td class="p-3">Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta.<div class="av-gloss">Together you agree on a handover or pickup day, and the car stays with you until then. If there is a loan left on the car, the dealership pays it off and deducts the amount from the purchase price.</div></td></tr>
+            <tr><td class="p-3">Button, slides 1 and 2</td><td class="p-3">Seuraava<div class="av-gloss">Next</div></td></tr>
+            <tr><td class="p-3">Button, slide 3</td><td class="p-3">Katso tulokset<div class="av-gloss">See the results (production's own label)</div></td></tr>
+            <tr><td class="p-3">For screen readers</td><td class="p-3">Takaisin &middot; Sulje<div class="av-gloss">Back &middot; Close</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="behaviour">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B4. How it behaves</h3>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 max-w-4xl">
+        <table class="w-full font-dm text-sm text-left" style="min-width:640px">
+          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200"><tr><th class="p-3 font-medium">Situation</th><th class="p-3 font-medium">What happens</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top leading-6">
+            <tr><td class="p-3">First visit, offers waiting</td><td class="p-3">The card stays hidden for 0.4 seconds, then slide 1 opens. The old card is never seen first. The wait is there for sellers whose offers have expired: on a fresh page load production shows them this card for a moment, before it knows better, and without the wait they would get a flash of slide 1</td></tr>
+            <tr><td class="p-3">Katso tulokset, &times; or Esc</td><td class="p-3">The slides close and the offers show. Recorded as seen, once</td></tr>
+            <tr><td class="p-3">The seller switches to another tab or app and comes back</td><td class="p-3">Production reloads the page's data behind the slides. The slides stay, on the same slide</td></tr>
+            <tr><td class="p-3">Browser back, or leaving midway</td><td class="p-3">The slides go away and nothing is recorded. Next time they start from slide 1, as the warm-up does today</td></tr>
+            <tr><td class="p-3">Saving the visit fails</td><td class="p-3">Production's own card comes back and its button works. The slides do not open again on that visit</td></tr>
+            <tr><td class="p-3">Already seen, also on another device</td><td class="p-3">The decision page opens on the offers, without slides</td></tr>
+            <tr><td class="p-3">Small screens</td><td class="p-3">The illustration shrinks first, so the buttons stay in view down to 320 &times; 568. On a phone held sideways it disappears</td></tr>
+            <tr><td class="p-3">Keyboard and screen readers</td><td class="p-3">A dialog with focus inside it. Arrow keys change slides but never close them</td></tr>
+            <tr><td class="p-3">A very slow connection</td><td class="p-3">If Wingify itself arrives after the page has drawn the card, the card shows first and the slides open over it. Code in Wingify cannot prevent that</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mt-10 mb-3">Illustrations and icons</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
+        <li><b>All three illustrations are already live in production,</b> so nothing is uploaded to Wingify: the front page's seller in an armchair, the advisor with a seller, and the warm-up card's own image. The code links to them.</li>
+        <li><b>The arrows</b> are production's <code>arrow-left-bold</code> and <code>arrow-right-bold</code>.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="code">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B5. The code</h3>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">Each block is one variation's whole JavaScript. Claude should take it from the file, not retype it from this page.</p>
+      <h4 class="font-barlow font-bold text-black text-xl leading-tight mb-2">Variant 4</h4>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-3"><a class="text-av-blue underline font-medium" href="../vwo/decision-onboarding-v4.js" target="_blank" rel="noopener">https://jussiav.github.io/proto/vwo/decision-onboarding-v4.js</a></p>
+      <p id="sync-v4" class="hidden font-dm text-sm font-bold text-red-700 mb-3">This block differs from the file. Use the file.</p>
+      <pre class="av-code av-code-long max-w-5xl" id="code-v4" tabindex="0" data-src="vwo/decision-onboarding-v4.js">/* Decision onboarding, variant 4: VWO front-end test snippet for the consumer
+ * decision page (autovex.fi/decision/&lt;id&gt;). Covers the first-visit warm-up card
+ * with three full-screen slides and closes through the card's own "Katso
+ * tulokset" button, so production records the visit exactly as it does today.
+ *
+ * Source of truth: design-specs/decision-onboarding.html#build. The
+ * prototype's decision page runs this exact file for the arm.
+ */
+(function () {
+  // VWO runs the code again on every in-app page change. The first run keeps
+  // watching the page, so later runs have nothing to do.
+  if (window.avDecisionOnboarding) return;
+  window.avDecisionOnboarding = true;
+
+  var ID = 'av-do4';
+  var ASSETS = 'https://assets.autovex.fi/build/assets/';
+  // The warm-up card's illustration. Production draws it only on a consumer
+  // seller's first visit to an auction that got offers and has not expired.
+  var WARMUP_IMAGE = 'img[src*="excellent_auction"]';
+  // On a fresh page load production also draws the card for a moment to a seller
+  // whose offers have expired, until its settings arrive. The card is kept
+  // hidden this long before the slides open, so that seller never sees them.
+  var SETTLE_MS = 400;
+
+  var SLIDES = [
+    {
+      image: 'hero-illustration.Crogl9hT.png',
+      title: 'Näin luet tuloksiasi',
+      body: 'Näet korkeimman tarjouksen. Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman. Voit hyväksyä tarjouksen tai tehdä vastatarjouksen.'
+    },
+    {
+      image: 'ok_auction.CS-PXg8J.png',
+      title: 'Jos teet vastatarjouksen, korkein tarjous pysyy voimassa',
+      body: 'Autoliike voi hyväksyä vastatarjouksesi tai nostaa tarjoustaan. Voit tehdä enintään kaksi vastatarjousta.'
+    },
+    {
+      image: 'excellent_auction.CziKh4FO.png',
+      title: 'Hyväksyttyäsi tarjouksen autoliike ottaa sinuun yhteyttä',
+      body: 'Sovitte yhdessä luovutus- tai noutopäivän, ja auto pysyy sinulla siihen asti. Jos autossa on loppuvelkaa, autoliike maksaa sen pois ja vähentää summan kauppahinnasta.'
+    }
+  ];
+
+  var DM = '"DM Sans",ui-sans-serif,system-ui,sans-serif';
+  var BARLOW = 'Barlow,ui-sans-serif,system-ui,sans-serif';
+
+  // Production styles the bare h2 and p elements (size, margin, leading), so
+  // every element here sets its own.
+  var CSS = [
+    'html.av-do4-lock{overflow:hidden}',
+    '#av-do4{position:fixed;inset:0;z-index:1000;display:flex;padding:24px;overflow-y:auto;background:#fff;font-family:' + DM + ';text-align:center}',
+    '#av-do4:focus{outline:none}',
+    '#av-do4 button{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;outline-offset:2px;transition:background-color .15s,color .15s}',
+    '#av-do4 .av-do4-close{position:absolute;top:0;right:0;width:56px;height:56px;padding:0;background:transparent;font-family:' + DM + ';font-size:28px;line-height:1;font-weight:400;color:#94A3B8}',
+    '#av-do4 .av-do4-close:hover{color:#475569}',
+    // At most 700px tall. On a shorter screen the illustration gives way first,
+    // and only then does the screen scroll.
+    '#av-do4 .av-do4-frame{display:flex;flex-direction:column;width:100%;max-width:448px;height:100%;max-height:700px;min-height:max-content;margin:auto}',
+    '#av-do4 .av-do4-logo{display:flex;align-items:center;justify-content:center;flex-shrink:0;height:40px;margin-bottom:8px}',
+    '#av-do4 .av-do4-logo svg{width:108px;height:22px}',
+    '#av-do4 .av-do4-slides{display:flex;flex:1 1 auto;flex-direction:column}',
+    '#av-do4 .av-do4-slide{display:none;flex:1 1 auto;flex-direction:column}',
+    '#av-do4[data-slide="1"] .av-do4-slide:nth-child(1),#av-do4[data-slide="2"] .av-do4-slide:nth-child(2),#av-do4[data-slide="3"] .av-do4-slide:nth-child(3){display:flex}',
+    '#av-do4 .av-do4-media{position:relative;flex:1 1 0;min-height:0}',
+    '#av-do4 .av-do4-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:350px;margin:auto;object-fit:contain}',
+    '#av-do4 h2{margin:0;padding-top:16px;font-family:' + BARLOW + ';font-size:24px;line-height:30px;font-weight:700;color:#000;text-wrap:balance}',
+    '#av-do4 p{margin:8px 0 0;font-family:' + DM + ';font-size:16px;line-height:24px;font-weight:400;color:#4B5563}',
+    '#av-do4 .av-do4-actions{display:flex;flex-shrink:0;gap:12px;padding-top:20px}',
+    '#av-do4 .av-do4-back,#av-do4 .av-do4-next{height:56px;border-radius:8px;font-family:' + DM + ';font-size:16px;line-height:20px;font-weight:400}',
+    '#av-do4 .av-do4-back{flex-shrink:0;width:56px;padding:0;background:#D7EDFF;color:#0F47BE;box-shadow:inset 0 1px 2px 1px rgba(255,255,255,.25)}',
+    '#av-do4 .av-do4-back:hover{background:#B9E0FF}',
+    '#av-do4 .av-do4-next{flex:1 1 auto;gap:8px;padding:6px 32px;background:#0B6DFF;color:#fff;box-shadow:inset 0 1px 2px 1px rgba(255,255,255,.2)}',
+    '#av-do4 .av-do4-next:hover{background:#0A59EB}',
+    '#av-do4 .av-do4-next span{display:inline-flex;align-items:center;gap:8px}',
+    '#av-do4 .av-do4-actions svg{width:18px;height:18px;flex-shrink:0;fill:currentColor}',
+    '#av-do4[data-slide="1"] .av-do4-back,#av-do4[data-slide="3"] .av-do4-more,#av-do4:not([data-slide="3"]) .av-do4-done{display:none}',
+    '#av-do4 .av-do4-count{flex-shrink:0;margin:0;padding:20px 0 8px;font-size:14px;line-height:20px;color:#64748B}',
+    '@media (min-width:768px){#av-do4 .av-do4-close{width:64px;height:64px}#av-do4 h2{font-size:28px;line-height:36px}}'
+  ].join('');
+
+  var LOGO = '&lt;svg viewBox="0 0 108 22" fill="#0B6DFF" role="img" aria-label="AutoVex"&gt;&lt;path d="M39.5971 1.49805H36.2581L36.1641 2.30931C35.9147 4.52474 35.0406 5.52327 33.1375 6.1479V9.08127H34.7911V16.8829C34.7911 20.4714 36.4447 22.0006 39.6593 22.0006C40.7201 22.0006 41.6875 21.8444 42.5305 21.5949V16.9768C41.9065 17.2574 41.3136 17.3824 40.8451 17.3824C40.096 17.3824 39.5971 17.039 39.5971 16.0405V9.08127H42.6866V4.86816H39.5971V1.49805ZM26.4004 15.2597C26.4004 16.6017 25.6514 17.4129 24.4345 17.4129C23.2176 17.4129 22.5625 16.6017 22.5625 15.2597V4.86816H17.7571V16.4144C17.7571 19.8156 19.7541 21.9688 23.0309 21.9688C24.5913 21.9688 25.9021 21.4693 26.9317 20.3774H26.9939V21.7816H31.2064V4.86816H26.401V15.2597H26.4004ZM107.584 4.86816H102.56L100.5 9.98586H100.438L98.3472 4.86816H92.8232L96.7869 12.9814L92.8232 21.7816H97.9098L99.9697 16.2893H100.032L102.123 21.7816H107.552L103.621 13.2309L107.584 4.86816ZM4.69085 0L0.415527 21.7816H5.37707L5.84491 18.9416H10.6503L11.1181 21.7816H16.2358L11.8995 0H4.69085ZM6.53175 14.8541L8.24823 4.68096H8.31044L9.99581 14.8541H6.53175ZM52.6378 4.6499C47.4579 4.6499 44.0249 8.14507 44.0249 13.325C44.0249 18.5049 47.4572 22.0001 52.6378 22.0001C57.8183 22.0001 61.2195 18.536 61.2195 13.325C61.2195 8.11396 57.7872 4.6499 52.6378 4.6499ZM52.6378 17.288C50.5157 17.288 49.0182 15.6655 49.0182 13.325C49.0182 10.9845 50.4852 9.36197 52.6378 9.36197C54.7904 9.36197 56.2262 10.9534 56.2262 13.325C56.2262 15.6966 54.7593 17.288 52.6378 17.288ZM84.6261 4.68091C79.5395 4.68091 76.1072 8.05102 76.1072 13.356C76.1072 18.6609 79.5401 21.9688 85.438 21.9688C87.1856 21.9688 89.1515 21.6565 90.7741 20.9081V16.1338C89.3077 17.1635 87.435 17.6319 85.7186 17.6319C83.472 17.6319 81.7556 16.7896 81.1627 14.8547H92.0849C93.2396 8.30174 89.9006 4.68153 84.6267 4.68153L84.6261 4.68091ZM81.162 11.2656C81.6616 9.70529 82.8157 8.73786 84.501 8.73786C86.1864 8.73786 87.4344 9.61134 87.6528 11.2656H81.162ZM71.7641 0L68.8407 17.1007H68.8338L68.832 17.1119L68.7791 17.1106L65.9683 0H60.8518L65.1893 21.7816H72.398L76.6727 0H71.7641Z"/&gt;&lt;/svg&gt;';
+  // The production sprite's arrow-left-bold and arrow-right-bold.
+  var ARROW_LEFT = '&lt;svg viewBox="0 0 17 17" aria-hidden="true"&gt;&lt;path d="M15.1406 8.49999C15.1406 8.71133 15.0567 8.91402 14.9072 9.06346C14.7578 9.2129 14.5551 9.29686 14.3438 9.29686H4.58205L8.0033 12.7174C8.153 12.8671 8.2371 13.0702 8.2371 13.2819C8.2371 13.4936 8.153 13.6967 8.0033 13.8464C7.8536 13.9961 7.65056 14.0802 7.43885 14.0802C7.22713 14.0802 7.0241 13.9961 6.87439 13.8464L2.09314 9.0651C2.01885 8.99107 1.95991 8.9031 1.91969 8.80624C1.87947 8.70938 1.85876 8.60553 1.85876 8.50065C1.85876 8.39577 1.87947 8.29192 1.91969 8.19506C1.95991 8.0982 2.01885 8.01023 2.09314 7.9362L6.87439 3.15495C6.94852 3.08082 7.03652 3.02202 7.13337 2.98191C7.23022 2.94179 7.33402 2.92114 7.43885 2.92114C7.54367 2.92114 7.64748 2.94179 7.74433 2.98191C7.84118 3.02202 7.92917 3.08082 8.0033 3.15495C8.07742 3.22907 8.13622 3.31707 8.17634 3.41392C8.21646 3.51077 8.2371 3.61457 8.2371 3.7194C8.2371 3.82423 8.21646 3.92803 8.17634 4.02488C8.13622 4.12173 8.07742 4.20973 8.0033 4.28385L4.58205 7.70311H14.3438C14.5551 7.70311 14.7578 7.78707 14.9072 7.93651C15.0567 8.08595 15.1406 8.28864 15.1406 8.49999Z"/&gt;&lt;/svg&gt;';
+  var ARROW_RIGHT = '&lt;svg viewBox="0 0 17 17" aria-hidden="true"&gt;&lt;path d="M14.9075 9.06381L10.1263 13.8451C9.97659 13.9948 9.77355 14.0789 9.56184 14.0789C9.35013 14.0789 9.14709 13.9948 8.99738 13.8451C8.84768 13.6954 8.76358 13.4923 8.76358 13.2806C8.76358 13.0689 8.84768 12.8659 8.99738 12.7162L12.418 9.2969H2.65625C2.44491 9.2969 2.24222 9.21294 2.09277 9.0635C1.94333 8.91406 1.85938 8.71137 1.85938 8.50002C1.85938 8.28868 1.94333 8.08599 2.09277 7.93655C2.24222 7.78711 2.44491 7.70315 2.65625 7.70315H12.418L8.99871 4.2819C8.84901 4.1322 8.76491 3.92916 8.76491 3.71745C8.76491 3.50574 8.84901 3.3027 8.99871 3.15299C9.14841 3.00329 9.35145 2.91919 9.56316 2.91919C9.77487 2.91919 9.97791 3.00329 10.1276 3.15299L14.9089 7.93424C14.9832 8.00838 15.0421 8.09646 15.0823 8.19343C15.1224 8.2904 15.143 8.39435 15.1429 8.4993C15.1428 8.60426 15.1219 8.70816 15.0815 8.80504C15.0411 8.90192 14.982 8.98986 14.9075 9.06381Z"/&gt;&lt;/svg&gt;';
+
+  var overlay = null;
+  var slide = 1;
+  var openedOn = null;
+  var closedOn = null;
+  var closing = false;
+  var settling = null;
+
+  // Same queue polyfill as the app's own sendVwoEvent.
+  function vwoEvent(name) {
+    try {
+      window.VWO = window.VWO || [];
+      var VWO = window.VWO;
+      VWO.event = VWO.event || function () { VWO.push(['event'].concat([].slice.call(arguments))); };
+      VWO.event(name, {});
+    } catch (e) {}
+  }
+
+  // The card's only button is "Katso tulokset". Without it the slides could not
+  // be closed, so the card then stays as production draws it. The last slide
+  // uses the card's illustration too, hence the overlay check.
+  function warmupCard() {
+    var found = null;
+    Array.prototype.forEach.call(document.querySelectorAll(WARMUP_IMAGE), function (img) {
+      var card = img.closest('.rounded-xl');
+      if (found || !card || card.closest('#' + ID) || !card.getClientRects().length) return;
+      if (card.querySelector('button')) found = card;
+    });
+    return found;
+  }
+
+  // The page shows a full-page spinner while it loads, and again each time the
+  // seller returns to the tab.
+  function isLoading() {
+    var main = document.querySelector('main');
+    return !main || !!main.querySelector('.lds-ring');
+  }
+
+  function show(n) {
+    slide = n;
+    overlay.setAttribute('data-slide', String(n));
+    overlay.setAttribute('aria-labelledby', ID + '-title-' + n);
+    overlay.querySelector('.av-do4-count').textContent = n + '/' + SLIDES.length;
+    overlay.scrollTop = 0;
+  }
+
+  function next() {
+    if (slide &lt; SLIDES.length) show(slide + 1);
+    else close('decisionOnboardingFinished');
+  }
+
+  function back() {
+    if (slide === 1) return;
+    show(slide - 1);
+    if (slide === 1) overlay.querySelector('.av-do4-next').focus();
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') close('decisionOnboardingSkipped');
+    else if (e.key === 'ArrowLeft') back();
+    else if (e.key === 'ArrowRight' &amp;&amp; slide &lt; SLIDES.length) next();
+    else if (e.key === 'Tab') keepFocus(e);
+  }
+
+  function keepFocus(e) {
+    var buttons = Array.prototype.filter.call(overlay.querySelectorAll('button'), function (b) { return b.getClientRects().length; });
+    var first = buttons[0];
+    var last = buttons[buttons.length - 1];
+    var current = document.activeElement;
+    var outside = !overlay.contains(current) || current === overlay;
+    if (e.shiftKey &amp;&amp; (outside || current === first)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey &amp;&amp; (outside || current === last)) { e.preventDefault(); first.focus(); }
+  }
+
+  function open() {
+    if (!document.getElementById(ID + '-style')) {
+      var style = document.createElement('style');
+      style.id = ID + '-style';
+      style.textContent = CSS;
+      document.head.appendChild(style);
+    }
+    overlay = document.createElement('div');
+    overlay.id = ID;
+    overlay.tabIndex = -1;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML =
+      '&lt;button type="button" class="av-do4-close" aria-label="Sulje"&gt;&amp;times;&lt;/button&gt;' +
+      '&lt;div class="av-do4-frame"&gt;' +
+        '&lt;div class="av-do4-logo"&gt;' + LOGO + '&lt;/div&gt;' +
+        '&lt;div class="av-do4-slides" aria-live="polite"&gt;' + SLIDES.map(function (s, i) {
+          return '&lt;div class="av-do4-slide"&gt;' +
+            '&lt;div class="av-do4-media"&gt;&lt;img src="' + ASSETS + s.image + '" alt=""&gt;&lt;/div&gt;' +
+            '&lt;h2 id="' + ID + '-title-' + (i + 1) + '"&gt;' + s.title + '&lt;/h2&gt;&lt;p&gt;' + s.body + '&lt;/p&gt;' +
+          '&lt;/div&gt;';
+        }).join('') + '&lt;/div&gt;' +
+        '&lt;div class="av-do4-actions"&gt;' +
+          '&lt;button type="button" class="av-do4-back" aria-label="Takaisin"&gt;' + ARROW_LEFT + '&lt;/button&gt;' +
+          '&lt;button type="button" class="av-do4-next"&gt;' +
+            '&lt;span class="av-do4-more"&gt;&lt;span&gt;Seuraava&lt;/span&gt;' + ARROW_RIGHT + '&lt;/span&gt;' +
+            '&lt;span class="av-do4-done"&gt;Katso tulokset&lt;/span&gt;' +
+          '&lt;/button&gt;' +
+        '&lt;/div&gt;' +
+        '&lt;p class="av-do4-count"&gt;&lt;/p&gt;' +
+      '&lt;/div&gt;';
+    overlay.querySelector('.av-do4-close').addEventListener('click', function () { close('decisionOnboardingSkipped'); });
+    overlay.querySelector('.av-do4-back').addEventListener('click', back);
+    overlay.querySelector('.av-do4-next').addEventListener('click', next);
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('av-do4-lock');
+    openedOn = location.pathname;
+    closing = false;
+    show(1);
+    document.body.appendChild(overlay);
+    overlay.focus({ preventScroll: true });
+    vwoEvent('decisionWarmupShown');
+  }
+
+  function remove() {
+    overlay.remove();
+    overlay = null;
+    document.removeEventListener('keydown', onKey);
+    document.documentElement.classList.remove('av-do4-lock');
+  }
+
+  function close(eventName) {
+    if (closing) return;
+    closing = true;
+    vwoEvent(eventName);
+    reveal();
+  }
+
+  // While the page reloads its data there is no card to press; sync calls this
+  // again once it is back. If saving the visit then fails, production shows its
+  // card again and the seller continues from there, so the slides stay closed.
+  function reveal() {
+    var card = warmupCard();
+    if (!card) return;
+    closedOn = openedOn;
+    remove();
+    card.querySelector('button').click();
+  }
+
+  function settle(card) {
+    card.style.visibility = 'hidden';
+    if (settling) return;
+    settling = setTimeout(function () {
+      settling = null;
+      var current = warmupCard();
+      if (!current) return;
+      current.style.visibility = '';
+      open();
+    }, SETTLE_MS);
+  }
+
+  function sync() {
+    var card = warmupCard();
+    if (!overlay) {
+      if (card &amp;&amp; closedOn !== location.pathname) settle(card);
+      return;
+    }
+    if (location.pathname !== openedOn) { remove(); return; }
+    if (card) {
+      if (closing) reveal();
+      return;
+    }
+    // Anything but the card or the spinner means production has moved on from
+    // the warm-up, so the slides go too.
+    if (!isLoading()) remove();
+  }
+
+  // The page is a single-page app that mounts after load and redraws the card,
+  // so sync whenever the DOM changes. Observers run before the browser paints,
+  // which is what keeps the old card from showing first.
+  function start() {
+    sync();
+    var Observer = (window.Wingify &amp;&amp; window.Wingify._ &amp;&amp; window.Wingify._.WandzMutationObserver) || window.MutationObserver;
+    new Observer(sync).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+}());</pre>
+      <h4 class="font-barlow font-bold text-black text-xl leading-tight mt-8 mb-2">Baseline</h4>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-3"><a class="text-av-blue underline font-medium" href="../vwo/decision-onboarding-baseline.js" target="_blank" rel="noopener">https://jussiav.github.io/proto/vwo/decision-onboarding-baseline.js</a><br>Changes nothing on the page. It only counts the sellers who meet the warm-up card.</p>
+      <p id="sync-baseline" class="hidden font-dm text-sm font-bold text-red-700 mb-3">This block differs from the file. Use the file.</p>
+      <pre class="av-code av-code-long max-w-5xl" id="code-baseline" tabindex="0" data-src="vwo/decision-onboarding-baseline.js">/* Decision onboarding, baseline: VWO code for the comparison group. Changes
+ * nothing on the page; counts the sellers who meet the first-visit warm-up
+ * card, with the same rule as variant 4, so both groups are read from the same
+ * sellers.
+ *
+ * Source of truth: design-specs/decision-onboarding.html#build.
+ */
+(function () {
+  if (window.avDecisionOnboarding) return;
+  window.avDecisionOnboarding = true;
+
+  // Production draws the card for a moment to sellers whose offers have expired
+  // too, so it counts only once it has stayed this long. Same wait as variant 4.
+  var SETTLE_MS = 400;
+  var countedOn = null;
+  var settling = null;
+
+  // Same queue polyfill as the app's own sendVwoEvent.
+  function vwoEvent(name) {
+    try {
+      window.VWO = window.VWO || [];
+      var VWO = window.VWO;
+      VWO.event = VWO.event || function () { VWO.push(['event'].concat([].slice.call(arguments))); };
+      VWO.event(name, {});
+    } catch (e) {}
+  }
+
+  function hasWarmupCard() {
+    var img = document.querySelector('img[src*="excellent_auction"]');
+    var card = img &amp;&amp; img.closest('.rounded-xl');
+    return !!card &amp;&amp; !!card.querySelector('button');
+  }
+
+  function sync() {
+    if (settling || countedOn === location.pathname || !hasWarmupCard()) return;
+    settling = setTimeout(function () {
+      settling = null;
+      if (!hasWarmupCard()) return;
+      countedOn = location.pathname;
+      vwoEvent('decisionWarmupShown');
+    }, SETTLE_MS);
+  }
+
+  function start() {
+    sync();
+    var Observer = (window.Wingify &amp;&amp; window.Wingify._ &amp;&amp; window.Wingify._.WandzMutationObserver) || window.MutationObserver;
+    new Observer(sync).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+}());</pre>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="tracking">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B6. Goals and events</h3>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">The app already sends the first three events, and Wingify has goals for them from earlier tests: Offer Accepted, All Offers Rejected and Send Negotiation. The last three come from the code in B5. Create them as custom events in Wingify before the test starts.</p>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 max-w-5xl">
+        <table class="w-full font-dm text-sm text-left" style="min-width:760px">
+          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200"><tr><th class="p-3 font-medium">What</th><th class="p-3 font-medium">Event</th><th class="p-3 font-medium">Role</th><th class="p-3 font-medium">Sent by</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top leading-6">
+            <tr><td class="p-3">Offer accepted</td><td class="p-3"><code>offerAccepted</code></td><td class="p-3">Main goal, should go up</td><td class="p-3">Both groups, the app</td></tr>
+            <tr><td class="p-3">All offers rejected</td><td class="p-3"><code>allOffersRejected</code></td><td class="p-3">Followed, should go down</td><td class="p-3">Both groups, the app</td></tr>
+            <tr><td class="p-3">Counter offer sent</td><td class="p-3"><code>sendNegotiation</code></td><td class="p-3">Followed. May go up, see <a class="text-av-blue underline font-medium" href="#decision-4">decision 4</a></td><td class="p-3">Both groups, the app</td></tr>
+            <tr><td class="p-3">Met the first-visit warm-up</td><td class="p-3"><code>decisionWarmupShown</code></td><td class="p-3">How many sellers the test really reaches, and the health check below</td><td class="p-3">Both groups, B5</td></tr>
+            <tr><td class="p-3">Read to the end</td><td class="p-3"><code>decisionOnboardingFinished</code></td><td class="p-3">Closed from slide 3's button</td><td class="p-3">Variant 4, B5</td></tr>
+            <tr><td class="p-3">Skipped</td><td class="p-3"><code>decisionOnboardingSkipped</code></td><td class="p-3">Closed with &times; or Esc</td><td class="p-3">Variant 4, B5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="font-dm text-sm leading-6 text-slate-800 mt-4 max-w-3xl"><b>Health check:</b> <code>decisionWarmupShown</code> should come from both groups in about equal numbers. If one group has clearly more, something is wrong with the setup and the result cannot be trusted.</p>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B7. Do not</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
+        <li>Edit the code or the copy in Wingify. A change is made in the file, so this page, the prototype and the test stay the same.</li>
+        <li>Hide, replace or restyle the warm-up card itself. Production redraws it, and closing depends on its button.</li>
+        <li>Store &ldquo;seen&rdquo; in Wingify, a cookie or local storage. Production already keeps it.</li>
+        <li>Change, pause or start any other campaign, Seller protection included, without Timo's decision.</li>
+        <li>Start Nettiauto info boxes (#121) while this test runs, unless <a class="text-av-blue underline font-medium" href="#decision-2">decision 2</a> allows it.</li>
+        <li>Point the test at production while a decision is open.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="staging">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B8. Test on staging</h3>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-3 max-w-3xl"><b>Before you start.</b> Staging asks for its own username and password. Allow statistics cookies there, or Wingify does not run. Closing the slides marks the offers as seen for good, so <b>each ad works once</b>.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl mb-5">
+        <li><b>Ads needed:</b> at least five consumer ads with offers that nobody has opened, plus one without offers, one whose offers have expired, and one business ad. Ask the developers if staging does not have enough.</li>
+        <li><b>Finding them:</b> in staging's Filament, Tender Requests, a C2B request with status &ldquo;Inactive&rdquo;, offers, and an end time within the last day. Open it with &ldquo;View as Seller (Incognito)&rdquo;.</li>
+        <li><b>Choosing the group:</b> Wingify's preview can force a variation. Do at least one round without it, since a preview does not prove that the page targeting works.</li>
+      </ul>
+      <div class="overflow-x-auto bg-white rounded-lg border border-slate-200 max-w-5xl">
+        <table class="w-full font-dm text-sm text-left" style="min-width:760px">
+          <thead class="text-xs uppercase tracking-wide text-slate-500 border-b border-slate-200"><tr><th class="p-3 font-medium">#</th><th class="p-3 font-medium">Do this</th><th class="p-3 font-medium">It passes when</th></tr></thead>
+          <tbody class="divide-y divide-slate-100 text-slate-800 align-top leading-6">
+            <tr><td class="p-3">1</td><td class="p-3">From the offers page, open an ad's results (Variant 4)</td><td class="p-3">Slide 1 opens, with no glimpse of the old card. All three illustrations load</td></tr>
+            <tr><td class="p-3">2</td><td class="p-3">Open the same decision page directly from its address</td><td class="p-3">The same</td></tr>
+            <tr><td class="p-3">3</td><td class="p-3">Go forward and back through the slides</td><td class="p-3">Text as in B3, back button from slide 2 on, count 1/3 to 3/3</td></tr>
+            <tr><td class="p-3">4</td><td class="p-3">On slide 2, switch to another tab or app and come back</td><td class="p-3">Still on slide 2</td></tr>
+            <tr><td class="p-3">5</td><td class="p-3">On slide 2, press the browser's back, then open the ad again</td><td class="p-3">The slides go away with the page, and start from slide 1 next time</td></tr>
+            <tr><td class="p-3">6</td><td class="p-3">Finish with &ldquo;Katso tulokset&rdquo;, then reload. Open the ad on another device too <span class="text-slate-500">(uses an ad)</span></td><td class="p-3">The offers show each time, and the slides do not come back</td></tr>
+            <tr><td class="p-3">7</td><td class="p-3">Close with &times; on slide 1, and on another ad with Esc on slide 2 <span class="text-slate-500">(uses two ads)</span></td><td class="p-3">The offers show</td></tr>
+            <tr><td class="p-3">8</td><td class="p-3">Baseline group: open an ad and press &ldquo;Katso tulokset&rdquo; <span class="text-slate-500">(uses an ad)</span></td><td class="p-3">The page is exactly as today</td></tr>
+            <tr><td class="p-3">9</td><td class="p-3">Variant 4 on the ad without offers, the expired ad and the business ad</td><td class="p-3">No slides, not even for a moment</td></tr>
+            <tr><td class="p-3">10</td><td class="p-3">On a computer: turn the network off, press &ldquo;Katso tulokset&rdquo;, then turn it on again <span class="text-slate-500">(uses an ad)</span></td><td class="p-3">The old card comes back and its button shows the offers</td></tr>
+            <tr><td class="p-3">11</td><td class="p-3">Rows 1 to 4 on an iPhone (Safari) and an Android phone (Chrome)</td><td class="p-3">The same, and the buttons are in view without scrolling</td></tr>
+            <tr><td class="p-3">12</td><td class="p-3">After the slides: accept on one ad, send a counter offer on another, reject all on a third <span class="text-slate-500">(reuse the ads from 6 and 7)</span></td><td class="p-3">Everything works, and all six events in B6 show up in Wingify</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="font-dm text-sm leading-6 text-slate-800 mt-4 max-w-3xl"><b>If a row fails,</b> do not fix it in Wingify. Send the row, the device and a screenshot to Jussi; the file is fixed and pasted in again.</p>
+      <p class="font-dm text-sm leading-6 text-slate-800 mt-3 max-w-3xl"><b>Staging cannot show</b> how the slides and Seller protection look together, because that test runs only in production. They were run together in the checks in B10.</p>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="production">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B9. Launch in production</h3>
+      <div class="grid md:grid-cols-2 gap-5 max-w-5xl items-start">
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Launch only when</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li>Every row in B8 passes.</li>
+        <li>All five items in <a class="text-av-blue underline font-medium" href="#decisions">Decide before production</a> have an answer, and what they ask for is done: for example, #121 is not running.</li>
+        <li>The code in Wingify is the same as the files in B5.</li>
+      </ul>
+        </div>
+        <div class="bg-white rounded-lg border border-slate-200 p-5 font-dm text-sm leading-6 text-slate-800 ">
+<p class="text-xs font-medium uppercase tracking-wide text-slate-500 mb-3">Stop the test if</p>      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 ">
+        <li>Sellers cannot get to their offers, or customer service hears about it.</li>
+        <li><code>decisionWarmupShown</code> comes clearly more from one group.</li>
+        <li>Accepted offers fall clearly in Variant 4.</li>
+      </ul>          <p class="mt-3">Pausing the campaign is enough. Every seller gets today's warm-up again, and nothing has to be cleaned up.</p>
+        </div>
+      </div>
+      <ol class="font-dm text-sm leading-6 text-slate-800 list-decimal pl-5 space-y-1.5 max-w-3xl mt-6">
+        <li><b>Copy the staging campaign,</b> name the copy &ldquo;Decision onboarding&rdquo; and set its page to <code>https://autovex.fi/decision/*</code>. Changing the address of the staging campaign works too, but then the staging visits stay in its results.</li>
+        <li><b>Check the copy</b> against B1 and B6: both variations, the split, the goals. Timo approves it.</li>
+        <li><b>Start it</b> on a weekday morning, so someone can watch it.</li>
+        <li><b>The same day,</b> check that <code>decisionWarmupShown</code> comes from both groups and that accepted offers are recorded.</li>
+        <li><b>Pause the staging campaign.</b></li>
+        <li><b>Tell Jussi and the developers</b> that it is on, and when it ends.</li>
+      </ol>
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mt-10 mb-3">While it runs, and after</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
+        <li><b>Change nothing</b> in the code, the copy or the goals. A change starts the test over.</li>
+        <li><b>If production's warm-up card changes,</b> the slides may stop showing without any error. Sellers then get the card, as today. <code>decisionWarmupShown</code> dropping to zero is the sign.</li>
+        <li><b>If Variant 4 wins,</b> the developers build the slides into the app, which also brings them to sellers without statistics cookies, and the test is stopped. <b>If not,</b> stop the test. The result goes on this page either way.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="av-band av-band-build" id="checked">
+      <div class="av-container">
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mb-3">B10. What has been checked already</h3>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-5 max-w-3xl">The code in B5 was run on production's own decision page (the version of 9 December 2026) with made-up ads, in Chrome. All checks passed.</p>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl mb-4">
+        <li>Opening from the offers page and from a direct link, with no frame where the old card shows first.</li>
+        <li>Closing in every way, with the visit saved exactly once; a failed save; coming back to the tab, also in the middle of closing; browser back; a second ad in the same visit; Wingify running the code twice.</li>
+        <li>One and two offers, no offers, expired offers, offers already seen, a business ad.</li>
+        <li>Seven screen sizes from 320 &times; 568 to 1280 &times; 800.</li>
+        <li>Together with the code of Seller protection, the survey, OP insurance and Nettiauto Variant 6. Only Nettiauto clashes (<a class="text-av-blue underline font-medium" href="#decision-2">decision 2</a>).</li>
+      </ul>
+      <p class="font-dm text-sm leading-6 text-slate-800 max-w-3xl"><b>Not checked, so staging has to show it:</b> Wingify itself, real accounts and data, Safari, and real phones.</p>
+      </div>
+    </section>
+
     <section class="av-band av-band-grey" id="earlier">
       <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Earlier versions</h2>
-      <p class="font-dm text-sm leading-6 text-slate-800 mb-4 max-w-3xl">Not the proposal. Variant 4 takes its content from Variant 1 and its design from Variant 3.</p>
+      <p class="font-dm text-xs font-bold uppercase tracking-widest text-av-blue mb-2">Part 3 &middot; background</p>
+      <h2 class="font-barlow font-bold text-black text-3xl md:text-4xl leading-tight mb-3">Earlier versions</h2>
+      <p class="font-dm text-sm leading-6 text-slate-800 mb-4 max-w-3xl">Not part of the test. Variant 4 takes its content from Variant 1 and its design from Variant 3.</p>
       <details class="max-w-3xl">
-        <summary class="cursor-pointer font-barlow font-bold text-black text-xl leading-tight">Variant 1 &mdash; the PM's sketch, as drawn</summary>
+        <summary class="cursor-pointer font-barlow font-bold text-black text-xl leading-tight">Variant 1 - the PM's sketch, as drawn</summary>
         <div class="mt-3 font-dm text-sm leading-6 text-slate-800 space-y-3">
           <p>Where this initiative started: three steps inside the warm-up card. Variant 4 keeps its idea, explain each action and what it leads to, and differs in five ways:</p>
           <ul class="list-disc pl-5 space-y-1">
@@ -357,24 +894,23 @@
         </div>
       </details>
       <details class="max-w-3xl mt-5">
-        <summary class="cursor-pointer font-barlow font-bold text-black text-xl leading-tight">Variant 3 &mdash; the same design, less about the actions</summary>
+        <summary class="cursor-pointer font-barlow font-bold text-black text-xl leading-tight">Variant 3 - the same design, less about the actions</summary>
         <div class="mt-3 font-dm text-sm leading-6 text-slate-800 space-y-3">
           <p>The first full-screen version. Its first slide said that the auction is over, and its last one only that the dealership gets in touch and that AutoVex helps if needed. It said too little about what the seller can do next and what each choice means, which is what an onboarding is for.</p>
           <p><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v3" target="_blank" rel="noopener">Variant 3 in the prototype</a></p>
         </div>
       </details>
-      </div>
-    </section>
-
-    <section class="av-band av-band-grey">
-      <div class="av-container">
-      <h2 class="font-barlow font-bold text-black text-2xl md:text-3xl leading-tight mb-3">Try it in the prototype</h2>
-      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2 max-w-3xl">
-        <li>Variant 4: <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4" target="_blank" rel="noopener">slide 1</a> &middot; <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4&amp;step=2" target="_blank" rel="noopener">slide 2</a> &middot; <a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4&amp;step=3" target="_blank" rel="noopener">slide 3</a>. Narrow the window to see the phone layout.</li>
-        <li><a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4&amp;second=" target="_blank" rel="noopener">Variant 4 with one offer</a>: the same slides, one offer card after them.</li>
-        <li><a class="text-av-blue underline" href="../decision.html?scenario=new-offers&amp;decision-onboarding=control" target="_blank" rel="noopener">Production's warm-up card</a>, for comparison.</li>
-        <li><a class="text-av-blue underline" href="../decision.html?scenario=no-offers&amp;decision-onboarding=v4" target="_blank" rel="noopener">No offers</a>: production's own card, with Variant 4 on.</li>
-        <li>A link remembers its variant on every page of the prototype. To go back to production, open Variants in the prototype bar and choose All to production.</li>
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mt-10 mb-3">Ideas for later tests</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
+        <li>Other content on the same slides: whether to make a counter offer at all, Nettiauto prices compared with the offer, trading in versus selling directly, similar cars.</li>
+        <li>The same content in Marketing's emails.</li>
+      </ul>
+      <h3 class="font-barlow font-bold text-black text-2xl leading-tight mt-10 mb-3">Try it in the prototype</h3>
+      <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-1.5 max-w-3xl">
+        <li><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4" target="_blank" rel="noopener">Variant 4</a>, running the code in B5. <a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=v4&amp;second=" target="_blank" rel="noopener">With one offer</a>.</li>
+        <li><a class="text-av-blue underline font-medium" href="../decision.html?scenario=new-offers&amp;decision-onboarding=control" target="_blank" rel="noopener">Production's warm-up card</a>, for comparison.</li>
+        <li><a class="text-av-blue underline font-medium" href="../decision.html?scenario=no-offers&amp;decision-onboarding=v4" target="_blank" rel="noopener">No offers</a>: production's own card, with Variant 4 on.</li>
+        <li>A link remembers its variant on every page of the prototype. To go back, open Variants in the prototype bar and choose All to production.</li>
       </ul>
       </div>
     </section>
@@ -387,7 +923,7 @@
     <div class="flex flex-col items-center gap-[38px] pt-10 pb-14">
     <div class="av-container flex flex-col gap-3.5">
       <div class="flex flex-col gap-3 px-4 py-1.5 text-sm text-white md:flex-row md:items-center md:justify-between md:gap-2">
-        <span class="font-dm font-bold">Decision onboarding</span>
+        <span class="font-dm font-bold">Decision onboarding · Variant 4 · A/B test</span>
         <span class="font-dm font-normal">© 2026 All rights reserved</span>
       </div>
     </div>
@@ -396,5 +932,16 @@
     </div>
     </div>
   </footer>
+  <script>
+    // The code blocks are pasted from vwo/ by bin/vwo-spec-sync.mjs; when
+    // served, flag a block that no longer matches its file.
+    ['v4', 'baseline'].forEach(function (name) {
+      fetch('../vwo/decision-onboarding-' + name + '.js').then(function (r) { return r.ok ? r.text() : null; }).then(function (text) {
+        if (text !== null && text.trim() !== document.getElementById('code-' + name).textContent.trim()) {
+          document.getElementById('sync-' + name).classList.remove('hidden');
+        }
+      }).catch(function () {});
+    });
+  </script>
 </body>
 </html>
