@@ -3331,7 +3331,9 @@ figures stay out of this repo). Built in `vwo/op-routing-v6.js`; spec section
   dates and no Wingify setup (campaign, naming, goal types), a numbering note
   at the top, and proto variants 3, 4 and 5 collapsed under **Other
   considerations** (`#other`). Old anchors (`#build-code-v5`, `#v3`…) open
-  their collapsed item. Build sections are now B1–B9 (code B4, measuring B6).
+  their collapsed item. Jussi then took out the build code, the production
+  DOM and how to measure: the brief points at `vwo/op-routing-v6.js` and has
+  B1–B7 (what, where, copy, fonts, do not, acceptance, prototype check).
 
 Started 2026-10-16. A pilot: suggest OP car insurance for the seller's next
 car while they wait, one button out to OP. Any business case
@@ -8918,14 +8920,10 @@ Timo's Claude built a spec's "variant 6" as Wingify's variant 6):
   variant goes into a collapsed **Other considerations** band at the bottom,
   marked "do not build from this part".
 - **Keep it simple:** no start dates and no Wingify setup (campaign
-  structure, variation names, goal types, split). Say what to measure and
-  which events or selectors the snippet offers; how to set it up is the
-  builder's call. `op-routing.html` is the worked example.
-
-design, each a goal with what "done" means. It is clear on the UI and the
-flow and never dictates architecture or where data lives; state constraints
-as goals ("the block holds on every device") rather than as solutions.
-`mandatory-service-book-photos.html` is the worked example.
+  structure, variation names, goal types, split), no pasted build code, no
+  production DOM and no measuring set-up: point at the snippet file in the
+  repo and leave set-up and measuring to the builder. `op-routing.html` is
+  the worked example.
 
 **Rule 13 and the `shared-component-change` skill apply before a spec page
 proposes anything shared.** If a change touches a component, token or pattern
