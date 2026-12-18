@@ -56,11 +56,11 @@
       else if (arm !== 'control') window.protoVariantSet('seller-protection', null);
     }());
   </script>
-  <!-- OP routing: the same, for its variants 4 and 5 (design-specs/op-routing.html#build). -->
+  <!-- OP routing: the same, for its variants 3 to 6 (design-specs/op-routing.html#build). -->
   <script>
     (function () {
       var arm = window.protoVariant('op-routing', 'control');
-      if (arm === 'v4' || arm === 'v5') document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
+      if (['v3', 'v4', 'v5', 'v6'].indexOf(arm) !== -1) document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
       else if (arm !== 'control') window.protoVariantSet('op-routing', null);
       if (arm === 'v4' || arm === 'v5') document.write('<link rel="stylesheet" href="op-chevin.css">');
     }());
@@ -3669,7 +3669,9 @@
           variants: [
             { id: 'control', label: 'Control — no insurance suggestion' },
             { id: 'v4',      label: 'Variant 4 — running in the A/B test: OP’s own banner, after accepting or rejecting' },
-            { id: 'v5',      label: 'Variant 5 — replaces variant 4 in the test on 1.1.2027: OP’s 2027 copy' }
+            { id: 'v5',      label: 'Variant 5 — replaces variant 4 in the test on 1.1.2027: OP’s 2027 copy' },
+            { id: 'v6',      label: 'Variant 6 — to a new A/B test from 1.1.2027: "AutoVex-edut" perk, the offer in a modal' },
+            { id: 'v3',      label: 'Reference - Variant 3: AutoVex’s dashed block, with the 2027 offer (−20 %)' }
           ]
         },
         {

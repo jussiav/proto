@@ -52,11 +52,11 @@
   <script src="proto-mode.js"></script>
   <!-- OP routing: the arm runs its VWO test snippet itself
        (design-specs/op-routing.html#build), so the prototype shows exactly
-       what the test injects. Any other arm (v1-v3, retired) is forgotten. -->
+       what the test injects. Any other arm (v1, v2, retired) is forgotten. -->
   <script>
     (function () {
       var arm = window.protoVariant('op-routing', 'control');
-      if (arm === 'v4' || arm === 'v5') document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
+      if (['v3', 'v4', 'v5', 'v6'].indexOf(arm) !== -1) document.write('<script src="vwo/op-routing-' + arm + '.js"><\/script>');
       else if (arm !== 'control') window.protoVariantSet('op-routing', null);
       if (arm === 'v4' || arm === 'v5') document.write('<link rel="stylesheet" href="op-chevin.css">');
     }());
@@ -329,7 +329,9 @@
           variants: [
             { id: 'control', label: 'Control — no insurance suggestion' },
             { id: 'v4',      label: 'Variant 4 — running in the A/B test: OP’s own banner' },
-            { id: 'v5',      label: 'Variant 5 — replaces variant 4 in the test on 1.1.2027: OP’s 2027 copy' }
+            { id: 'v5',      label: 'Variant 5 — replaces variant 4 in the test on 1.1.2027: OP’s 2027 copy' },
+            { id: 'v6',      label: 'Variant 6 — to a new A/B test from 1.1.2027: "AutoVex-edut" perk, the offer in a modal' },
+            { id: 'v3',      label: 'Reference - Variant 3: AutoVex’s dashed block, with the 2027 offer (−20 %)' }
           ]
         }
       ],
@@ -1111,7 +1113,7 @@
     /* The OP routing snippet sets 32px above its block, prod's distance from
        the notice. This column already puts 24px between its children, so the
        prototype takes 8px back to land on the same 32px. */
-    body #av-op-v3.av-op-success, body #av-op-v4.av-op-success, body #av-op-v5.av-op-success { margin-top: 8px; }
+    body #av-op-v3.av-op-success, body #av-op-v4.av-op-success, body #av-op-v5.av-op-success, body #av-op-v6.av-op-success { margin-top: 8px; }
     .hj-survey {
       width: 320px; max-width: 100%; box-sizing: border-box;
       padding: 16px 20px 20px; background: #fff; border-radius: 6px;

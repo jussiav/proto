@@ -9,6 +9,8 @@
  *      hylätty"). Under the "Tarvitsetko apua?" banner when it follows the
  *      offers, otherwise directly under the offers.
  *
+ * The offer is OP's from 1.1.2027 (variant 5's): −20 % and OP's disclaimer.
+ *
  * Source of truth: design-specs/op-routing.html#build. The prototype's
  * success and decision pages run this exact file for the arm.
  */
@@ -55,14 +57,14 @@
       '<div class="av-op-head">' +
         '<p class="av-op-intro">Tutustu sillä aikaa suosittelemaamme tarjoukseen</p>' +
         '<div class="av-op-row">' + LOGO +
-          '<h2 class="av-op-title">Uudelle autollesi vakuutus&nbsp;−50&nbsp;%</h2>' +
+          '<h2 class="av-op-title">Uudelle autollesi vakuutus&nbsp;−20&nbsp;%</h2>' +
         '</div>' +
       '</div>' +
       '<div class="av-op-actions">' +
         '<a class="av-op-cta" href="' + url + '" target="_blank" rel="noopener">' +
           '<span>Laske vakuutustarjous OP:ssa</span><span class="av-op-sr">(avautuu uuteen välilehteen)</span>' + ARROW +
         '</a>' +
-        '<p class="av-op-terms">Koskee uusien kaskovakuutusten ensimmäistä vakuutusjaksoa.</p>' +
+        '<p class="av-op-terms">Etu koskee verkosta ostettuja uusia kaskoja ensimmäisen vakuutuskauden ajan. Vakuutuksen myöntää Pohjola Vakuutus Oy.</p>' +
       '</div>' +
     '</div>';
   }
