@@ -3327,6 +3327,11 @@ figures stay out of this repo). Built in `vwo/op-routing-v6.js`; spec section
 - **No A/B/C test** (Timo, 2026-12-18, lack of time); the spec no longer
   discusses the setup. Open: copy approval, OP's approval, Legal on whether a
   page element that names no partner is recognisable marketing.
+- **The spec is proto variant 6 alone** (Timo's request, 2026-12-18): no
+  dates and no Wingify setup (campaign, naming, goal types), a numbering note
+  at the top, and proto variants 3, 4 and 5 collapsed under **Other
+  considerations** (`#other`). Old anchors (`#build-code-v5`, `#v3`…) open
+  their collapsed item. Build sections are now B1–B9 (code B4, measuring B6).
 
 Started 2026-10-16. A pilot: suggest OP car insurance for the seller's next
 car while they wait, one button out to OP. Any business case
@@ -8902,6 +8907,21 @@ Public dev-facing spec pages on GH Pages (e.g. `design-specs/delivery-distance.h
 and the agreed flow in plain language, a reader who is not a developer can
 follow; then the design deliverables (screens, copy, states, acceptance
 criteria); then **who does what**: tasks for the developers, the PM and
+**Spec pages for a Wingify (VWO) test** (Timo and Jussi, 2026-12-18, after
+Timo's Claude built a spec's "variant 6" as Wingify's variant 6):
+
+- **Say "proto variant N"** (or "variant N in the prototype") every time, and
+  put a short numbering note at the top: in Wingify the test is control
+  against its own variation(s), numbered by Wingify. Snippet header comments
+  say the same, since the builder's AI reads them.
+- **Only what is being built** in the main content. Every other proto
+  variant goes into a collapsed **Other considerations** band at the bottom,
+  marked "do not build from this part".
+- **Keep it simple:** no start dates and no Wingify setup (campaign
+  structure, variation names, goal types, split). Say what to measure and
+  which events or selectors the snippet offers; how to set it up is the
+  builder's call. `op-routing.html` is the worked example.
+
 design, each a goal with what "done" means. It is clear on the UI and the
 flow and never dictates architecture or where data lives; state constraints
 as goals ("the block holds on every device") rather than as solutions.

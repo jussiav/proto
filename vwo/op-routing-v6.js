@@ -1,8 +1,11 @@
-/* OP routing, variant 6: VWO front-end test snippet, a draft being iterated.
+/* OP routing, proto variant 6: VWO front-end test snippet. "Proto variant 6" is
+ * the prototype's number; in Wingify this is the test's one variation against
+ * control, whatever number it gets there. The ids (av-op-v6) and the
+ * prototype's ?op-routing=v6 carry the prototype's number only.
  * The offer starts hidden. The page shows a header, "AutoVex-edut", the line
- * "Sinulla on 1 uusi etu yhteistyökumppaniltamme!" and a button, "Näytä etu", with a red count; the
- * button opens a modal, "AutoVex-edut", that holds
- * variant 3's dashed offer card with OP's offer from 1.1.2027 (variant 5's).
+ * "Sinulla on 1 uusi etu yhteistyökumppaniltamme!" and a button, "Näytä etu",
+ * with a red count; the button opens a modal, "AutoVex-edut", that holds
+ * AutoVex's dashed offer card with OP's 2027 offer.
  * Two events, so interest in a perk at all and interest in this offer can
  * be read apart: opPerkOpened (the button) and opPerkOfferClicked (the button
  * to OP). Placements:
@@ -15,7 +18,7 @@
  *      hylätty"). Under the "Tarvitsetko apua?" banner when it follows the
  *      offers, otherwise directly under the offers.
  *
- * The prototype's success and decision pages run this exact file for the arm.
+ * The prototype's success and decision pages run this exact file.
  */
 (function () {
   var ID = 'av-op-v6';
@@ -84,7 +87,7 @@
         '@media (min-width:620px){.av-perk-x{width:64px;height:64px;font-size:32px}.av-perk-head{padding-right:64px}}',
     '@media (min-width:992px){.av-perk-body{padding:48px 24px 24px}.av-perk-head{margin-top:-24px}}',
 
-    // Variant 3's dashed offer card, inside the modal.
+    // AutoVex's dashed offer card (from proto variant 3), inside the modal.
     '.av-perk-modal .av-op-card{box-sizing:border-box;display:flex;flex-direction:column;gap:16px;width:100%;padding:20px;background:#fff;border:2px dashed #CBD5E1;border-radius:12px;text-align:left}',
     '.av-perk-modal .av-op-head{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:4px;text-align:center}',
     '.av-perk-modal .av-op-intro{margin:0;font-family:' + SANS + ';font-weight:400;font-size:16px;line-height:20px;color:#000}',
