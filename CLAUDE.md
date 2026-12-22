@@ -3297,7 +3297,7 @@ as planned. Built in `vwo/op-routing-v8.js`, same placements and links as
 
 - **A dashed coupon** (idea: the reward cards on kotipizza.fi): a full-width
   AutoVex blue bar "AutoVex-etu" over the top edge; left the heading "Uudelle
-  autollesi vakuutus −20 %" and the button "Tutustu OP:ssa", centred
+  autollesi vakuutus −20 %" and the button "Tutustu", centred
   vertically; right the logo on slate-100. Blue is AutoVex's perk, orange OP.
 - **The button** is AButton primary lg in OP's `#EE5A00` with a semibold label
   (production's has no weight). White on it is 3.4:1, open on the spec.

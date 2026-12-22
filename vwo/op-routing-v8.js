@@ -62,7 +62,7 @@
     // to stay short enough to fit beside the logo.
     '@container (max-width:419.98px){#av-op-v8 .av-perk-bar{padding:6px 18px}#av-op-v8 .av-perk-offer{padding:20px 16px}#av-op-v8 .av-perk-logo{flex-basis:128px;min-height:128px;padding:12px}#av-op-v8 .av-op-title{font-size:20px;line-height:24px}}',
     '@container (max-width:329.98px){#av-op-v8 .av-perk-logo{flex-basis:108px;padding:8px}}',
-    '@container (max-width:289.98px){#av-op-v8 .av-perk-logo{flex-basis:96px}#av-op-v8 .av-perk-bar{padding:6px 14px}#av-op-v8 .av-perk-offer{padding:20px 12px}#av-op-v8 a.av-op-cta svg{display:none}}'
+    '@container (max-width:289.98px){#av-op-v8 .av-perk-logo{flex-basis:96px}#av-op-v8 .av-perk-bar{padding:6px 14px}#av-op-v8 .av-perk-offer{padding:20px 12px}}'
   ].join('');
 
   var TERMS = 'Etu koskee verkosta ostettuja uusia kaskoja ensimmäisen vakuutuskauden ajan. Vakuutuksen myöntää Pohjola Vakuutus Oy.';
@@ -100,7 +100,7 @@
             '<h2 class="av-op-title">Uudelle autollesi vakuutus&nbsp;−20&nbsp;%</h2>' +
             '<p class="av-op-terms av-op-terms-in">' + TERMS + '</p>' +
             '<a class="av-op-cta" href="' + url + '" target="_blank" rel="noopener">' +
-              '<span>Tutustu OP:ssa</span><span class="av-op-sr">(avautuu uuteen välilehteen)</span>' + ARROW +
+              '<span>Tutustu</span><span class="av-op-sr">(avautuu uuteen välilehteen)</span>' + ARROW +
             '</a>' +
           '</div>' +
           '<div class="av-perk-logo">' + LOGO + '</div>' +
