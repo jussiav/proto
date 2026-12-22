@@ -7,7 +7,7 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Status:** Reported · **Type:** Copy · **Severity:** Medium
 - **Where:** SendGrid lifecycle emails to consumer sellers (draft nurture, photo tips, asking-price help, "soitamme sinulle pian"), one of them in a subject line
 - **Found:** 2026-09-07, Review/No review initiative, change 5
-- **Evidence:** Not in the codebase. Selective review calling means many sellers are never called, so a promised call becomes a wait that never ends. Since 2026-12-17 the asking-price help is wrong for every seller, called or not: the funnel no longer asks for an asking price.
+- **Evidence:** Not in the codebase. Selective review calling means many sellers are never called, so a promised call becomes a wait that never ends. Since 2026-12-17 the funnel no longer asks for an asking price, so the asking-price help may be out of date; whether it is still sent was not checked.
 - **Next step:** With Marketing. The brief is change 5 on the Review/No review design spec (`design-specs/review-no-review.html`).
 - **Touches:** Review/No review, Seller intent phase 2
 
