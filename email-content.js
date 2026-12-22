@@ -259,14 +259,14 @@
       tags: ['type:auction-ended-low-offers', 'market:c2b', 'role:seller'],
       rendered: true,
       group: 'Auction ended',
-      state: 'Auction ended, best offer well below the asking price',
-      choice: { group: 'auction-ended-offers', order: 1, short: 'offer under 90 % of asking price', when: 'the highest offer is under 90 % of the asking price' },
+      state: 'Auction ended, best offer well below the ad\'s price',
+      choice: { group: 'auction-ended-offers', order: 1, short: 'offer under 90 % of the ad\'s price', when: 'the highest offer is under 90 % of the ad\'s price' },
       condition: 'highestOffer < asking_price × 0.9',
       trigger: 'AuctionEnded event → NotifySellerAboutAuctionEnded → Transactional\\AuctionEnded (C2B branch)',
       timing: 'When the auction ends',
       template: 'resources/views/mail/transactional/finland/auction-ended-low-offers.blade.php',
       langKeys: ['email.transactional.auction_ended_low_offers.subject'],
-      note: 'Which of the four auction-ended emails a seller receives is computed from the asking price — the field the asking-price initiative wants to remove.',
+      note: 'Which of the four auction-ended emails a seller receives is computed from the ad\'s price (asking_price). The seller no longer gives it: since December 2026 it is AutoVex\'s own estimate, the advisor\'s from the review call or the automatic one, filled in when the ad is published.',
       subject: 'Tarjouskilpailu on päättynyt. Katso saamasi tarjous!',
       body:
         '<h1>Terve <var data-src="$tenderRequest-&gt;user-&gt;firstName()">[first name]</var>!</h1>' +
@@ -283,8 +283,8 @@
       tags: ['type:auction-ended-good-offers', 'market:c2b', 'role:seller'],
       rendered: true,
       group: 'Auction ended',
-      state: 'Auction ended, best offer just under the asking price',
-      choice: { group: 'auction-ended-offers', order: 2, short: 'offer at least 90 %, below asking price', when: 'the highest offer is at least 90 % of the asking price but below it' },
+      state: 'Auction ended, best offer just under the ad\'s price',
+      choice: { group: 'auction-ended-offers', order: 2, short: 'offer at least 90 %, below the ad\'s price', when: 'the highest offer is at least 90 % of the ad\'s price but below it' },
       condition: 'asking_price × 0.9 ≤ highestOffer < asking_price',
       trigger: 'AuctionEnded event → NotifySellerAboutAuctionEnded → Transactional\\AuctionEnded (C2B branch)',
       timing: 'When the auction ends',
@@ -310,8 +310,8 @@
       tags: ['type:auction-ended-great-offers', 'market:c2b', 'role:seller'],
       rendered: true,
       group: 'Auction ended',
-      state: 'Auction ended, best offer at or above the asking price',
-      choice: { group: 'auction-ended-offers', order: 3, short: 'offer at or above asking price', when: 'the highest offer is at or above the asking price' },
+      state: 'Auction ended, best offer at or above the ad\'s price',
+      choice: { group: 'auction-ended-offers', order: 3, short: 'offer at or above the ad\'s price', when: 'the highest offer is at or above the ad\'s price' },
       condition: 'highestOffer ≥ asking_price',
       trigger: 'AuctionEnded event → NotifySellerAboutAuctionEnded → Transactional\\AuctionEnded (C2B branch)',
       timing: 'When the auction ends',
@@ -557,7 +557,7 @@
   var CHOICES = {
     'auction-ended-offers': {
       title: 'Only one of these three is sent',
-      rule: 'Picked by comparing the highest offer with the seller\'s asking price',
+      rule: 'Picked by comparing the highest offer with the ad\'s price, which is AutoVex\'s own estimate',
       finding: 'EML-06'
     }
   };
@@ -589,7 +589,7 @@
     { stage: 'Auction', event: 'TenderRequestExpired', cls: 'RequestExpired',   state: 'The request expired, leaving the active state', sms: 'if the seller has not seen the offers yet' },
 
     { stage: 'Decision', event: 'OfferAccepted',                      cls: 'OfferAcceptedSeller',      state: 'The seller accepted an offer', sms: 'when the accepted-offer SMS setting is on' },
-    { stage: 'Decision', event: 'OfferRejected',                      cls: 'OfferRejectedSeller',      state: 'The seller rejected the offers', sms: 'when the highest offer is at least 80 % of the asking price, no offer is pending and the request is inactive' },
+    { stage: 'Decision', event: 'OfferRejected',                      cls: 'OfferRejectedSeller',      state: 'The seller rejected the offers', sms: 'when the highest offer is at least 80 % of the ad\'s price, no offer is pending and the request is inactive' },
     { stage: 'Decision', event: 'OfferAutoRejected',                  cls: 'OffersAutoRejected',       state: 'Offers expired without an answer, on a request with no negotiation', sms: 'same rule as OfferRejected' },
     { stage: 'Decision', event: 'FinalOfferInitiatedByHighestBidder', cls: 'FinalOfferInitiated',      state: 'The highest bidder raised its offer as a final offer, alongside the "Mahtavia uutisia!" email', sms: 'always' },
     { stage: 'Decision', event: 'FinalOfferRejected',                 cls: 'FinalOfferRejectedSeller', state: 'The seller rejected the final offer', sms: 'same rule as OfferRejected' },

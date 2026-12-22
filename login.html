@@ -137,14 +137,19 @@
        code or a reset link, and any password logs it in. Prod sends nothing to
        an address without an account and answers it the same way. */
     function isAccount(email) { return /^[^\s@]+@[^\s@]+$/.test(String(email || '').trim()); }
-    /* Laravel's rate limiters: email-login 3 a minute per address, login 5 a
-       minute per address. A refused request does not count. */
-    function allow(key, email, limit) {
+    /* Laravel's rate limiters, per address: email-login 3 a minute and 10 an
+       hour (FortifyServiceProvider; its per-IP limit of 60 an hour is out of
+       reach in one browser), login 5 a minute. A request over any of them is
+       refused and counts against none. */
+    var MINUTE = 60000, HOUR = 60 * MINUTE;
+    function allow(key, email, limits) {
       var a = auth(), now = Date.now();
       a.hits = a.hits || {};
       var k = key + '|' + String(email || '').trim().toLowerCase();
-      var list = (a.hits[k] || []).filter(function (ts) { return now - ts < 60000; });
-      var ok = list.length < limit;
+      var list = (a.hits[k] || []).filter(function (ts) { return now - ts < HOUR; });
+      var ok = limits.every(function (l) {
+        return list.filter(function (ts) { return now - ts < l[1]; }).length < l[0];
+      });
       if (ok) list.push(now);
       a.hits[k] = list;
       saveAuth(a);
@@ -152,13 +157,14 @@
     }
 
     function sendEmailLoginCode(email) {
-      if (!allow('email-login', email, 3)) return { status: 429 };
+      if (!allow('email-login', email, [[3, MINUTE], [10, HOUR]])) return { status: 429 };
       if (isAccount(email)) {
-        /* str_pad(random_int(1, 999999), 6, '0', STR_PAD_LEFT); a new code
-           replaces the previous one. */
-        var code = String(Math.floor(Math.random() * 999999) + 1).padStart(6, '0');
+        /* Str::password(6, letters: false, symbols: false): six random digits.
+           A new code replaces the previous one and starts its own count of
+           checks. */
+        var code = Array.from({ length: 6 }, function () { return Math.floor(Math.random() * 10); }).join('');
         var a = auth();
-        a.code = { email: email.trim(), value: code, expires: Date.now() + CODE_MINUTES * 60000, consumed: false };
+        a.code = { email: email.trim(), value: code, expires: Date.now() + CODE_MINUTES * 60000, consumed: false, checks: 0 };
         saveAuth(a);
         showCodeEmail(code);
       }
@@ -166,7 +172,7 @@
     }
 
     function login(form) {
-      if (!allow('login', form.email, 5)) return { status: 429, data: { message: 'Too Many Attempts.' } };
+      if (!allow('login', form.email, [[5, MINUTE]])) return { status: 429, data: { message: 'Too Many Attempts.' } };
       if ('code' in form && !form.code) {
         /* LoginRequest: password required_without:code, code required_without:password. */
         var errors = {
@@ -177,10 +183,18 @@
       }
       var ok = false;
       if ('code' in form) {
-        var c = auth().code;
-        ok = !!c && c.email.toLowerCase() === form.email.trim().toLowerCase() &&
-          !c.consumed && Date.now() < c.expires && c.value === form.code;
-        if (ok) { var a = auth(); a.code.consumed = true; saveAuth(a); }
+        /* EmailLoginCode::redeem: every check against the address's live code
+           counts before the code is compared, and from the sixth one even the
+           right code fails (MAX_ATTEMPTS 5). A new code starts a new count. */
+        var a = auth(), c = a.code;
+        var live = !!c && c.email.toLowerCase() === form.email.trim().toLowerCase() &&
+          !c.consumed && Date.now() < c.expires;
+        if (live) {
+          c.checks = (c.checks || 0) + 1;
+          ok = c.checks <= 5 && c.value === form.code;
+          if (ok) c.consumed = true;
+          saveAuth(a);
+        }
       } else {
         ok = isAccount(form.email);
       }

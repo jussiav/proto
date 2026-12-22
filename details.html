@@ -518,7 +518,16 @@
         }
         updateCard();
         // On first visit, persist the looked-up values so validation reads them from the store
-        if (firstVisit) saveDetails();
+        if (firstVisit) {
+          saveDetails();
+          /* The price estimate comes with the lookup and is never recalculated
+             from what the seller fills in, so a failed lookup leaves the ad
+             without one (RouteDraftOnPublish then always reviews it). */
+          const s = getStore();
+          if (window.PROTO_MOCK && window.PROTO_MOCK.forcedLookup() === 'not-found') s.noPriceEstimate = true;
+          else delete s.noPriceEstimate;
+          setStore(s);
+        }
         applyLookupLayout();
       }
 
@@ -694,7 +703,7 @@
           <div class="flex-none w-4 self-start"><img src="assets/step-spacer.svg" class="w-full h-7" alt="" /></div>
           <div data-step="price" class="flex flex-col items-center gap-2 flex-1 min-w-0">
             <div class="w-7 h-7 flex-shrink-0"></div>
-            <span class="font-dm text-xs leading-[14px] text-[#080808] text-center" data-i18n="steps.price">Hinta</span>
+            <span class="font-dm text-xs leading-[14px] text-[#080808] text-center" data-i18n="steps.price">Lisätiedot</span>
           </div>
           <div class="flex-none w-4 self-start"><img src="assets/step-spacer.svg" class="w-full h-7" alt="" /></div>
           <div data-step="contact" class="flex flex-col items-center gap-2 flex-1 min-w-0">

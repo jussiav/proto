@@ -1110,17 +1110,13 @@
       };
     })();
 
-    var _funnelAskingPrice = (function() {
-      try { var f = JSON.parse(localStorage.getItem('autovex_funnel') || '{}'); return parseInt(String(f.priceExpectation || '').replace(/\D/g, '')) || 12000; } catch(e) { return 12000; }
-    })();
-    // True only when the seller actually entered a price in the funnel (asking price or own estimate)
-    var _funnelPriceIsSet = (function() {
-      try { var f = JSON.parse(localStorage.getItem('autovex_funnel') || '{}'); return !!String(f.priceExpectation || '').replace(/\D/g, ''); } catch(e) { return false; }
-    })();
+    /* The ad's price is never the seller's: prod fills asking_price at publish
+       from AutoVex's own estimate (PublishDraft::fillC2BPriceAndSource). */
+    var ESTIMATE = 12000;
 
     var BASE = {
       id: 1001, make: _funnelCar.make, model: _funnelCar.model, year: _funnelCar.year,
-      registration_number: _funnelCar.plate, asking_price: _funnelAskingPrice, price_estimation: _funnelAskingPrice,
+      registration_number: _funnelCar.plate, asking_price: ESTIMATE, price_estimation: ESTIMATE,
       published_at: _now() - 8 * 86400,
       auction_ends_at: _now() - REACTION - 7200,
     };
@@ -1288,30 +1284,6 @@
 
     function getData() {
       var d = (SCENARIOS[SCENARIO] || SCENARIOS['new-offers'])();
-      // Funnel-price anchoring: when the seller set a price in the funnel, default
-      // offer levels follow it — highest = price + 100 €, second = price − 50 €,
-      // remaining offers scaled proportionally below the second. Scenario-panel
-      // URL params still win, and an accepted-offer snapshot is the user's own
-      // action so it is never restyled.
-      var _hasAcceptSnapshot = SCENARIO === 'accepted' && !!ACCEPTED_OFFERS_SNAPSHOT;
-      if (_funnelPriceIsSet && !_hasAcceptSnapshot && d.offers.length > 0) {
-        if (OV_HIGHEST === null || OV_HIGHEST === undefined) {
-          d.offers[0].amount      = _funnelAskingPrice + 100;
-          d.request.highest_offer = d.offers[0].amount;
-          d.request.insights_data = genInsights(d.request.offer_count, d.offers[0].amount);
-        }
-        if (OV_SECOND === undefined && d.offers.length > 1) {
-          var _origSecond = d.offers[1].amount;
-          d.offers[1].amount = _funnelAskingPrice - 50;
-          for (var _oi = 2; _oi < d.offers.length; _oi++) {
-            d.offers[_oi].amount = Math.round(d.offers[_oi].amount / _origSecond * d.offers[1].amount / 50) * 50;
-          }
-        }
-        if (typeof d.request.second_highest_offer !== 'undefined' && d.offers.length > 1) {
-          d.request.second_highest_offer = d.offers[1].amount;
-        }
-      }
-
       // Apply price overrides from URL params
       if (OV_ASKING  !== null && OV_ASKING  !== undefined) {
         d.request.asking_price    = OV_ASKING;
@@ -3725,7 +3697,7 @@
       /* Shown as sections of the bar's Events popover. */
       fieldsLabel: 'Auction — dealerships',
       fields: [
-        { key: 'asking',  label: 'Asking price €',  placeholder: 'asking' },
+        { key: 'asking',  label: 'AutoVex estimate €',  placeholder: 'asking' },
         { key: 'highest', label: 'Highest offer €', placeholder: 'highest' },
         { key: 'second',  label: '2nd highest €', placeholder: 'empty = 1 card', width: '110px', keepEmpty: true },
         /* The bidder count is world state, so it belongs beside the prices

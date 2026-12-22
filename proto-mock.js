@@ -243,7 +243,6 @@
      plate is on auction ('auction'). Its own key, like the forced review, so it
      survives the seller starting a new draft. See duplicate-info.js. */
   var DUPLICATE_KEY = 'autovex_proto_duplicate'; // 'review' | 'auction'; absent = plate free
-  var NO_REVIEW_PRICE = '12000';
 
   function readFunnel() {
     try { return JSON.parse(localStorage.getItem(FUNNEL_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -317,6 +316,10 @@
         var vals = lookupFor(v);
         s.details = s.details || {};
         VEHICLE_FIELDS.forEach(function (k) { s.details[k] = vals[k]; });
+        /* The price estimate comes with the lookup, so a failed one leaves the
+           ad without an estimate, and prod then always reviews it. */
+        if (v === 'not-found') s.noPriceEstimate = true; else delete s.noPriceEstimate;
+        if (!forcedReview() && v === 'not-found') s.reviewable = true;
       } },
     { key: 'review', param: 'review', label: 'Review',
       options: [ { id: '', label: '— from the car' }, { id: 'yes', label: 'Review' }, { id: 'no', label: 'No review' } ],
@@ -331,14 +334,6 @@
         } catch (e) {}
         if (!s.hero || !v) return;
         s.reviewable = v === 'yes';
-        /* The price question follows the outcome: an unreviewed ad needs an
-           asking price, a reviewed one keeps only the optional estimate. */
-        if (v === 'no') {
-          s.priceExpectation = s.priceExpectation || NO_REVIEW_PRICE;
-          s.askingPrice = s.priceExpectation;
-        } else {
-          delete s.askingPrice;
-        }
       } },
     { key: 'photos', param: 'photos', label: 'Photos', needsCar: true,
       options: [ { id: 'complete', label: 'Complete' }, { id: 'missing', label: 'Missing — publish refused' },
@@ -357,19 +352,6 @@
         else {
           s.photos = clone(SCENARIO_PHOTOS);
           if (v === 'no-service-book') delete s.photos.huoltokirja;
-        }
-      } },
-    { key: 'price', param: 'price', type: 'number', needsCar: true,
-      label: function (s) { return s.reviewable === false ? 'Asking price €' : 'Price estimate € (optional)'; },
-      get: function (s) { return String(s.priceExpectation || '').replace(/\D/g, ''); },
-      set: function (s, v) {
-        v = String(v || '').replace(/\D/g, '');
-        if (!v && s.reviewable === false) v = NO_REVIEW_PRICE;   // required without review
-        if (v) {
-          s.priceExpectation = v;
-          if (s.reviewable === false) s.askingPrice = v; else delete s.askingPrice;
-        } else {
-          delete s.priceExpectation; delete s.askingPrice;
         }
       } },
     { key: 'exclusive', param: 'exclusive', label: 'AutoVex exclusive', initiative: 'autovex-exclusive', needsCar: true,

@@ -137,7 +137,7 @@
             <li><b>A third message:</b> &ldquo;Muokkaus ei ole enää mahdollista.&rdquo; <span class="text-slate-500">(Editing is no longer possible.)</span> when the ad has left the edit window meanwhile, for example published or rejected.</li>
             <li><b>A save that fails for another reason</b> shows production's &ldquo;changes not saved&rdquo; error toast, since a step shows only field errors.</li>
             <li><b>A queued ad an advisor already accepted in review</b> is outside the edit window.</li>
-            <li><b>Finishing the edit runs the publish checks</b> except the contact fields: a missing asking price returns the seller to the price step, too few photos to the photos step with the error shown.</li>
+            <li><b>Finishing the edit runs the publish checks</b> except the contact fields: having too few photos returns the seller to the photos step with the error shown. (A missing asking price used to return them to the price step; since 17 December 2026 no consumer ad needs one.)</li>
           </ul>
           <p class="mt-3 mb-0">The prototype renders the shipped design by default. The design candidate is gone from the prototype bar; the git tag <code>seller-edits-before-review-arms</code> brings it back.</p>
         </div>
@@ -260,7 +260,7 @@
         <ul class="font-dm text-sm leading-6 text-slate-800 list-disc pl-5 space-y-2">
           <li>The button appears on an in-review ad only while no advisor has booked it, and disappears once one has.</li>
           <li>The button appears on an ad waiting for email verification, on the waiting screen (funnel success).</li>
-          <li>Saving leaves the ad in the state it was in, in review with its queue position, or waiting for verification. The review decision is not re-run (decided). The price step keeps the question the seller was asked when submitting.</li>
+          <li>Saving leaves the ad in the state it was in, in review with its queue position, or waiting for verification. The review decision is not re-run (decided).</li>
           <li>Every seller save after the review decision is recorded, so the team can follow the data on edited ads.</li>
           <li>The seller lands back where they pressed the button, with the save toast.</li>
           <li>The ad is never editable in the back office and in the funnel at the same time; see change 2.</li>
@@ -355,9 +355,9 @@
           </ul>
         </li>
         <li><b>Does the ad leave the review queue while the seller edits it?</b> No (team meeting, October 2026). It keeps its place and stays bookable; a booking ends the edit (change 2).</li>
-        <li><b>Which details can be edited?</b> Everything the funnel asks, because the edit is the funnel: equipment, location and delivery distance, tyres, keys, service history, repairs and damage, photos, price and contact details. That includes make, model, year, fuel type, drive and transmission, which the seller can correct on the equipment step. The save passes the same checks as a publish: the photo minimum, and the asking price on an ad that will not be reviewed.</li>
+        <li><b>Which details can be edited?</b> Everything the funnel asks, because the edit is the funnel: equipment, location and delivery distance, tyres, keys, service history, repairs and damage, photos, the question about their situation and contact details. That includes make, model, year, fuel type, drive and transmission, which the seller can correct on the equipment step. The save passes the same checks as a publish, such as the photo minimum.</li>
         <li><b>Are the registration number and mileage editable?</b> No, and that is intended. The seller enters them on the front page before the funnel starts, and the equipment step shows them read-only.</li>
-        <li><b>Can the seller change their own price estimate?</b> Yes, on the price step. An ad in review keeps the optional estimate, and an ad waiting for email verification keeps its required asking price, so an edit asks the same price question the ad was submitted with.</li>
+        <li><b>Can the seller change their own price estimate?</b> No longer a question: since 17 December 2026 the funnel asks no consumer seller for a price, in a new ad or an edit.</li>
         <li><b>Should ads waiting for email verification appear on the offers page?</b> No, and no seller could see them there. The offers page needs a login, an ad is only waiting while its seller has not verified their email, and the verification link logs the seller in and publishes the ad in one step. The waiting screen (funnel success) is their only way to edit, which change 1 covers.</li>
       </ul>
 

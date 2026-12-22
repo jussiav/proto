@@ -857,7 +857,7 @@ window.TRANSLATIONS = {
       details: 'Varusteet',
       service: 'Huollot & kunto',
       photos:  'Kuvat',
-      price:   'Hinta',
+      price:   'Lisätiedot',
       contact: 'Yhteys',
     },
 
@@ -884,8 +884,6 @@ window.TRANSLATIONS = {
       body:  'Autokauppa käy kuumana! Olemme myyneet jo yli 80 000 autoa!',
     },
 
-    /* ── Shared: "what happens next" column (price step only — matches prod's
-       WhatHappensNext.vue full 5-step list for draftStatus='open'/unverified) ── */
     /* ── Shared: action buttons ── */
     btn: {
       continue: 'Jatka',
@@ -1137,35 +1135,9 @@ window.TRANSLATIONS = {
 
 
 
-    /* ── Price page ── */
-    price: {
-      title:           'Mitä odottaisit autoliikkeen tarjoavan autostasi?',
-      subtitle:        'Oma arvio on vapaaehtoinen ja auttaa meitä ymmärtämään odotuksiasi.',
-      /* Prod's estimate field has NO label — the question is carried by the
-         placeholder alone, and only the asking-price field gets a real label.
-         (It arrived as an A/B arm that has since been discarded from prod's
-         experiment list; the label-less field is plain prod now.) targetLabel
-         therefore labels just the ad-preview row in vehicle-card.js, not the
-         input. */
-      targetLabel:     'Oma arvio (vapaaehtoinen)',
-      targetPlaceholder: 'Oma arvio (vapaaehtoinen)',
-      targetNote:      'Ei vaikuta tarjouskilpailuun eikä velvoita myymään.',
-      /* Asking-price variant — shown when the car falls outside the Filament
-         review segment (can_review false). Verbatim from prod
-         tenderform.price_info.asking_price_*, except the prod typo
-         "mahdollisuuuksiasi" which is corrected here — bug filed with the dev
-         team, so prod will catch up. */
-      askingTitle:       'Mikä olisi tarjous, johon olisit tyytyväinen?',
-      askingSubtitle:    'Realistinen pyyntihinta nostaa mahdollisuuksiasi tarjouskilpailussa.',
-      askingLabel:       'Pyyntihintasi',
-      askingPlaceholder: 'Esim. 12 500',
-      askingInfo:        'Auttaa ostajia ymmärtämään, millaista hintaa toivot. Tarjoukset usein ylittävät pyyntihinnan.',
-      askingPublishError: 'Kerro vielä pyyntihintasi: Pakollinen tieto',
-    },
-
-    /* ── Intent question on the price step ──
-       prod's tenderform.price_info.user_intent, verbatim, shown to every
-       seller since the 2026-12-07 build. Option keys are prod's. */
+    /* ── Additional info step (price.html) ──
+       prod's tenderform.additional_info.user_intent, verbatim, shown to every
+       seller. Option keys are prod's. */
     intent: {
       title:        'Jotta voimme palvella sinua parhaiten:',
       question:     'Mikä kuvaa tilannettasi parhaiten?',
@@ -1985,7 +1957,7 @@ window.TRANSLATIONS = {
       details: 'Details',
       service: 'Service & condition',
       photos:  'Photos',
-      price:   'Price',
+      price:   'Additional info',
       contact: 'Contact',
     },
 
@@ -2206,20 +2178,6 @@ window.TRANSLATIONS = {
       errStorage:     'The file could not be saved. Try again later.',
       unitMb:         'MB',
       unitKb:         'kB',
-    },
-
-    price: {
-      title:              'What would you expect a dealer to offer for your car?',
-      subtitle:           'Your own estimate is optional and helps us understand your expectations.',
-      targetLabel:        'My estimate (optional)',
-      targetPlaceholder:  'My estimate (optional)',
-      targetNote:         'Doesn\'t affect the auction and doesn\'t commit you to selling.',
-      askingTitle:        'What offer would you be happy with?',
-      askingSubtitle:     'A realistic asking price improves your chances in the auction.',
-      askingLabel:        'Your asking price',
-      askingPlaceholder:  'E.g. 12,500',
-      askingInfo:         'Helps buyers understand the price you\'re hoping for. Offers often exceed the asking price.',
-      askingPublishError: 'Tell us your asking price: Required information',
     },
 
     /* Intent question — working translation; prod has no English for it. */

@@ -119,13 +119,14 @@ async function humanScroll(page, ms) {
     await page.locator('#cta-btn').click();
     await page.waitForURL(/price\.html/);
 
-    // ── 4. Price: enter a value or skip — user's coin flip ───────────────
-    step = '4 Hinta';
-    const givesPrice = Math.random() < 0.5;
-    await banner(page, `4/10 Hinta — ${givesPrice ? 'antaa arvion' : 'jättää tyhjäksi'}`);
+    // ── 4. Additional info: answer the optional question or skip — coin flip ─
+    step = '4 Lisätiedot';
+    const answers = Math.random() < 0.5;
+    await banner(page, `4/10 Lisätiedot — ${answers ? 'vastaa kysymykseen' : 'jättää tyhjäksi'}`);
     await page.waitForTimeout(2500);
-    if (givesPrice) {
-      await page.locator('#price-expectation').pressSequentially(String(rndInt(50, 250) * 100), { delay: 100 });
+    if (answers) {
+      const options = page.locator('#price-intent-options [data-intent-option]');
+      await options.nth(rndInt(0, (await options.count()) - 1)).click();
     }
     await page.getByRole('button', { name: 'Jatka' }).click();
     await page.waitForURL(/contact\.html/);
@@ -138,7 +139,7 @@ async function humanScroll(page, ms) {
     await page.locator('#puhelin').pressSequentially('+35840' + rndInt(1000000, 9999999), { delay: 50 });
     await page.locator('#sahkoposti').pressSequentially('testi' + rndInt(10, 99) + '@example.fi', { delay: 60 });
     await page.locator('#kayttoehdot').check({ force: true });
-    await page.getByRole('button', { name: 'Lähetä tarkastukseen' }).click();
+    await page.getByRole('button', { name: 'Lähetä ilmoitus' }).click();
     await page.waitForURL(/success\.html/);
 
     // ── 6. Email verification via the provided email + its link ──────────

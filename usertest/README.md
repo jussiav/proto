@@ -32,7 +32,7 @@ command ever owned the browser.
 node ut.cjs start <s> <port> <desktop|mobile> "<url>" [x] [y]
 node ut.cjs state <s> [maxTextChars]      # compact structured page state
 node ut.cjs do    <s> '<json steps>' [maxTextChars]
-node ut.cjs seed  <s> <mockState> [--no-price]
+node ut.cjs seed  <s> <mockState>
 node ut.cjs event <s> <name>
 node ut.cjs goto  <s> "<url>"
 node ut.cjs shot  <s> <dir> <file.png> [full]
@@ -53,11 +53,10 @@ a trimmed slice of main content with nav, header and footer removed:
 
 ```
 URL /price.html?mode=test
-H1: Mitä odottaisit autoliikkeen tarjoavan autostasi?
+H1: Jotta voimme palvella sinua parhaiten:
 [btn] Jatka
-[field] #price-expectation ph="Oma arvio (vapaaehtoinen)" value="" required
 --- text ---
-Oma arvio on vapaaehtoinen ja auttaa meitä ymmärtämään odotuksiasi.
+Mikä kuvaa tilannettasi parhaiten?
 ```
 
 A full `innerText` dump is mostly navigation, FAQ and footer the persona has
@@ -68,7 +67,7 @@ the rest of the run, that waste is re-paid on every later call. Prefer `state`;
 ### `do` — one step, one call
 
 ```bash
-node ut.cjs do p1 '[{"fill":"#price-expectation","value":"29900"},{"click":"text=Jatka","wait":900}]'
+node ut.cjs do p1 '[{"click":"[data-intent-option=looking_for_next_car]"},{"click":"text=Jatka","wait":900}]'
 ```
 
 Steps: `goto` · `fill` · `type` (with keystroke delay) · `click` · `check` ·
@@ -79,18 +78,15 @@ new `state`, so filling a funnel step costs **one** command instead of five.
 ### `seed` — skip what is not being tested
 
 ```bash
-node ut.cjs seed p1 draft-complete --no-price
+node ut.cjs seed p1 draft-complete
 ```
 
 Writes a finished listing into localStorage via the prototype's own
 `PROTO_MOCK`, so a test aimed at the decision page does not have to walk the
-funnel. `draft-complete` is the review-segment car (148 000 km, optional
-estimate); `draft-complete-no-review` is the high-mileage one (mandatory asking
-price). Reload the page afterwards so it reads the seed.
-
-`--no-price` clears the seller's own figure. That number becomes the
-counter-offer ceiling, so leave it cleared whenever the persona should set it
-themselves — a moderator-set value has no persona behind it.
+funnel. `draft-complete` is a car that gets a review call; open a page with
+`?review=no` for one that does not. Reload the page afterwards so it reads the
+seed. The funnel asks for no price, so a persona's price expectation lives only
+in their brief.
 
 ### `event` — the backend, never the seller
 

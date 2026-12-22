@@ -8,7 +8,7 @@ modal and the reject flow.
 - **Where:** Decision page, bottom support banner when offers have expired by time, below 992px
 - **Found:** 2026-09-08, transcribing the support banner
 - **Evidence:** The banner says "Soita meille" (Call us) with a phone icon, but the section's button has no link and always calls the reject-all handler. That opens the reject (or last counter-offer) modal for the highest offer. A seller who wants help is put one step from rejecting their auction.
-- **Last checked:** prod snapshot 2026-12-09, still present
+- **Last checked:** prod snapshot 2026-12-21, still present
 - **Next step:** Give that wording a `tel:` link like the top banner, or render the section's button per wording. Unverified: whether auto-rejected offers reach this state.
 
 ### DEC-02 · Reject confirmation on a final offer recommends a counter offer that can't be made
@@ -16,7 +16,7 @@ modal and the reject flow.
 - **Where:** Decision page → reject a final offer → confirmation step
 - **Found:** 2026-09-10
 - **Evidence:** `Reject.vue` picks its copy from "no negotiation and negotiable", and "negotiable" is true for every consumer request. A final offer has no counter-offer option anywhere, yet the copy says "Suosittelemme tekemään vastatarjouksen autoliikkeelle…" (We recommend making a counter offer…).
-- **Last checked:** prod snapshot 2026-12-09, still present
+- **Last checked:** prod snapshot 2026-12-21, still present
 - **Next step:** The agreed direction is a plain confirmation of rejection. The proto keeps prod's copy until it ships.
 
 ### DEC-03 · An expired highest offer still offers "Tee vastatarjous"
@@ -24,7 +24,7 @@ modal and the reject flow.
 - **Where:** Negotiation / reject modal footer for an expired highest offer
 - **Found:** 2026-09-10
 - **Evidence:** `OfferActions.vue` shows the negotiate button with no expiry check, and it is the only footer button without `:disabled`.
-- **Last checked:** prod snapshot 2026-12-09, still present
+- **Last checked:** prod snapshot 2026-12-21, still present
 - **Next step:** Check at runtime whether the server refuses the send, then decide whether to hide the button.
 
 ### DEC-04 · Card help lines contradict the hero on the last negotiation round
@@ -32,7 +32,7 @@ modal and the reject flow.
 - **Where:** Offer card, line under the negotiate / "Näytä vastaus" button
 - **Found:** 2026-10-09, PR 2526 Design QA
 - **Evidence:** "Nykyinen tarjous on edelleen voimassa, vaikka tekisit vastatarjouksen." (The current offer stays valid even if you make a counter offer.) sits beside a hero saying no more counter offers can be made.
-- **Last checked:** prod snapshot 2026-12-09, still present
+- **Last checked:** prod snapshot 2026-12-21, still present
 - **Next step:** Both card help lines (under accept and under negotiate) get rewritten together in a later copy optimisation. Bring this contradiction to that work.
 
 ### DEC-05 · The asking price still caps the counter offer, but the seller can't see it
@@ -77,7 +77,7 @@ modal and the reject flow.
 - **Where:** `89_combi` treatment: an email nudging sellers with offers and no negotiation
 - **Found:** 2026-09-07, experiment review
 - **Evidence:** Live A/B; deliberately not reconciled with Enhanced negotiations. Its email now links to the decision page.
-- **Last checked:** prod snapshot 2026-12-09, test still registered
+- **Last checked:** prod snapshot 2026-12-21, test still registered
 - **Next step:** Revisit when the test is decided.
 
 ### DEC-11 · Top support banner dials a site setting, not the number it shows
@@ -85,21 +85,21 @@ modal and the reject flow.
 - **Where:** Decision page, top support banner button
 - **Found:** 2026-09-08, transcribing the support banner
 - **Evidence:** The sentence shows hardcoded numbers (two different ones by wording); the button dials the site's seller phone setting. They agree only if that setting matches. Since the 2026-11-20 snapshot the no-offers wording has no button and gives the support email address instead, so it is out of this; expired, accepted and rejected still have it.
-- **Last checked:** prod snapshot 2026-12-09, still present. Since the 2026-10-26 dump the page fetches that setting from the configurations endpoint instead of reading it from the page; same setting, same mismatch
+- **Last checked:** prod snapshot 2026-12-21, still present. Since the 2026-10-26 dump the page fetches that setting from the configurations endpoint instead of reading it from the page; same setting, same mismatch
 
 ### DEC-12 · Support banners on desktop have no call button
 - **Status:** Open · **Type:** UX · **Severity:** Low
 - **Where:** Decision page support banner, three wordings (expired, accepted, rejected), from 992px
 - **Found:** 2026-09-08
 - **Evidence:** The action section is hidden from `lg`, so the number in the sentence is the only way to call. The banner also leaves an empty 12px block under the button in three of the four wordings that have one. Since the 2026-11-20 snapshot the no-offers wording is text only at every width (it gives the support email address, no button), which is by design rather than this gap.
-- **Last checked:** prod snapshot 2026-12-09, still present
+- **Last checked:** prod snapshot 2026-12-21, still present
 
 ### DEC-13 · Reject survey thank-you link doesn't work
 - **Status:** Open · **Type:** Defect · **Severity:** Low
 - **Where:** Reject survey → thank-you screen, support email link; rating label
 - **Found:** 2026-09, transcribing the reject survey
 - **Evidence:** `RejectConfirmThanks.vue` has `href="mailto:{{ customerSuccessEmail }}"`, a template expression inside an unbound attribute, so the address shows but the link doesn't resolve. The rating's label points at `for="score"`, which matches no element.
-- **Last checked:** prod snapshot 2026-12-09, still present. The 2026-10-26 dump changed where the address comes from (the configurations endpoint), not the template
+- **Last checked:** prod snapshot 2026-12-21, still present. The 2026-10-26 dump changed where the address comes from (the configurations endpoint), not the template
 
 ### DEC-14 · Reject confirmation buttons touch from 620px up
 - **Status:** Fixed (prod dump 2026-10-15) · **Type:** Defect · **Severity:** Low
@@ -115,14 +115,14 @@ modal and the reject flow.
   - `QuickNegotiate.vue` branch "Eikö autoliike ole ollut yhteydessä?" cannot be reached (the banner that opens it is hidden in the only state that would show it).
   - `AConfetti.vue` is imported only by its own story; `canvas-confetti` is still a dependency.
   - `ok_auction.png` (fi and sv) is referenced by nothing.
-- **Last checked:** prod snapshot 2026-12-09, all still present
+- **Last checked:** prod snapshot 2026-12-21, all still present
 
 ### DEC-16 · Counter-offer range errors still call the field "Pyyntihinta"
 - **Status:** Open · **Type:** Copy · **Severity:** Low
 - **Where:** Negotiation modal, counter-offer amount outside 1-9 999 999 or not a whole number
 - **Found:** 2026-11-02, re-checking the register against prod dump 2026-11-02
 - **Evidence:** The counter-offer request still names its `amount` field with `tender.asking_price` ("Pyyntihinta", asking price), so Laravel's generic messages read "Kentän Pyyntihinta tulee olla välillä 1 - 9999999." and "Kentän Pyyntihinta arvon tulee olla numero." on a field labelled "Vastatarjous". The 2026-10-29 dump fixed the round-two message, which now reads "Vastatarjouksesi ei voi olla edellistä tarjoustasi korkeampi" (Your counter offer can't be higher than your previous one) instead of "Pyyntihinta liian korkea" (Asking price too high), and the empty-field message was fixed earlier. These two are what is left.
-- **Last checked:** prod snapshot 2026-12-09, still present
+- **Last checked:** prod snapshot 2026-12-21, still present
 - **Next step:** Point the attribute at the counter-offer label, or give the two rules their own messages. Small ticket.
 - **Touches:** Asking price removal
 
@@ -143,7 +143,7 @@ modal and the reject flow.
   - `OfferActions.vue` rejects every offer first, then posts the survey to `offers/{id}/nps-tracking`; a failure there is swallowed. Until it lands, or for good if it fails, the offer's `negotiations_rejected_reason` is empty: the dealership reads "Hylkäsi tarjoukset ilman syytä" and a final offer is allowed even for a car the seller said is sold.
   - `RejectAllOffers` dispatches `PushRejectedOfferToDealer` and refreshes the search index before the reason exists. `NpsTrackingService` then writes the reason with a query-builder update, which fires no model events, so the index is not refreshed again. The "Hylätyt" tab is built from the index (`offersInRejected`) and "Keskeneräiset tehtäväni" from the database, so a car the seller said is sold could be missing from both for the highest bidder (to confirm). The queued `CreateOfferRejectionBuyerRequirements` can run before or after the reason lands.
   - `PushRejectedOfferToDealer::dealerCanMakeFinalOffer()` reads `negotiations_rejected_reason` from the tender request, but the column exists only on `tender_offers`, so it is always empty: the push's "Tee tarjous" final-offer action is offered for every rejected highest offer, and following it for a sold car ends in "Myyjä ilmoitti että auto ei ole enää myynnissä".
-- **Last checked:** prod snapshot 2026-12-09, present
+- **Last checked:** prod snapshot 2026-12-21, present
 - **Next step:** Store the reason with the rejection (or before anything on the dealership side reads it) and read it from the offer in the push. Dev ticket; listed on the Decision rejection survey spec as issues 1 to 3.
 - **Touches:** Decision rejection survey
 
@@ -156,7 +156,7 @@ modal and the reject flow.
   - `CallSellerApiController::store` refuses "call the seller" for `CAR_SOLD`, `GIVEN_IN_EXCHANGE`, `IM_NOT_SURE_ABOUT_OFFER`, so a seller who is not selling can be called and an unsure one cannot. After a rejection the policy allows the call only once the dealership's own final offer has been rejected too. `RejectedTeaser.vue` has the same list, but its call strip is switched off in the template.
   - `callableOffersInRejected`, which only puts cars first in "Hylätyt" (`ApplySort`), counts `PRICE_DIFFERENCE_TOO_BIG`, `OTHER`, `DISTANCE`, `NEED_MORE_TIME` and none, so a better offer elsewhere is left out though the seller may be called.
   - Labels: `I_HAVE_A_BETTER_OFFER` reads "Liian suuri hintaero", the same as a price rejection. The seller form never stores `GIVEN_IN_EXCHANGE` ("Tein vaihtokaupan autosta." is stored as `CAR_SOLD`).
-- **Last checked:** prod snapshot 2026-12-09, present
+- **Last checked:** prod snapshot 2026-12-21, present
 - **Next step:** A PM decision on who may get a final offer and a call, then one list. Comes up with the Decision rejection survey's reason mapping.
 - **Touches:** Decision rejection survey
 
@@ -165,6 +165,6 @@ modal and the reject flow.
 - **Where:** Decision page, first visit after the offers have expired, on a fresh page load (not when coming from the offers page with the settings already loaded)
 - **Found:** 2026-12-16, testing the Decision onboarding VWO snippet on prod's own page
 - **Evidence:** `isExpiredByTime` treats a missing reaction window as "not expired", and the window comes from the `/configurations` request, which starts only when the page content mounts. Until it answers, the warm-up shows the offers-waiting card ("Hyvä tarjouskilpailu takana!", "Katso tulokset"), then swaps to "Tarjoukset ovat umpeutuneet, mutta vielä on toivoa". About one request long: ~150 ms in the test, longer on a slow connection.
-- **Last checked:** prod snapshot 2026-12-09, present
+- **Last checked:** prod snapshot 2026-12-21, present
 - **Next step:** Keep the page's spinner until the configurations have loaded. Small dev ticket.
 - **Touches:** Decision onboarding (its snippet waits 400 ms for this reason)

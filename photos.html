@@ -662,17 +662,13 @@
     /* A draft rejected for its photos skips price and contact: prod's
        hasMissingImages guard sends providingImages straight to publishingDraft,
        whether the seller pressed Jatka or skipped. That rejection also made the
-       draft unreviewable, so publishing requires an asking price; the advisor
-       set one in the call (funnel-guard.js), so this normally publishes. A
-       draft without one is prod's fallback: the funnel routes an asking_price
-       error to the price step (publishFailedOnAskingPrice). Too few photos
-       lands on the publish step's refusal instead, with the draft still
+       draft unreviewable, so it publishes without a second review. Too few
+       photos lands on the publish step's refusal instead, with the draft still
        rejected. */
     function submitMissingImages() {
       const s = getStore();
       s.reviewable = false;
       if (window.DuplicateInfo && DuplicateInfo.blockOnPublish(s)) return;
-      if (!s.askingPrice) { setStore(s); window.location = 'price.html'; return; }
       FunnelGuard.recordPublishAttempt(s);
       setStore(s);
       window.location = 'success.html';
@@ -708,7 +704,8 @@
       if (window.FunnelGuard && FunnelGuard.rejection() === 'missing-images') { submitMissingImages(); return; }
       if (window.DuplicateInfo && DuplicateInfo.blockOnSave()) return;
       /* Back from the publish step's refusal too: prod's providingImages
-         always goes on to the price step, then contact, then publishes. */
+         always goes on to the additional info step, then contact, then
+         publishes. */
       window.location = 'price.html';
     }
 
@@ -1201,7 +1198,7 @@
           <div class="flex-none w-4 self-start"><img src="assets/step-spacer.svg" class="w-full h-7" alt="" /></div>
           <div data-step="price" class="flex flex-col items-center gap-2 flex-1 min-w-0">
             <div class="w-7 h-7 flex-shrink-0"></div>
-            <span class="font-dm text-xs leading-[14px] text-[#080808] text-center" data-i18n="steps.price">Hinta</span>
+            <span class="font-dm text-xs leading-[14px] text-[#080808] text-center" data-i18n="steps.price">Lisätiedot</span>
           </div>
           <div class="flex-none w-4 self-start"><img src="assets/step-spacer.svg" class="w-full h-7" alt="" /></div>
           <div data-step="contact" class="flex flex-col items-center gap-2 flex-1 min-w-0">

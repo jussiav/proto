@@ -203,14 +203,6 @@
       spec: 'design-specs/mandatory-service-book-photos.html',
       prodArm: 'control'
     },
-    /* No spec page: v1 sends a seller who is not logged in from dac7.html to
-       the login page, which brings them back to the form. */
-    {
-      slug: 'dac7-login',
-      name: 'DAC7 login',
-      spec: null,
-      prodArm: 'control'
-    },
     /* v1 is the PM's sketch, a three-step onboarding in place of the decision
        page's warm-up card; v3 is a full-screen version over the page; v4 is
        v3's design with v1's content structure; v5 is v4 with the texts as bullet

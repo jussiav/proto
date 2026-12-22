@@ -21,9 +21,9 @@ It is the single biggest cost and quality decision.
 | **Partial** | the question is about one surface | 33–64 calls, ~200k tokens |
 
 For a partial run, **keep the one step that produces the input the surface
-depends on** and seed the rest. For the decision page that is the price step: the
-number typed there becomes the counter-offer ceiling and the yardstick the result
-is judged against, and a moderator-set value has no persona behind it.
+depends on** and seed the rest. The decision page needs none: the funnel asks the
+seller for no price, so the yardstick a persona judges the offers by is the price
+expectation in their own brief.
 
 Decide the end condition up front — "stops at the first real decision" keeps a
 batch comparable and cheap. If the persona would negotiate, record that as the
@@ -35,7 +35,7 @@ different study.
 ```bash
 cd Claude-Figma/usertest
 node ut.cjs start p1 9301 desktop "http://localhost:8080/index.html?mode=test&informed-decision=v6"
-node ut.cjs seed  p1 draft-complete --no-price     # partial runs only
+node ut.cjs seed  p1 draft-complete     # partial runs only
 ```
 
 `?mode=test` hides all prototype dev chrome; the arm param pins the variant. Both

@@ -7,7 +7,7 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Status:** Reported · **Type:** Copy · **Severity:** Medium
 - **Where:** SendGrid lifecycle emails to consumer sellers (draft nurture, photo tips, asking-price help, "soitamme sinulle pian"), one of them in a subject line
 - **Found:** 2026-09-07, Review/No review initiative, change 5
-- **Evidence:** Not in the codebase. Selective review calling means many sellers are never called, so a promised call becomes a wait that never ends.
+- **Evidence:** Not in the codebase. Selective review calling means many sellers are never called, so a promised call becomes a wait that never ends. Since 2026-12-17 the asking-price help is wrong for every seller, called or not: the funnel no longer asks for an asking price.
 - **Next step:** With Marketing. The brief is change 5 on the Review/No review design spec (`design-specs/review-no-review.html`).
 - **Touches:** Review/No review, Seller intent phase 2
 
@@ -38,16 +38,16 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Where:** Dealership side: the minimum first bid shown in the bid field and its error; the search filter "Hinta" and saved searches, including the daily "new leads" email, which narrows each dealer's leads by a saved price range
 - **Found:** 2026-09-23, audit for Asking price removal; dealer emails re-checked 2026-09-24
 - **Evidence:** Since the 2026-11-24 snapshot a consumer listing's asking price is hidden from dealers in the UI and API: the search teaser's photo label, the listing page's figures, and sorting by it are gone for C2B, and only the seller themselves still gets the value. Since the 2026-12-03 snapshot the new-leads email no longer prints each car's asking price (it used to read "Pyyntihinta 12 000 €"), and the two negotiation emails that called the seller's counter offer "pyyntihinta" now say "vastatarjous" ("Katso vastatarjous!", "AutoVex – Myyjän lopullinen vastatarjous"). What is left: the minimum first bid is still derived from the asking price and shown to dealers unless a release flag hides it. And the same snapshot brings back the dealers' price range filter: outside the B2B active tab dealers can again filter C2B ads by asking price, labelled "Hinta" (`tender.filter.price`), as before the 2026-11-24 change; saved searches keep the range, and the new-leads email narrows its leads by it and lists it as "Hinta" among the search criteria. None of these dealer emails appears in Filament's Transactional Emails preview, which is why they were hard to find.
-- **Last checked:** prod snapshot 2026-12-09. The email no longer shows the price and the negotiation emails' wording is fixed; the minimum first bid is still present, and filtering by the asking price is back
+- **Last checked:** prod snapshot 2026-12-21, both still present. The price behind them is no longer one the seller gave: it is AutoVex's estimate (BO-02)
 - **Next step:** Handed to the team 2026-09-24. The first-bid minimum is what is left of the original list; whether dealers should filter by a price the seller's ad no longer shows is for the team, as the filter was brought back deliberately.
 - **Touches:** Asking price removal, dealership squad work
 
-### EML-06 · Which auction-ended email a seller gets depends on an asking price they no longer see
+### EML-06 · Which auction-ended email a seller gets depends on a price they never gave
 - **Status:** Open · **Type:** UX · **Severity:** Medium
 - **Where:** The three emails a consumer seller can get when their auction ends with offers. Only one is sent. The email tool shows them as one group: "Tarjouskilpailu on päättynyt. Katso saamasi tarjous!", "Tarjouskilpailu päättyi, katso tarjoukset autostasi [reg. no]!" and "[first name], tarjouskilpailusi on päättynyt! Siirry hyväksymään tarjous"
 - **Found:** 2026-11-12, re-checking the email tool against the 2026-11-11 dump
-- **Evidence:** The auction-ended notification compares the highest offer with the request's asking price. Under 90 % of it the seller gets "Mikäli olet tyytyväinen lopputulokseen, käythän hyväksymässä tarjouksen pian." From 90 % up they are told "sait autostasi mahtavan tarjouksen!", in two emails whose bodies are identical and whose subjects differ (just under, and at or above, the asking price). No screen after the price step shows the consumer seller their asking price any more (Asking price removal). For a reviewed car the advisor sets it in the review call, and an ad that publishes without one gets the price estimate in its place. So whether an offer is called "mahtava" rests on a number the seller may not know, or never gave. The text message that can go with a rejection (OfferRejected, OfferAutoRejected, FinalOfferRejected) uses the asking price too: it is sent only when the highest offer is at least 80 % of it
-- **Last checked:** prod snapshot 2026-12-09, present
+- **Evidence:** The auction-ended notification compares the highest offer with the request's asking price. Under 90 % of it the seller gets "Mikäli olet tyytyväinen lopputulokseen, käythän hyväksymässä tarjouksen pian." From 90 % up they are told "sait autostasi mahtavan tarjouksen!", in two emails whose bodies are identical and whose subjects differ (just under, and at or above, the asking price). Since the 2026-12-17 snapshot no consumer seller gives an asking price: it is AutoVex's own estimate, the advisor's or the automatic one (BO-02), and no screen shows it. So whether an offer is called "mahtava" rests on a number the seller never gave and does not know. The text message that can go with a rejection (OfferRejected, OfferAutoRejected, FinalOfferRejected) uses the asking price too: it is sent only when the highest offer is at least 80 % of it
+- **Last checked:** prod snapshot 2026-12-21, present, and now true for every consumer ad
 - **Next step:** Decide what picks the email when the asking price is not something the seller sees: one email for every auction with offers, or a reference the seller does see. A copy and logic change, with no proposal yet
 - **Touches:** Asking price removal, Informed decision (its result block judges the offer on the decision page by a different reference)
 
@@ -56,7 +56,7 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Where:** Transactional email ":first_name, lisää vielä puuttuvat kuvat", sent when an advisor rejects with "Reject: Ad quality"
 - **Found:** 2026-12-08, reading prod snapshot 2026-12-03 while planning the mandatory service book photos test
 - **Evidence:** The email asks the seller to add the missing photos "asiantuntijamme kanssa käymäsi puhelun mukaisesti" and links to the photos step. Which photos the call asked for is not stored, so the email cannot name them, and the photos step does not either. A seller who forgot the call does not know what to add
-- **Last checked:** prod snapshot 2026-12-09, present
+- **Last checked:** prod snapshot 2026-12-21, present
 - **Next step:** Store what the advisor asked for and name it in the email and on the photos step (with FUN-26). The mandatory service book photos test lives with this (2026-12-08)
 - **Touches:** Mandatory service book photos, review call process
 
@@ -74,6 +74,15 @@ Klaviyo, outside it), CMS copy, and copy that reaches dealerships.
 - **Where:** Offers page and decision page FAQ, "Näenkö tarjoukset kilpailutuksen aikana?"
 - **Found:** 2026-12-16, checking the rule for the Decision onboarding initiative
 - **Evidence:** The answer says the seller may see an alternative offer "mikäli toivot auton noutoa kotoasi". The seller's wish decides nothing: `resolveSelectedOffers.js` shows the second highest offer when the highest one does not include pickup, and the second may not include pickup either.
-- **Last checked:** prod snapshot 2026-12-09 (code); FAQ text as transcribed in the prototype, not re-read from the CMS
+- **Last checked:** prod snapshot 2026-12-21 (code); FAQ text as transcribed in the prototype, not re-read from the CMS
 - **Next step:** One sentence in the CMS, e.g. the onboarding's "Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman."
 - **Touches:** Decision onboarding
+
+### EML-10 · Klaviyo is still told whether a seller gave an asking price, and no seller can
+- **Status:** Open · **Type:** Cleanup · **Severity:** Low
+- **Where:** The Klaviyo events sent while an ad is a draft (unfinished, waiting for review, rejected), property `asking_price_filled`
+- **Found:** 2026-12-22, checking what is left of the asking price after it left the funnel
+- **Evidence:** `KlaviyoHelper::prepareTenderRequestDraftItems` sends 1 or 0 for whether the draft has an asking price. Since the 2026-12-17 snapshot no consumer seller can give one, and a price sent by the browser is ignored, so the value stays 0 until an advisor prices the ad in review. A Marketing flow that splits on it, for example to remind sellers of a missing asking price, would treat every unfinished ad as missing one. Whether any flow uses it was not checked: Klaviyo was not signed in
+- **Last checked:** prod snapshot 2026-12-21, present
+- **Next step:** Marketing checks whether a flow or segment uses `asking_price_filled`; if none does, the developers drop it from the event
+- **Touches:** Asking price removal, EML-01

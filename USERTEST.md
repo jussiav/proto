@@ -12,7 +12,7 @@ Each run gets a distinct participant assembled from these dimensions (pick varie
 - **Digital ability:** low / medium / high — affects reading speed, hesitation at dense UI, willingness to scroll/explore, likelihood of missing non-obvious controls.
 - **Service understanding:** first-timer (never heard of AutoVex) / vaguely aware / returning seller.
 - **Goal:** e.g. maximize price · sell quickly with minimal effort · just curious what the car is worth · cautiously testing before committing. The goal drives every choice.
-- **Car & price knowledge:** knows the car well with a realistic price expectation / vague idea, no price figure / overestimates value / underestimates value. Determines whether they enter a price estimate and how they judge offers.
+- **Car & price knowledge:** knows the car well with a realistic price expectation / vague idea, no price figure / overestimates value / underestimates value. Determines how they judge offers.
 - **Attentiveness / patience:** affects whether they read FAQs and helper copy, and whether they *notice* inconsistencies between pages (wording, numbers, promises). Only attentive participants report subtle inconsistencies — an inattentive one reports confusion instead.
 
 Give the participant a short name tag (e.g. "P2 — mobile, low ability, quick-sale, overestimates price"). The participant knows only what a real visitor would: they landed on the front page. Every decision must be justifiable as "this person, with this goal, reading this screen, would plausibly do this."
@@ -79,7 +79,7 @@ carry most of a run:
 
 ```bash
 node ut.cjs state p1                 # compact structured page state, NOT a text dump
-node ut.cjs do    p1 '[{"fill":"#price-expectation","value":"29900"},{"click":"text=Jatka"}]'
+node ut.cjs do    p1 '[{"click":"[data-intent-option=looking_for_next_car]"},{"click":"text=Jatka"}]'
 node ut.cjs event p1 new-offers      # world events, deterministic
 ```
 
@@ -91,7 +91,7 @@ about.
 1. `node ut.cjs start <s> <port> <device> "<url>"` — it preflights the server,
    kills a stale browser on the port and opens a fresh profile.
 2. Loop: **read → think as the persona → act**. Read the rendered page (text, layout, accessibility snapshot, screenshot when needed). Ask: what does the persona understand from this? What serves the goal? Would they trust it? Then act — click, type, scroll, hesitate, go back — like a human (typing delays, reading pauses proportional to the amount of text, scrolling before deciding).
-3. Invent realistic personal data in character (own car's plate/km, name, email, phone). Choices along the way (enter a price estimate or not? add photos now or later? counter-offer or accept?) are made *from the goal* — e.g. a price-maximizer likely negotiates rather than accepts the first number.
+3. Invent realistic personal data in character (own car's plate/km, name, email, phone). Choices along the way (answer the optional question about their situation or skip it? add photos now or later? counter-offer or accept?) are made *from the goal* — e.g. a price-maximizer likely negotiates rather than accepts the first number.
 4. Narrate: keep an on-page banner or log of what "the user" is thinking at each step, so the human observer can follow the reasoning live.
 5. **Capture screenshots as the participant navigates.** Save PNGs into the participant's screens folder (see Report files): one on arrival at every page, plus every meaningful state change the participant sees — offers revealed, modals open (negotiation, accept, reject/retention), dealer replies, world-event results, final state — and ALWAYS at each friction moment cited in the report. Default capture = the viewport (what the participant actually sees on their device size); use a full-page capture additionally when a finding concerns something below the fold. Number files in navigation order: `01_index.png`, `02_details.png`, `07_decision_warmup.png`, `09_negotiate_modal.png` … so the sequence reads as the participant's journey.
 

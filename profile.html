@@ -97,6 +97,7 @@
               placeholder="Etunimi Sukunimi" data-i18n-placeholder="profile.fullNamePlaceholder"
               class="text-base font-normal leading-relaxed block w-full border rounded-lg px-4 py-3.5 transition focus:outline-none focus:ring appearance-none disabled:bg-gray-100 disabled:border-gray-300 border-slate-400 bg-white" />
           </div>
+          <div id="name-errors"></div>
         </label>
 
         <!-- PhoneNumberInput.vue. Prod draws the flag with vue-country-flag-next's
@@ -120,6 +121,7 @@
               placeholder="0401234567" data-i18n-placeholder="profile.phonePlaceholder"
               class="w-full text-left h-14 rounded-r-lg border border-gray-500 p-4 text-black bg-white focus:outline-none disabled:bg-gray-100 disabled:border-gray-300" />
           </div>
+          <div id="phone-errors"></div>
         </label>
 
         <label class="mb-4 block w-full md:col-span-2">
@@ -129,6 +131,7 @@
               placeholder="matti@sahkoposti.fi" data-i18n-placeholder="profile.emailPlaceholder"
               class="text-base font-normal leading-relaxed block w-full border rounded-lg px-4 py-3.5 transition focus:outline-none focus:ring appearance-none disabled:bg-gray-100 disabled:border-gray-300 border-slate-400 bg-white" />
           </div>
+          <div id="email-errors"></div>
           <!-- UserDetails.vue's pending-email notice: the address waiting for its
                confirmation link, in the field-error style Input.vue uses. Prod puts it
                after the field with -mt-2.5 against the field's 16px margin, which lands
@@ -142,7 +145,7 @@
            has neither page. -->
       <label class="flex font-medium font-body mt-4">
         <input id="user-terms" type="checkbox" class="flex-shrink-0 flex-grow-0" data-testid="terms-conditions-checkbox" />
-        <span class="inline-block ml-2 text-base leading-[21px]" data-i18n-html="profile.terms">Hyväksyn <a href="#" class="text-blue underline">käyttöehdot</a> ja vakuutan, että autostani antamat tiedot ovat oikeat enkä ole jättänyt kertomatta autosta tietoja, jotka vaikuttavat sen kauppahintaan.</span>
+        <span id="terms-label" class="inline-block ml-2 text-base leading-[21px]" data-i18n-html="profile.terms">Hyväksyn <a href="#" class="text-blue underline">käyttöehdot</a> ja vakuutan, että autostani antamat tiedot ovat oikeat enkä ole jättänyt kertomatta autosta tietoja, jotka vaikuttavat sen kauppahintaan.</span>
       </label>
 
       <button id="update-user" type="button" data-testid="update-user-button"
@@ -607,11 +610,43 @@
       return over;
     }
 
+    /* UserDetails.vue's getErrors: each field shows its own messages from the
+       422, alongside the summary toast, until the next save. The name reads
+       `seller_name` then `name`, the phone `phone_number` then `telephone`.
+       Input.vue (name, email) turns the field red and lists every message;
+       PhoneNumberInput.vue shows the first message only and leaves its box as
+       it is; CheckBox.vue puts its messages inside the label's flex row, beside
+       the text. */
+    var INPUT_OK = ['border-slate-400', 'bg-white'], INPUT_BAD = ['border-red-500', 'bg-red-500', 'bg-opacity-10'];
+    function pick(errors, names) {
+      for (var i = 0; i < names.length; i++) { var e = errors && errors[names[i]]; if (e && e.length) return e; }
+      return null;
+    }
+    function renderDetailErrors(errors) {
+      [['user-name', 'name-errors', ['seller_name', 'name']], ['user-email', 'email-errors', ['email']]].forEach(function (f) {
+        var errs = pick(errors, f[2]), input = el(f[0]);
+        INPUT_OK.forEach(function (c) { input.classList.toggle(c, !errs); });
+        INPUT_BAD.forEach(function (c) { input.classList.toggle(c, !!errs); });
+        el(f[1]).innerHTML = (errs || []).map(function (m) { return '<p class="' + ERR_P + '">' + esc(m) + '</p>'; }).join('');
+      });
+      var tel = pick(errors, ['phone_number', 'telephone']);
+      el('phone-errors').innerHTML = tel ? '<p id="phone-error" class="text-red-500 text-sm mt-1">' + esc(tel[0]) + '</p>' : '';
+      phoneIn.setAttribute('aria-invalid', tel ? 'true' : 'false');
+      if (tel) phoneIn.setAttribute('aria-describedby', 'phone-error'); else phoneIn.removeAttribute('aria-describedby');
+      var row = el('terms-label').parentNode;
+      Array.prototype.forEach.call(row.querySelectorAll('.terms-error'), function (n) { n.remove(); });
+      (pick(errors, ['terms_conditions']) || []).forEach(function (m) {
+        var p = document.createElement('p');
+        p.className = 'terms-error text-red-500 text-sm mx-2 my-1';
+        p.textContent = m;
+        row.appendChild(p);
+      });
+    }
+
     /* Prod's handleResponse toasts `data.message`. This endpoint answers an
        email change with a message and every other save with an empty array,
-       so only an email change shows anything. Field errors are not drawn
-       either: getErrors reads a prop that is never passed. A 429 carries no
-       `errors`, so handleResponseError says nothing. */
+       so only an email change shows anything. A 429 carries no `errors`, so
+       handleResponseError says nothing and earlier field errors stay. */
     el('update-user').addEventListener('click', function () {
       if (!hasAcceptedLatestTerms && termsCb.checked) {
         hasAcceptedLatestTerms = true;
@@ -620,13 +655,14 @@
         saveAccount();
       }
       if (emailChangeThrottled(user.email)) return;
+      renderDetailErrors(null);
       var res = patchUser({
         name: user.name,
         telephone: user.telephone,
         email: user.email,
         terms_conditions: termsCb.checked
       });
-      if (res.status === 422) { window.protoToastr(summarize(flatten(res.errors)), 'error'); return; }
+      if (res.status === 422) { renderDetailErrors(res.errors); window.protoToastr(summarize(flatten(res.errors)), 'error'); return; }
       if (res.pending) {
         user.email = res.current;
         emailIn.value = res.current;
@@ -675,9 +711,14 @@
       var errors = {};
       if (hasPassword && !form.current_password) errors.current_password = ['Kenttä current password vaaditaan.'];
       var pw = [];
-      if (!form.password) pw.push('Kentän Salasana arvon tulee olla tekstiä.');
-      if (form.password.length < 8) pw.push('Salasana: n on oltava vähintään 8 merkkiä.');
-      if ((form.password || null) !== (form.password_confirmation || null)) pw.push('Kentän Salasana vahvistus ei täsmää.');
+      /* required, string, Password::defaults() (12 characters, AppServiceProvider),
+         confirmed. An empty password fails `required` and is checked no further;
+         the length message is validation.custom.password.min. */
+      if (!form.password) pw.push('Kenttä Salasana vaaditaan.');
+      else {
+        if (form.password.length < 12) pw.push('Salasanan tulee olla vähintään 12 merkkiä.');
+        if (form.password !== (form.password_confirmation || '')) pw.push('Kentän Salasana vahvistus ei täsmää.');
+      }
       if (pw.length) errors.password = pw;
       if (hasPassword && !form.current_password) errors.current_password.push('Annettu salasana ei vastaa nykyistä salasanaasi.');
       if (Object.keys(errors).length) return { status: 422, errors: errors };

@@ -50,20 +50,6 @@
   <script src="i18n.js"></script>
   <script src="proto-mode.js"></script>
   <script src="proto-mock.js"></script>
-  <script>
-    /* After proto-mock.js, so a ?loggedin= exception is applied before the
-       check. login.html's ?intended= (prod's url.intended) returns the seller
-       here with the same query. */
-    (function () {
-      var arm = window.protoVariant('dac7-login', 'control');
-      if (['control', 'v1'].indexOf(arm) === -1) { window.protoVariantSet('dac7-login', null); return; }
-      if (arm !== 'v1') return;
-      var s;
-      try { s = JSON.parse(localStorage.getItem('autovex_funnel') || '{}') || {}; } catch (e) { s = {}; }
-      if (s.loggedIn) return;
-      location.replace('login.html?intended=' + encodeURIComponent('dac7.html' + location.search));
-    }());
-  </script>
   <script src="toastr.js"></script>
   <script src="field-errors.js"></script>
   <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
@@ -101,7 +87,6 @@
               <input id="field-hetu" type="text" required autocomplete="off" data-lpignore="true" data-1p-ignore
                 placeholder="010101-123A" data-i18n-placeholder="dac7.hetuPlaceholder"
                 class="flex-1 h-full border-none outline-none bg-transparent text-base text-slate-900 placeholder-slate-300" />
-              <button id="hetu-edit-btn" type="button" class="hidden flex-shrink-0 text-sm font-medium text-blue-600 hover:text-blue-800 bg-transparent border-0 p-0 cursor-pointer">Muokkaa</button>
             </div>
           </div>
 
@@ -220,53 +205,9 @@
         return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       }
 
-      var _urlParams    = new URLSearchParams(window.location.search);
-      var _DAC7_SCENARIO = _urlParams.get('scenario'); // 'returning' or null
-
-      var PREFILLED = {
-        hetu:   '******-***M',
-        street: 'Fredrikinkatu 42 B 15',
-        zip:    '00100',
-        city:   'Helsinki',
-      };
-
-      function _lockHetu() {
-        var inp     = document.getElementById('field-hetu');
-        var wrapper = document.getElementById('hetu-wrapper');
-        inp.setAttribute('readonly', '');
-        inp.classList.add('text-slate-500', 'cursor-default');
-        inp.classList.remove('text-slate-900');
-        wrapper.classList.add('bg-slate-50', 'border-slate-300');
-        wrapper.classList.remove('border-slate-400', 'border-red-500');
-        document.getElementById('hetu-edit-btn').classList.remove('hidden');
-      }
-
-      function _unlockHetu() {
-        var inp     = document.getElementById('field-hetu');
-        var wrapper = document.getElementById('hetu-wrapper');
-        inp.removeAttribute('readonly');
-        inp.classList.remove('text-slate-500', 'cursor-default');
-        inp.classList.add('text-slate-900');
-        wrapper.classList.remove('bg-slate-50', 'border-slate-300', 'border-red-500');
-        wrapper.classList.add('border-slate-400');
-        document.getElementById('hetu-edit-btn').classList.add('hidden');
-      }
-
-      function _applyReturning() {
-        document.getElementById('field-hetu').value   = PREFILLED.hetu;
-        document.getElementById('field-street').value = PREFILLED.street;
-        document.getElementById('field-zip').value    = PREFILLED.zip;
-        document.getElementById('field-city').value   = PREFILLED.city;
-        _lockHetu();
-      }
-
-      function _applyDefault() {
-        _unlockHetu();
-        ['field-hetu','field-street','field-zip','field-city'].forEach(function(id) {
-          document.getElementById(id).value = '';
-        });
-      }
-
+      /* Every field starts empty, for every seller: production shows none of
+         the seller's earlier details, not even masked, and has no way to reuse
+         a saved henkilötunnus (prod snapshot 2026-12-18). */
       var s = getStore();
 
       if (window.siteNav) window.siteNav.sync();
@@ -288,32 +229,17 @@
         '</div>';
       carList.appendChild(carRow);
 
-      // Expose for scenario panel
-      window._dac7ApplyReturning = _applyReturning;
-      window._dac7ApplyDefault   = _applyDefault;
-
-      // Apply scenario on load
-      if (_DAC7_SCENARIO === 'returning') _applyReturning();
-
-      // Edit button — clears masked value and activates input
-      document.getElementById('hetu-edit-btn').addEventListener('click', function() {
-        document.getElementById('field-hetu').value = '';
-        _unlockHetu();
-        document.getElementById('field-hetu').focus();
-      });
-
       /* Production's DAC7 form (legalities/PersonalInfo.vue) has no client
          check: the server answers 422 and each field shows its message in
          prod's Input (red-500 border, red-500/10 fill, the message under it).
          The toast is the server's summary, the first message plus "(ja N
          muuta virhettä)". Errors stay until the next submit. The rules run
-         in the server's order: address, postal code, city, then the
-         henkilötunnus (left out when a saved one is reused). */
+         in the server's order: henkilötunnus, address, postal code, city. */
       var FIELDS = [
+        { input: 'field-hetu',   label: 'dac7.hetuLabel', box: 'hetu-wrapper' },
         { input: 'field-street', label: 'dac7.streetLabel' },
         { input: 'field-zip',    label: 'dac7.zipLabel' },
         { input: 'field-city',   label: 'dac7.cityLabel' },
-        { input: 'field-hetu',   label: 'dac7.hetuLabel', box: 'hetu-wrapper' },
       ];
 
       document.getElementById('dac7-form').addEventListener('submit', function(e) {
@@ -338,22 +264,6 @@
         }
       });
     })();
-  </script>
-
-  <script>
-    // Scenario panel
-    /* Scenario panel moved to the shared proto bar (proto-bar.js). */
-    window.protoPage = {
-      scenarios: [{ id: 'returning', label: 'Returning user' }],
-      initiatives: [ {
-        slug:    'dac7-login',
-        default: 'control',
-        variants: [
-          { id: 'control', label: 'Control — production behaviour' },
-          { id: 'v1',      label: 'Variant 1 — login required' }
-        ]
-      } ]
-    };
   </script>
 
   <script src="proto-bar.js"></script>

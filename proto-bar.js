@@ -94,7 +94,7 @@
     { href: 'details.html',   label: 'Funnel · Details' },
     { href: 'services.html',  label: 'Funnel · Services' },
     { href: 'photos.html',    label: 'Funnel · Photos' },
-    { href: 'price.html',     label: 'Funnel · Price' },
+    { href: 'price.html',     label: 'Funnel · Additional info' },
     { href: 'contact.html',   label: 'Funnel · Contact' },
     /* The page exists only in a Similar cars arm and sends control straight
        to the success page, so it pins one unless one is already in force. */
@@ -899,7 +899,7 @@
       var hasCar = !!fs0.hero;
       var NEUTRAL = { duplicate: '', details: '', review: '', photos: 'complete', exclusive: '', loggedin: 'no' };
       var setRows = exceptions.filter(function (ex) {
-        return ex.type !== 'number' && (hasCar || !ex.needsCar) && ex.key in NEUTRAL && ex.get(fs0) !== NEUTRAL[ex.key];
+        return (hasCar || !ex.needsCar) && ex.key in NEUTRAL && ex.get(fs0) !== NEUTRAL[ex.key];
       });
       var seedPop = makePopover(
         'Seed car' + (setRows.length ? ' (' + setRows.length + ')' : ''),
@@ -961,26 +961,14 @@
         /* No car yet: show what a seed would give (each list's first option),
            since choosing any value seeds the car first. */
         var current = hasCar || !ex.needsCar ? ex.get(fs0) : (ex.options ? ex.options[0].id : '');
-        var control;
-        if (ex.type === 'number') {
-          control = document.createElement('input');
-          control.type = 'text';
-          control.inputMode = 'numeric';
-          control.className = 'pb-input';
-          control.style.width = '100%';
-          control.placeholder = '12000';
-          control.value = current || '';
-          control.addEventListener('keydown', function (e) { if (e.key === 'Enter') control.blur(); });
-        } else {
-          control = document.createElement('select');
-          control.style.maxWidth = 'none';
-          ex.options.forEach(function (o) {
-            var opt = document.createElement('option');
-            opt.value = o.id; opt.textContent = o.label;
-            control.appendChild(opt);
-          });
-          control.value = current;
-        }
+        var control = document.createElement('select');
+        control.style.maxWidth = 'none';
+        ex.options.forEach(function (o) {
+          var opt = document.createElement('option');
+          opt.value = o.id; opt.textContent = o.label;
+          control.appendChild(opt);
+        });
+        control.value = current;
         control.addEventListener('change', function () {
           var v = control.value.trim();
           window.PROTO_MOCK.setException(ex.key, v);

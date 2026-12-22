@@ -4,7 +4,7 @@ All project context lives in `/docs/`. Read the relevant files before making dec
 
 ## Reference Source Locations (updated 2026-11-20)
 
-- **Production codebase (read-only reference):** `../prod/current/`, a snapshot of the private repo `alltvex/autovex` taken from GitHub, OUTSIDE this repo (since 2026-11-20; ZIP dumps from Bitbucket before that). `current` is the newest successful production deploy from master, and the folder name says when it went live: `autovex-<live date>-<commit>`. **Production can run a branch** before it reaches master; `current` was such a deploy from 2026-12-09 (`autovex-2026-12-07-3907e63abf37`, `feat/intent-question-rollout`); since 2026-12-10 it is the master deploy that contains it, `autovex-2026-12-09-e216749db0c8`, and the proto is matched to it. `prod-update` keeps a `current` that already contains the newest master deploy (`../prod/README.md`). `node ../prod/bin/prod-update.mjs --status` says which snapshot it is and how far behind live; the command without options updates it and writes a private change report to `../prod/reports/`. Guide: `../prod/README.md`. **Older versions** come back with `--at <commit>`; the ZIP dumps' names (`autovex-2026-08-14-435a41f68ebc` … `autovex-2026-11-11-dc54e9a95415`) end in their commit, so each one can be rebuilt exactly. In those old names the date is the download date, not the date of the code. **`prod-watch.json`** in this repo lists which prod files each page, initiative and spec transcribes; the report sorts every change by it, so keep it current when a page or initiative starts depending on a prod file. Never copy a report or a PR title into this repo: it is mirrored publicly. Never push or edit a snapshot; nothing in the proto depends on it at run time. `Prod-codebase/` stays in `.gitignore` and `deploy-filter.txt` in case code is ever dropped in the old place.
+- **Production codebase (read-only reference):** `../prod/current/`, a snapshot of the private repo `alltvex/autovex` taken from GitHub, OUTSIDE this repo (since 2026-11-20; ZIP dumps from Bitbucket before that). `current` is the newest successful production deploy from master, and the folder name says when it went live: `autovex-<live date>-<commit>`. **Production can run a branch** before it reaches master, as it did several times in December 2026; take such a deploy with `--at`. Since 2026-12-22 `current` is a master deploy again, `autovex-2026-12-21-b34832c8a2cd`, which contains those branches, and the proto is matched to it (its own changes are dealer-side only). **`--status` counts master deploys only**, so it said "live" while three branch deploys had gone out since; check `gh api 'repos/alltvex/autovex/deployments?environment=production'` before trusting it. `prod-update` keeps a `current` that already contains the newest master deploy (`../prod/README.md`). `node ../prod/bin/prod-update.mjs --status` says which snapshot it is and how far behind live; the command without options updates it and writes a private change report to `../prod/reports/`. Guide: `../prod/README.md`. **Older versions** come back with `--at <commit>`; the ZIP dumps' names (`autovex-2026-08-14-435a41f68ebc` … `autovex-2026-11-11-dc54e9a95415`) end in their commit, so each one can be rebuilt exactly. In those old names the date is the download date, not the date of the code. **`prod-watch.json`** in this repo lists which prod files each page, initiative and spec transcribes; the report sorts every change by it, so keep it current when a page or initiative starts depending on a prod file. Never copy a report or a PR title into this repo: it is mirrored publicly. Never push or edit a snapshot; nothing in the proto depends on it at run time. `Prod-codebase/` stays in `.gitignore` and `deploy-filter.txt` in case code is ever dropped in the old place.
 - **Astro reference app (retired):** the Astro dev server (`localhost:4321`) no longer runs — its production copy was removed 2026-08-13. The custom proto pages/components (offers.astro, decision/, tarjouspyynto/, mocks) are archived at `../_archive-astro-proto/resources/astro/` — read the `.astro` source for structure and scenario mock data.
 - All `resources/assets/js/...` paths in this file resolve inside `../prod/current/`; `resources/astro/...` paths resolve inside the archive.
 
@@ -145,7 +145,7 @@ These rules apply to all new pages and components in this prototype, without exc
    | Role | Prod source | Classes |
    |---|---|---|
    | Step title | `<h2 class="heading-2 font-bold">` (`ServiceInfo`, `ImageSections`, `PersonalInfo`, `EquipmentInfo`) | `font-barlow font-bold text-3xl leading-[36px] lg:text-5xl lg:leading-[48px]` |
-   | Price step title | `PriceInfo.vue` — a `<div role="heading">`, NOT an `h*` | `font-dm font-bold text-2xl lg:text-3xl leading-[30px]` |
+   | Additional info step title | `AdditionalInfo.vue` — a `<div role="heading">`, NOT an `h*` | `font-dm font-bold text-xl lg:text-2xl leading-tight text-center` |
    | Group legend | `<legend class="text-xl font-bold mb-4">` | `font-dm font-bold text-xl` |
    | Field label / sub-legend | `Input.vue`, `NumberInput.vue`, `labels.rims`, `labels.maximum_distance` | `font-dm font-medium text-base leading-none` |
    | Photo section title | `ImageSections.vue` `<legend class="text-base font-medium">` | `font-dm font-medium text-base` |
@@ -155,12 +155,12 @@ These rules apply to all new pages and components in this prototype, without exc
    | Option description | `Chip.vue` `<span class="text-sm">` | `font-barlow text-sm text-black` |
    | Text input | `NumberInput.vue` | `h-14 px-4 border border-gray-500 rounded-lg text-base` |
    | Textarea | `TextArea.vue` | `p-4 text-base leading-[21px] border border-gray-500` |
-   | Info / hint line | `PriceInfo.vue` `<div class="text-sm">`, `ServiceInfo` tip `<div class="text-base">` | `font-dm text-sm` / `font-dm text-base` |
+   | Info / hint line | `AdditionalInfo.vue` `<div class="text-sm">`, `ServiceInfo` tip `<div class="text-base">` | `font-dm text-sm` / `font-dm text-base` |
 
    **Headings are Barlow because of the tag, not a class** — and **so is their
    size and weight.** `custom.scss` applies `font-display` to `h1`–`h5` and
    `_typography.scss` applies size, leading and weight to `h1`–`h6`, which is why
-   the price step's `<div role="heading">` is DM Sans at a size of its own while
+   the additional info step's `<div role="heading">` is DM Sans at a size of its own while
    every step title, an `<h2>` in prod, is big bold Barlow without saying so.
    **The proto now carries both rules** (see rule 5), so a heading transcribed
    with no size or family class renders as prod's does rather than at body size.
@@ -178,7 +178,7 @@ These rules apply to all new pages and components in this prototype, without exc
    **A new funnel question takes `Chips`, not `RadioButtons`** (corrected
    2026-10-22). This rule used to call `RadioButtons` the analogue for a new
    question, and the seller-intent options were drawn medium on that reasoning.
-   Prod's own new question settles it: `PriceInfo.vue` renders the `104_combi`
+   Prod's own new question settles it: `AdditionalInfo.vue` renders the
    intent options with `Chips`, so `price.html` and the seller-intent spec now
    draw them semibold. AutoVex exclusive's `.vis-option` cards in `contact.html`
    (and their spec demo) had been built medium on the same reasoning and are
@@ -535,7 +535,7 @@ button any more.
 
 **Seed car exceptions, in funnel order:** Review (Review / No review — an
 outcome override, not mileage; the proto never models the real criteria) ·
-Photos (Complete / Missing) · Price question (follows Review, amount) ·
+Photos (Complete / Missing) ·
 AutoVex exclusive (— / Yes / No; picking Yes or No turns v2 on, other
 variants untouched) · Logged in (No / Yes). Car details (Found / Partial /
 Not found) was added first in the list on 2026-10-20, and Same car elsewhere
@@ -950,7 +950,6 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
-| DAC7 login | **Decided with the PM, 2026-12-10; not built in production yet**: the DAC7 personal information page requires login. `v1`: a visitor who is not logged in, the emailed link included, goes to the login page, which brings them back to the form; a logged-in seller sees the form as today, with full prefill. No copy change | `dac7-login` | `control` | `control` | `dac7.html` | none |
 | Decision onboarding | **`v5` is the next step once Timo agrees: a VWO (Wingify) A/B test against the warm-up card, staging first** (2026-12-16; build brief on the spec, snippets `vwo/decision-onboarding-v5.js` and `-baseline.js`; five decisions by Timo and Ops block production). `v4` was the brief for half a day and must not be built. Started 2026-12-11 from Timo's Slack thread: an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v3` (2026-12-15) is three full-screen slides from Jussi's brief, one topic each, a grey × to skip. **`v4`** (2026-12-16) is `v3`'s design with Timo's content, after his feedback on `v3`: the results, counter offers, accepting last. **`v5`** (2026-12-16) is `v4` with its texts as bullet points, after Timo's next feedback. The earlier `v2` and `v4` left the prototype on 2026-12-15 (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` (runs `vwo/decision-onboarding-v5.js`) | `design-specs/decision-onboarding.html` |
 | Decision rejection survey | **Design done** (2026-12-21): `v1` replaces today's C2B survey for every consumer seller once it is built and has passed Design QA (not an A/B test); small copy changes may follow. Consumer side only: any dealer-side change is Business Squad's, with its own design ticket. Started 2026-12-15 from Timo's artifact "Offer rejection survey": `v1` replaces the reject flow's survey step with Timo's two-step model (main reason, then one follow-up; "other" opens a text field), in prod components, no face rating. The last pick enables prod's red "Hylkää tarjous" rather than submitting (Jussi). Re-picking the selected answer moves on (Jussi's fix to the artifact). Dealership side unchanged: it reads one stored reason code, and the final offer depends on it | `decision-rejection-survey` | `control` | `control` | `decision.html` | `design-specs/decision-rejection-survey.html` |
 
@@ -960,12 +959,13 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 |---|---|---|
 | Delivery distance A/B test | **Variant 1 promoted, October 2026** (VWO `105_combi`): +9 % relative (not percentage points) average offer acceptance rate on the decision page, breakdown not analysed yet. `details.html` renders what ships (Jussi, 2026-10-19, initiative closed): V1's plain km field (no default, `50–500` placeholder) with the label **"Kuinka kauas voit tarvittaessa toimittaa auton?"** and V2's info line (`deliveryImpactNote`, black like prod's inherited text). `deliveryRangeNoteCurrent` is gone from `translations.js`; the spec's tested-arm demos inline their old copy. Registry entry and `?delivery=` are gone. **V2 was recorded as the winner on 2026-10-12 by mistake and corrected 2026-10-16**; the −/+ stepper survives only on the spec's retired V2 demo. **Rollout confirmed in the 2026-10-23 dump**: label and info line match prod's `maximum_distance` / `maximum_distance_tip` word for word. The same pass aligned the field to prod's `EquipmentInfo.vue`: a 64px input (`h-16 py-4`), the field 16px under the question and the info line 8px under it, the "Arvo korjattiin välille 50–500 km." notice in slate-500 and only when a value is pulled into range (snapping to 10 km stays silent), and an empty field at Jatka marked on the input itself (red border, `bg-red-500/10`) with prod's "Pakollinen tieto" (`err.mandatoryInformation`). Prod also validates 50–500 server-side now; since the 2026-11-20 snapshot the server also accepts 0 km for pickup-only ads, which the seller's field never offers. All three arms are restorable from the git tag `delivery-distance-arms` | `design-specs/delivery-distance.html` |
 | Enhanced negotiations | **All 18 changes shipped, October 2026** (1–8 and 17 by the 2026-10-07 dump, 9–16 and 18 in the 2026-10-15 dump, from PRs 2526 and 2543). No arms remain — `decision.html` and the email tool render the shipped design unasked, and the registry entry is gone. The `v1`-only message placeholder was dropped, not shipped | `design-specs/enhanced-negotiations.html` |
-| Review/No review | **Changes 1–3 shipped, September 2026**; change 4 closed as no change; change 5 still with the PM, Marketing-owned. No arms remain — `price.html` and `contact.html` render the shipped design unasked, and the registry entry is gone | `design-specs/review-no-review.html` |
-| Seller intent | **`v6` shipped to every seller, 2026-12-07** (live branch deploy, snapshot `autovex-2026-12-07-3907e63abf37`); VWO `104_combi` removed. Production's copy differs from the `v6` brief: the question keeps the old test's word order ("Mikä kuvaa tilannettasi parhaiten?"), the two purchase answers say "hankkinut" (Eemeli's wording), the fourth reads "Olen myymässä autoni hankkimatta toista tilalle", the last "Jokin muu", and it shows under the asking price too, not only in the review segment. Stored as `user_intent: { variant: 'selling_situation', value }`, value null for a skip. `price.html` renders it unasked with prod's keys (`intent.options.*`); arms, registry entry and the `v1`–`v6` copy are gone, restorable from the git tag `seller-intent-arms`; the spec inlines the retired copy | `design-specs/seller-intent.html` |
+| Review/No review | **Changes 1–3 shipped, September 2026**; change 4 closed as no change; change 5 still with the PM, Marketing-owned. No arms remain — `price.html` and `contact.html` render the shipped design unasked, and the registry entry is gone. Its price step is "Lisätiedot" since 2026-12-17, and change 5's asking-price reminder is now wrong for every seller | `design-specs/review-no-review.html` |
+| Seller intent | **`v6` shipped to every seller, 2026-12-07** (live branch deploy, snapshot `autovex-2026-12-07-3907e63abf37`); VWO `104_combi` removed. Production's copy differs from the `v6` brief: the question keeps the old test's word order ("Mikä kuvaa tilannettasi parhaiten?"), the two purchase answers say "hankkinut" (Eemeli's wording), the fourth reads "Olen myymässä autoni hankkimatta toista tilalle", the last "Jokin muu", and it shows to every seller, not only in the review segment. **Since the 2026-12-17 build it is the only question on its step**, which is called "Lisätiedot" (see **Additional info step** below). Stored as `user_intent: { variant: 'selling_situation', value }`, value null for a skip. `price.html` renders it unasked with prod's keys (`intent.options.*`); arms, registry entry and the `v1`–`v6` copy are gone, restorable from the git tag `seller-intent-arms`; the spec inlines the retired copy | `design-specs/seller-intent.html` |
 | Seller edits before review | **Shipped, 2026-12-07** (live branch deploy, same snapshot): both changes as designed, the toasts word for word. Production settled the open question by locking the contact step during an edit (name, phone, email shown disabled, terms hidden, marketing disabled; the completion ignores them) and added: a third toast "Muokkaus ei ole enää mahdollista." when the ad left the edit window, a "changes not saved" error toast, a hard photo minimum during an edit (no "Lisään kuvat myöhemmin", no skip in "Kuvia puuttuu"), no QR box while editing, and no `TenderRequestDraftUpdated` Klaviyo event for an edit's saves. The proto renders it unasked (offers, success, funnel); registry entry gone, restorable from the git tag `seller-edits-before-review-arms` | `design-specs/seller-edits-before-review.html` |
 | Klaviyo consent | **All three changes shipped, December 2026**: the email change (2 and 3) in the 2026-12-03 build, the marketing emails setting (1) in the 2026-12-09 build, copy word for word. Production built the setting with its own switch atom (`ASwitch`, 36 × 20, blue on, slate-500 off, slate-300 while saving), not the dealers' car-pickup switch the design drew; the complete-profile page keeps its checkbox and saves it to Klaviyo with its own save. `profile.html` renders it unasked; arm and registry entry gone. Still open: Klaviyo is not told about an email change | `design-specs/klaviyo-consent.html` |
 | Refused link page | **Shipped in the 2026-11-24 snapshot**, with the change that ties email links to the address they were sent to. Same three versions as the design (log in, new confirmation email, new ad), picked by the ad, with the page's copy word for word. What production decided where the design left it open: the send button stays, plate and mileage show wherever the server still has the ad, and the limit is three emails per ad and address in ten minutes. `refused-link.html` now transcribes prod; the registry entry and the bar's two "Jaakko's call" toggles are gone, restorable from the git tag `refused-link-draft`. The profile email-change version stays, marked design only: the email change shipped in the 2026-12-03 snapshot without it, and its refused link opens the generic 403 error page | `design-specs/refused-link.html` |
-| Asking price removal | **The removal shipped, September 2026** (`103_combi`'s insights arm): the consumer decision page shows two figures and no dashed asking-price line, which `control` already rendered. Its remaining ask, one shared figures row on both pages, became **Dealer impressions part 1**. Left the prototype on 2026-12-11 (Jussi); restorable from the git tag `proto-bar-before-cleanup`. The three auction-ended emails no longer link it; their asking-price rule stays findings EML-06 | `design-specs/asking-price-removal.html` |
+| Asking price removal | **Shipped in two parts: the decision page, September 2026, and the ad creation funnel, 17 December 2026** (Timo's announcement the same day). Decision page (`103_combi`'s insights arm): the consumer page shows two figures and no dashed asking-price line, which `control` already rendered. Funnel: no consumer seller is asked for a price; the required asking price and the optional estimate are both gone, the ad's price is filled from AutoVex's estimate at publish, and the step is "Lisätiedot" (see **Additional info step** below; the spec's change 3). Its remaining ask, one shared figures row on both pages, became **Dealer impressions part 1**. Left the prototype on 2026-12-11 (Jussi); restorable from the git tag `proto-bar-before-cleanup`. The three auction-ended emails no longer link it; their asking-price rule stays findings EML-06. Still open around it: the auction-ended emails' rule (EML-06), Marketing's asking-price reminder and the Klaviyo flag behind draft events (EML-10), the funnel entry page's copy (FUN-29) | `design-specs/asking-price-removal.html` |
+| DAC7 login | **Not pursued: production chose an empty form instead** (prod snapshot 2026-12-18). The arm modelled a login in front of the DAC7 page (decided with the PM on 2026-12-10, reopened the next day). Production keeps the emailed signed link working without a login and shows none of the seller's earlier details: every field starts empty, the henkilötunnus included, so `dac7.html` lost its returning-seller prefill and masked henkilötunnus. Arm and registry entry gone; restorable from the git tag `dac7-login-arm` | none |
 | Enhanced success page | **Not pursued.** Its `v1` (a receipt, then what is missing, in place of the publish step's refusal) was never taken forward, and nothing builds on it: Mandatory service book photos changes production's refusal screen, not this arm. Left the prototype on 2026-12-11 with its four draft strings; restorable from the git tag `proto-bar-before-cleanup` | `design-specs/enhanced-success-page.html` |
 
 **Running in production, read from Wingify on 2026-12-11** (read only; no
@@ -998,7 +998,7 @@ to a discarded one dates a comment badly:
 | `103_combi` hide expected price | **concluded, split** | Promoted for the insights block, discarded for the negotiation modal — see Asking price removal below |
 | `100_combi` verified service history | **discarded** | Constant and component both deleted. Was paused by a hotfix in the 08-31 dump; that is resolved, no owner needed |
 | `93_combi` remove service book upload | **status unclear** — recorded as not progressing (team's call, 2026-09-07), but Jussi did not know its status on 2026-12-08 | Registered 2026-05-08 (Justin) as a flag only; no screen ever read it, so it writes assignments for nobody. Its description says "from the decision page", probably meaning the photos step. Ask the developers whether a VWO campaign ever ran and whether to delete it. Opposite of the mandatory service book photos test, so it should go before that one starts |
-| `92_combi` label-less estimate field | **discarded** | Gone from the enum. Its behaviour is plain prod now, so `translations.js` and `price.html` describe the label-less field without naming the test |
+| `92_combi` label-less estimate field | **discarded** | Gone from the enum. The field itself left the funnel in the 2026-12-17 build |
 | `89_combi` delayed negotiation CTA | live, **to be revisited later** | Sends a nudge email to a seller with offers and no negotiation. Overlaps Enhanced negotiations; deliberately not reconciled yet |
 | `73_combi`, `91_combi` | registered, no consumer | Cleanup only |
 | Offer expiry reminder SMS (`OfferExpiryReminderSms`, 2026-11-24 snapshot) | internal A/B test, **not VWO**: half the C2B requests get an SMS three hours before their offers expire, half are the control. Off until the Filament SMS setting turns it on | None in the proto's pages; the email tool lists the two texts under Text messages |
@@ -1845,8 +1845,8 @@ could counter-offer (the red `asking_price_error` line and the server-side
 ceiling) while appearing nowhere the consumer could read it. `106_combi` was
 promoted: the ceiling no longer reads the asking price (see the `106_combi`
 note under Enhanced negotiations). The asking-price spec records it as
-*Resolved · October 2026* under *Not in this initiative yet*, which now also
-lists the dealer side. Since the 2026-11-24 snapshot dealers no longer see a
+*Resolved · October 2026* under *Where the ad's price is still used*, which
+also lists emails, the dealer side and B2B. Since the 2026-11-24 snapshot dealers no longer see a
 C2B listing's asking price in the UI or API (search teaser label, request page,
 search filter and sort are gone for C2B, `shouldHideC2BAskingPriceFromBuyers`).
 The 2026-12-03 snapshot moved it both ways: the new-leads email no longer
@@ -4742,7 +4742,7 @@ All new copy is Claude's draft; Jussi checks it in the proto.
   suggestions lead with ad-quality rejections per reviewed ad.
 - **The way back from the refusal is prod's** (fixed 2026-12-11): photos,
   then price and contact (both filled in), then publish, as prod's
-  `providingImages` always goes on to the price step. The proto had sent
+  `providingImages` always goes on to the additional info step. The proto had sent
   `photos.html?from=success` straight back to `success.html` since the
   initial prototype, a proto-only shortcut in control too. A refused publish
   now sets `store.publishBlocked` (`PhotoRules.attemptPublish`, cleared by
@@ -4870,6 +4870,37 @@ panel was wrapped in its own IIFE.
 state; only the chrome is gated. That is how a moderator pins a participant to a
 starting state they cannot navigate out of.
 
+## Additional info step — prod's `AdditionalInfo.vue`, `price.html`
+
+The step that used to be "Hinta" (2026-12-17 build). Both price questions, the
+optional estimate and the required asking price, are gone for every consumer
+seller, along with the step's title and text. What is left is the illustration
+and the intent question, and the step bar reads **"Lisätiedot"**. B2B keeps its
+own price step.
+
+- **The ad's price is AutoVex's, never the seller's.** `PublishDraft` fills an
+  empty `asking_price` once, at publish: the advisor's estimate for a reviewed
+  ad, the GT-X estimate otherwise. A price a client sends is ignored.
+- **No estimate → always review.** `RouteDraftOnPublish`'s last rule sends an ad
+  without one to review, over every other rule, because there is nothing to
+  fill the price with. The estimate comes with the vehicle lookup and is never
+  recalculated from what the seller types, so the proto sets
+  `store.noPriceEstimate` when the lookup is Not found (details step, or Seed
+  car → Car details) and `isReviewable` honours it. A forced Review outcome
+  still beats it.
+- **No way back for a missing price.** The publish no longer asks for one, so
+  the funnel's return to the price step ("Kerro vielä pyyntihintasi: Pakollinen
+  tieto") is gone, in a new ad, an edit and a rejected ad alike.
+- **What went in the proto:** the price fields and variants, the `price.*`
+  copy, `store.priceExpectation` / `askingPrice` / `askingPriceRefused`, Seed
+  car's Price row, the step's two scenarios, and the decision page's offers
+  following a typed price. They are fixed around a 12 000 € estimate now;
+  Events → Auction — dealerships → AutoVex estimate (`?asking=`) changes it.
+- **The file is still `price.html`**, and the step's internal names
+  (`data-step="price"`, `priceVisited`, `steps.price`) are unchanged, so links
+  keep working. Old `?scenario=asking-price|price-estimate` and `?price=` links
+  open the step and do nothing else.
+
 ## Review segment — will this seller be called?
 
 Prod computes ONE boolean and hands it to the frontend as `can_review`. **Treat
@@ -4921,47 +4952,38 @@ machinery is easy to over-read:
   fieldset. **So the current mode is READABLE in the UI, and anyone with access to
   that page can move it.** `acceptance_resolved_at` was dropped from the
   observations table in the same dump.
-- **One side effect that reaches another initiative:** on `auto_publish` the
-  engine writes `price_estimation` into `asking_price` when the draft has none
-  (left dirty and unsaved so a failed publish rolls it back). It is no longer
-  the negotiation ceiling (2026-10-23 dump), but dealers see it as the seller's
-  "Pyyntihinta" and it sets the minimum first bid — see Asking price removal.
+- **The engine no longer touches the price** (2026-12-17 build). `PublishDraft`
+  fills `asking_price` for every consumer ad instead; see **Additional info
+  step** above.
 - Observations now carry **offer acceptance, accepted price and a resolution
   timestamp**, so the engine is measured on whether the car sold, not on whether
   the ad published.
 
-**Skip-review segments arrived in the 2026-10-29 dump** (findings BO-07).
+**Skip-review segments arrived in the 2026-10-29 dump** (findings BO-07, fixed).
 `PublishIfSkipSegment` runs at publish, before the engine: a car in the review
 band that also matches an active "Skipped from Review" segment (Filament,
-`TenderRequestSkipReviewSettings`, none by default) publishes with no call, and
-its `asking_price` is filled from the GT-X estimate. `can_review` does not read
-these segments, so that seller is asked the optional estimate and then not
-called. The proto's one `store.reviewable` flag drives both the question and the
-outcome, so it cannot show that combination; nothing to build while no segment
-is active.
+`TenderRequestSkipReviewSettings`, none by default) publishes with no call.
+Since the 2026-12-17 build the funnel shows no seller a different question, so
+such a seller is simply not called, which the proto's one `store.reviewable`
+flag can show (Seed car → Review → No review).
 
-**The proto models the OUTCOME, so none of this changes it** — same two paths,
-same two price questions. What it does change is the strength of Review/No
-review's Change 1: once the engine influences outcomes, the price step is
-promising something not yet decided. Recorded as background on that spec page,
-not as work.
+**The proto models the OUTCOME, so none of this changes it**: the same two
+paths after the funnel.
 
-**Where it shows in the UI:** only `PriceInfo.vue`. `can_review: false` swaps the
-price step to an asking-price question (`tenderform.price_info.asking_price_*`,
-required) instead of the optional estimate, and `CONFIRM_PRICE_INFO` goes
-straight to `submitting` — the price step is the last step, the draft publishes
-rather than going to review.
+**Where it shows in the UI: nowhere in the funnel** (2026-12-17 build). Until
+then `can_review: false` swapped the price step's optional estimate for a
+required asking price. No consumer screen reads `can_review` now; the seller
+first meets the outcome on the screen after submitting.
 
 Everything downstream branches on the resulting **draft status**, not on
 `can_review`: `review_comms_content` exists only when `isInReview()`, and
 `WhatHappensNext` keys off status. Offers and decision have no `can_review`
-branching at all; `asking_price` is passed to `CarCard` but never rendered, and
-C2BDecision's own comment says it is "being phased out of the consumer journey".
+branching at all, and C2BDecision's own comment on `asking_price` says it is "being phased out of the consumer journey".
 
 **Proto implementation.** `price.html` derives it from the seeded car —
 mileage > 240 000 km or older than 10 years — matching the current Filament
-values, which are expected to drift. `?scenario=asking-price` /
-`price-estimate` forces either variant. The choice is recorded as
+values, which are expected to drift. Seed car → Review forces either outcome. It
+is recorded as
 `store.reviewable`, and `success.html`'s `draftScenario()` maps it plus login
 state onto the four states prod can actually be in:
 
@@ -4975,7 +4997,7 @@ Verified against prod: `PublishDraft` marks for review only when
 (`draftShouldBeQueuedForPublishing`) and a verified one publishes outright. Both
 of those statuses take `WhatHappensNext` branches that DROP the
 "Ilmoituksesi tarkistetaan / Soitamme sinulle" step, so **a non-reviewable seller
-is never promised the call after the price step** — only on it. The organic
+is never promised the call.** The organic
 (no-`?scenario=`) path used to render the in-review state for everyone, which
 promised the call to sellers prod would never call; `currentDraftStatus()` now
 follows the same mapping so the card badge cannot contradict the page.
@@ -5101,15 +5123,13 @@ sidebar copy interpolates the figure (`description_total` takes `:amount`), so
 the proto's number is a stand-in and will drift again — check it against prod
 when the front page is next reviewed.
 
-**The seller's own price is never shown back to them.** Prod passes
-`asking_price` into `CarCard` (`Preview.vue`) and `CarCard` never renders it —
-the prop is declared and unused — and `CarDetailsCard`, the modal behind the
-card's CTA, has no price field at all. (`PreviewModal.vue` does render it, but
-nothing imports that component.) The proto's card had a price tag overlaid on the
+**No price is ever shown to the seller on their own ad.** `CarCard` has no price
+(prod dropped its unused `askingPrice` prop and the dead `PreviewModal.vue` in
+the 2026-12-17 build), and `CarDetailsCard`, the modal behind the card's CTA,
+has no price field at all. The proto's card had a price tag overlaid on the
 photo; it is gone, along with `card.priceLabelTarget` and `buildCarCard`'s
 `mediaOverlay` prop, whose only caller it was. The ad-preview sheet showed the
-value too, until it was rebuilt as `CarDetailsCard` (2026-09-30); it no longer
-does, so no surface after the price step shows the seller their own price.
+value too, until it was rebuilt as `CarDetailsCard` (2026-09-30).
 
 **Mirroring a prod inconsistency deliberately:** the sidebar bullet count
 follows LOGIN state, not `can_review`. `WhatHappensNext` has no `can_review`
@@ -5293,14 +5313,20 @@ that is the toast. An implicit rule that fails (`filled`, `required`,
 | Päivitä | email empty / malformed | Kenttä Sähköposti on pakollinen. / Kentän Sähköposti arvo ei ole validi sähköpostiosoite. |
 | Päivitä | terms unticked | Kenttä Käyttöehdot tulee hyväksyä. |
 | Päivitä | email used by another account | Kentän Sähköposti arvo ei ole uniikki. + This email is already in use. (untranslated, appended last by `failedValidation`, so the toast always ends "(ja 1 muuta virhettä)" or more) |
-| Password | new password empty | Kentän Salasana arvon tulee olla tekstiä. + the length line |
-| Password | under 8 characters | Salasana: n on oltava vähintään 8 merkkiä. |
+| Password | new password empty | Kenttä Salasana vaaditaan. (`required` ends the field's checks) |
+| Password | under 12 characters | Salasanan tulee olla vähintään 12 merkkiä. (`Password::defaults()`, 12 since the 2026-12-18 snapshot; the message is `validation.custom.password.min`) |
 | Password | confirmation differs | Kentän Salasana vahvistus ei täsmää. |
 | Password | current password empty | Kenttä current password vaaditaan. + Annettu salasana ei vastaa nykyistä salasanaasi. |
 
+**Field errors under the details** (prod since the 2026-12-18 snapshot, ACC-02
+fixed): each field shows the 422's messages for it beside the toast, until the
+next successful save. Name and email turn red and list every message
+(`Input.vue`); the phone shows its first message and keeps its box
+(`PhoneNumberInput.vue`); the terms checkbox puts its message inside the label's
+row, beside the text (`CheckBox.vue`, ACC-16).
+
 Prod behaviour reproduced as found, each in the findings register: no toast or
-any other sign on a successful save of either form (ACC-01); field errors only
-under the password fields, never under the details (ACC-02); an emptied phone
+any other sign on a successful save of either form (ACC-01); an emptied phone
 saves silently and keeps the old number (ACC-03); the heading stays "Lisää
 salasana" after adding one until reload (ACC-04); an unsaved invalid email
 blocks the password form without a word (ACC-05); and the name, the nav's first
@@ -5376,11 +5402,11 @@ reading aid):
 
 | Request | Answer |
 |---|---|
-| send code (`POST /email-login`) | "Olemme lähettäneet sähköpostiisi kirjautumiskoodin, jos …"; a code (6 digits, `random_int(1, 999999)` zero-padded, 15 min) to **any** address, replacing the last one; 4th send within a minute → 429 "Liian monta yritystä. Kokeile hetken päästä uudestaan." (message box + toast) |
-| log in (`POST /login`) | the correct, unexpired, unused, latest code for that address, or **any address with any password** → logged in as that address (it becomes `store.contact.sahkoposti`), `offers.html`; a wrong or old code → 422 "Kirjautuminen epäonnistui." (box + toast, inputs red); empty code → both `required_without` messages; 6th try within a minute → 429: the code step says too many attempts, **the password step does nothing** (prod's step reacts only to errors; ACC-11) |
+| send code (`POST /email-login`) | "Olemme lähettäneet sähköpostiisi kirjautumiskoodin, jos …"; a code (6 random digits, 15 min) to **any** address, replacing the last one; 4th send within a minute, or 11th within an hour, for the address → 429 "Liian monta yritystä. Kokeile hetken päästä uudestaan." (message box + toast) |
+| log in (`POST /login`) | the correct, unexpired, unused, latest code for that address, or **any address with any password** → logged in as that address (it becomes `store.contact.sahkoposti`), `offers.html`; a wrong or old code → 422 "Kirjautuminen epäonnistui." (box + toast, inputs red); each code takes five checks, and from the sixth even the right code gets the same answer until a new code is sent (`EmailLoginCode::MAX_ATTEMPTS`, since the 2026-12-18 snapshot; ACC-15); empty code → both `required_without` messages; 6th try within a minute → 429: the code step says too many attempts, **the password step does nothing** (prod's step reacts only to errors; ACC-11) |
 | forgot (`POST /forgot-password`) | "Resetointilinkki lähetetty sähköpostitse!"; a link (60 min) to any address, and none within 60 s of the last |
 | reset context (`GET /reset-password/{token}`) | valid → "Tilille m•••@domain"; unknown, used or expired → "Tämä palautuslinkki on vanhentunut tai jo käytetty." + legacy `Button` "Pyydä uusi linkki" → `forgotPassword` |
-| reset (`POST /reset-password`) | Fortify's rules: "Salasana: n on oltava vähintään 8 merkkiä.", "Kentän Salasana vahvistus ei täsmää." (one box, inputs red); success → link spent, `account.hasPassword` set, and `login.html` opens on `passwordLogin` with the address filled in |
+| reset (`POST /reset-password`) | the password rules: "Salasanan tulee olla vähintään 12 merkkiä.", "Kentän Salasana vahvistus ei täsmää." (one box, inputs red); an empty field never reaches them, since both inputs are `required` and the browser stops the submit; success → link spent, `account.hasPassword` set, and `login.html` opens on `passwordLogin` with the address filled in |
 
 The address after a reset travels in memory in prod (`authHandoff` store),
 never in the URL; the proto uses sessionStorage (`autovex_auth_handoff`), read
@@ -5491,13 +5517,7 @@ Transcribed from the 2026-12-07 build:
   the browser's own check before the form runs, as in prod's contact step.
 - **Details step:** an empty model is flagged even with no make chosen (prod
   sends `model_id` with the form either way).
-- **Price step:** the field is digits only, formatted as typed (prod's
-  `NumberInput`), and Jatka never stops the seller: the asking price is
-  required only at publish. A car outside the review segment submitted
-  without one is sent back from the contact step to the price step
-  (`store.askingPriceRefused`, prod's `publishFailedOnAskingPrice`), with
-  "Kerro vielä pyyntihintasi: Pakollinen tieto" (`price.askingPublishError`)
-  under the field. The old `price.targetError` / `askingError` are gone.
+- **Additional info step:** nothing to validate; its one question is optional.
 - **Helper:** `FieldErrors.field(box, msg, {input, after, noBox, textarea,
   messageClass, clearOn})`, `.select()`, `.group()`, `.check()`, `.clear()`,
   `.scrollToFirst()`. A message's gap is measured from the field: a flex or
@@ -5507,36 +5527,16 @@ Transcribed from the 2026-12-07 build:
 - **Already prod and untouched:** `profile.html`, `login.html`,
   `reset-password.html` (server responses transcribed earlier).
 
-## DAC7 login — `v1`
+## DAC7 page — `dac7.html`, prod's `PersonalInformationPage.vue`
 
-Decided with the PM on 2026-12-10, for the developers to build; production
-still opens the DAC7 page from the reminder email's signed link (valid two
-weeks) without a login, and `control` does the same.
-
-- **`v1`:** `dac7.html` checks `store.loggedIn` in `<head>`, after
-  `proto-mock.js` (so Seed car's `?loggedin=` applies first). Not logged in →
-  `location.replace('login.html?intended=dac7.html<query>')`; login.html's
-  `intended` (prod's `url.intended`) returns the seller to the form with the
-  same query, `?scenario=returning` included. Logged in → the form as in
-  control, with the returning seller's full prefill and the masked SSN.
-- **Runs in dev mode too**, unlike the funnel lock: the arm exists to show the
-  login step. Seed car → Logged in → Yes skips it.
-- **Reached from:** the offers page's DAC7 notification (`?scenario=dac7`,
-  logged in, opens the form directly) and the email tool's DAC7 reminder
-  (`personal-info-request`, logged out, goes to login).
-- **Control's nav was corrected with it:** `dac7.html` lost
-  `data-auth="required"`, so a logged-out visitor sees "Kirjaudu", as a
-  signed-link visitor does in prod.
-- **What the developers build:** the page and the submit both require the
-  logged-in owner of the sale; the signed link no longer grants access on its
-  own; links already sent work after a login. "Muista minut" is ticked by
-  default on both login steps, so a seller in the browser where they accepted
-  their offer is usually still logged in.
-- **Not changed:** the reminder email's copy, and the login page (no DAC7
-  context, as in prod).
-- **On promotion:** delete the head check's arm branch so the check always
-  runs, the page's `initiatives` declaration and the registry entry, and move
-  the row to Completed initiatives.
+Since the 2026-12-18 snapshot the form shows none of the seller's earlier
+details: every field starts empty with its placeholder, for every seller, and
+the henkilötunnus is always typed again (the masked henkilötunnus with
+"Muokkaa" and the reuse of a saved one are gone). The page still opens from the
+reminder email's signed link (two weeks) without a login, and the server's
+checks run henkilötunnus first, then address, postal code and city. The
+`dac7-login` arm (a login in front of the page) left the prototype with it; see
+**Completed initiatives**.
 
 ## Decision onboarding — `v5`, VWO test, staging first
 
@@ -5748,7 +5748,7 @@ treat it as a platform for content tests.
   order against Nettiauto `v6`, the order of the decision page tests, goals and
   end rule (all Timo), and slide 3's two promises (Ops).
 
-## Decision rejection survey — `v1` (ideation)
+## Decision rejection survey — `v1` (design done)
 
 Started 2026-12-15 from Timo's (PM) artifact "Offer rejection survey". `v1`
 replaces `RejectConfirm` (the survey step of the reject flow, see **Reject
@@ -5803,8 +5803,7 @@ and password reset**). `offers` and
 `decision` are logged-in-only contexts and set the flag themselves as part of
 their scenario setup. `dac7` is not: prod opens it from the emailed link
 without a login, so it reads the flag and its nav says "Kirjaudu" when it is
-unset. DAC7 login `v1` sends that visitor to the login page instead (see
-**DAC7 login**).
+unset.
 
 The URL param `?emailVerified=1` and the `emailVerified` postMessage keep their
 names: those are the email link's contract, not the stored state.
@@ -5905,8 +5904,8 @@ seller-edits-before-review assessment):
 
   | `rejection` | Door | Enters at | Jatka / re-submit | Outcome |
   |---|---|---|---|---|
-  | `other` | "Päivitä tarjouspyyntöä" (`details.html?edit=rejected`, proto-only param for prod's in-page EDIT_DRAFT) | details (equipment); reg + mileage skipped | full funnel; price shows the optional estimate whatever the segment | **always back to review** (`ReviewRejections`) |
-  | `missing-images` | prod's own `photos.html?step=add-images` | photos; back reaches services and details | photos Jatka skips price + contact | **no review** (`DoNotReviewAdQualityRejections`): published if logged in, queued if not, with the asking price the advisor set in the call. Prod's review screen will not accept or reject a consumer ad until the pricing tool saves, and its asking price is required, so this draft always has one; `funnel-guard.js` stands in `12000` when the store has none. Only a draft with no asking price falls back to the price step with the required error shown (`publishFailedOnAskingPrice`), then contact |
+  | `other` | "Päivitä tarjouspyyntöä" (`details.html?edit=rejected`, proto-only param for prod's in-page EDIT_DRAFT) | details (equipment); reg + mileage skipped | full funnel | **always back to review** (`ReviewRejections`) |
+  | `missing-images` | prod's own `photos.html?step=add-images` | photos; back reaches services and details | photos Jatka skips additional info + contact | **no review** (`DoNotReviewAdQualityRejections`): published if logged in, queued if not |
 
   `store.rejection` IS the draft status while rejected: success.html renders
   the rejected screen organically from it, ahead of the photos check, and the
@@ -5924,9 +5923,7 @@ seller-edits-before-review assessment):
   (registration and mileage) instead. The proto models the first case only.
 - **A refused re-publish shows the publish step's refusal.** The photos step
   offers skip and "not enough photos → continue" in every flow, and in the
-  missing-photos flow both go straight to publishing. The endpoint validates
-  every field at once; a missing asking price (only possible without the
-  advisor's) goes to the price step first, and too few photos lands on
+  missing-photos flow both go straight to publishing. Too few photos lands on
   "Lisää vielä kuvat autostasi" with the draft still rejected. `FunnelGuard.recordPublishAttempt` either clears
   the rejection or sets `store.publishRefused`, which makes success.html render
   that screen instead of the rejected one — prod persists it with the form
@@ -5986,7 +5983,7 @@ initiatives for what production added). What is proto mechanism and stays:
 the bar's Advisor booking (now on every funnel step, success and offers, no
 arm), `?booked=`, and `store.pendingToast`. Not modelled: the "closed" toast,
 the "changes not saved" toast, and a server refusal of the completion on photos
-or asking price (the funnel's own checks stop both earlier). Below is the
+(the funnel's own check stops it earlier). Below is the
 record, written while it was `v1`.
 
 Change 1 (2026-09-30, Jussi's shape): an in-review draft card on the offers
@@ -5995,11 +5992,11 @@ booked it**. The success page's car card gets it too (`renderVehicleCard`'s
 `primaryCta`, the slot prod's `CarCard` has and its funnel preview leaves
 empty), for an ad **in review or queued for email verification** — queued ads
 are editable by Jussi's call, but prod never lists them on the offers page, so
-the waiting screen (funnel success) is their only entry. An edit keeps the price question the ad
-was submitted with (`store.reviewable`), so a queued ad keeps its asking price. It links to `details.html?edit=review&return=<offers url>`;
+the waiting screen (funnel success) is their only entry. An edit keeps the review outcome the ad
+was submitted with (`store.reviewable`). It links to `details.html?edit=review&return=<offers url>`;
 `funnel-guard.js` stores `store.reviewEdit`, which lets a submitted draft walk
-the funnel while the arm is `v1`. The walk is the **full funnel**; price keeps
-the optional estimate (the review decision is not re-run). Contact's submit
+the funnel while the arm is `v1`. The walk is the **full funnel** (the review
+decision is not re-run). Contact's submit
 saves instead of publishing — `FunnelGuard.finishReviewEdit` returns the seller
 to the page they started from with `store.pendingToast`, and offers.html or
 success.html shows prod's success toast worded **"Tarjouspyyntö päivitetty"**
@@ -6066,11 +6063,11 @@ better in a demo. Do not change the reload to demonstrate the case.
 | Question | Answer | Rests on |
 |---|---|---|
 | Which details can be edited? | **Everything the funnel asks** — the edit IS the funnel | The equipment step's `EDIT_RETRIEVED_INFO` lets the seller correct make, model, year, spec, fuel, drive and transmission. Registration and mileage are shown read-only there and `UpdateDraft` drops them from the save, so they are **not** editable (now an open question: mileage is a review-segment input, only the advisor can fix it). Postal code IS saved (`handlePostalCode`); the team page once listed it as locked, which was wrong |
-| Can the seller change their price estimate? | **Yes**, on the price step | The edit asks the question the ad was submitted with: the optional estimate in review, the required asking price while queued |
+| Can the seller change their price estimate? | Yes when settled; **moot since 2026-12-17** | The funnel asks no consumer seller for a price any more |
 | Should queued ads appear on the offers page? | **No, and no seller could see them** | The offers page needs a login, an ad is only queued while its seller is unverified, and the verification link logs in AND publishes |
 
 Two rules follow from "everything": an edit's save has to pass the same checks
-as a publish (photo minimum, the asking price on an unreviewed ad), and the
+as a publish (the photo minimum), and the
 review decision and GT-X estimate are not re-run though their inputs can change.
 
 **New open question, contact details mid-edit.** `BookAction` books every
@@ -6119,10 +6116,6 @@ the spec-page rule); the team page (the org-only artifact) carries the class
 names, the three-case table and the observation fields. Neither the
 fair-offer ratio nor the endpoint security findings go on the public spec.
 
-**The missing-photos re-publish uses the advisor's asking price** — see the
-rejection table under *Funnel entry by draft status*; `funnel-guard.js` stands
-in `12000` because the proto has no advisor.
-
 ## Mock Funnel Data — `proto-mock.js`
 
 Seeds `localStorage` as if a seller had walked the funnel. Loaded in `<head>`
@@ -6167,10 +6160,9 @@ each, in funnel order:
 | Row | Param | Values | Writes |
 |---|---|---|---|
 | Same car elsewhere | `duplicate` | — none / review / auction | world state for the duplicate-ad guard in `autovex_proto_duplicate`: another consumer ad for the plate is in review or awaiting email verification, or the car is on auction. Seeds no car (the front page form is where the plate is typed); cleared by Seed car, Reset and `fresh=1`; carried by Copy test link. See **Duplicate-ad guard** |
-| Car details | `lookup` | found (empty) / partial / not-found | the GT-X lookup outcome in `autovex_proto_lookup` (used by the details step's next fresh lookup, cleared by Seed car, Reset and `fresh=1`); on an existing car, the seven vehicle fields are rewritten to that outcome and every other answer is kept |
-| Review | `review` | — from the car / yes / no | forced outcome in `autovex_proto_review` (survives a new draft, cleared by Reset) + `store.reviewable`; no review also sets an asking price (12 000 if none) |
+| Car details | `lookup` | found (empty) / partial / not-found | the GT-X lookup outcome in `autovex_proto_lookup` (used by the details step's next fresh lookup, cleared by Seed car, Reset and `fresh=1`); on an existing car, the seven vehicle fields are rewritten to that outcome and every other answer is kept. Not found also leaves the ad without a price estimate (`store.noPriceEstimate`), which always sends it to review |
+| Review | `review` | — from the car / yes / no | forced outcome in `autovex_proto_review` (survives a new draft, cleared by Reset) + `store.reviewable` |
 | Photos | `photos` | complete / missing | all scenario photos, or two exterior ones (below the minimum → publish refused) |
-| Price | `price` | number | `priceExpectation`, plus `askingPrice` when not reviewed; label follows Review |
 | AutoVex exclusive | `exclusive` | — / yes / no | `contact.autovexVisibility`; yes or no switches `autovex-exclusive` v2 on, — switches it off |
 | Logged in | `loggedin` | no / yes | `store.loggedIn` |
 
@@ -8846,13 +8838,16 @@ Jussi: they used to carry an amber `candidate` chip, which read as "a design
 candidate"). A member carries `choice: { group, order, short, when }` and
 `EMAIL_CONTENT.choices[group]` holds the group's `title`, `rule` and `finding`.
 The list draws the members inside one dashed blue block headed "Only one of
-these three is sent · Picked by comparing the highest offer with the seller's
-asking price", each row chipped "1 of 3 · offer under 90 % of asking price" (and
+these three is sent · Picked by comparing the highest offer with the ad's
+price, which is AutoVex's own estimate", each row chipped "1 of 3 · offer under
+90 % of the ad's price" (and
 so on); the `candidate` chip is suppressed for them. The open email gets a
 dashed blue notice under its subject: which of the three it is, the rule, the
 condition that sends it, links to the other two with theirs, and the findings
 entry. The only group today is `auction-ended-offers`; the no-offers email stays
 outside it, since offer count, not the asking price, picks it.
+
+**Re-checked against the 2026-12-17 build (2026-12-17).** No consumer email, template or Klaviyo event changed. What changed is what the three auction-ended emails are picked by: the ad's price is AutoVex's estimate for every consumer ad now, so the tool says "the ad's price" where it said "asking price".
 
 **Re-checked against the 2026-12-07 build (2026-12-09).** No consumer email or template changed. One Klaviyo detail: a save made while the seller edits an ad before review sends no `TenderRequestDraftUpdated` event (`UpdateDraft` skips the notification), which the tool's row now says.
 
@@ -8909,6 +8904,11 @@ Public dev-facing spec pages on GH Pages (e.g. `design-specs/delivery-distance.h
 and the agreed flow in plain language, a reader who is not a developer can
 follow; then the design deliverables (screens, copy, states, acceptance
 criteria); then **who does what**: tasks for the developers, the PM and
+design, each a goal with what "done" means. It is clear on the UI and the
+flow and never dictates architecture or where data lives; state constraints
+as goals ("the block holds on every device") rather than as solutions.
+`mandatory-service-book-photos.html` is the worked example.
+
 **Spec pages for a Wingify (VWO) test** (Timo and Jussi, 2026-12-18, after
 Timo's Claude built a spec's "variant 6" as Wingify's variant 6):
 

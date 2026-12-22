@@ -19,8 +19,8 @@
  *
  *   node ut.cjs start p1 9301 desktop "http://localhost:8080/index.html?mode=test"
  *   node ut.cjs state p1
- *   node ut.cjs do    p1 '[{"fill":"#price-expectation","value":"29900"},{"click":"text=Jatka"}]'
- *   node ut.cjs seed  p1 draft-complete --no-price
+ *   node ut.cjs do    p1 '[{"click":"[data-intent-option=looking_for_next_car]"},{"click":"text=Jatka"}]'
+ *   node ut.cjs seed  p1 draft-complete
  *   node ut.cjs event p1 new-offers
  *   node ut.cjs shot  p1 <dir> 07_decision.png
  *   node ut.cjs stop  p1
@@ -228,20 +228,15 @@ async function main() {
 
     } else if (cmd === 'seed') {
       /* Deterministic funnel state, so a test aimed at one surface can skip the
-         steps before it. --no-price clears the seller's own figure, which is the
-         counter-offer ceiling: leave it out and the persona sets it themselves. */
+         steps before it. */
       const stateName = rest[0] || 'draft-complete';
-      const noPrice = rest.includes('--no-price');
-      const res = await page.evaluate(([name, clear]) => {
+      const res = await page.evaluate((name) => {
         if (!window.PROTO_MOCK) return 'PROTO_MOCK missing — is this a proto page?';
         window.PROTO_MOCK.seed(name);
         const f = JSON.parse(localStorage.getItem('autovex_funnel') || '{}');
-        if (clear) { delete f.priceExpectation; delete f.priceVisited;
-          localStorage.setItem('autovex_funnel', JSON.stringify(f)); }
         return name + ' · ' + ((f.details || {}).merkki || '?') + ' ' + ((f.details || {}).malli || '') +
-          ' · ' + ((f.hero || {}).km || '?') + ' km · reviewable=' + f.reviewable +
-          ' · price=' + (clear ? '(cleared)' : f.priceExpectation || '(none)');
-      }, [stateName, noPrice]);
+          ' · ' + ((f.hero || {}).km || '?') + ' km · reviewable=' + f.reviewable;
+      }, stateName);
       console.log(res);
 
     } else if (cmd === 'event') {
