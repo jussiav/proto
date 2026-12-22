@@ -950,7 +950,7 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Decision page survey | **Live in production** (2026-12-01): VWO campaign #124 inserts an empty `#c2b-decision-page-survey` above the FAQ while a consumer offer card shows an accept button and sends the Contentsquare event `c2b-decision-page-survey`; a Contentsquare **Inline** survey with one optional open question renders inside it. No app code. `v1` runs the live VWO code with a mock survey | `decision-page-survey` | `control` | `control` | `decision.html` (runs `vwo/c2b-decision-page-survey.js`, mock `decision-survey.js`) | `design-specs/decision-page-survey.html` |
 | Dealer impressions | **Scope agreed with the team, A/B test pending** (2026-12-01): hypothesis that sellers who see how many dealers saw their car accept offers more often. Part 1 (everyone, stays, team decision): one figures-row component replacing the legacy rows on the offers page's live auction box and both decision pages (consumer, business). Part 2 (test variant, consumer sellers): third figure "Nähneet ostajat", real impressions (unique dealer users who saw the car card), prod's `eye` icon; business sellers never see it (their third cell is "Hintavaraus", `cash` icon). Whether the figure shows live on the offers page is open. Arms: `v2` = the test's control (aligned row, two figures), `v1` = its variant | `dealer-impressions` | `control` | `control` | `offers.html`, `decision.html` | `design-specs/dealer-impressions.html` |
 | Mandatory service book photos | **Flow agreed with the PM (2026-12-11), copy is a draft**; scope decided 2026-12-09: an A/B test making service book photos required to publish. `v1` = change 1, the 5-photo minimum stated on the photos step and in "Ohita kuvien lisäys?", for every consumer seller before the test (its own ticket; the test's control). `v2` = the test variant: a seller whose service book is on paper, or both paper and digital, cannot publish without at least 1 photo in the Huoltokirja section; the refusal and its toast name what is missing. Rule in `photo-rules.js` | `mandatory-service-book-photos` | `control` | `control` | `photos.html`, `success.html` (rule also read by `contact.html`, `funnel-guard.js`, `submit-loader.html`) | `design-specs/mandatory-service-book-photos.html` |
-| Decision onboarding | **`v5` is the next step once Timo agrees: a VWO (Wingify) A/B test against the warm-up card, staging first** (2026-12-16; build brief on the spec, snippets `vwo/decision-onboarding-v5.js` and `-baseline.js`; five decisions by Timo and Ops block production). `v4` was the brief for half a day and must not be built. Started 2026-12-11 from Timo's Slack thread: an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v3` (2026-12-15) is three full-screen slides from Jussi's brief, one topic each, a grey × to skip. **`v4`** (2026-12-16) is `v3`'s design with Timo's content, after his feedback on `v3`: the results, counter offers, accepting last. **`v5`** (2026-12-16) is `v4` with its texts as bullet points, after Timo's next feedback. The earlier `v2` and `v4` left the prototype on 2026-12-15 (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` (runs `vwo/decision-onboarding-v5.js`) | `design-specs/decision-onboarding.html` |
+| Decision onboarding | **Running as a VWO (Wingify) A/B test since 2026-12-22, `v5` against the warm-up card, 50/50** (campaign #129, started by Timo; snippet `vwo/decision-onboarding-v5.js`, the same code as in Wingify). Awaiting results; design and copy accepted by the stakeholders, no open questions (Jussi, 2026-12-22). `v4` was the brief for half a day and must not be built. Started 2026-12-11 from Timo's Slack thread: an onboarding in place of the decision page's warm-up card, explaining the offers, what happens after accepting (handover, a remaining loan) and how negotiating works. `v1` is Timo's sketch as-is (three steps, "Ohita"); `v3` (2026-12-15) is three full-screen slides from Jussi's brief, one topic each, a grey × to skip. **`v4`** (2026-12-16) is `v3`'s design with Timo's content, after his feedback on `v3`: the results, counter offers, accepting last. **`v5`** (2026-12-16) is `v4` with its texts as bullet points, after Timo's next feedback. The earlier `v2` and `v4` left the prototype on 2026-12-15 (tag `decision-onboarding-v2-v4`). Jussi's direction: ship starter content that applies to everyone, then A/B test content | `decision-onboarding` | `control` | `control` | `decision.html` (runs `vwo/decision-onboarding-v5.js`) | `design-specs/decision-onboarding.html` |
 | Decision rejection survey | **Design done** (2026-12-21): `v1` replaces today's C2B survey for every consumer seller once it is built and has passed Design QA (not an A/B test); small copy changes may follow. Consumer side only: any dealer-side change is Business Squad's, with its own design ticket. Started 2026-12-15 from Timo's artifact "Offer rejection survey": `v1` replaces the reject flow's survey step with Timo's two-step model (main reason, then one follow-up; "other" opens a text field), in prod components, no face rating. The last pick enables prod's red "Hylkää tarjous" rather than submitting (Jussi). Re-picking the selected answer moves on (Jussi's fix to the artifact). Dealership side unchanged: it reads one stored reason code, and the final offer depends on it | `decision-rejection-survey` | `control` | `control` | `decision.html` | `design-specs/decision-rejection-survey.html` |
 
 **Completed initiatives:**
@@ -969,7 +969,9 @@ sub-heading to **5** so it appears in the change log as work with no owner.
 | Enhanced success page | **Not pursued.** Its `v1` (a receipt, then what is missing, in place of the publish step's refusal) was never taken forward, and nothing builds on it: Mandatory service book photos changes production's refusal screen, not this arm. Left the prototype on 2026-12-11 with its four draft strings; restorable from the git tag `proto-bar-before-cleanup` | `design-specs/enhanced-success-page.html` |
 
 **Running in production, read from Wingify on 2026-12-11** (read only; no
-result figures here): Seller protection (control against one variation, the
+result figures here; Decision onboarding `v5` joined on 2026-12-22 as #129,
+beside Seller protection on the same page, with Informed decision `v6` still a
+draft): Seller protection (control against one variation, the
 other switched off; assumed `v3` and `v1`), OP routing (`v4` against control), Huutokaupat routing (`v6`), the decision
 page survey (campaign #124, a placement, not a test) and production's own
 Delivery vs Pickup test (`120_combi`, no proto arm). Drafts, not started:
@@ -5566,7 +5568,7 @@ checks run henkilötunnus first, then address, postal code and city. The
 `dac7-login` arm (a login in front of the page) left the prototype with it; see
 **Completed initiatives**.
 
-## Decision onboarding — `v5`, VWO test, staging first
+## Decision onboarding — `v5`, running VWO test
 
 Started 2026-12-11 from Timo's (PM) Slack thread: replace the decision page's
 warm-up card with an onboarding that tells the seller how the offers work, what
@@ -5736,8 +5738,16 @@ treat it as a platform for content tests.
   alone, reads as money on top of the price. Plain list dots; icons from the sprite are an idea for
   later, and Jussi picks them. Its own snippet, `vwo/decision-onboarding-v5.js`,
   with `v4`'s logic. `v4`'s file stays for the prototype only, and says so.
-- **The VWO test** (2026-12-16, Jussi: Timo builds it in Wingify with his own
-  Claude, on staging first, then retargets it to production). The snippets ARE
+- **The VWO test runs in production since 2026-12-22, 12:42** (campaign #129,
+  Timo's, built with their own Claude; the staging campaign pointed at
+  `autovex.fi/decision/*`, so same-day test visits may be in its results).
+  Change nothing in the code, copy or goals while it runs, and never try the
+  slides on a real seller's ad: closing them marks the offers as seen.
+  Checked after the launch: Wingify serves our file unchanged, and 20 fresh
+  browsers on the local setup got the right page in both groups. Not checked:
+  real accounts, Safari, real phones. B8 on staging was left out on purpose
+  (Jussi, 2026-12-22): it was down before the launch and the code had passed
+  the local checks. The snippets ARE
   the implementation, as for Seller protection: `decision.html` loads
   `vwo/decision-onboarding-v5.js` from `<head>` for `v5`. **Edit the snippet,
   never a proto copy**, then run `node bin/vwo-spec-sync.mjs`.
@@ -5753,10 +5763,10 @@ treat it as a platform for content tests.
     offers:** on a fresh load production draws this card for a moment before
     the reaction window arrives (findings DEC-20). Without it those sellers
     get a flash of slide 1 and are counted.
-  - `vwo/decision-onboarding-baseline.js` is the comparison group's code: VWO's
-    original Control cannot run code, so it is switched off (as Dealer
-    impressions' staging campaign does) and the baseline counts
-    `decisionWarmupShown` by the same rule.
+  - `vwo/decision-onboarding-baseline.js` is not used in the running test. It
+    was the brief's comparison group, so that both groups count
+    `decisionWarmupShown`; the campaign uses VWO's own Control, which runs no
+    code, so that event comes from `v5` alone.
   - Images come from production's own build assets by their hashed names. The
     hash changes only with the file; `ok_auction.png` is unused in the app,
     so the developers must not delete it while the test runs.
@@ -5768,18 +5778,20 @@ treat it as a platform for content tests.
     accepted offers; Nettiauto `v6` (#121) real, its warm-up note ends up
     under the slides in one group only; the survey and OP none.
 - **Spec page** `design-specs/decision-onboarding.html` (rewritten 2026-12-16)
-  is the test's brief: part 1 for the team (summary, **Decide before
-  production**, flow, live previews, who does what), part 2 the build brief
-  for Timo's Claude (a start prompt, B1 campaign to B10 checks done), part 3
-  earlier versions. **Each decision card ends in "Decision: open"; write the
+  is the test's brief: part 1 for the team (summary, **Decisions**,
+  flow, live previews, who does what), part 2 the brief
+  the test was built from, with where the campaign differs (B1 to B10), part 3
+  earlier versions. **Each decision card ends in "Decision:"; write the
   answer there when Timo or Ops gives it**, and change its chip. Previews are
   iframes of `design-specs/decision-onboarding-preview.html` (production's
   trimmed warm-up DOM running the snippet; `?variant=v5&slide=2`). **No change
   log, no result figures, no closing-call figure.** Its copy table is static
   (the sync rule).
-- **Not decided** (the spec's five): run beside Seller protection or wait, the
-  order against Nettiauto `v6`, the order of the decision page tests, goals and
-  end rule (all Timo), and slide 3's two promises (Ops).
+- **All five questions are settled** (Jussi, 2026-12-22): it runs beside Seller
+  protection and before Nettiauto `v6`, on an even split with accepted offers
+  as the main goal, and slide 3's two lines stay. The end rule and the order
+  of the next tests are settled in the team but not written down here; ask
+  Jussi or Timo rather than guess.
 
 ## Decision rejection survey — `v1` (design done)
 
