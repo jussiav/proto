@@ -5698,9 +5698,14 @@ treat it as a platform for content tests.
   up and sideways from 667 × 320: no scrolling; not yet seen in real Safari
   (the simulator needs a full Xcode). In dev mode the prototype bar lies over
   the bottom 30px, so `decision.html` ends the `v3`-`v5` screens above it:
-  measure with the bar both on and off. The loan lead is only "Jos autossa on loppuvelkaa": a
-  lead saying the dealership pays the loan, scanned alone, reads as money on
-  top of the price. Plain list dots; icons from the sprite are an idea for
+  measure with the bar both on and off. **The texts are Timo's since
+  2026-12-22** (Jussi): he edited them in Wingify on 17 December, and the
+  snippet, the spec and the glosses now match the campaign word for word.
+  Slide 1 has two points, slides 2 and 3 have three. "Neuvotella" and
+  "neuvottelun" stay as Timo wrote them, though the C2B table rules
+  "Neuvottelu" out. The loan lead, "Loppuvelka ei estä auton myyntiä", still
+  does not say who pays: a lead saying the dealership pays the loan, scanned
+  alone, reads as money on top of the price. Plain list dots; icons from the sprite are an idea for
   later, and Jussi picks them. Its own snippet, `vwo/decision-onboarding-v5.js`,
   with `v4`'s logic. `v4`'s file stays for the prototype only, and says so.
 - **The VWO test** (2026-12-16, Jussi: Timo builds it in Wingify with his own

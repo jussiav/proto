@@ -317,19 +317,22 @@ window.DECISION_I18N = {
       'The dealership can accept your counter offer or raise its offer. You can make at most two counter offers.',
     /* Decision onboarding, variant 5 */
     'Näet korkeimman tarjouksen':            'You see the highest offer',
-    'Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman.':
-      'If it does not include pickup of the car, you also see the second highest.',
-    'Voit myös tehdä vastatarjouksen':       'You can also make a counter offer',
+    'Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman tarjouksen.':
+      'If it does not include pickup of the car, you also see the second highest offer.',
+    'tai neuvotella hinnasta tekemällä vastatarjouksen.': 'or negotiate the price by making a counter offer.',
     'Jos teet vastatarjouksen':              'If you make a counter offer',
-    'Korkein tarjous pysyy voimassa':        'The highest offer stays valid',
+    'Et menetä korkeinta tarjousta':         'You do not lose the highest offer',
+    'Korkein tarjous pysyy voimassa myös neuvottelun aikana.': 'It stays valid during the negotiation too.',
     'Autoliike voi hyväksyä vastatarjouksesi': 'The dealership can accept your counter offer',
-    'Se voi myös nostaa tarjoustaan.':       'It can also raise its offer.',
-    'Voit tehdä kaksi vastatarjousta':       'You can make two counter offers',
-    'Sovitte luovutus- tai noutopäivän':     'You agree on a handover or pickup day',
-    'Auto pysyy sinulla siihen asti.':       'The car stays with you until then.',
-    'Jos autossa on loppuvelkaa':            'If there is a loan left on the car',
-    'Autoliike maksaa sen pois ja vähentää summan kauppahinnasta.':
-      'The dealership pays it off and deducts the amount from the purchase price.',
+    'tai tehdä oman vastatarjouksensa.':     'or make its own.',
+    'Voit tehdä enintään kaksi vastatarjousta': 'You can make at most two counter offers',
+    'Toisella kierroksella tekemäsi vastatarjous on lopullinen.': 'The one you make in the second round is final.',
+    'Sovitte yhdessä auton luovutuksesta':   'Together you agree on the handover of the car',
+    'Auto pysyy sinulla sovittuun luovutus- tai noutopäivään asti.':
+      'The car stays with you until the agreed handover or pickup day.',
+    'Loppuvelka ei estä auton myyntiä':      'A remaining loan does not prevent the sale',
+    'Autoliike maksaa mahdollisen loppuvelan pois ja vähentää summan kauppahinnasta.':
+      'The dealership pays off any remaining loan and deducts the amount from the purchase price.',
     /* Decision page survey (Contentsquare mock). The real survey is Finnish
        only. */
     'Anna palautetta: Mietityttääkö jokin päätöksenteossa?': 'Give feedback: Is anything on your mind as you decide?',

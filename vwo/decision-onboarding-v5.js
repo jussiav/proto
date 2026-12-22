@@ -27,27 +27,26 @@
       image: 'hero-illustration.Crogl9hT.png',
       title: 'Näin luet tuloksiasi',
       points: [
-        { lead: 'Näet korkeimman tarjouksen', text: 'Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman.' },
-        { lead: 'Voit hyväksyä tarjouksen' },
-        { lead: 'Voit myös tehdä vastatarjouksen' }
+        { lead: 'Näet korkeimman tarjouksen', text: 'Jos siihen ei kuulu auton noutoa, näet myös toiseksi korkeimman tarjouksen.' },
+        { lead: 'Voit hyväksyä tarjouksen', text: 'tai neuvotella hinnasta tekemällä vastatarjouksen.' }
       ]
     },
     {
       image: 'ok_auction.CS-PXg8J.png',
       title: 'Jos teet vastatarjouksen',
       points: [
-        { lead: 'Korkein tarjous pysyy voimassa' },
-        { lead: 'Autoliike voi hyväksyä vastatarjouksesi', text: 'Se voi myös nostaa tarjoustaan.' },
-        { lead: 'Voit tehdä kaksi vastatarjousta' }
+        { lead: 'Et menetä korkeinta tarjousta', text: 'Korkein tarjous pysyy voimassa myös neuvottelun aikana.' },
+        { lead: 'Autoliike voi hyväksyä vastatarjouksesi', text: 'tai tehdä oman vastatarjouksensa.' },
+        { lead: 'Voit tehdä enintään kaksi vastatarjousta', text: 'Toisella kierroksella tekemäsi vastatarjous on lopullinen.' }
       ]
     },
     {
       image: 'excellent_auction.CziKh4FO.png',
-      title: 'Hyväksyttyäsi tarjouksen',
+      title: 'Kun hyväksyt tarjouksen',
       points: [
         { lead: 'Autoliike ottaa sinuun yhteyttä' },
-        { lead: 'Sovitte luovutus- tai noutopäivän', text: 'Auto pysyy sinulla siihen asti.' },
-        { lead: 'Jos autossa on loppuvelkaa', text: 'Autoliike maksaa sen pois ja vähentää summan kauppahinnasta.' }
+        { lead: 'Sovitte yhdessä auton luovutuksesta', text: 'Auto pysyy sinulla sovittuun luovutus- tai noutopäivään asti.' },
+        { lead: 'Loppuvelka ei estä auton myyntiä', text: 'Autoliike maksaa mahdollisen loppuvelan pois ja vähentää summan kauppahinnasta.' }
       ]
     }
   ];
